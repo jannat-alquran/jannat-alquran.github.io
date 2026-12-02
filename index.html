@@ -17,7 +17,7 @@ window.fetch=function(inp,opt){var u=typeof inp==='string'?inp:(inp&&inp.url)||'
 })();
 </script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>جنة القرءان</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f5c4a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جنة القرءان"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>جنة القرءان</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f5c4a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جنة القرءان"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{--sky:#e6f4fd;--sky2:#cfe9f9;--g:#0f5c4a;--g2:#1b8a6b;--gold:#b58a1b;--tx:#17303a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -88,13 +88,14 @@ header{flex-wrap:wrap}header h1{font-size:19px;white-space:nowrap}#hdr{gap:4px}#
 <div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17303a;color:#fff;padding:8px 16px;border-radius:20px;z-index:60;font-size:16px"></div>
 <div id="lksheet" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;color:#17303a;z-index:60;padding:12px;box-shadow:0 -4px 18px #0004;border-radius:16px 16px 0 0;direction:ltr"><input id="lk" readonly style="width:100%;font-size:14px"><div style="text-align:center"><button class="b" onclick="copyU($('lk').value)" data-i="copyB">نسخ الرابط</button><a class="b" id="lkgo" target="_blank" data-i="openB">فتح</a><button class="b" onclick="$('lksheet').style.display='none'" data-i="closeB">إغلاق</button></div><div class="src" data-i="lkn">إن لم يفتح الرابط، انسخه والصقه في المتصفح.</div></div>
 <div id="ov" onclick="menu(0)"></div>
-<aside id="drawer"><h3>📖 جنة القرءان</h3><div id="dnav"></div></aside>
+<aside id="drawer"><h3>📖 جنة القرءان</h3><div id="dnav"></div><div id="dins"><button id="i_m" onclick="goInst()"></button></div></aside>
 <header><button id="burger" aria-label="القائمة" onclick="menu(1)">☰</button><h1>جنة القرءان</h1><div id="hdr"><select id="lang" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="ur">اردو</option><option value="id">Indonesia</option><option value="tr">Türkçe</option></select><button id="fm" onclick="fz(-1)" aria-label="smaller">أ-</button><button id="fp" onclick="fz(1)" aria-label="larger">أ+</button><button id="thm" onclick="toggleTheme()" aria-label="theme">🌙</button></div></header>
 <main>
 <section id="home" class="on">
  <div class="card hero"><div id="hijri"></div><div class="ded">🕊️ صدقة جارية عن سامي ووالديه وإخوته، تقبل الله منهم</div><h2>✨ <span data-i="ayahT">آية تستوقف قلبك</span></h2><div class="ayah" id="vod">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div><div class="src" id="vodsrc">الرعد: 28</div>
  <button class="b" onclick="newVerse()" data-i="another">آية أخرى</button></div>
  <div class="note" id="arn" style="display:none"></div>
+<div class="card" id="instc"><h2 id="i_t">📲 ثبّت التطبيق</h2><p id="i_d" class="src"></p><button class="b" id="i_btn" style="display:none"></button><p id="i_a"></p><p id="i_i"></p></div>
  <div class="card"><h2 data-i="start">ابدأ من هنا</h2><div class="grid" id="shortcuts"></div></div>
  <div class="card"><h2 data-i="shareT">انشر تؤجر</h2><p class="src">عدد زوار الموقع: <img loading="lazy" alt="عدد الزوار" height="23" src="https://counter9.optistats.ovh/private/freecounterstat.php?c=5p775x6b4h3c2w9y1k2z6d8f4g3h2j1k" style="vertical-align:middle;border-radius:4px"></p><a class="b" id="share" target="_blank" rel="noopener"><span data-i="shareB">شارك عبر واتساب</span> 🟢</a><p class="src">«الدال على الخير كفاعله»</p></div>
 </section>
@@ -488,4 +489,20 @@ var fl=true;var _sh=window.show;window.show=function(id){var r=_sh.apply(this,ar
 })();
 </script><script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}
-</script></body></html>
+</script><script>
+var INS={
+ar:{t:'ثبّت التطبيق',m:'📲 ثبّت التطبيق',d:'ثبّته على شاشة هاتفك ليفتح مثل أي تطبيق، سريعاً وحتى بدون إنترنت.',b:'ثبّت الآن',a:'أندرويد (كروم): اضغط ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',i:'آيفون (سفاري): اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».'},
+en:{t:'Install the app',m:'📲 Install the app',d:'Add it to your phone screen so it opens like an app, fast and even offline.',b:'Install now',a:'Android (Chrome): tap ⋮ then "Install app" or "Add to Home screen".',i:'iPhone (Safari): tap the Share button ⬆️ then "Add to Home Screen".'},
+fr:{t:"Installer l'application",m:"📲 Installer l'application",d:"Ajoutez-la à l'écran d'accueil pour l'ouvrir comme une application, rapide et même hors ligne.",b:'Installer',a:"Android (Chrome) : touchez ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",i:"iPhone (Safari) : touchez Partager ⬆️ puis « Sur l'écran d'accueil »."},
+ur:{t:'ایپ انسٹال کریں',m:'📲 ایپ انسٹال کریں',d:'اسے اپنے فون کی اسکرین پر شامل کریں تاکہ یہ ایپ کی طرح کھلے، تیز اور آف لائن بھی۔',b:'ابھی انسٹال کریں',a:'اینڈرائیڈ (کروم): ⋮ دبائیں پھر «ایپ انسٹال کریں» یا «ہوم اسکرین پر شامل کریں»۔',i:'آئی فون (سفاری): شیئر بٹن ⬆️ دبائیں پھر «ہوم اسکرین میں شامل کریں»۔'},
+id:{t:'Pasang aplikasi',m:'📲 Pasang aplikasi',d:'Tambahkan ke layar ponsel agar terbuka seperti aplikasi, cepat dan bisa offline.',b:'Pasang sekarang',a:'Android (Chrome): ketuk ⋮ lalu "Instal aplikasi" atau "Tambahkan ke layar utama".',i:'iPhone (Safari): ketuk tombol Bagikan ⬆️ lalu "Tambah ke Layar Utama".'},
+tr:{t:'Uygulamayı yükle',m:'📲 Uygulamayı yükle',d:'Telefon ekranına ekleyin; uygulama gibi açılır, hızlıdır ve çevrimdışı da çalışır.',b:'Şimdi yükle',a:'Android (Chrome): ⋮ simgesine dokunun, ardından "Uygulamayı yükle" veya "Ana ekrana ekle".',i:'iPhone (Safari): Paylaş ⬆️ düğmesine dokunun, ardından "Ana Ekrana Ekle".'}};
+var DIP=null;
+function renderInst(){try{var x=INS[LG]||INS.ar;document.getElementById('i_t').textContent='📲 '+x.t;document.getElementById('i_d').textContent=x.d;document.getElementById('i_a').textContent=x.a;document.getElementById('i_i').textContent=x.i;document.getElementById('i_m').textContent=x.m;var b=document.getElementById('i_btn');b.textContent=x.b;b.style.display=DIP?'':'none'}catch(e){}}
+function goInst(){show('home');menu(0);setTimeout(function(){var e=document.getElementById('instc');if(e)e.scrollIntoView({behavior:'smooth'})},120)}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();DIP=e;renderInst()});
+addEventListener('appinstalled',function(){DIP=null;renderInst()});
+document.getElementById('i_btn').onclick=function(){if(DIP){DIP.prompt();DIP=null;renderInst()}};
+var _sl=setLang;setLang=function(l){_sl(l);renderInst()};renderInst();
+</script>
+</body></html>
