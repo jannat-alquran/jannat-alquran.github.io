@@ -93,7 +93,16 @@ header{flex-wrap:wrap}header h1{font-size:19px;white-space:nowrap}#hdr{gap:4px}#
 #isx{float:inline-end;border:0;background:#e6f4fd;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
 #i_btn{width:100%;margin-top:6px}
 body.dark #isbox{background:#12303f;color:#eee}body.dark #isbox h2{color:#9fe3cf}body.dark #isx{background:#0e2a38;color:#eee}
-@media (display-mode:standalone){#ifab{display:none}}.apk #ifab,.apk #dins{display:none!important}</style>
+@media (display-mode:standalone){#ifab{display:none}}.apk #ifab,.apk #dins{display:none!important}
+#sfab{position:fixed;inset-inline-end:10px;bottom:96px;z-index:25;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#2e86ab,#0d4f5c);color:#fff;font-size:22px;box-shadow:0 4px 14px #0d4f5c66;cursor:pointer;opacity:.92;display:flex;align-items:center;justify-content:center;padding:0}
+#sfab:active{transform:scale(.94)}
+#ssheet{position:fixed;inset:0;z-index:40;display:none;background:#0006;align-items:flex-end;justify-content:center}
+#ssheet.on{display:flex}
+#sbox{background:#fff;color:#123;width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:18px 18px 24px;box-shadow:0 -6px 24px #0003;animation:isup .25s}
+#sbox h2{margin:0 0 4px;color:#0d4f5c;font-size:20px}#sbox p{margin:4px 0 10px;font-size:15px;line-height:1.7}
+.slk{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:7px 0;padding:12px 16px;border-radius:14px;background:#e6f4fd;color:#0d4f5c;font:inherit;font-size:19px;font-weight:bold;text-decoration:none;border:1px solid #bfe0f3}
+.slk small{font-weight:normal;font-size:14px;color:#456}
+body.dark #sbox{background:#12303f;color:#eee}body.dark #sbox h2{color:#9fd8ee}body.dark .slk{background:#0e2a38;color:#cde;border-color:#1b4a5c}body.dark .slk small{color:#9bb8c4}</style>
 <style>.rj{margin:14px 0;border:1px solid #bfe0f3;border-radius:16px;padding:10px;background:#fff}.rj b{display:block;font-size:20px;color:#0f5c4a;margin:4px 0}.rj p{margin:4px 0;font-size:17px;line-height:1.8}.rjv{position:relative;aspect-ratio:9/16;max-width:300px;margin:auto;background:#000;border-radius:12px;overflow:hidden;cursor:pointer}.rjv img,.rjv iframe{width:100%;height:100%;border:0;object-fit:cover;display:block}.rjv span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;color:#fff;text-shadow:0 2px 10px #000}body.dark .rj{background:#12303f}body.dark .rj b{color:#9fe3cf}</style>
 <style>.fb{margin:10px 0;border:1px solid #bfe0f3;border-radius:16px;padding:12px;background:#fff}.fb b{display:block;font-size:19px;color:#0f5c4a}.fb .m{font-size:15px;color:#456;margin:4px 0}.fb a.dl{display:inline-block;margin-top:6px;padding:8px 16px;background:#1a8a6c;color:#fff;border-radius:12px;text-decoration:none;font-size:17px}.fc{border:1px solid #bcd7e6;background:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:16px;cursor:pointer}.fc.on{background:#0f5c4a;color:#fff}body.dark .fb{background:#12303f}body.dark .fb b{color:#9fe3cf}body.dark .fb .m{color:#cde}body.dark .fc{background:#12303f;color:#eee}</style>
 </head><body>
@@ -542,6 +551,8 @@ var fl=true;var _sh=window.show;window.show=function(id){var r=_sh.apply(this,ar
 </script><script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})}catch(e){}})}
 </script><button id="ifab" aria-label="Install" onclick="openInst(1)">⬇️</button>
+<button id="sfab" aria-label="روابطنا" onclick="slinks(1)">🌐</button>
+<div id="ssheet" onclick="if(event.target==this)slinks(0)"><div id="sbox"><button onclick="slinks(0)" style="float:inline-end;border:0;background:#e6f4fd;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button><h2 id="s_t"></h2><p id="s_d"></p><div id="s_l"></div></div></div>
 <div id="isheet" onclick="if(event.target==this)openInst(0)"><div id="isbox"><button id="isx" onclick="openInst(0)">✕</button><h2 id="i_t"></h2><p id="i_d"></p><button class="b" id="i_btn" style="display:none"></button><p id="i_a"></p><p id="i_i"></p></div></div>
 <script>
 var INS={
@@ -560,6 +571,17 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();DIP=e;rend
 addEventListener('appinstalled',function(){DIP=null;renderInst()});
 document.getElementById('i_btn').onclick=function(){if(DIP){DIP.prompt();DIP=null;renderInst()}};
 var _sl=setLang;setLang=function(l){_sl(l);renderInst()};renderInst();
+var SLN={
+ar:{t:'🌐 صفحاتنا وقنواتنا',d:'تابع صاحب الموقع على منصاته:'},
+en:{t:'🌐 Our pages and channels',d:"Follow the site's owner on his platforms:"},
+fr:{t:'🌐 Nos pages et chaînes',d:'Suivez le propriétaire du site sur ses plateformes :'},
+ur:{t:'🌐 ہمارے صفحات اور چینلز',d:'سائٹ کے مالک کو اس کے پلیٹ فارمز پر فالو کریں:'},
+id:{t:'🌐 Halaman dan kanal kami',d:'Ikuti pemilik situs di platformnya:'},
+tr:{t:'🌐 Sayfalarımız ve kanallarımız',d:'Site sahibini platformlarında takip edin:'}};
+var SLK=[['🌿','قناة «جنة القرءان»','YouTube','https://www.youtube.com/@samisaleh26780'],['💡','قناة «اعرف أكتر»','YouTube','https://www.youtube.com/@%D8%A7%D8%B9%D8%B1%D9%81_%D8%A3%D9%83%D8%AA%D8%B1_%D9%82%D9%86%D8%A7%D8%A9'],['📘','صفحة الفيسبوك','Facebook','https://www.facebook.com/share/18rUyPqYJm/'],['📸','إنستجرام','Instagram','https://www.instagram.com/sami.saleh8217']];
+function renderSLN(){try{var x=SLN[LG]||SLN.ar;document.getElementById('s_t').textContent=x.t;document.getElementById('s_d').textContent=x.d;document.getElementById('s_l').innerHTML=SLK.map(function(l){return '<a class="slk" target="_blank" rel="noopener" href="'+l[3]+'"><span style="font-size:24px">'+l[0]+'</span><span>'+l[1]+'<br><small>'+l[2]+'</small></span></a>'}).join('')}catch(e){}}
+function slinks(o){document.getElementById('ssheet').classList.toggle('on',!!o)}
+var _sl2=setLang;setLang=function(l){_sl2(l);renderSLN()};renderSLN();
 </script>
 <script>
 var ASD={ar:['أسماء الله الحسنى','اضغط على أي اسم لترى معناه.','المصدر: AlAdhan API (المعنى بالإنجليزية).'],en:['Names of Allah','Tap any name to see its meaning.','Source: AlAdhan API.'],fr:['Les noms d\'Allah','Touchez un nom pour voir sa signification.','Source : AlAdhan API (sens en anglais).'],ur:['اللہ کے اسمائے حسنیٰ','کسی نام پر دبائیں تاکہ معنی دیکھیں۔','ماخذ: AlAdhan API (معنی انگریزی میں)۔'],id:['Asmaul Husna','Ketuk nama untuk melihat artinya.','Sumber: AlAdhan API (arti dalam bahasa Inggris).'],tr:['Esmaü\'l-Hüsna','Anlamını görmek için bir isme dokunun.','Kaynak: AlAdhan API (anlam İngilizce).']};
@@ -574,7 +596,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 var _sl2=setLang;setLang=function(l){_sl2(l);renderAsmaT()};renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v12';try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v13';try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
