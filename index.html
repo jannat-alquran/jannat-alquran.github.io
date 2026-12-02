@@ -93,7 +93,7 @@ header{flex-wrap:wrap}header h1{font-size:19px;white-space:nowrap}#hdr{gap:4px}#
 #isx{float:inline-end;border:0;background:#e6f4fd;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
 #i_btn{width:100%;margin-top:6px}
 body.dark #isbox{background:#12303f;color:#eee}body.dark #isbox h2{color:#9fe3cf}body.dark #isx{background:#0e2a38;color:#eee}
-@media (display-mode:standalone){#ifab{display:none}}</style>
+@media (display-mode:standalone){#ifab{display:none}}.apk #ifab,.apk #dins{display:none!important}</style>
 </head><body>
 <div id="splash" onclick="hideSplash()"><h2>جنة القرءان</h2><p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p><small>سورة الرعد ٢٨ &nbsp;•&nbsp; أهلاً بك، اضغط للدخول</small></div>
 <div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17303a;color:#fff;padding:8px 16px;border-radius:20px;z-index:60;font-size:16px"></div>
@@ -501,7 +501,7 @@ window.pgDone=function(){try{var b=localStorage.getItem('jq_read')||'';if(b.leng
 var fl=true;var _sh=window.show;window.show=function(id){var r=_sh.apply(this,arguments);if(id=='quran'&&fl){fl=false;pgLoad()}return r};
 })();
 </script><script>
-if('serviceWorker' in navigator){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})}catch(e){}})}
 </script><button id="ifab" aria-label="Install" onclick="openInst(1)">⬇️</button>
 <div id="isheet" onclick="if(event.target==this)openInst(0)"><div id="isbox"><button id="isx" onclick="openInst(0)">✕</button><h2 id="i_t"></h2><p id="i_d"></p><button class="b" id="i_btn" style="display:none"></button><p id="i_a"></p><p id="i_i"></p></div></div>
 <script>
@@ -535,7 +535,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 var _sl2=setLang;setLang=function(l){_sl2(l);renderAsmaT()};renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v6';
+var BUILD='v7';try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
