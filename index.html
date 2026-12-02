@@ -381,8 +381,21 @@ function tafMore(){$('tbody').textContent=tFull;$('tmore').style.display='none'}
 /* radio */
 const FB=[['إذاعة القرآن الكريم (البث الأصلي للموقع)','https://stream.radiojar.com/8s5u5tpdtwzuv'],['القرآن الكريم - إذاعة السعودية','https://stream.radiojar.com/0tpy1h0kxtzuv'],['الحصري - مرتل','https://backup.qurango.net/radio/mahmoud_khalil_alhussary'],['الشاطري','https://backup.qurango.net/radio/shaik_abu_bakr_al_shatri'],['تفسير القرآن الكريم','https://backup.qurango.net/radio/tafseer']];
 let R=FB;function drawR(){$('rs').innerHTML=R.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}
-async function initR(){drawR();try{const d=(await j('https://www.mp3quran.net/api/v3/radios?language=ar')).radios;if(d.length){R=FB.slice(0,2).concat(d.map(x=>[x.name,x.url]));drawR()}}catch(e){}}
-function playRadio(){const a=$('ra');a.src=R[$('rs').value][1];a.play().then(()=>$('rmsg').textContent='').catch(()=>$('rmsg').textContent='تعذر التشغيل، جرب محطة أخرى.')}
+async function initR(){drawR();try{const d=(await j('https://www.mp3quran.net/api/v3/radios?language=ar')).radios;if(d.length){var seen={};R=FB.slice(0,2).concat(d.map(x=>[x.name,x.url])).filter(function(r){if(seen[r[1]]||RDEAD.some(function(k){return r[1].indexOf(k)>-1}))return false;seen[r[1]]=1;return true});drawR()}}catch(e){}}
+var RDEAD=['muftah_alsaltany','nourin_siddig','translation_quran_Korean'];
+var RTOK=0;
+function radioList(){return R.filter(function(r){return !RDEAD.some(function(d){return r[1].indexOf(d)>-1})})}
+function playRadio(){var a=$('ra'),m=$('rmsg'),L2=radioList(),sel=R[$('rs').value];var tok=++RTOK;
+ var chain=[sel,sel];[FB[0],FB[1],FB[3]].forEach(function(x){if(chain.every(function(c){return c[1]!==x[1]}))chain.push(x)});
+ L2.slice(0,40).forEach(function(x){if(chain.length<9&&chain.every(function(c){return c[1]!==x[1]}))chain.push(x)});
+ var i=0,first=sel[0];
+ function next(){if(tok!==RTOK)return;if(i>=chain.length){m.textContent='تعذر تشغيل البث الآن. تأكد من الإنترنت وجرّب بعد قليل أو اختر محطة أخرى.';return}
+  var c=chain[i++],done=false,t;m.textContent=(c[0]===first?'جارٍ الاتصال بـ ':'تعذر تشغيل «'+first+'»، جرى التحويل إلى ')+c[0]+'...';
+  function fail(){if(done)return;done=true;clearTimeout(t);a.onplaying=a.onerror=null;next()}
+  a.onplaying=function(){if(done||tok!==RTOK)return;done=true;clearTimeout(t);m.textContent=(c[0]===first?'يعمل الآن: ':'تعذر تشغيل «'+first+'»، يعمل الآن بديلاً عنها: ')+c[0];a.onerror=function(){if(tok===RTOK){m.textContent='انقطع البث، جارٍ التحويل لمحطة أخرى...';next()}}};
+  a.onerror=fail;t=setTimeout(fail,9000);
+  try{a.src=c[1];var p=a.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError'){done=true;clearTimeout(t);m.textContent='اضغط زر التشغيل في المشغل.'}else fail()})}catch(e){fail()}}
+ next()}
 /* hadith */
 let HN=null;
 function initH(){hsel()}
@@ -539,7 +552,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 var _sl2=setLang;setLang=function(l){_sl2(l);renderAsmaT()};renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v10';try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v11';try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
