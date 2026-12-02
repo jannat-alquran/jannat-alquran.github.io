@@ -537,14 +537,14 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 var _sl2=setLang;setLang=function(l){_sl2(l);renderAsmaT()};renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v8';try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v9';try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){location.reload()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
 </script>
 <script>
 /* قائمة الفيديوهات المصححة فقط: [معرّف يوتيوب, الاسم, السطر] */
-var CMP=[['bEe17UGHskE','حمزة بن عبد المطلب','أسد الله وأسد رسوله، عمّ النبي ﷺ، استشهد يوم أُحد فسُمّي سيد الشهداء.'],['RkjQZUfeMlg','بلال بن رباح','صبر على الأذى في سبيل التوحيد، وصار مؤذّن رسول الله ﷺ.'],['_LlbftO4Gf8','مصعب بن عمير','أول سفير في الإسلام، أرسله النبي ﷺ إلى المدينة يعلّم أهلها القرآن، واستشهد يوم أُحد.']];
+var CMP=[['bEe17UGHskE','حمزة بن عبد المطلب','أسد الله وأسد رسوله، عمّ النبي ﷺ، استشهد يوم أُحد فسُمّي سيد الشهداء.'],['RkjQZUfeMlg','بلال بن رباح','صبر على الأذى في سبيل التوحيد، وصار مؤذّن رسول الله ﷺ.'],['_LlbftO4Gf8','مصعب بن عمير','أول سفير في الإسلام، أرسله النبي ﷺ إلى المدينة يعلّم أهلها القرآن، واستشهد يوم أُحد.'],['y9O3KH09XQE','سلمان الفارسي','رحل من فارس يبحث عن الحق حتى بلغ المدينة، وأشار بحفر الخندق.'],['BLm2nQdOAEw','أبو ذر الغفاري','صادق اللهجة، زاهدٌ في الدنيا، لا يخشى في الحق لومة لائم.'],['H-u0VCwJkHI','سعد بن أبي وقاص','أحد العشرة المبشرين بالجنة، وقائد فتح القادسية.'],['4hMplRbhI1c','صهيب الرومي','هاجر بدينه وترك ماله، وكان من السابقين إلى الإسلام.'],['rO9kFzqoldA','معاذ بن جبل','وصفه النبي ﷺ بأنه أعلم الأمة بالحلال والحرام، وبعثه معلّماً إلى اليمن.']];
 var RJD={ar:['رجال حول الرسول ﷺ','قصص صحابة رسول الله ﷺ بالفيديو.'],en:['Men Around the Prophet ﷺ','Short videos on the Companions of the Prophet ﷺ.'],fr:['Les Compagnons du Prophète ﷺ','Courtes vidéos sur les Compagnons du Prophète ﷺ.'],ur:['رسول اللہ ﷺ کے ساتھی','صحابہ کرام کی زندگی پر مختصر ویڈیوز۔'],id:['Para Sahabat Nabi ﷺ','Video singkat tentang para sahabat Nabi ﷺ.'],tr:['Peygamberin ﷺ Sahabileri','Sahabilerin hayatından kısa videolar.']};
 function renderRijal(){var d=RJD[LG]||RJD.ar;document.getElementById('rj_t').textContent=d[0];document.getElementById('rj_d').textContent=d[1];
  document.getElementById('rj_l').innerHTML=CMP.map(function(v,i){return '<div class="rj"><div class="rjv" onclick="playRj(this,\''+v[0]+'\')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span>▶</span></div><b>'+v[1]+'</b><p>'+v[2]+'</p></div>'}).join('')}
