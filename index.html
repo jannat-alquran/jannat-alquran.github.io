@@ -167,6 +167,9 @@ body.dark #isbox{background:#12303f;color:#eee}body.dark #isbox h2{color:#9fe3cf
  <button class="b" onclick="showDh('m')">أذكار الصباح</button><button class="b" onclick="showDh('e')">أذكار المساء</button><button class="b" onclick="showDh('p')">بعد الصلاة</button><button class="b" onclick="showDh('k')">دعاء الكرب</button>
  <div id="dh"></div></div></section>
 
+<section id="asma"><div class="card"><h2>🌟 <span id="as_t">أسماء الله الحسنى</span></h2><p class="src" id="as_d"></p>
+ <div id="as_big" style="display:none;text-align:center;background:var(--sky);border-radius:18px;padding:14px;margin:10px 0"><div id="as_n" style="font-size:44px;color:#0f5c4a;line-height:1.5"></div><div id="as_tr" class="src"></div><div id="as_m" style="font-size:19px"></div></div>
+ <div class="grid" id="as_g"></div><p class="src" id="as_s"></p></div></section>
 <section id="tasbeeh"><div class="card"><h2>📿 <span data-i="tasT">السبحة الذكية</span></h2>
  <div style="text-align:center"><select id="tw" onchange="setT()"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صل وسلم على نبينا محمد</option></select></div>
  <button id="tas" onclick="tap()">0</button>
@@ -193,7 +196,7 @@ body.dark #isbox{background:#12303f;color:#eee}body.dark #isbox h2{color:#9fe3cf
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['sites','🌐','مواقع مفيدة']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['sites','🌐','مواقع مفيدة']];
 const SITES=[
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
@@ -518,5 +521,17 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();DIP=e;rend
 addEventListener('appinstalled',function(){DIP=null;renderInst()});
 document.getElementById('i_btn').onclick=function(){if(DIP){DIP.prompt();DIP=null;renderInst()}};
 var _sl=setLang;setLang=function(l){_sl(l);renderInst()};renderInst();
+</script>
+<script>
+var ASD={ar:['أسماء الله الحسنى','اضغط على أي اسم لترى معناه.','المصدر: AlAdhan API (المعنى بالإنجليزية).'],en:['Names of Allah','Tap any name to see its meaning.','Source: AlAdhan API.'],fr:['Les noms d\'Allah','Touchez un nom pour voir sa signification.','Source : AlAdhan API (sens en anglais).'],ur:['اللہ کے اسمائے حسنیٰ','کسی نام پر دبائیں تاکہ معنی دیکھیں۔','ماخذ: AlAdhan API (معنی انگریزی میں)۔'],id:['Asmaul Husna','Ketuk nama untuk melihat artinya.','Sumber: AlAdhan API (arti dalam bahasa Inggris).'],tr:['Esmaü\'l-Hüsna','Anlamını görmek için bir isme dokunun.','Kaynak: AlAdhan API (anlam İngilizce).']};
+var ASN=null;
+var _tl=tl;tl=function(t){if(t[0]=='asma'){var d=ASD[LG]||ASD.ar;return t[1]+' '+d[0]}return _tl(t)};
+function renderAsmaT(){var d=ASD[LG]||ASD.ar;document.getElementById('as_t').textContent=d[0];document.getElementById('as_d').textContent=d[1];document.getElementById('as_s').textContent=d[2]}
+function asShow(i){var n=ASN[i];document.getElementById('as_big').style.display='block';document.getElementById('as_n').textContent=n.name;document.getElementById('as_tr').textContent=n.number+' · '+n.transliteration;document.getElementById('as_m').textContent=n.en.meaning;scrollTo(0,0)}
+async function loadAsma(){if(ASN)return;try{ASN=JSON.parse(localStorage.getItem('asma9')||'null')}catch(e){}
+ if(!ASN||ASN.length!=99){try{ASN=(await j('https://api.aladhan.com/v1/asmaAlHusna')).data;try{localStorage.setItem('asma9',JSON.stringify(ASN))}catch(e){}}catch(e){document.getElementById('as_g').textContent='…';return}}
+ document.getElementById('as_g').innerHTML=ASN.map(function(n,i){return '<button class="b" style="font-size:20px;background:#fff;color:#0f5c4a;border:1px solid #bfe0f3" onclick="asShow('+i+')">'+n.name+'</button>'}).join('')}
+var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();loadAsma()}};
+var _sl2=setLang;setLang=function(l){_sl2(l);renderAsmaT()};renderAsmaT();buildNav();
 </script>
 </body></html>
