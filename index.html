@@ -901,7 +901,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v63';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v64';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1447,7 +1447,8 @@ function hjSeason(){
  else if(m==1)btns=[['أحاديث الصيام',"keGoHt('الصيام')"],['الزهد والرقائق',"keGoHt('الزهد والرقائق')"]];
  else btns=[['أذكار الصباح والمساء',"show('adhkar')"],['أحاديث الذكر والدعاء',"keGoHt('الذكر والدعاء')"]];
  try{if(new Date().getDay()==5)btns.unshift(['تفسير سورة الكهف','openTaf(18,1)'])}catch(e){}
- var t=(h.day||'')+' '+(M[m-1]||'')+' '+(typeof keAr=='function'?keAr(h.year):h.year)+'هـ';
+ var A=function(n){return typeof keAr=='function'?keAr(n):n};
+ var t=A(h.day||'')+' '+(M[m-1]||'')+' '+A(h.year)+'هـ';
  box.innerHTML='<div class="src" style="text-align:right;font-size:16px;margin:12px 0 6px">موسمك الآن — '+t+'</div>'+
   '<div style="display:flex;flex-wrap:wrap;gap:6px">'+btns.map(function(b){return '<button class="b" onclick="'+b[1]+'">'+b[0]+'</button>'}).join('')+'</div>';
 }
