@@ -277,6 +277,14 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <section id="lib"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h4a2 2 0 0 1 2 2v13a2.5 2.5 0 0 0-2.5-1.5H4zM20 4h-4a2 2 0 0 0-2 2v13a2.5 2.5 0 0 1 2.5-1.5H20z"/></svg> <span data-i="libT">المكتبات الكبرى ومراجع العلم</span></h2><p class="src">موسوعات الفقه والسنة والكتب العامة المجانية.</p><div id="fl"><h3 id="fl_t"></h3><p class="src" id="fl_d"></p><input id="fl_q" type="search" oninput="renderFL()" style="width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid #bcd7e6;border-radius:12px;box-sizing:border-box"><div id="fl_c" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div><div id="fl_l"></div><p class="src" id="fl_n"></p></div><hr>
 <div id="ll"></div></div></section>
 <section id="heritage"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6v3c2.8 1 4 3 4 5.5S17 16 15 17v3H9v-3c-2-1-4-3.5-4-6.5S6.2 6 9 5z"/></svg> <span data-i="herT">أرشيف التراث وتاريخ مصر</span></h2><p class="src">جولات وتوثيق للتاريخ والحضارة المصرية.</p><div id="hl"></div></div></section>
+<section id="search"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.1 4.1-1.6 1.6-4.1-4.1A7.5 7.5 0 1 1 10.5 3zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z"/></svg> <span data-i="srT">بحث في القرآن</span></h2>
+<p class="src" style="text-align:right;font-size:16px;line-height:1.7">اكتب كلمة أو أكثر (مثل: الصبر، الرحمن الرحيم) ثم اضغط «ابحث». النتائج من نص القرآن بطبعة quran-simple عبر alquran.cloud، والنص العثماني يظهر عند فتح الآية في المصحف.</p>
+<div style="margin-top:10px"><input id="sqi" placeholder="كلمة البحث..." style="width:100%;color:#17303a" onkeydown="if(event.key==='Enter'){event.preventDefault();srGo()}">
+<button class="b" onclick="srGo()" style="margin-top:8px">ابحث</button></div>
+<div id="srquick" style="margin-top:10px;text-align:right"></div>
+<div id="srmsg" class="src" style="margin-top:8px;text-align:right;font-size:16px"></div>
+<div id="srres" style="margin-top:6px"></div>
+</div></section>
 <section id="zakat"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v1.1h1.4v1.5H13v.8h1.4v1.5H13V15h-2v-1.1H9.6v-1.5H11v-.8H9.6v-1.5H11z"/></svg> <span data-i="zkT">حاسبة الزكاة</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">أدخل المبالغ بعملتك نفسها (جنيه، ريال، دولار...). الحساب يجري في جهازك فقط، ولا يُرسل إلى أي مكان.</p>
 <div id="zkf" style="margin-top:10px"></div>
@@ -297,7 +305,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
 const SITES=[
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
@@ -392,7 +400,8 @@ var ICM={
 '\u2705':'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 13.5l-4-4 1.6-1.6 2.4 2.4 5.9-5.9 1.6 1.6z"/>',
 '\ud83e\udded':'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 5.5l-2 5.5-5.5 2 2-5.5zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>',
 '\ud83d\udcfa':'<path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2h3v1.5H7V21h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
-'\ud83d\udce5':'<path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5V15h-5a3.5 3.5 0 0 1-7 0H2.5V5.5A1.5 1.5 0 0 1 4 4zM11 7h2v5l2-2 1.4 1.4L12 15.8 7.6 11.4 9 10l2 2zM2.5 17h6.2a4.5 4.5 0 0 0 6.6 0h6.2V20H2.5z"/>'
+'\ud83d\udce5':'<path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5V15h-5a3.5 3.5 0 0 1-7 0H2.5V5.5A1.5 1.5 0 0 1 4 4zM11 7h2v5l2-2 1.4 1.4L12 15.8 7.6 11.4 9 10l2 2zM2.5 17h6.2a4.5 4.5 0 0 0 6.6 0h6.2V20H2.5z"/>',
+'\ud83d\udd0e':'<path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.1 4.1-1.6 1.6-4.1-4.1A7.5 7.5 0 1 1 10.5 3zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z"/>',
 };
 function icE(e){return ICM[e]?'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+ICM[e]+'</svg>':e}
 function tl(t){return icE(t[1])+' '+(L('nav_'+t[0])||t[2])}
@@ -450,7 +459,7 @@ let NAV=['home'];
 function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
- if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ}[id]||(()=>{}))()}}
+ if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 let OV=[],webDepth=0,exitArmed=false;
 function hPush(st){try{history.pushState(st,'')}catch(e){}webDepth++}
@@ -765,7 +774,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v47';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v48';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1124,5 +1133,32 @@ function renderFast(){
   +'<div style="font-size:14px;line-height:1.8;margin-top:8px">التقويم الهجري تقديري، وقد يختلف يوم الصيام أو العيد بحسب رؤية الهلال في بلدك.</div>';
 }
 try{renderFast()}catch(e){}
+</script>
+<script>
+const SRQ=['الصبر','الرحمة','الصلاة','الوالدين','الجنة','الشكر','التوبة','الرزق'];
+let SR=[],SRT=0;
+function initSrch(){if(!$('srquick').innerHTML){$('srquick').innerHTML=SRQ.map(function(w){return '<button class="b" style="margin:3px;font-size:15px" onclick="srPick(\''+w+'\')">'+w+'</button>'}).join('')}}
+function srPick(w){$('sqi').value=w;srGo()}
+async function srGo(){const kw=$('sqi').value.trim().replace(/\s+/g,' ');
+ if(kw.length<2){$('srmsg').textContent='اكتب حرفين على الأقل';return}
+ $('srmsg').textContent='جارٍ البحث...';$('srres').innerHTML='';
+ try{const d=(await j(API+'search/'+encodeURIComponent(kw)+'/all/quran-simple')).data;
+  SR=(d&&d.matches)?d.matches:[];SRT=SR.length;srShow(0);
+ }catch(e){$('srmsg').textContent='تعذر البحث الآن. تحقق من الإنترنت وحاول مرة أخرى.';SR=[];SRT=0}}
+function srShow(from){
+ if(from===0){$('srres').innerHTML=''}
+ const part=SR.slice(from,from+30);
+ $('srmsg').textContent=SRT?('عدد النتائج: '+SRT+' — تُعرض '+Math.min(from+30,SRT)+' الآن'):'لا توجد نتائج لهذه الكلمة';
+ $('srres').insertAdjacentHTML('beforeend',part.map(function(m){
+  const s=m.surah.number,a=m.numberInSurah;
+  return '<div style="border:1px solid #cfe3ec;border-radius:12px;padding:10px;margin:8px 0;background:#fff">'+
+   '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#0d4f5c;font-size:17px"><span>'+m.surah.name+'</span><bdi style="color:#2e86ab">'+a+'</bdi></div>'+
+   '<div class="mus" style="font-size:22px;line-height:2;margin:8px 0;text-align:right">'+clean(m.text)+'</div>'+
+   '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="b" onclick="srOpen('+s+','+a+')">افتح في المصحف</button>'+
+   '<button class="b" onclick="openTaf('+s+','+a+')">التفسير</button></div></div>'}).join(''));
+ if(from+30<SRT){$('srres').insertAdjacentHTML('beforeend','<div style="text-align:center;margin:10px 0"><button class="b" onclick="srShow('+(from+30)+')">عرض المزيد</button></div>')}}
+async function srOpen(s,a){show('quran');await openS(s);
+ const vs=document.querySelectorAll('#text .v');const el=vs[a-1];
+ if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid #2e86ab';setTimeout(function(){el.style.outline=''},2500)}}
 </script>
 </body></html>
