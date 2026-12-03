@@ -303,6 +303,11 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
   <div id="kmB" style="margin-top:10px;font-size:23px;line-height:2.1;text-align:right"></div>
   <div class="note" style="font-size:15px;line-height:1.8;text-align:right">النص من المصحف (رسم عثماني) عبر alquran.cloud، والصوت للمصحف المعلم للشيخ المنشاوي.</div>
  </div></section>
+<section id="quiz"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.9 15.6h-1.8v-1.8h1.8zm1.6-6.3-.8.8c-.6.6-.9 1.1-.9 2.2h-1.8v-.5c0-.8.3-1.5.9-2.1l1.1-1.1c.3-.3.5-.8.5-1.3a2 2 0 0 0-4 0H8a3.8 3.8 0 1 1 7.6 0c0 .7-.3 1.4-.9 2z"/></svg> <span data-i="qzT">اختبارات ومعلومات</span></h2>
+ <p class="src" style="text-align:right;font-size:16px;line-height:1.7">اختر موضوعاً، أجب على الأسئلة، وتظهر التصحيح فوراً بعد كل سؤال. الأسئلة من المعلومات الثابتة المشهورة، ونتيجتك تبقى على جهازك.</p>
+ <div id="qz_top" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:10px 0"></div>
+ <div id="qz_body"></div>
+</div></section>
 <section id="lib"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h4a2 2 0 0 1 2 2v13a2.5 2.5 0 0 0-2.5-1.5H4zM20 4h-4a2 2 0 0 0-2 2v13a2.5 2.5 0 0 1 2.5-1.5H20z"/></svg> <span data-i="libT">المكتبات الكبرى ومراجع العلم</span></h2><p class="src">موسوعات الفقه والسنة والكتب العامة المجانية.</p><div id="fl"><h3 id="fl_t"></h3><p class="src" id="fl_d"></p><input id="fl_q" type="search" oninput="renderFL()" style="width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid #bcd7e6;border-radius:12px;box-sizing:border-box"><div id="fl_c" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div><div id="fl_l"></div><p class="src" id="fl_n"></p></div><hr>
 <div id="ll"></div></div></section>
 <section id="heritage"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6v3c2.8 1 4 3 4 5.5S17 16 15 17v3H9v-3c-2-1-4-3.5-4-6.5S6.2 6 9 5z"/></svg> <span data-i="herT">أرشيف التراث وتاريخ مصر</span></h2><p class="src">جولات وتوثيق للتاريخ والحضارة المصرية.</p><div id="hl"></div></div></section>
@@ -386,7 +391,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['quiz','❓','اختبارات ومعلومات'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
 const SITES=[
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
@@ -876,7 +881,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v58';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v59';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1627,5 +1632,95 @@ function fcTimer(min){
   fcShow();
  },1000);
 }
+</script>
+<script>
+/* ===== v59: quizzes with instant correction + shareable result card ===== */
+var QZ={
+seerah:{t:'السيرة النبوية',q:[
+ ['في أي غار نزل الوحي على النبي ﷺ؟',['غار حراء','غار ثور','غار الكهف'],0],
+ ['كم كان عمر النبي ﷺ عند نزول الوحي؟',['ثلاثون سنة','أربعون سنة','خمسون سنة'],1],
+ ['من أول من أسلم من الرجال؟',['أبو بكر الصديق','عمر بن الخطاب','علي بن أبي طالب'],0],
+ ['إلى أي بلد كانت الهجرة الأولى للمسلمين؟',['الحبشة','الشام','اليمن'],0],
+ ['في أي سنة هجرية وقعت غزوة بدر؟',['السنة الأولى','السنة الثانية','السنة الثالثة'],1],
+ ['من أول من رفع الأذان في الإسلام؟',['بلال بن رباح','زيد بن ثابت','عبد الله بن مسعود'],0]]},
+prophets:{t:'قصص الأنبياء',q:[
+ ['من أبو الأنبياء؟',['إبراهيم عليه السلام','نوح عليه السلام','آدم عليه السلام'],0],
+ ['من النبي الذي ابتُلي بالمرض وصبر؟',['أيوب عليه السلام','يونس عليه السلام','زكريا عليه السلام'],0],
+ ['من النبي الذي كلّمه الله؟',['موسى عليه السلام','عيسى عليه السلام','هارون عليه السلام'],0],
+ ['من النبي الذي أُوتي الزبور؟',['داود عليه السلام','سليمان عليه السلام','يوسف عليه السلام'],0],
+ ['من النبي الذي بنى السفينة؟',['نوح عليه السلام','هود عليه السلام','صالح عليه السلام'],0],
+ ['من خاتم الأنبياء والمرسلين؟',['محمد ﷺ','عيسى عليه السلام','موسى عليه السلام'],0]]},
+tajweed:{t:'أحكام التلاوة',q:[
+ ['كم عدد حروف الإظهار الحلقي؟',['ستة','أربعة','خمسة'],0],
+ ['ما حكم النون الساكنة إذا جاء بعدها حرف الباء؟',['الإقلاب','الإدغام','الإظهار'],0],
+ ['المد الطبيعي مقداره:',['حركتان','أربع حركات','ست حركات'],0],
+ ['كم عدد مخارج الحروف العامة؟',['خمسة','ستة','سبعة'],0],
+ ['ما حكم الميم الساكنة إذا جاء بعدها باء؟',['الإخفاء الشفوي','الإدغام الشفوي','الإظهار الشفوي'],0],
+ ['كم عدد حروف القلقلة؟',['خمسة','ثلاثة','سبعة'],0]]}
+};
+var QS={k:'',i:0,ok:0,done:false};
+function qzAr(t){return String(t).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function qzTop(){
+ var t=document.getElementById('qz_top');if(!t)return;
+ t.innerHTML=Object.keys(QZ).map(function(k){return '<button class="b" onclick="qzStart(\''+k+'\')" style="'+(QS.k===k?'background:#0d6b52':'')+'">'+QZ[k].t+'</button>'}).join('');
+}
+function qzStart(k){QS={k:k,i:0,ok:0,done:false};qzTop();qzRender()}
+function qzRender(){
+ var b=document.getElementById('qz_body');if(!b)return;
+ if(!QS.k){b.innerHTML='<div class="src" style="text-align:right">اختر موضوعاً من الأعلى للبدء.</div>';return}
+ var set=QZ[QS.k];
+ if(QS.done){
+  var tot=set.q.length,pct=Math.round(QS.ok/tot*100);
+  b.innerHTML='<div class="src" style="text-align:center;font-size:16px;margin-top:10px">نتيجتك</div><div class="ayah" style="font-size:30px;text-align:center;margin:4px 0">'+qzAr(QS.ok+' من '+tot)+'</div><div class="ayah" style="font-size:30px;text-align:center;margin:0 0 10px">'+qzAr(pct)+'٪</div>'+
+   '<div style="text-align:center"><button class="b" onclick="qzShare()">شارك نتيجتك</button><button class="b" onclick="qzStart(\''+QS.k+'\')">أعد المحاولة</button><button class="b" onclick="qzStart(\'\')">موضوع آخر</button></div>'+
+   '<div id="qzc_wrap" style="text-align:center"><canvas id="qzc" style="width:100%;max-width:360px;border-radius:12px;margin-top:10px"></canvas></div>'+
+   '<div id="qzmsg" class="src" style="text-align:center;font-size:14px"></div>';
+  qzDraw(set.t,QS.ok,tot,pct);return;
+ }
+ var q=set.q[QS.i];
+ b.innerHTML='<div class="src" style="text-align:right;font-size:15px">سؤال '+(QS.i+1)+' من '+set.q.length+'</div>'+
+  '<div class="ayah" style="font-size:24px;text-align:right;margin:8px 0">'+q[0]+'</div>'+
+  '<div id="qz_opts" style="display:flex;flex-direction:column;gap:8px">'+q[1].map(function(o,oi){return '<button class="b" data-oi="'+oi+'" onclick="qzAns('+oi+')" style="text-align:right">'+o+'</button>'}).join('')+'</div>'+
+  '<div id="qz_fb" class="src" style="font-size:16px;text-align:right;margin-top:8px"></div>';
+}
+function qzAns(oi){
+ var set=QZ[QS.k],q=set.q[QS.i],right=q[2];
+ if(document.getElementById('qz_fb').dataset.ans)return;
+ document.getElementById('qz_fb').dataset.ans='1';
+ var btns=document.querySelectorAll('#qz_opts .b');
+ btns.forEach(function(b,bi){b.disabled=true;if(bi===right)b.style.background='#0d6b52';else if(bi===oi)b.style.background='#b3261e'});
+ var ok=oi===right;if(ok)QS.ok++;
+ document.getElementById('qz_fb').textContent=ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+q[1][right];
+ var nxt=document.createElement('button');nxt.className='b';nxt.textContent=(QS.i+1<set.q.length)?'السؤال التالي':'اعرض نتيجتي';
+ nxt.onclick=function(){QS.i++;if(QS.i>=set.q.length){QS.done=true}qzRender()};
+ document.getElementById('qz_fb').appendChild(document.createElement('br'));document.getElementById('qz_fb').appendChild(nxt);
+}
+function qzDraw(topic,ok,tot,pct){
+ var c=document.getElementById('qzc');if(!c)return;
+ var W=1080,H=1080;c.width=W;c.height=H;
+ var x=c.getContext('2d');
+ var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f4c46');g.addColorStop(.55,'#116b5d');g.addColorStop(1,'#0d3550');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#d9c07a';x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+ x.fillStyle='#f0d98a';x.font='700 46px '+vimgFonts();x.fillText('نتيجتي في اختبار',W/2,300);
+ x.fillStyle='#ffffff';x.font='700 66px '+vimgFonts();x.fillText(topic,W/2,410);
+ x.fillStyle='#ffffff';x.font='700 150px '+vimgFonts();x.fillText(qzAr(pct)+'٪',W/2,620);
+ x.fillStyle='#eaf6f3';x.font='700 44px '+vimgFonts();x.fillText(qzAr(ok+' من '+tot)+' إجابة صحيحة',W/2,740);
+ x.font='700 34px '+vimgFonts();x.fillStyle='#f0d98a';x.fillText('جنة القرءان',W/2,H-120);
+ x.font='26px '+vimgFonts();x.fillStyle='#cfe7e1';x.fillText('jannat-alquran.github.io',W/2,H-66);
+}
+function qzShare(){
+ var c=document.getElementById('qzc');if(!c)return;
+ var msg=document.getElementById('qzmsg');
+ function done(b){
+  if(!b){msg.textContent='تعذر إنشاء الصورة';return}
+  var f=new File([b],'quiz.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'نتيجتي في اختبار جنة القرءان'}).catch(function(){})}
+  else{var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='quiz-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);msg.textContent='تم تحميل الصورة في التنزيلات.'}
+ }
+ if(c.toBlob)c.toBlob(done,'image/jpeg',0.92);else done(null);
+}
+if(typeof inited!=='undefined'&&document.getElementById('qz_top'))qzTop();
 </script>
 </body></html>
