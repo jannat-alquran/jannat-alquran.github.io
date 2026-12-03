@@ -306,7 +306,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  </div></section>
 <section id="quiz"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.9 15.6h-1.8v-1.8h1.8zm1.6-6.3-.8.8c-.6.6-.9 1.1-.9 2.2h-1.8v-.5c0-.8.3-1.5.9-2.1l1.1-1.1c.3-.3.5-.8.5-1.3a2 2 0 0 0-4 0H8a3.8 3.8 0 1 1 7.6 0c0 .7-.3 1.4-.9 2z"/></svg> <span data-i="qzT">اختبارات ومعلومات</span></h2>
  <p class="src" style="text-align:right;font-size:16px;line-height:1.7">اختر موضوعاً، أجب على الأسئلة، وتظهر التصحيح فوراً بعد كل سؤال. الأسئلة من المعلومات الثابتة المشهورة، ونتيجتك تبقى على جهازك.</p>
- <div id="qz_top" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:10px 0"></div>
+ <div id="sbox" style="margin:10px 0;text-align:right"><div style="font-weight:800;color:#0d4f5c;font-size:18px;margin-bottom:4px">مفاجأة اليوم</div><div class="src" style="font-size:15px;margin-bottom:6px">آية أو حديث لهذا اليوم من مصادرنا الموثقة، يتغيّر كل يوم.</div><button class="b" onclick="sBox()">اكشف مفاجأة اليوم</button><div id="sboxc" style="margin-top:8px"></div></div><div id="qz_top" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:10px 0"></div>
  <div id="qz_body"></div>
 </div></section>
 <section id="lib"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h4a2 2 0 0 1 2 2v13a2.5 2.5 0 0 0-2.5-1.5H4zM20 4h-4a2 2 0 0 0-2 2v13a2.5 2.5 0 0 1 2.5-1.5H20z"/></svg> <span data-i="libT">المكتبات الكبرى ومراجع العلم</span></h2><p class="src">موسوعات الفقه والسنة والكتب العامة المجانية.</p><div id="fl"><h3 id="fl_t"></h3><p class="src" id="fl_d"></p><input id="fl_q" type="search" oninput="renderFL()" style="width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid #bcd7e6;border-radius:12px;box-sizing:border-box"><div id="fl_c" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div><div id="fl_l"></div><p class="src" id="fl_n"></p></div><hr>
@@ -919,7 +919,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v67';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v68';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1764,6 +1764,20 @@ function qzDraw(topic,ok,tot,pct){
  x.fillStyle='#eaf6f3';x.font='700 44px '+vimgFonts();x.fillText(qzAr(ok+' من '+tot)+' إجابة صحيحة',W/2,740);
  x.font='700 34px '+vimgFonts();x.fillStyle='#f0d98a';x.fillText('جنة القرءان',W/2,H-120);
  x.font='26px '+vimgFonts();x.fillStyle='#cfe7e1';x.fillText('jannat-alquran.github.io',W/2,H-66);
+}
+
+function sBox(){
+ var box=document.getElementById('sboxc');if(!box)return;
+ var refs=[];for(var t in KE){(KE[t]||[]).forEach(function(k){refs.push([k,t])})}
+ var tops=Object.keys(HTI);
+ var d=Math.floor(Date.now()/86400000),total=refs.length+tops.length,idx=d%total;
+ if(idx<refs.length){
+  var k=refs[idx][0],tp=refs[idx][1],p=k.split(':'),s2=+p[0],a2=+p[1],nm=KEN[s2]||('سورة '+s2);
+  box.innerHTML='<div style="border:1px solid #cfe3ec;border-radius:12px;padding:10px;background:#fff"><div style="font-size:17px;line-height:1.9">آية اليوم: <b>'+nm+' '+keAr(a2)+'</b> — موضوعها «'+tp+'».</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button class="b" onclick="openTaf('+s2+','+a2+')">اقرأ الآية وتفسيرها</button><button class="b" onclick="keGoHt(\''+tp+'\')">أحاديث الموضوع</button></div></div>';
+ }else{
+  var tp2=tops[idx-refs.length];
+  box.innerHTML='<div style="border:1px solid #cfe3ec;border-radius:12px;padding:10px;background:#fff"><div style="font-size:17px;line-height:1.9">حديث اليوم في موضوع: <b>'+tp2+'</b>.</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button class="b" onclick="keGoHt(\''+tp2+'\')">اقرأ الحديث</button></div></div>';
+ }
 }
 function qzSave(){
  var c=document.getElementById('qzc');if(!c)return;
