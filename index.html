@@ -240,7 +240,26 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div class="note" data-i="pnote">المواقيت من واجهة Aladhan المجانية حسب طريقة الحساب المختارة. اختر الطريقة المعتمدة في بلدك. تحقق من التقويم المحلي.</div></div></div><div class="card" id="fastc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.5a7.2 7.2 0 0 0 11 11z"/></svg> <span data-i="fsT">الصيام التطوعي</span></h2><div id="fsb"></div></div></section>
 <section id="radio"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.8 5.2l10 3-.3 1.3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h9.7L6.2 6.6zM7.5 18.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm9.5-5h4v2h-4z"/></svg> <span data-i="radioT">البث الصوتي المباشر</span></h2>
  <select id="rs"></select> <button class="b" onclick="playRadio()"><span data-i="play">▶ تشغيل</span></button>
- <audio id="ra" controls preload="none"></audio><p class="src" id="rmsg"></p></div></section>
+ <audio id="ra" controls preload="none"></audio><p class="src" id="rmsg"></p></div>
+ <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7zm0 4v5l3.5 2 .9-1.6-2.6-1.5V7z"/></svg> غرفة التركيز</h2>
+  <p class="src" style="text-align:right;font-size:16px;line-height:1.7">شغّل إذاعة القرآن من الأعلى، ثم أضف صوت مطر أو أمواج هادئاً بمستوى منخفض، واضبط مؤقتاً لوقت تركيزك. الأصوات تُولَّد داخل الموقع نفسه بلا ملفات ولا تحميل، والإذاعة من mp3quran.</p>
+  <div style="margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+   <button class="b fca" data-k="rain" onclick="ambOn('rain',this)">مطر</button>
+   <button class="b fca" data-k="waves" onclick="ambOn('waves',this)">أمواج</button>
+   <button class="b fca" data-k="wind" onclick="ambOn('wind',this)">نسيم</button>
+   <button class="b fca" data-k="off" onclick="ambOff()">إيقاف الصوت</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span class="src" style="font-size:15px">مستوى الصوت</span><input id="fcv" type="range" min="0" max="100" value="35" oninput="ambVol(this.value)" style="max-width:200px"></div>
+  <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+   <button class="b" onclick="fcTimer(10)">١٠ دقائق</button>
+   <button class="b" onclick="fcTimer(25)">٢٥ دقيقة</button>
+   <button class="b" onclick="fcTimer(45)">٤٥ دقيقة</button>
+   <button class="b" onclick="fcTimer(0)">إيقاف المؤقت</button>
+  </div>
+  <div class="src" style="text-align:center;font-size:15px;margin-top:8px">المؤقت</div>
+  <div id="fct" class="ayah" style="font-size:26px;text-align:center;margin-top:2px">لا مؤقت</div>
+ </div>
+</section>
 
 <section id="hadith"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h11a3 3 0 0 1 3 3v1.5h-4V6c0-.5-.1-1-.4-1.4A3 3 0 0 0 14 6v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg> <span data-i="hadithT">الحديث الشريف</span></h2>
  <select id="hc" onchange="hsel()"><option value="nawawi">الأربعون النووية</option><option value="qudsi">الأحاديث القدسية</option><option value="bukhari">صحيح البخاري (بالرقم)</option></select>
@@ -857,7 +876,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v57';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v58';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1545,6 +1564,68 @@ function vimgShare(){
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'آية من جنة القرءان'}).catch(function(){})}
   else{document.getElementById('vimgmsg').textContent='المشاركة غير مدعومة في هذا المتصفح، استخدم زر التحميل.'}
  });
+}
+</script>
+<script>
+/* ===== v58: focus room - synthesized ambience + timer (no audio files) ===== */
+var FC={ac:null,src:null,flt:null,gain:null,lfo:null,kind:'',vol:0.35,tid:null,left:0};
+function fcCtx(){
+ if(!FC.ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;FC.ac=new C()}
+ if(FC.ac.state==='suspended')FC.ac.resume();
+ return FC.ac;
+}
+function fcBuild(){
+ var ac=fcCtx();if(!ac)return null;
+ if(!FC.src){
+  var len=Math.floor(ac.sampleRate*3),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0),last=0;
+  for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2}
+  var src=ac.createBufferSource();src.buffer=buf;src.loop=true;
+  var flt=ac.createBiquadFilter();var g=ac.createGain();g.gain.value=0;
+  src.connect(flt);flt.connect(g);g.connect(ac.destination);
+  FC.src=src;FC.flt=flt;FC.gain=g;
+ }
+ return FC;
+}
+function ambOn(k,btn){
+ var f=fcBuild();if(!f){if(typeof toast=='function')toast('جهازك لا يدعم توليد الأصوات');return}
+ var ac=FC.ac,flt=FC.flt,g=FC.gain;
+ if(FC.lfo){try{FC.lfo.stop()}catch(e){}FC.lfo=null}
+ g.gain.cancelScheduledValues(ac.currentTime);
+ if(k==='rain'){flt.type='lowpass';flt.frequency.value=1600;flt.Q.value=0.6;g.gain.setTargetAtTime(FC.vol,ac.currentTime,0.6)}
+ else if(k==='waves'){flt.type='lowpass';flt.frequency.value=520;flt.Q.value=0.8;g.gain.setTargetAtTime(FC.vol*0.55,ac.currentTime,0.8);
+  var lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=0.09;lg.gain.value=FC.vol*0.45;lfo.connect(lg);lg.connect(g.gain);lfo.start();FC.lfo=lfo}
+ else if(k==='wind'){flt.type='bandpass';flt.frequency.value=420;flt.Q.value=0.7;g.gain.setTargetAtTime(FC.vol*0.7,ac.currentTime,0.8);
+  var l2=ac.createOscillator(),l2g=ac.createGain();l2.frequency.value=0.14;l2g.gain.value=FC.vol*0.3;l2.connect(l2g);l2g.connect(g.gain);l2.start();FC.lfo=l2}
+ try{FC.src.start()}catch(e){}
+ FC.kind=k;
+ document.querySelectorAll('.fca').forEach(function(b){b.style.background=b===btn?'#0d6b52':''});
+}
+function ambOff(){
+ if(FC.gain&&FC.ac)FC.gain.gain.setTargetAtTime(0,FC.ac.currentTime,0.4);
+ if(FC.lfo){try{FC.lfo.stop()}catch(e){}FC.lfo=null}
+ FC.kind='';
+ document.querySelectorAll('.fca').forEach(function(b){b.style.background=''});
+}
+function ambVol(v){
+ FC.vol=(+v||0)/100*0.6;
+ if(FC.gain&&FC.ac&&FC.kind&&FC.kind!=='waves')FC.gain.gain.setTargetAtTime(FC.vol,FC.ac.currentTime,0.2);
+}
+function fcShow(){
+ var t=document.getElementById('fct');if(!t)return;
+ if(!FC.left){t.textContent='لا مؤقت';return}
+ var m=Math.floor(FC.left/60),sec=FC.left%60;
+ t.textContent='باقي '+m+':'+(sec<10?'0':'')+sec;
+}
+function fcTimer(min){
+ if(FC.tid){clearInterval(FC.tid);FC.tid=null}
+ if(!min){FC.left=0;fcShow();return}
+ FC.left=min*60;fcShow();
+ FC.tid=setInterval(function(){
+  FC.left--;if(FC.left<=0){clearInterval(FC.tid);FC.tid=null;FC.left=0;fcShow();ambOff();
+   if(typeof toast=='function')toast('انتهى وقت التركيز. تقبّل الله.');
+   return}
+  fcShow();
+ },1000);
 }
 </script>
 </body></html>
