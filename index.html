@@ -229,7 +229,8 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div id="ttl" class="ttl"></div>
  <div id="tbody" class="tbody"></div>
  <button class="b" id="tmore" style="display:none" onclick="tafMore()">عرض التفسير كاملاً</button>
- <div class="note" id="tsrc"></div></div></section>
+ <div id="ketf" class="chips" style="text-align:right;margin-top:8px"></div>
+<div class="note" id="tsrc"></div></div></section>
 <section id="prayer"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c3 2.5 5 5 5 8v9h-3v-4a2 2 0 1 0-4 0v4H7v-9c0-3 2-5.5 5-8zM3.5 6h2v14h-2zM18.5 6h2v14h-2zM2 20h20v2H2z"/></svg> <span data-i="prayT">مواقيت الصلاة والقبلة</span></h2>
  <div id="hj" class="src"></div>
  <input id="pc" placeholder="City" data-ip="city" style="width:46%"><input id="pk" placeholder="Country" data-ip="country" style="width:46%">
@@ -330,6 +331,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div id="htq" style="margin-top:10px;text-align:right"></div>
 <div id="htm" class="src" style="margin-top:8px;text-align:right;font-size:16px"></div>
 <div id="htr" style="margin-top:6px"></div>
+<div id="keht" class="chips" style="text-align:right;margin-top:10px"></div>
 <div class="note" style="margin-top:10px;font-size:15px;line-height:1.8;text-align:right">الأحاديث مختارة من أبواب الكتابين المطابقة للموضوع، وليست فتوى ولا حصراً لكل ما ورد في الباب. للحكم في مسألتك اسأل عالماً موثوقاً.</div>
 </div></section>
 <section id="ramadan"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.5a7.2 7.2 0 0 0 11 11z"/></svg> <span data-i="rmT">رمضان</span></h2>
@@ -648,7 +650,7 @@ async function tafText(i,s,a){const e=TED[i];
  const d=await j(TG+e[0]+'/'+s+'/'+a+'.json');return (d.text||'').trim()}
 async function tafLoad(){if(!S.length)return;const my=++tReq,s=+$('tsur').value,a=+$('tay').value;
  TED.forEach((e,i)=>{const b=$('te'+i);if(b)b.className=i==tEd?'on':''});
- $('tmore').style.display='none';$('tbody').textContent='...';$('ttl').textContent='';
+ $('tmore').style.display='none';$('tbody').textContent='...';$('ttl').textContent='';try{keTaf(s,a)}catch(e){}
  j(API+'ayah/'+s+':'+a+'/quran-uthmani').then(d=>{if(my==tReq){$('tayt').textContent=clean(d.data.text);window.taytRef=s+':'+a}}).catch(()=>{});
  try{let t=await tafText(tEd,s,a),from=a;
   if(!t){for(let k=a-1;k>=Math.max(1,a-12)&&!t;k--){t=await tafText(tEd,s,k);from=k}}
@@ -898,7 +900,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v60';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v61';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1324,7 +1326,7 @@ async function htOne(b,n){
  HTC[key]=h.text; return h.text;
 }
 async function htShow(t){
- const list=HTI[t]||[]; $('htm').textContent='جارٍ التحميل...'; $('htr').innerHTML='';
+ const list=HTI[t]||[]; $('htm').textContent='جارٍ التحميل...'; $('htr').innerHTML='';try{keHt(t)}catch(e){}
  try{
   const txts=await Promise.all(list.map(function(p){return htOne(p[0],p[1]).catch(function(){return null})}));
   $('htr').innerHTML=list.map(function(p,i){
@@ -1747,5 +1749,28 @@ function qzShare(){
  if(c.toBlob)c.toBlob(done,'image/jpeg',0.92);else done(null);
 }
 if(typeof inited!=='undefined'&&document.getElementById('qz_top'))qzTop();
+</script>
+<script>
+/* ===== v61: روابط المعرفة - آية <-> تفسير <-> حديث حسب الموضوع ===== */
+var KE={"الزكاة": ["9:60", "2:110"], "الصيام": ["2:183", "2:185", "2:187"], "الحج": ["2:196", "3:97", "22:27"], "الصلاة": ["2:238", "4:103", "17:78"], "الوضوء": ["5:6"], "الذكر والدعاء": ["13:28", "2:152", "40:60"], "حسن الخلق وصلة الرحم": ["49:13", "17:23", "31:14"], "البيع والتجارة": ["2:275", "2:282", "62:10"], "الميراث": ["4:11", "4:176"], "العلم": ["20:114", "39:9", "96:1"], "الإيمان": ["2:285", "49:15", "4:136"], "التوبة": ["39:53", "66:8"], "النكاح": ["30:21", "4:3", "24:32"], "الزهد والرقائق": ["57:20", "18:45", "102:1"]};
+var KEN={"2": "البقرة", "3": "آل عمران", "4": "النساء", "5": "المائدة", "9": "التوبة", "13": "الرعد", "17": "الإسراء", "18": "الكهف", "20": "طه", "22": "الحج", "24": "النور", "30": "الروم", "31": "لقمان", "39": "الزمر", "40": "غافر", "49": "الحجرات", "57": "الحديد", "62": "الجمعة", "66": "التحريم", "96": "العلق", "102": "التكاثر"};
+function keAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function keTopicsFor(s,a){var k=s+':'+a,r=[],t;for(t in KE){if(KE[t].indexOf(k)>-1)r.push(t)}return r}
+function keBtnAy(k){var p=k.split(':'),s=+p[0],a=+p[1],nm=KEN[s]||('سورة '+s);
+ return '<button onclick="openTaf('+s+','+a+')">آية '+nm+' '+keAr(a)+'</button>'}
+function keBtnHt(t){return '<button onclick="keGoHt(\''+t+'\')">حديث: '+t+'</button>'}
+function keGoHt(t){try{show('htopic');htShow(t)}catch(e){}}
+function keTaf(s,a){
+ var box=document.getElementById('ketf');if(!box)return;
+ var ts=keTopicsFor(s,a),h='';
+ if(ts.length){h='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">أحاديث في الموضوع نفسه</div>'+ts.map(keBtnHt).join('')}
+ box.innerHTML=h;
+}
+function keHt(t){
+ var box=document.getElementById('keht');if(!box)return;
+ var ay=KE[t]||[];
+ if(!ay.length){box.innerHTML='';return}
+ box.innerHTML='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">آيات في هذا الموضوع (تُفتح في التفسير)</div>'+ay.map(keBtnAy).join('');
+}
 </script>
 </body></html>
