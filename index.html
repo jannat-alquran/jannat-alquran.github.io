@@ -837,7 +837,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v53';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v54';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1416,7 +1416,7 @@ async function kmLoad(n){
   let t=d.ayahs.map(function(a,i){
    let x=clean(a.text);
    if(i===0&&n!=1&&n!=9)x=x.split(' ').slice(4).join(' ');
-   return '<div class="kma" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin:6px 0;padding:8px 10px;border-radius:10px;background:#f4fafc"><span class="kmt" style="flex:1 1 100%">'+x+' <span class="num">﴿'+a.numberInSurah+'﴾</span></span><button class="b" style="font-size:14px;padding:4px 12px;flex:0 0 auto" onclick="kmTog(this)">إخفاء</button></div>'}).join('');
+   return '<div class="kma" style="margin:6px 0;padding:8px 10px;border-radius:10px;background:#f4fafc;text-align:right"><div class="kmt">'+x+' <span class="num">﴿'+a.numberInSurah+'﴾</span></div><div style="margin-top:2px"><button class="b" style="font-size:14px;padding:4px 12px" onclick="kmTog(this)">إخفاء</button></div></div>'}).join('');
   $('kmB').innerHTML=t;KMT=d.name;
  }catch(e){$('kmB').textContent='تعذر التحميل'}
 }
