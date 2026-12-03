@@ -901,7 +901,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v64';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v65';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1448,7 +1448,7 @@ function hjSeason(){
  else btns=[['أذكار الصباح والمساء',"show('adhkar')"],['أحاديث الذكر والدعاء',"keGoHt('الذكر والدعاء')"]];
  try{if(new Date().getDay()==5)btns.unshift(['تفسير سورة الكهف','openTaf(18,1)'])}catch(e){}
  var A=function(n){return typeof keAr=='function'?keAr(n):n};
- var t=A(h.day||'')+' '+(M[m-1]||'')+' '+A(h.year)+'هـ';
+ var t=(M[m-1]||'')+' '+A(h.year)+'هـ';
  box.innerHTML='<div class="src" style="text-align:right;font-size:16px;margin:12px 0 6px">موسمك الآن — '+t+'</div>'+
   '<div style="display:flex;flex-wrap:wrap;gap:6px">'+btns.map(function(b){return '<button class="b" onclick="'+b[1]+'">'+b[0]+'</button>'}).join('')+'</div>';
 }
@@ -1771,8 +1771,8 @@ if(typeof inited!=='undefined'&&document.getElementById('qz_top'))qzTop();
 </script>
 <script>
 /* ===== v61: روابط المعرفة - آية <-> تفسير <-> حديث حسب الموضوع ===== */
-var KE={"الزكاة": ["9:60", "2:110"], "الصيام": ["2:183", "2:185", "2:187"], "الحج": ["2:196", "3:97", "22:27"], "الصلاة": ["2:238", "4:103", "17:78"], "الوضوء": ["5:6"], "الذكر والدعاء": ["13:28", "2:152", "40:60"], "حسن الخلق وصلة الرحم": ["49:13", "17:23", "31:14"], "البيع والتجارة": ["2:275", "2:282", "62:10"], "الميراث": ["4:11", "4:176"], "العلم": ["20:114", "39:9", "96:1"], "الإيمان": ["2:285", "49:15", "4:136"], "التوبة": ["39:53", "66:8"], "النكاح": ["30:21", "4:3", "24:32"], "الزهد والرقائق": ["57:20", "18:45", "102:1"]};
-var KEN={"2": "البقرة", "3": "آل عمران", "4": "النساء", "5": "المائدة", "9": "التوبة", "13": "الرعد", "17": "الإسراء", "18": "الكهف", "20": "طه", "22": "الحج", "24": "النور", "30": "الروم", "31": "لقمان", "39": "الزمر", "40": "غافر", "49": "الحجرات", "57": "الحديد", "62": "الجمعة", "66": "التحريم", "96": "العلق", "102": "التكاثر"};
+var KE={"الزكاة": ["9:60", "2:110", "2:267", "9:103", "51:19"], "الصيام": ["2:183", "2:184", "2:185", "2:187", "33:35"], "الحج": ["2:196", "3:97", "22:27", "5:97"], "الصلاة": ["2:238", "4:103", "17:78", "20:14", "29:45"], "الوضوء": ["5:6"], "الذكر والدعاء": ["13:28", "2:152", "40:60", "7:55", "33:41"], "حسن الخلق وصلة الرحم": ["49:13", "17:23", "31:14", "4:36", "13:21"], "البيع والتجارة": ["2:275", "2:282", "62:10", "4:29", "83:1"], "الميراث": ["4:11", "4:12", "4:176"], "العلم": ["20:114", "39:9", "96:1", "58:11"], "الإيمان": ["2:285", "49:15", "4:136", "8:2"], "التوبة": ["39:53", "66:8", "25:70", "3:135"], "النكاح": ["30:21", "4:3", "24:32", "2:228"], "الزهد والرقائق": ["57:20", "18:45", "102:1", "3:14"]};
+var KEN={"2": "البقرة", "3": "آل عمران", "4": "النساء", "5": "المائدة", "7": "الأعراف", "8": "الأنفال", "9": "التوبة", "13": "الرعد", "17": "الإسراء", "18": "الكهف", "20": "طه", "22": "الحج", "24": "النور", "25": "الفرقان", "29": "العنكبوت", "30": "الروم", "31": "لقمان", "33": "الأحزاب", "39": "الزمر", "40": "غافر", "49": "الحجرات", "51": "الذاريات", "57": "الحديد", "58": "المجادلة", "62": "الجمعة", "66": "التحريم", "83": "المطففين", "96": "العلق", "102": "التكاثر"};
 function keAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 function keTopicsFor(s,a){var k=s+':'+a,r=[],t;for(t in KE){if(KE[t].indexOf(k)>-1)r.push(t)}return r}
 function keBtnAy(k){var p=k.split(':'),s=+p[0],a=+p[1],nm=KEN[s]||('سورة '+s);
@@ -1782,7 +1782,9 @@ function keGoHt(t){try{show('htopic');htShow(t)}catch(e){}}
 function keTaf(s,a){
  var box=document.getElementById('ketf');if(!box)return;
  var ts=keTopicsFor(s,a),h='';
- if(ts.length){h='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">أحاديث في الموضوع نفسه</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+ts.map(keBtnHt).join('')+'</div>'}
+ if(ts.length){h='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">أحاديث في الموضوع نفسه</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+ts.map(keBtnHt).join('')+'</div>';
+  var sib=[],cur=s+':'+a;ts.forEach(function(t){(KE[t]||[]).forEach(function(k){if(k!=cur&&sib.indexOf(k)<0)sib.push(k)})});sib=sib.slice(0,4);
+  if(sib.length)h+='<div class="src" style="text-align:right;font-size:16px;margin:10px 0 6px">آيات أخرى في الموضوع نفسه</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+sib.map(keBtnAy).join('')+'</div>';}
  box.innerHTML=h;
 }
 function keHt(t){
