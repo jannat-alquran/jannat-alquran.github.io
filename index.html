@@ -279,7 +279,13 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 
 <section id="adhkar"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM5 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.5 10.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm17 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6 15.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 15a2.2 2.2 0 0 1 2.2 2.2V22h-4.4v-4.8A2.2 2.2 0 0 1 12 15z"/></svg> <span data-i="adhkarT">الأذكار</span></h2>
  <p class="src">«حصن المسلم من أذكار الكتاب والسنة» كاملًا للشيخ سعيد بن علي بن وهف القحطاني رحمه الله: 132 بابًا و267 ذكرًا ودعاءً بالتشكيل والتخريج، يعمل دون اتصال بعد أول فتح.</p>
- <div id="ak">جارٍ التحميل...</div></div></section>
+ <div id="ak">جارٍ التحميل...</div></div>
+<div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 13.5l-4-4 1.6-1.6 2.4 2.4 5.9-5.9 1.6 1.6z"/></svg> وردك اليومي</h2>
+  <p class="src" style="text-align:right;font-size:16px;line-height:1.7">علّم على ما أنجزته اليوم. يُحفظ في جهازك وحده، بلا حساب ولا إرسال إلى أي مكان.</p>
+  <div id="habs" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px"></div>
+  <div class="src" id="habp" style="text-align:right;font-size:16px;margin-top:10px;line-height:1.9"></div>
+ </div>
+</section>
 
 <section id="asma"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.2l-5 4.4 1.5 6.9L12 16.9l-5.5 3.6L8 13.6 3 9.2l6.4-.6z"/></svg> <span id="as_t">أسماء الله الحسنى</span></h2><p class="src" id="as_d"></p>
  <div id="as_big" style="display:none;text-align:center;background:var(--sky);border-radius:18px;padding:14px;margin:10px 0"><div id="as_n" style="font-size:44px;color:#0f5c4a;line-height:1.5"></div><div id="as_tr" class="src"></div><div id="as_m" style="font-size:19px"></div></div>
@@ -705,6 +711,16 @@ let R=FB;function drawR(){$('rs').innerHTML=R.map((r,i)=>`<option value="${i}">$
 async function initR(){drawR();try{const d=(await j('https://www.mp3quran.net/api/v3/radios?language=ar')).radios;if(d.length){var seen={};R=FB.slice(0,2).concat(d.map(x=>[x.name,x.url])).filter(function(r){if(seen[r[1]]||RDEAD.some(function(k){return r[1].indexOf(k)>-1}))return false;seen[r[1]]=1;return true});drawR()}}catch(e){}}
 var RDEAD=['muftah_alsaltany','nourin_siddig','translation_quran_Korean'];
 var RTOK=0;
+var HABS=[['morning','أذكار الصباح'],['evening','أذكار المساء'],['wird','ورد القرآن'],['duha','صلاة الضحى'],['istighfar','استغفار مئة مرة']];
+var HK='jqc_hab';
+function habAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
+function habToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function habLoad(){try{var o=JSON.parse(localStorage.getItem(HK)||'{}');return (o&&typeof o=='object')?o:{}}catch(e){return {}}}
+function habSave(o){try{localStorage.setItem(HK,JSON.stringify(o))}catch(e){}}
+function habState(){var o=habLoad(),t=habToday();if(o.date!==t){var st=o.streak||0;if(o.date){var y=new Date();y.setDate(y.getDate()-1);var py=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();if(o.date!==py)st=0}o={date:t,done:{},streak:st,counted:0};habSave(o)}if(!o.done)o.done={};return o}
+function drawHabs(){var h=document.getElementById('habs');if(!h)return;var o=habState();h.innerHTML=HABS.map(function(x){var on=o.done[x[0]];return '<button class="b" style="'+(on?'background:#8a99a3':'')+'" onclick="habTog(\''+x[0]+'\')">'+(on?'✓ ':'')+x[1]+'</button>'}).join('');var n=HABS.filter(function(x){return o.done[x[0]]}).length,p=document.getElementById('habp');if(p)p.innerHTML='أتممت اليوم: <b>'+habAr(n)+'</b> من <b>'+habAr(HABS.length)+'</b><br>سلسلة أيامك: <b>'+habAr(o.streak||0)+'</b>'};
+function habTog(k){var o=habState();if(o.done[k])delete o.done[k];else o.done[k]=1;var n=HABS.filter(function(x){return o.done[x[0]]}).length;if(n===HABS.length&&!o.counted){o.streak=(o.streak||0)+1;o.counted=1}else if(n<HABS.length&&o.counted){o.streak=Math.max(0,(o.streak||0)-1);o.counted=0}habSave(o);drawHabs()}
+drawHabs();
 var MOODS=[['سكينة وطمأنينة','https://backup.qurango.net/radio/sakeenah','آيات السكينة'],['قبل النوم','https://backup.qurango.net/radio/Surah_Al-Mulk','سورة الملك'],['حزن أو ضيق','https://backup.qurango.net/radio/salma','تلاوات خاشعة'],['صباحك','https://backup.qurango.net/radio/athkar_sabah','أذكار الصباح'],['مساؤك','https://backup.qurango.net/radio/athkar_masa','أذكار المساء'],['تريد فهم الآية','https://backup.qurango.net/radio/mukhtasartafsir','المختصر في التفسير'],['مرض أو همّ','https://backup.qurango.net/radio/roqiah','الرقية الشرعية']];
 function drawMoods(){var h=document.getElementById('moods');if(!h)return;h.innerHTML=MOODS.map(function(m,i){return '<button class="b" onclick="playMood('+i+')">'+m[0]+'</button>'}).join('')}
 function playMood(i){var m=MOODS[i],a=document.getElementById('ra');RTOK++;try{a.pause()}catch(e){}a.src=m[1];a.play().catch(function(){});var g=document.getElementById('rmsg');if(g)g.textContent='يُبث الآن: '+m[2]+' — من mp3quran'}
