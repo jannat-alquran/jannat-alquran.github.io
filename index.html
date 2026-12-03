@@ -262,6 +262,11 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
   <div class="src" style="text-align:center;font-size:15px;margin-top:8px">المؤقت</div>
   <div id="fct" class="ayah" style="font-size:26px;text-align:center;margin-top:2px">لا مؤقت</div>
  </div>
+ <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg> قوائم صوتية حسب حالك</h2>
+  <p class="src" style="text-align:right;font-size:16px;line-height:1.7">اختر حالك فيبدأ بث مناسب مباشرة، وكلها إذاعات مجانية من mp3quran. للإيقاف استخدم زر الإيقاف في المشغل.</p>
+  <div id="moods" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px"></div>
+  <p class="src" id="mmsg" style="text-align:right;font-size:15px"></p>
+ </div>
 </section>
 
 <section id="hadith"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 11h6M9 15h6M9 19h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> <span data-i="hadithT">الحديث الشريف</span></h2>
@@ -700,6 +705,10 @@ let R=FB;function drawR(){$('rs').innerHTML=R.map((r,i)=>`<option value="${i}">$
 async function initR(){drawR();try{const d=(await j('https://www.mp3quran.net/api/v3/radios?language=ar')).radios;if(d.length){var seen={};R=FB.slice(0,2).concat(d.map(x=>[x.name,x.url])).filter(function(r){if(seen[r[1]]||RDEAD.some(function(k){return r[1].indexOf(k)>-1}))return false;seen[r[1]]=1;return true});drawR()}}catch(e){}}
 var RDEAD=['muftah_alsaltany','nourin_siddig','translation_quran_Korean'];
 var RTOK=0;
+var MOODS=[['سكينة وطمأنينة','https://backup.qurango.net/radio/sakeenah','آيات السكينة'],['قبل النوم','https://backup.qurango.net/radio/Surah_Al-Mulk','سورة الملك'],['حزن أو ضيق','https://backup.qurango.net/radio/salma','تلاوات خاشعة'],['صباحك','https://backup.qurango.net/radio/athkar_sabah','أذكار الصباح'],['مساؤك','https://backup.qurango.net/radio/athkar_masa','أذكار المساء'],['تريد فهم الآية','https://backup.qurango.net/radio/mukhtasartafsir','المختصر في التفسير'],['مرض أو همّ','https://backup.qurango.net/radio/roqiah','الرقية الشرعية']];
+function drawMoods(){var h=document.getElementById('moods');if(!h)return;h.innerHTML=MOODS.map(function(m,i){return '<button class="b" onclick="playMood('+i+')">'+m[0]+'</button>'}).join('')}
+function playMood(i){var m=MOODS[i],a=document.getElementById('ra');RTOK++;try{a.pause()}catch(e){}a.src=m[1];a.play().catch(function(){});var g=document.getElementById('rmsg');if(g)g.textContent='يُبث الآن: '+m[2]+' — من mp3quran'}
+drawMoods();
 function radioList(){return R.filter(function(r){return !RDEAD.some(function(d){return r[1].indexOf(d)>-1})})}
 function playRadio(){var a=$('ra'),m=$('rmsg'),L2=radioList(),sel=R[$('rs').value];var tok=++RTOK;
  var chain=[sel,sel];[FB[0],FB[1],FB[3]].forEach(function(x){if(chain.every(function(c){return c[1]!==x[1]}))chain.push(x)});
