@@ -285,6 +285,12 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div id="srmsg" class="src" style="margin-top:8px;text-align:right;font-size:16px"></div>
 <div id="srres" style="margin-top:6px"></div>
 </div></section>
+<section id="fatwa"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2h1.5v2h4.2v2h-1l3.3 7h-1.6l1-2.2H12v9h3v2H9v-2h3v-9H5.6l1 2.2H5L8.3 6h-1V4h4.2V2H12zm-4.6 6.5L9.4 13H5.6zM14.6 13l2-4.5 1.8 4.5z"/></svg> <span data-i="ftT">الفتاوى</span></h2>
+<p class="src" style="text-align:right;font-size:16px;line-height:1.7">هذه الصفحة لا تُصدر فتاوى ولا تنقلها؛ تنقلك إلى جهات الفتوى الرسمية المعتمدة لتقرأ الجواب من مصدره. اضغط الجهة، ثم اكتب موضوعك في خانة البحث عندها.</p>
+<div id="ftopic" style="margin-top:10px;text-align:right"></div>
+<div id="fbody" style="margin-top:8px"></div>
+<div class="note" style="margin-top:12px;font-size:15px;line-height:1.8;text-align:right">إن لم تجد جواباً واضحاً، أو كان الأمر يخصك أنت (طلاق، ميراث، معاملة مالية، عبادة ناقصة)، فاسأل عالماً موثوقاً في بلدك ولا تعتمد على قراءة عامة.</div>
+</div></section>
 <section id="zakat"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v1.1h1.4v1.5H13v.8h1.4v1.5H13V15h-2v-1.1H9.6v-1.5H11v-.8H9.6v-1.5H11z"/></svg> <span data-i="zkT">حاسبة الزكاة</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">أدخل المبالغ بعملتك نفسها (جنيه، ريال، دولار...). الحساب يجري في جهازك فقط، ولا يُرسل إلى أي مكان.</p>
 <div id="zkf" style="margin-top:10px"></div>
@@ -305,7 +311,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
 const SITES=[
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
@@ -401,6 +407,7 @@ var ICM={
 '\ud83e\udded':'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 5.5l-2 5.5-5.5 2 2-5.5zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>',
 '\ud83d\udcfa':'<path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2h3v1.5H7V21h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
 '\ud83d\udce5':'<path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5V15h-5a3.5 3.5 0 0 1-7 0H2.5V5.5A1.5 1.5 0 0 1 4 4zM11 7h2v5l2-2 1.4 1.4L12 15.8 7.6 11.4 9 10l2 2zM2.5 17h6.2a4.5 4.5 0 0 0 6.6 0h6.2V20H2.5z"/>',
+'\u2696':'<path d="M12 2h1.5v2h4.2v2h-1l3.3 7h-1.6l1-2.2H12v9h3v2H9v-2h3v-9H5.6l1 2.2H5L8.3 6h-1V4h4.2V2H12zm-4.6 6.5L9.4 13H5.6zM14.6 13l2-4.5 1.8 4.5z"/>',
 '\ud83d\udd0e':'<path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.1 4.1-1.6 1.6-4.1-4.1A7.5 7.5 0 1 1 10.5 3zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z"/>',
 };
 function icE(e){return ICM[e]?'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+ICM[e]+'</svg>':e}
@@ -459,7 +466,7 @@ let NAV=['home'];
 function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
- if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch}[id]||(()=>{}))()}}
+ if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 let OV=[],webDepth=0,exitArmed=false;
 function hPush(st){try{history.pushState(st,'')}catch(e){}webDepth++}
@@ -774,7 +781,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v48';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v49';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1160,5 +1167,31 @@ function srShow(from){
 async function srOpen(s,a){show('quran');await openS(s);
  const vs=document.querySelectorAll('#text .v');const el=vs[a-1];
  if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid #2e86ab';setTimeout(function(){el.style.outline=''},2500)}}
+</script>
+<script>
+const FT=[
+['دار الإفتاء المصرية','جهة الفتوى الرسمية في مصر، ولها بحث في الفتاوى المنشورة.','https://www.dar-alifta.org/ar/fatawa'],
+['الرئاسة العامة للبحوث العلمية والإفتاء (السعودية)','الجهة الرسمية للفتوى في السعودية، وفيها فتاوى اللجنة الدائمة.','https://alifta.gov.sa/ar/home'],
+['الأزهر الشريف','البوابة الرسمية للأزهر، وفيها الفتاوى والبيانات.','https://azhar.eg/'],
+['إسلام ويب — مركز الفتوى','أرشيف فتاوى كبير مرتَّب بالموضوعات، تابع لموقع إسلام ويب.','https://www.islamweb.net/ar/fatwa/']
+];
+const FTW=['الصلاة','الزكاة','الصيام','الحج','الطلاق','الميراث','البيع','الربا','النية','الدعاء','بر الوالدين','صلة الرحم'];
+function initFt(){
+ if(!$('fbody').innerHTML){
+  $('fbody').innerHTML=FT.map(function(f){
+   return '<div style="border:1px solid #cfe3ec;border-radius:12px;padding:12px;margin:8px 0;background:#fff">'+
+    '<div style="font-weight:800;color:#0d4f5c;font-size:18px">'+f[0]+'</div>'+
+    '<div class="src" style="font-size:15px;line-height:1.7;text-align:right;margin:4px 0 8px">'+f[1]+'</div>'+
+    '<button class="b" onclick="openExt(\''+f[2]+'\')">افتح صفحة الفتاوى</button></div>'}).join('')}
+ if(!$('ftopic').innerHTML){
+  $('ftopic').innerHTML='<div class="src" style="font-size:15px;line-height:1.7;margin-bottom:6px">كلمات جاهزة للنسخ: اضغط الكلمة لتنسخها ثم الصقها في بحث الجهة.</div>'+
+   FTW.map(function(w){return '<button class="b" style="margin:3px;font-size:15px" onclick="ftCopy(this,\''+w+'\')">'+w+'</button>'}).join('')}
+}
+function ftCopy(b,w){
+ var done=function(){var o=b.textContent;b.textContent='تم النسخ';setTimeout(function(){b.textContent=o},1400)};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(w).then(done).catch(function(){fb()})}else fb()}
+ catch(e){fb()}
+ function fb(){try{var t=document.createElement('textarea');t.value=w;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);done()}catch(e){alert('انسخ الكلمة يدوياً: '+w)}}
+}
 </script>
 </body></html>
