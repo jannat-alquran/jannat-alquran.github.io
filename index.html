@@ -1890,7 +1890,7 @@ for(var k=0;k<p[2].length;k++){var s=p[2][k][0],a1=p[2][k][1],a2=p[2][k][2];
  try{var dd=await qasSur(s);var ay=dd.ayahs;var nm=String(dd.name||'').replace(/^سُورَةُ\s*/,'').replace(/^سُورَةَ\s*/,'');var out='';
   for(var a=a1;a<=a2;a++){var t=ay[a-1].text;if(!(s==1&&a==1))t=stripBas(t);
    out+='<div style="font-size:22px;line-height:2.1;color:#123;margin:12px 0">'+t+' <span style="color:#0f5d47;font-size:18px">﴿'+qasAr(a)+'﴾</span></div>';}
-  html+='<div style="border-top:1px solid #dde;margin:16px 0;padding-top:10px"><div style="font-size:19px;color:#0f5d47;margin-bottom:4px">سورة '+nm+' · الآيات '+qasAr(a1)+'–'+qasAr(a2)+'</div>'+out+'<button class="b" onclick="openTaf('+s+','+a1+')" style="font-size:19px">تفسير هذا المقطع</button></div>';
+  html+='<div style="border-top:1px solid #dde;margin:16px 0;padding-top:10px"><div style="font-size:19px;color:#0f5d47;margin-bottom:4px">سورة '+nm+' · الآيات من '+qasAr(a1)+' إلى '+qasAr(a2)+'</div>'+out+'<button class="b" onclick="openTaf('+s+','+a1+')" style="font-size:19px">تفسير هذا المقطع</button></div>';
  }catch(e){html+='<p class="src" style="font-size:19px">تعذر تحميل سورة رقم '+s+'، تحقق من الاتصال وحاول مرة أخرى.</p>';}
 }
 box.innerHTML=html;}
