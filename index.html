@@ -246,6 +246,7 @@ body.dark #sbox{background:#12303f;color:#eee}body.dark #sbox h2{color:#9fd8ee}b
  <div id="as_big" style="display:none;text-align:center;background:var(--sky);border-radius:18px;padding:14px;margin:10px 0"><div id="as_n" style="font-size:44px;color:#0f5c4a;line-height:1.5"></div><div id="as_tr" class="src"></div><div id="as_m" style="font-size:19px"></div></div>
  <div class="grid" id="as_g"></div><p class="src" id="as_s"></p></div></section>
 <section id="rijal"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c3 2.5 5 5 5 8v9h-3v-4a2 2 0 1 0-4 0v4H7v-9c0-3 2-5.5 5-8zM3.5 6h2v14h-2zM18.5 6h2v14h-2zM2 20h20v2H2z"/></svg> <span id="rj_t"></span></h2><p class="src" id="rj_d"></p><div id="rj_l"></div></div></section>
+<section id="prog"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5v2h3v2H6v-2h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 4v6l5-3z"/></svg> <span id="pg_t"></span></h2><p class="src" id="pg_d"></p><div id="pg_l"></div></div></section>
 <section id="tasbeeh"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM5 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.5 10.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm17 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6 15.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 15a2.2 2.2 0 0 1 2.2 2.2V22h-4.4v-4.8A2.2 2.2 0 0 1 12 15z"/></svg> <span data-i="tasT">السبحة الذكية</span></h2>
  <div style="text-align:center"><select id="tw" onchange="setT()"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صل وسلم على نبينا محمد</option></select></div>
  <button id="tas" onclick="tap()">0</button>
@@ -739,7 +740,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v34';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v35';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -751,6 +752,16 @@ var RJD={ar:['رجال حول الرسول ﷺ','قصص صحابة رسول ال
 function renderRijal(){var d=RJD[LG]||RJD.en;document.getElementById('rj_t').textContent=d[0];document.getElementById('rj_d').textContent=d[1];
  document.getElementById('rj_l').innerHTML=CMP.map(function(v,i){return '<div class="rj"><div class="rjv" onclick="playRj(this,\''+v[0]+'\')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span>▶</span></div><b>'+v[1]+'</b><p>'+v[2]+'</p></div>'}).join('')}
 function playRj(el,id){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';el.onclick=null}
+var PGD={ar:['باب البرامج','برامج إيمانية وعلمية من قنواتها الرسمية على يوتيوب.'],en:['Programs','Faith and science programs from their official YouTube channels.']};
+var PRG=[
+['PLjdstnTfkW8g-sv4JcjNQAlNVpgRHSggM','TuoAwTGBNW8','خواطر الشيخ الشعراوي','خواطر إيمانية قصيرة، من القناة الرسمية للشيخ محمد متولي الشعراوي.'],
+['PLU2oM4KnVZ0aSRyWWCBsnCku0sDnDWLRw','PDTc_KqJp1k','العلم والإيمان','د. مصطفى محمود، حلقات كاملة من القناة الرسمية.'],
+['PLjdstnTfkW8jchY-Oa9pNdXhsFH8XTMVg','jMKS-yQzkF8','قصص الأنبياء','للشيخ الشعراوي، من قناته الرسمية.'],
+['PLjdstnTfkW8gJ2f8TkQ7rD--a0sYtwIGA','ZCzciwpW3Os','تفسير قصار السور','تفسير الشعراوي لقصار سور القرآن.']];
+function playPg(el,list){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+list+'&autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';el.onclick=null}
+document.getElementById('pg_l').innerHTML=PRG.map(function(v){return '<div class="rj"><div class="rjv" onclick="playPg(this,\''+v[0]+'\')"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[1]+'/hqdefault.jpg"><span>▶</span></div><b>'+v[2]+'</b><p>'+v[3]+'</p></div>'}).join('');
+tabs.splice(8,0,['prog','📺','باب البرامج']);var _tl4=tl;tl=function(t){if(t[0]=='prog'){return icE('📺')+' '+(PGD[LG]||PGD.en)[0]}return _tl4(t)};
+document.getElementById('pg_t').textContent=(PGD[LG]||PGD.en)[0];document.getElementById('pg_d').textContent=(PGD[LG]||PGD.en)[1];
 if(CMP.length){tabs.splice(7,0,['rijal','🕌','رجال حول الرسول ﷺ']);var _tl3=tl;tl=function(t){if(t[0]=='rijal'){return icE(t[1])+' '+(RJD[LG]||RJD.en)[0]}return _tl3(t)};
  setLang=(function(p){return function(l){p(l);renderRijal()}})(setLang);renderRijal();buildNav()}
 </script>
