@@ -124,7 +124,7 @@ body.dark #sbox{background:#12303f;color:#eee}body.dark #sbox h2{color:#9fd8ee}b
 </head><body>
 <div id="splash" onclick="hideSplash()"><h2>جنة القرءان</h2><p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p><small>سورة الرعد ٢٨ &nbsp;•&nbsp; أهلاً بك، اضغط للدخول</small></div>
 <div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17303a;color:#fff;padding:8px 16px;border-radius:20px;z-index:60;font-size:16px"></div>
-<div id="lksheet" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;color:#17303a;z-index:60;padding:12px;box-shadow:0 -4px 18px #0004;border-radius:16px 16px 0 0;direction:ltr"><input id="lk" readonly style="width:100%;font-size:14px"><div style="text-align:center"><button class="b" onclick="copyU($('lk').value)" data-i="copyB">نسخ الرابط</button><a class="b" id="lkgo" target="_blank" data-i="openB">فتح</a><button class="b" onclick="$('lksheet').style.display='none'" data-i="closeB">إغلاق</button></div><div class="src" data-i="lkn">إن لم يفتح الرابط، انسخه والصقه في المتصفح.</div></div>
+<div id="lksheet" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;color:#17303a;z-index:60;padding:12px;box-shadow:0 -4px 18px #0004;border-radius:16px 16px 0 0;direction:ltr"><input id="lk" readonly style="width:100%;font-size:14px"><div style="text-align:center"><button class="b" onclick="copyU($('lk').value)" data-i="copyB">نسخ الرابط</button><a class="b" id="lkgo" target="_blank" data-i="openB">فتح</a><button class="b" onclick="lkHide()" data-i="closeB">إغلاق</button></div><div class="src" data-i="lkn">إن لم يفتح الرابط، انسخه والصقه في المتصفح.</div></div>
 <div id="ov" onclick="menu(0)"></div>
 <aside id="drawer"><h3>📖 جنة القرءان</h3><div id="dnav"></div><div id="dins"><button id="i_m" onclick="goInst()"></button></div></aside>
 <header><button id="burger" aria-label="القائمة" onclick="menu(1)">☰</button><h1>جنة القرءان</h1><div id="hdr"><select id="lang" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="ur">اردو</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="es">Español</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option><option value="de">Deutsch</option><option value="sw">Kiswahili</option><option value="fa">فارسی</option></select><button id="fm" onclick="fz(-1)" aria-label="smaller">أ-</button><button id="fp" onclick="fz(1)" aria-label="larger">أ+</button><button id="thm" onclick="toggleTheme()" aria-label="theme">🌙</button></div></header>
@@ -338,16 +338,33 @@ function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.p
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
  if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:()=>showDh('m'),prayer:initP,ruqya:loadRuqya,tasbeeh:setT}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
-addEventListener('popstate',()=>{if(NAV.length>1){NAV.pop();show(NAV[NAV.length-1],1)}else show('home',1)});
+let OV=[],webDepth=0,exitArmed=false;
+function hPush(st){try{history.pushState(st,'')}catch(e){}webDepth++}
+hPush({trap:1});
+function ovPush(n){if(OV.indexOf(n)>-1)return;OV.push(n);hPush({ov:n})}
+function closeOvUI(n){if(n=='ssheet')document.getElementById('ssheet').classList.remove('on');else if(n=='isheet')document.getElementById('isheet').classList.remove('on');else if(n=='lksheet'){var l=document.getElementById('lksheet');if(l)l.style.display='none'}}
+function ovBack(n){if(OV[OV.length-1]==n){try{history.back()}catch(e){OV.pop();closeOvUI(n)}}else{var i=OV.indexOf(n);if(i>-1)OV.splice(i,1);closeOvUI(n)}}
+addEventListener('popstate',()=>{
+ webDepth--;
+ if(document.body.classList.contains('open')){menu(0);hPush({s:NAV[NAV.length-1]});return}
+ if(OV.length){closeOvUI(OV.pop());return}
+ if(NAV.length>1){NAV.pop();show(NAV[NAV.length-1],1);return}
+ if(!exitArmed){exitArmed=true;toast((typeof L=='function'&&L('exitT'))||'اضغط رجوع مرة أخرى للخروج');setTimeout(()=>{exitArmed=false;hPush({trap:1})},2500)}
+ else hPush({trap:1})
+});
+try{var _Cap=window.Capacitor;if(_Cap&&_Cap.Plugins&&_Cap.Plugins.App){_Cap.Plugins.App.addListener('backButton',()=>{if(document.body.classList.contains('open')){menu(0);return}if(webDepth>0){try{history.back()}catch(e){}}else _Cap.Plugins.App.exitApp()})}}catch(e){}
+function lkShow(){var l=$('lksheet');if(l.style.display!='block'){l.style.display='block';ovPush('lksheet')}}
+function lkHide(){if(OV.indexOf('lksheet')>-1)ovBack('lksheet');else $('lksheet').style.display='none'}
 document.querySelectorAll('section').forEach(sec=>{if(sec.id!='home')sec.insertAdjacentHTML('afterbegin','<div class="bk"><button onclick="goBack()"><span data-i="back">← رجوع</span></button><button onclick="show(\'home\')" aria-label="home">🏠</button></div>')});
 setLang(LG);
 /* external links */
 function toast(m){let t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
 function copyU(u){const done=()=>toast(L('copied')||'تم نسخ الرابط');try{navigator.clipboard.writeText(u).then(done,()=>fb())}catch(e){fb()}
- function fb(){const i=$('lk');$('lksheet').style.display='block';i.value=u;i.focus();i.select();try{document.execCommand('copy');done()}catch(e){}}}
-function openExt(u){let w=null;try{w=window.open(u,'_blank')}catch(e){}
+ function fb(){const i=$('lk');lkShow();i.value=u;i.focus();i.select();try{document.execCommand('copy');done()}catch(e){}}}
+function openExt(u){try{var B=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Browser;if(B){B.open({url:u});return}}catch(e){}
+ let w=null;try{w=window.open(u,'_blank','noopener')}catch(e){}
  if(!w){try{w=window.top.open(u,'_blank')}catch(e){}}
- if(!w){$('lksheet').style.display='block';$('lk').value=u;$('lkgo').href=u}}
+ if(!w){lkShow();$('lk').value=u;$('lkgo').href=u}}
 document.addEventListener('click',e=>{const c=e.target.closest('.cp');if(c){e.preventDefault();copyU(c.dataset.u);return}
  const a=e.target.closest('a[href^="http"]');if(a){e.preventDefault();openExt(a.href)}});
 async function j(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
@@ -582,8 +599,8 @@ window.addEventListener('load',function(){try{navigator.serviceWorker.register('
 </script><button id="ifab" aria-label="Install" onclick="openInst(1)">⬇️</button>
 <a id="updb" target="_blank" rel="noopener"><span id="updt"></span><button class="x" onclick="event.preventDefault();document.getElementById('updb').style.display='none'">✕</button></a>
 <button id="sfab" aria-label="روابطنا" onclick="slinks(1)">🌐</button>
-<div id="ssheet" onclick="if(event.target==this)slinks(0)"><div id="sbox"><button onclick="slinks(0)" style="float:inline-end;border:0;background:#e6f4fd;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button><h2 id="s_t"></h2><p id="s_d"></p><div id="s_l"></div></div></div>
-<div id="isheet" onclick="if(event.target==this)openInst(0)"><div id="isbox"><button id="isx" onclick="openInst(0)">✕</button><h2 id="i_t"></h2><p id="i_d"></p><button class="b" id="i_btn" style="display:none"></button><a class="b" id="i_apk" style="display:none" target="_blank" rel="noopener"></a><p class="src" id="i_apkc" style="display:none;font-size:13px;opacity:.75"></p><p id="i_a"></p><p id="i_i"></p></div></div>
+<div id="ssheet" onclick="if(event.target==this)slinks(0)"><div id="sbox"><button onclick="slinks(0)" style="float:inline-end;border:0;background:#e6f4fd;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button><h2 id="s_t"></h2><p id="s_d"></p><div id="s_l"></div><div style="text-align:center;margin-top:10px"><button class="b" onclick="slinks(0)">← <span data-i="back">رجوع</span></button></div></div></div>
+<div id="isheet" onclick="if(event.target==this)openInst(0)"><div id="isbox"><button id="isx" onclick="openInst(0)">✕</button><h2 id="i_t"></h2><p id="i_d"></p><button class="b" id="i_btn" style="display:none"></button><a class="b" id="i_apk" style="display:none" target="_blank" rel="noopener"></a><p class="src" id="i_apkc" style="display:none;font-size:13px;opacity:.75"></p><p id="i_a"></p><p id="i_i"></p><div style="text-align:center;margin-top:10px"><button class="b" onclick="openInst(0)">← <span data-i="back">رجوع</span></button></div></div></div>
 <script>
 var INS={
 ar:{t:'ثبّت التطبيق',m:'📲 ثبّت التطبيق',d:'ثبّته على شاشة هاتفك ليفتح مثل أي تطبيق، سريعاً وحتى بدون إنترنت.',b:'ثبّت الآن',a:'أندرويد (كروم): اضغط ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',i:'آيفون (سفاري): اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».'},
@@ -594,7 +611,7 @@ id:{t:'Pasang aplikasi',m:'📲 Pasang aplikasi',d:'Tambahkan ke layar ponsel ag
 tr:{t:'Uygulamayı yükle',m:'📲 Uygulamayı yükle',d:'Telefon ekranına ekleyin; uygulama gibi açılır, hızlıdır ve çevrimdışı da çalışır.',b:'Şimdi yükle',a:'Android (Chrome): ⋮ simgesine dokunun, ardından "Uygulamayı yükle" veya "Ana ekrana ekle".',i:'iPhone (Safari): Paylaş ⬆️ düğmesine dokunun, ardından "Ana Ekrana Ekle".'}};
 var DIP=null;
 function renderInst(){try{var x=INS[LG]||INS.en;document.getElementById('i_t').textContent='📲 '+x.t;document.getElementById('i_d').textContent=x.d;document.getElementById('i_a').textContent=x.a;document.getElementById('i_i').textContent=x.i;document.getElementById('i_m').textContent=x.m;var b=document.getElementById('i_btn');b.textContent=x.b;b.style.display=DIP?'':'none'}catch(e){}}
-function openInst(o){document.getElementById('isheet').classList.toggle('on',!!o)}
+function openInst(o){var el=document.getElementById('isheet'),on=el.classList.contains('on');if(o){if(!on){el.classList.add('on');ovPush('isheet')}}else if(on)ovBack('isheet')}
 function goInst(){menu(0);openInst(1)}
 function goInstOld(){show('home');menu(0);setTimeout(function(){var e=document.getElementById('instc');if(e)e.scrollIntoView({behavior:'smooth'})},120)}
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();DIP=e;renderInst()});
@@ -610,7 +627,7 @@ id:{t:'🌐 Halaman dan kanal kami',d:'Ikuti pemilik situs di platformnya:'},
 tr:{t:'🌐 Sayfalarımız ve kanallarımız',d:'Site sahibini platformlarında takip edin:'}};
 var SLK=[['🌿','قناة «جنة القرءان»','YouTube','https://www.youtube.com/@samisaleh26780'],['💡','قناة «اعرف أكتر»','YouTube','https://www.youtube.com/@%D8%A7%D8%B9%D8%B1%D9%81_%D8%A3%D9%83%D8%AA%D8%B1_%D9%82%D9%86%D8%A7%D8%A9'],['📘','صفحة الفيسبوك','Facebook','https://www.facebook.com/share/18rUyPqYJm/'],['✈️','تليجرام','Telegram','https://t.me/samisaleh875'],['🎵','تيك توك','TikTok','https://www.tiktok.com/@samisaleh26780'],['📸','إنستجرام','Instagram','https://www.instagram.com/sami.saleh8217']];
 function renderSLN(){try{var x=SLN[LG]||SLN.en;document.getElementById('s_t').textContent=x.t;document.getElementById('s_d').textContent=x.d;document.getElementById('s_l').innerHTML=SLK.map(function(l){return '<a class="slk" target="_blank" rel="noopener" href="'+l[3]+'"><span style="font-size:24px">'+l[0]+'</span><span>'+l[1]+'<br><small>'+l[2]+'</small></span></a>'}).join('')}catch(e){}}
-function slinks(o){document.getElementById('ssheet').classList.toggle('on',!!o)}
+function slinks(o){var el=document.getElementById('ssheet'),on=el.classList.contains('on');if(o){if(!on){el.classList.add('on');ovPush('ssheet')}}else if(on)ovBack('ssheet')}
 setLang=(function(p){return function(l){p(l);renderSLN()}})(setLang);renderSLN();
 var APKD=null,ApkL={ar:['⬇️ تحميل التطبيق (APK)','عدد تحميلات التطبيق: '],en:['⬇️ Download app (APK)','App downloads: ']};
 function renderApk(){try{var x=(LG=='ar'||LG=='ur'||LG=='fa')?ApkL.ar:ApkL.en;var b=document.getElementById('i_apk'),c=document.getElementById('i_apkc');if(!b)return;b.textContent=x[0];if(APKD){b.href=APKD[0];b.style.display='';c.textContent=x[1]+APKD[1];c.style.display=''}}catch(e){}}
@@ -632,7 +649,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v24';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v25';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
