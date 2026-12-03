@@ -291,6 +291,13 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div id="fbody" style="margin-top:8px"></div>
 <div class="note" style="margin-top:12px;font-size:15px;line-height:1.8;text-align:right">إن لم تجد جواباً واضحاً، أو كان الأمر يخصك أنت (طلاق، ميراث، معاملة مالية، عبادة ناقصة)، فاسأل عالماً موثوقاً في بلدك ولا تعتمد على قراءة عامة.</div>
 </div></section>
+<section id="htopic"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h11a3 3 0 0 1 3 3v1.5h-4V6c0-.5-.1-1-.4-1.4A3 3 0 0 0 14 6v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg> <span data-i="htT">حديث حسب الموضوع</span></h2>
+<p class="src" style="text-align:right;font-size:16px;line-height:1.7">اختر موضوعاً ليُعرض لك حديث من صحيح البخاري أو صحيح مسلم في هذا الباب. النصوص تُجلب من قاعدة hadith-api المفتوحة عند الطلب، ولم أكتب نصاً منها، والأرقام مطابقة لترقيم الكتابين.</p>
+<div id="htq" style="margin-top:10px;text-align:right"></div>
+<div id="htm" class="src" style="margin-top:8px;text-align:right;font-size:16px"></div>
+<div id="htr" style="margin-top:6px"></div>
+<div class="note" style="margin-top:10px;font-size:15px;line-height:1.8;text-align:right">الأحاديث مختارة من أبواب الكتابين المطابقة للموضوع، وليست فتوى ولا حصراً لكل ما ورد في الباب. للحكم في مسألتك اسأل عالماً موثوقاً.</div>
+</div></section>
 <section id="zakat"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v1.1h1.4v1.5H13v.8h1.4v1.5H13V15h-2v-1.1H9.6v-1.5H11v-.8H9.6v-1.5H11z"/></svg> <span data-i="zkT">حاسبة الزكاة</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">أدخل المبالغ بعملتك نفسها (جنيه، ريال، دولار...). الحساب يجري في جهازك فقط، ولا يُرسل إلى أي مكان.</p>
 <div id="zkf" style="margin-top:10px"></div>
@@ -311,7 +318,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
 const SITES=[
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
@@ -466,7 +473,7 @@ let NAV=['home'];
 function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
- if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt}[id]||(()=>{}))()}}
+ if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt,htopic:initHT}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 let OV=[],webDepth=0,exitArmed=false;
 function hPush(st){try{history.pushState(st,'')}catch(e){}webDepth++}
@@ -781,7 +788,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v49';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v50';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1192,6 +1199,46 @@ function ftCopy(b,w){
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(w).then(done).catch(function(){fb()})}else fb()}
  catch(e){fb()}
  function fb(){try{var t=document.createElement('textarea');t.value=w;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);done()}catch(e){alert('انسخ الكلمة يدوياً: '+w)}}
+}
+</script>
+<script>
+const HTI={"الزكاة": [["bukhari", 1396], ["muslim", 2278]], "الصيام": [["bukhari", 1891], ["muslim", 2528]], "الحج": [["bukhari", 1513], ["muslim", 2803]], "الصلاة": [["bukhari", 361], ["muslim", 837]], "الوضوء": [["bukhari", 136], ["muslim", 537]], "الذكر والدعاء": [["bukhari", 6311]], "حسن الخلق وصلة الرحم": [["bukhari", 5970], ["muslim", 6516]], "البيع والتجارة": [["bukhari", 2079], ["muslim", 3806]], "الميراث": [["bukhari", 6743], ["muslim", 4143]], "العلم": [["bukhari", 79]], "الإيمان": [["bukhari", 16], ["muslim", 97]], "التوبة": [["muslim", 6966], ["bukhari", 6414]], "النكاح": [["bukhari", 5063], ["muslim", 3398]], "الزهد والرقائق": [["bukhari", 6416], ["muslim", 7425]]};
+const HTB={bukhari:'صحيح البخاري',muslim:'صحيح مسلم'};
+const HTC={};
+function initHT(){
+ if(!$('htq').innerHTML){
+  $('htq').innerHTML=Object.keys(HTI).map(function(t){return '<button class="b" style="margin:3px;font-size:15px" onclick="htShow(\''+t+'\')">'+t+'</button>'}).join('')}
+}
+async function htOne(b,n){
+ const key=b+n; if(HTC[key])return HTC[key];
+ const d=await j(HAD+'ara-'+b+'/'+n+'.json'); const h=(d.hadiths||[])[0]; if(!h||!h.text)throw 0;
+ HTC[key]=h.text; return h.text;
+}
+async function htShow(t){
+ const list=HTI[t]||[]; $('htm').textContent='جارٍ التحميل...'; $('htr').innerHTML='';
+ try{
+  const txts=await Promise.all(list.map(function(p){return htOne(p[0],p[1]).catch(function(){return null})}));
+  $('htr').innerHTML=list.map(function(p,i){
+   const tx=txts[i]; if(!tx)return '';
+   return '<div style="border:1px solid #cfe3ec;border-radius:12px;padding:12px;margin:8px 0;background:#fff">'+
+    '<div class="dhikr" style="font-size:20px;line-height:2;text-align:right">'+akEsc(tx)+'</div>'+
+    '<div class="cnt" style="margin-top:6px">'+HTB[p[0]]+' — حديث <bdi>'+p[1]+'</bdi></div>'+
+    '<div style="margin-top:8px"><button class="b">نسخ</button></div></div>'}).join('');
+  $('htm').textContent=list.length?(list.length+' حديث في «'+t+'»'):'لا توجد أحاديث لهذا الموضوع';
+  Array.prototype.forEach.call(document.querySelectorAll('#htr .b'),function(btn,k){btn.setAttribute('data-t',t);btn.setAttribute('data-i',k)});
+  Array.prototype.forEach.call(document.querySelectorAll('#htr .b'),function(btn){btn.onclick=function(){htCopyBtn(btn)}});
+ }catch(e){$('htm').textContent='تعذر التحميل. تحقق من الإنترنت وحاول مرة أخرى.'}
+}
+function htCopyBtn(btn){
+ const t=btn.getAttribute('data-t'),k=+btn.getAttribute('data-i');
+ const list=HTI[t]||[],p=list[k]; if(!p)return;
+ htOne(p[0],p[1]).then(function(tx){htDo(btn,tx+' — '+HTB[p[0]]+'، حديث '+p[1])}).catch(function(){})
+}
+function htDo(btn,txt){
+ const done=function(){var o=btn.textContent;btn.textContent='تم النسخ';setTimeout(function(){btn.textContent=o},1400)};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb()}
+ catch(e){fb()}
+ function fb(){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){}}
 }
 </script>
 </body></html>
