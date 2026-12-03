@@ -236,7 +236,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <button class="b" onclick="getP()" data-i="pshow">عرض المواقيت</button><button class="b" onclick="geoP()" data-i="pgeo">📍 موقعي</button>
  <div id="pmsg" class="src"></div><div class="pt" id="ptimes"></div><div id="pnext" class="src"></div>
  <h2 style="font-size:20px"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 5.5l-2 5.5-5.5 2 2-5.5zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg> <span data-i="qibla">اتجاه القبلة</span></h2><div id="qar"><i id="qarr"></i></div><div id="qd" class="src"></div>
- <div class="note" data-i="pnote">المواقيت من واجهة Aladhan المجانية حسب طريقة الحساب المختارة. اختر الطريقة المعتمدة في بلدك. تحقق من التقويم المحلي.</div></div></section>
+ <div class="note" data-i="pnote">المواقيت من واجهة Aladhan المجانية حسب طريقة الحساب المختارة. اختر الطريقة المعتمدة في بلدك. تحقق من التقويم المحلي.</div></div></div><div class="card" id="fastc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.5a7.2 7.2 0 0 0 11 11z"/></svg> <span data-i="fsT">الصيام التطوعي</span></h2><div id="fsb"></div></div></section>
 <section id="radio"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.8 5.2l10 3-.3 1.3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h9.7L6.2 6.6zM7.5 18.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm9.5-5h4v2h-4z"/></svg> <span data-i="radioT">البث الصوتي المباشر</span></h2>
  <select id="rs"></select> <button class="b" onclick="playRadio()"><span data-i="play">▶ تشغيل</span></button>
  <audio id="ra" controls preload="none"></audio><p class="src" id="rmsg"></p></div></section>
@@ -765,7 +765,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v46';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v47';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1079,5 +1079,50 @@ function zkCalc(){
   +st+'</div>';
 }
 try{initZ()}catch(e){}
+</script>
+<script>
+/* ===== v46-b: voluntary fasting card (hijri dates, local, no network) ===== */
+function hjParts(d){
+ try{
+  var p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d||new Date());
+  var o={};p.forEach(function(x){o[x.type]=parseInt(x.value,10)});
+  if(o.day&&o.month&&o.year)return o;
+ }catch(e){}
+ return null;
+}
+function fsDays(ahead){
+ var out=[],now=new Date();
+ for(var i=ahead;i<=ahead+400;i++){
+  var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+  var h=hjParts(d);if(!h)continue;
+  var wd=d.getDay();
+  var why=[];
+  if(wd==1)why.push('صيام الاثنين');
+  if(wd==4)why.push('صيام الخميس');
+  if(h.day==13||h.day==14||h.day==15)why.push('الأيام البيض ('+h.day+')');
+  if(h.month==1&&h.day==10)why.push('عاشوراء');
+  if(h.month==1&&h.day==9)why.push('تاسوعاء');
+  if(h.month==12&&h.day==9)why.push('يوم عرفة');
+  if(why.length)out.push({d:i,why:why.join(' + '),h:h});
+  if(out.length>=3)break;
+ }
+ return out;
+}
+function renderFast(){
+ var b=document.getElementById('fsb');if(!b)return;
+ var t=new Date(),h=hjParts(t);
+ var names=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+ var today=(h?('اليوم: '+h.day+' '+names[h.month-1]+' '+h.year+'هـ'):'');
+ var list=fsDays(1),rows='';
+ var dayNames=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+ for(var i=0;i<list.length;i++){
+  var x=list[i],d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+x.d);
+  var lbl=(x.d==1?'غداً':(x.d==2?'بعد غد':'بعد '+x.d+' أيام'))+' — '+d.getDate()+'/'+(d.getMonth()+1);
+  rows+='<div style="font-size:16px;line-height:1.9">'+lbl+' — <b style="color:#0f5c4a">'+x.why+'</b></div>';
+ }
+ b.innerHTML='<div style="font-size:16px;line-height:1.9;margin-bottom:6px">'+today+'</div>'+rows
+  +'<div style="font-size:14px;line-height:1.8;margin-top:8px">التقويم الهجري تقديري، وقد يختلف يوم الصيام أو العيد بحسب رؤية الهلال في بلدك.</div>';
+}
+try{renderFast()}catch(e){}
 </script>
 </body></html>
