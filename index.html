@@ -320,6 +320,23 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <button class="b" onclick="show('htopic')">أحاديث الصيام</button>
 </div></div>
 </section>
+<section id="hijri"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm12 7H5v10h14V9zM6.6 11h3v3h-3z"/></svg> <span data-i="hjT">التاريخ الهجري</span></h2>
+<p class="src" style="text-align:right;font-size:16px;line-height:1.7">حوّل بين التاريخ الميلادي والهجري. الحساب يجري في جهازك بتقويم أم القرى، وهو تقديري وقد يختلف يوماً بحسب رؤية الهلال.</p>
+<div style="margin-top:12px;text-align:right">
+ <div style="font-weight:800;color:#0d4f5c;font-size:18px;margin-bottom:6px">من ميلادي إلى هجري</div>
+ <input id="hgd" type="date" style="color:#17303a">
+ <button class="b" onclick="hjFromGreg()">حوّل</button>
+ <div id="hgr" style="margin-top:8px;font-size:19px;line-height:1.9"></div>
+</div>
+<div style="margin-top:16px;text-align:right;border-top:1px solid #cfe3ec;padding-top:12px">
+ <div style="font-weight:800;color:#0d4f5c;font-size:18px;margin-bottom:6px">من هجري إلى ميلادي</div>
+ <input id="hjy" type="number" min="1300" max="1600" style="width:100px;color:#17303a">
+ <select id="hjm" style="color:#17303a"></select>
+ <input id="hjd" type="number" min="1" max="30" style="width:80px;color:#17303a">
+ <button class="b" onclick="hjFromHijri()">حوّل</button>
+ <div id="hhr" style="margin-top:8px;font-size:19px;line-height:1.9"></div>
+</div>
+</div></section>
 <section id="zakat"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v1.1h1.4v1.5H13v.8h1.4v1.5H13V15h-2v-1.1H9.6v-1.5H11v-.8H9.6v-1.5H11z"/></svg> <span data-i="zkT">حاسبة الزكاة</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">أدخل المبالغ بعملتك نفسها (جنيه، ريال، دولار...). الحساب يجري في جهازك فقط، ولا يُرسل إلى أي مكان.</p>
 <div id="zkf" style="margin-top:10px"></div>
@@ -340,7 +357,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['ramadan','🌙','رمضان'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
 const SITES=[
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
@@ -436,6 +453,7 @@ var ICM={
 '\ud83e\udded':'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 5.5l-2 5.5-5.5 2 2-5.5zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>',
 '\ud83d\udcfa':'<path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2h3v1.5H7V21h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
 '\ud83d\udce5':'<path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5V15h-5a3.5 3.5 0 0 1-7 0H2.5V5.5A1.5 1.5 0 0 1 4 4zM11 7h2v5l2-2 1.4 1.4L12 15.8 7.6 11.4 9 10l2 2zM2.5 17h6.2a4.5 4.5 0 0 0 6.6 0h6.2V20H2.5z"/>',
+'\ud83d\udcc5':'<path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm12 7H5v10h14V9zM6.6 11h3v3h-3z"/>',
 '\u2696':'<path d="M12 2h1.5v2h4.2v2h-1l3.3 7h-1.6l1-2.2H12v9h3v2H9v-2h3v-9H5.6l1 2.2H5L8.3 6h-1V4h4.2V2H12zm-4.6 6.5L9.4 13H5.6zM14.6 13l2-4.5 1.8 4.5z"/>',
 '\ud83d\udd0e':'<path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.1 4.1-1.6 1.6-4.1-4.1A7.5 7.5 0 1 1 10.5 3zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z"/>',
 };
@@ -495,7 +513,7 @@ let NAV=['home'];
 function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
- if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt,htopic:initHT,ramadan:initRM}[id]||(()=>{}))()}}
+ if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt,htopic:initHT,ramadan:initRM,hijri:initHJ}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 let OV=[],webDepth=0,exitArmed=false;
 function hPush(st){try{history.pushState(st,'')}catch(e){}webDepth++}
@@ -810,7 +828,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v51';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v52';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1328,6 +1346,45 @@ function rmCopy(btn){
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb()}
  catch(e){fb()}
  function fb(){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){}}
+}
+</script>
+<script>
+/* ===== v52: hijri <-> gregorian converter (local, Umm al-Qura via Intl) ===== */
+const HJM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+function hjMonthName(m){return HJM[m-1]||''}
+function hjFindDate(hy,hm,hd){
+ var t=new Date();t.setHours(12,0,0,0);
+ for(var i=-420;i<=420;i++){
+  var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);
+  var h=hjParts(d);
+  if(h&&h.year===hy&&h.month===hm&&h.day===hd)return d;
+ }
+ return null;
+}
+function hjGregFmt(d){return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function initHJ(){
+ var now=new Date();
+ if($('hgd'))$('hgd').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ var h=hjParts(now);
+ if($('hjm')&&!$('hjm').options.length){
+  $('hjm').innerHTML=HJM.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join('');
+ }
+ if(h){ if($('hjy'))$('hjy').value=h.year; if($('hjm'))$('hjm').value=h.month; if($('hjd'))$('hjd').value=h.day; }
+ hjFromGreg();hjFromHijri();
+}
+function hjFromGreg(){
+ var v=$('hgd').value; if(!v){$('hgr').textContent='اختر تاريخاً';return}
+ var p=v.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]); d.setHours(12,0,0,0);
+ var h=hjParts(d);
+ if(!h){$('hgr').textContent='تعذر التحويل على هذا الجهاز';return}
+ $('hgr').innerHTML='<bdi>'+hjGregFmt(d)+'</bdi> يوافق <bdi><b>'+h.day+' '+hjMonthName(h.month)+' '+h.year+'هـ</b></bdi>';
+}
+function hjFromHijri(){
+ var y=parseInt($('hjy').value,10),m=parseInt($('hjm').value,10),d=parseInt($('hjd').value,10);
+ if(!y||!m||!d){$('hhr').textContent='اكتب السنة والشهر واليوم';return}
+ var g=hjFindDate(y,m,d);
+ if(!g){$('hhr').textContent='تاريخ هجري غير صالح (الشهر قد يكون 29 يوماً)';return}
+ $('hhr').innerHTML='<bdi>'+d+' '+hjMonthName(m)+' '+y+'هـ</bdi> يوافق <bdi><b>'+hjGregFmt(g)+'</b></bdi>';
 }
 </script>
 </body></html>
