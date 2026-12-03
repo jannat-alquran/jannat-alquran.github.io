@@ -264,7 +264,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  </div>
 </section>
 
-<section id="hadith"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h11a3 3 0 0 1 3 3v1.5h-4V6c0-.5-.1-1-.4-1.4A3 3 0 0 0 14 6v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg> <span data-i="hadithT">الحديث الشريف</span></h2>
+<section id="hadith"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 11h6M9 15h6M9 19h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> <span data-i="hadithT">الحديث الشريف</span></h2>
  <select id="hc" onchange="hsel()"><option value="nawawi">الأربعون النووية</option><option value="qudsi">الأحاديث القدسية</option><option value="bukhari">صحيح البخاري (بالرقم)</option></select>
  <span id="hnw"><select id="hn"></select></span>
  <input id="hnum" type="number" min="1" max="7563" placeholder="رقم الحديث" style="width:130px;display:none">
@@ -322,13 +322,13 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div id="srmsg" class="src" style="margin-top:8px;text-align:right;font-size:16px"></div>
 <div id="srres" style="margin-top:6px"></div>
 </div></section>
-<section id="fatwa"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2h1.5v2h4.2v2h-1l3.3 7h-1.6l1-2.2H12v9h3v2H9v-2h3v-9H5.6l1 2.2H5L8.3 6h-1V4h4.2V2H12zm-4.6 6.5L9.4 13H5.6zM14.6 13l2-4.5 1.8 4.5z"/></svg> <span data-i="ftT">الفتاوى</span></h2>
+<section id="fatwa"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v18M8 21h8M3 7h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 7l-3 6a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 7l-3 6a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> <span data-i="ftT">الفتاوى</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">هذه الصفحة لا تُصدر فتاوى ولا تنقلها؛ تنقلك إلى جهات الفتوى الرسمية المعتمدة لتقرأ الجواب من مصدره. اضغط الجهة، ثم اكتب موضوعك في خانة البحث عندها.</p>
 <div id="ftopic" style="margin-top:10px;text-align:right"></div>
 <div id="fbody" style="margin-top:8px"></div>
 <div class="note" style="margin-top:12px;font-size:15px;line-height:1.8;text-align:right">إن لم تجد جواباً واضحاً، أو كان الأمر يخصك أنت (طلاق، ميراث، معاملة مالية، عبادة ناقصة)، فاسأل عالماً موثوقاً في بلدك ولا تعتمد على قراءة عامة.</div>
 </div></section>
-<section id="htopic"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h11a3 3 0 0 1 3 3v1.5h-4V6c0-.5-.1-1-.4-1.4A3 3 0 0 0 14 6v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg> <span data-i="htT">حديث حسب الموضوع</span></h2>
+<section id="htopic"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4M9 11h6M9 15h6M9 19h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> <span data-i="htT">حديث حسب الموضوع</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">اختر موضوعاً ليُعرض لك حديث من صحيح البخاري أو صحيح مسلم في هذا الباب. النصوص تُجلب من قاعدة hadith-api المفتوحة عند الطلب، ولم أكتب نصاً منها، والأرقام مطابقة لترقيم الكتابين.</p>
 <div id="htq" style="margin-top:10px;text-align:right"></div>
 <div id="htm" class="src" style="margin-top:8px;text-align:right;font-size:16px"></div>
@@ -518,8 +518,8 @@ var ICM={
 };
 function icE(e){return ICM[e]?'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+ICM[e]+'</svg>':e}
 var _SIC={};
-function secIcon(id){if(_SIC[id]!==undefined)return _SIC[id];var el=document.getElementById(id),d='';if(el){var sv=el.querySelector('h2 svg path');if(sv)d=sv.getAttribute('d')||''}_SIC[id]=d;return d}
-function navIco(id,glyph){var d=secIcon(id);if(d)return '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';return icE(glyph)}
+function secIcon(id){if(_SIC[id]!==undefined)return _SIC[id];var el=document.getElementById(id),d='';if(el){var sv=el.querySelector('h2 svg');if(sv)d=sv.innerHTML||''}_SIC[id]=d;return d}
+function navIco(id,glyph){var d=secIcon(id);if(d)return '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+d+'</svg>';return icE(glyph)}
 function tl(t){return navIco(t[0],t[1])+' '+(L('nav_'+t[0])||t[2])}
 var GRP=[['القرآن والتفسير',['quran','search','tafsir']],['الحديث والعلم',['hadith','htopic','fatwa','quiz']],['العبادة والذكر',['prayer','adhkar','tasbeeh','ruqya','radio']],['المواسم والأدوات',['ramadan','hijri','zakat']],['الأطفال والمكتبة',['kids','lib','heritage','sites']],['عن الموقع',['rights']]];
 function buildNav(){var m={};tabs.forEach(function(t){m[t[0]]=t});var out='',used={};var home=m['home'];if(home){out+='<button data-id="home" onclick="show(\'home\')">'+tl(home)+'</button>';used['home']=1}GRP.forEach(function(g){var btns=g[1].filter(function(id){return m[id]&&!used[id]});if(!btns.length)return;out+='<div class="navg">'+g[0]+'</div>';btns.forEach(function(id){used[id]=1;out+='<button data-id="'+id+'" onclick="show(\''+id+'\')">'+tl(m[id])+'</button>'})});tabs.forEach(function(t){if(used[t[0]])return;out+='<button data-id="'+t[0]+'" onclick="show(\''+t[0]+'\')">'+tl(t)+'</button>'});$('dnav').innerHTML=out;
@@ -928,7 +928,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v76';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v77';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
