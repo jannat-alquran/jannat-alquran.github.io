@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jannat-alquran.github.io/sitemap.xml
