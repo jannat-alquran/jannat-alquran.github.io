@@ -210,7 +210,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <audio id="qa" controls preload="none"></audio>
  <div class="src">اضغط على أي آية لفتح تفسيرها في قسم التفسير</div>
  <div class="mus" id="text"></div>
- <div style="margin:8px 0">🌐 <span data-i="trL">ترجمة معاني القرآن</span>: <select id="trs" onchange="trans()"><option value="">بدون ترجمة</option><option value="en.sahih">English - Sahih International</option><option value="fr.hamidullah">Français - Hamidullah</option><option value="es.cortes">Español - Cortes</option><option value="de.aburida">Deutsch - Abu Rida</option><option value="tr.diyanet">Türkçe - Diyanet</option><option value="id.indonesian">Indonesia</option><option value="ur.jalandhry">اردو - جالندھری</option><option value="ru.kuliev">Русский - Kuliev</option></select></div><div id="trb" style="display:none;line-height:1.9;font-size:17px;background:#f4fbff;border-radius:10px;padding:8px;margin-bottom:8px"></div>
+ <div style="margin:8px 0">🌐 <span data-i="trL">ترجمة معاني القرآن</span>: <select id="trs" onchange="trans()"><option value="">بدون ترجمة</option><option value="en.sahih">English - Sahih International</option><option value="en.transliteration">Transliteration (نقل صوتي)</option><option value="fr.hamidullah">Français - Hamidullah</option><option value="es.cortes">Español - Cortes</option><option value="de.aburida">Deutsch - Abu Rida</option><option value="tr.diyanet">Türkçe - Diyanet</option><option value="id.indonesian">Indonesia</option><option value="ur.jalandhry">اردو - جالندھری</option><option value="ru.kuliev">Русский - Kuliev</option></select></div><div id="trb" style="display:none;line-height:1.9;font-size:17px;background:#f4fbff;border-radius:10px;padding:8px;margin-bottom:8px"></div>
 <div id="tf"><div>التفسير: <select id="ted" onchange="tafsir()"><option value="ar.muyassar">الميسر</option><option value="ar.jalalayn">الجلالين</option><option value="ar.qurtubi">القرطبي</option><option value="ar.baghawi">البغوي</option><option value="ar.waseet">الوسيط</option><option value="ar.miqbas">ابن عباس (تنوير المقباس)</option></select> <b id="tn"></b></div><div id="tb"></div></div>
  <div style="text-align:center"><button class="b" onclick="go(-1)">السورة السابقة</button><button class="b" onclick="go(1)">السورة التالية</button></div>
  <div class="note">النص برواية حفص (alquran.cloud) والتفاسير منها أيضاً. راجع المصحف وكتب التفسير عند الحاجة.</div></div>
@@ -524,7 +524,7 @@ async function tafText(i,s,a){const e=TED[i];
 async function tafLoad(){if(!S.length)return;const my=++tReq,s=+$('tsur').value,a=+$('tay').value;
  TED.forEach((e,i)=>{const b=$('te'+i);if(b)b.className=i==tEd?'on':''});
  $('tmore').style.display='none';$('tbody').textContent='...';$('ttl').textContent='';
- j(API+'ayah/'+s+':'+a+'/quran-uthmani').then(d=>{if(my==tReq)$('tayt').textContent=clean(d.data.text)}).catch(()=>{});
+ j(API+'ayah/'+s+':'+a+'/quran-uthmani').then(d=>{if(my==tReq){$('tayt').textContent=clean(d.data.text);window.taytRef=s+':'+a}}).catch(()=>{});
  try{let t=await tafText(tEd,s,a),from=a;
   if(!t){for(let k=a-1;k>=Math.max(1,a-12)&&!t;k--){t=await tafText(tEd,s,k);from=k}}
   if(my!=tReq)return;
@@ -962,7 +962,7 @@ function ayahSave(txt,ref){
  }catch(e){toast('تعذر إنشاء الصورة')}
 }
 function shareVod(){var t=document.getElementById('vod'),r=document.getElementById('vodsrc');ayahSave(t?t.textContent:'',r?r.textContent:'')}
-function shareTaf(){var t=document.getElementById('tayt');var a=document.getElementById('tay');if(!t||!t.textContent){toast('اختر آية أولاً');return}
+function shareTaf(){var t=document.getElementById('tayt');var a=document.getElementById('tay'),s=document.getElementById('tsur');if(!t||!t.textContent||!a){toast('اختر آية أولاً');return}if(window.taytRef!==(s.value+':'+a.value)){toast('انتظر تحميل الآية كاملة');return}
  ayahSave(t.textContent,(typeof nm==='function'?nm(cur):'')+': '+(a?a.value:''))}
 function copyAyah(txt,ref){
  var s=String(txt||'').trim()+' ﴿'+ref+'﴾\n'+SITE;
@@ -973,7 +973,7 @@ function fbCopy(s,done){
  try{var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){toast('تعذر النسخ')}
 }
 function copyVod(){var t=document.getElementById('vod'),r=document.getElementById('vodsrc');copyAyah(t?t.textContent:'',r?r.textContent:'')}
-function copyTaf(){var t=document.getElementById('tayt'),a=document.getElementById('tay');if(!t||!t.textContent){toast('اختر آية أولاً');return}
+function copyTaf(){var t=document.getElementById('tayt'),a=document.getElementById('tay'),s=document.getElementById('tsur');if(!t||!t.textContent||!a){toast('اختر آية أولاً');return}if(window.taytRef!==(s.value+':'+a.value)){toast('انتظر تحميل الآية كاملة');return}
  copyAyah(t.textContent,(typeof nm==='function'?nm(cur):'')+': '+(a?a.value:''))}
 
 </script>
