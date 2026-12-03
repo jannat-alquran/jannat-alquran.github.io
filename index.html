@@ -1877,7 +1877,7 @@ var QSC={};
 function qasAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function renderQasas(){var l=document.getElementById('qs_l');if(!l)return;
 l.innerHTML=QAS.map(function(p,i){return '<button class="b" style="margin:5px 4px;font-size:19px;padding:10px 14px" onclick="qasOpen('+i+')">'+p[0]+'</button>'}).join('');}
-async function qasSur(n){if(QSC[n])return QSC[n];var d=(await j(API+'surah/'+n+'/quran-uthmani')).data.ayahs;QSC[n]=d;return d}
+async function qasSur(n){if(QSC[n])return QSC[n];var d=(await j(API+'surah/'+n+'/quran-uthmani')).data;if(!d||!d.ayahs)throw 0;QSC[n]=d;return d}
 async function qasOpen(i){var p=QAS[i];
 document.getElementById('qs_l').style.display='none';
 document.getElementById('qs_v').style.display='';
@@ -1887,7 +1887,7 @@ var box=document.getElementById('qsv_a');box.innerHTML='<p class="src" style="fo
 window.scrollTo(0,0);
 var html='';
 for(var k=0;k<p[2].length;k++){var s=p[2][k][0],a1=p[2][k][1],a2=p[2][k][2];
- try{var ay=await qasSur(s);var nm=String(ay[0].surah.name||'').replace(/^سُورَةُ\s*/,'').replace(/^سُورَةَ\s*/,'');var out='';
+ try{var dd=await qasSur(s);var ay=dd.ayahs;var nm=String(dd.name||'').replace(/^سُورَةُ\s*/,'').replace(/^سُورَةَ\s*/,'');var out='';
   for(var a=a1;a<=a2;a++){var t=ay[a-1].text;if(!(s==1&&a==1))t=stripBas(t);
    out+='<div style="font-size:22px;line-height:2.1;color:#123;margin:12px 0">'+t+' <span style="color:#0f5d47;font-size:18px">﴿'+qasAr(a)+'﴾</span></div>';}
   html+='<div style="border-top:1px solid #dde;margin:16px 0;padding-top:10px"><div style="font-size:19px;color:#0f5d47;margin-bottom:4px">سورة '+nm+' · الآيات '+qasAr(a1)+'–'+qasAr(a2)+'</div>'+out+'<button class="b" onclick="openTaf('+s+','+a1+')" style="font-size:19px">تفسير هذا المقطع</button></div>';
