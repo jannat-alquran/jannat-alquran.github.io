@@ -249,8 +249,8 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div class="note">النصوص من قاعدة بيانات hadith-api المفتوحة، وهي للقراءة والتذكير، وللتحقق من الدرجة راجع الدرر السنية (dorar.net) أو أهل العلم.</div></div></section>
 
 <section id="adhkar"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM5 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.5 10.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm17 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6 15.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 15a2.2 2.2 0 0 1 2.2 2.2V22h-4.4v-4.8A2.2 2.2 0 0 1 12 15z"/></svg> <span data-i="adhkarT">الأذكار</span></h2>
- <button class="b" onclick="showDh('m')">أذكار الصباح</button><button class="b" onclick="showDh('e')">أذكار المساء</button><button class="b" onclick="showDh('p')">بعد الصلاة</button><button class="b" onclick="showDh('k')">دعاء الكرب</button>
- <div id="dh"></div></div></section>
+ <p class="src">«حصن المسلم من أذكار الكتاب والسنة» كاملًا للشيخ سعيد بن علي بن وهف القحطاني رحمه الله: 132 بابًا و267 ذكرًا ودعاءً بالتشكيل والتخريج، يعمل دون اتصال بعد أول فتح.</p>
+ <div id="ak">جارٍ التحميل...</div></div></section>
 
 <section id="asma"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.2l-5 4.4 1.5 6.9L12 16.9l-5.5 3.6L8 13.6 3 9.2l6.4-.6z"/></svg> <span id="as_t">أسماء الله الحسنى</span></h2><p class="src" id="as_d"></p>
  <div id="as_big" style="display:none;text-align:center;background:var(--sky);border-radius:18px;padding:14px;margin:10px 0"><div id="as_n" style="font-size:44px;color:#0f5c4a;line-height:1.5"></div><div id="as_tr" class="src"></div><div id="as_m" style="font-size:19px"></div></div>
@@ -281,6 +281,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 </main>
 <div class="ded" style="margin:14px 12px 0"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg> صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div><footer id="foot">جعله الله عملاً صالحاً متقبلاً يُنتفع به إلى يوم القيامة <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg></footer><span id="vstamp" style="opacity:.35;font-size:10px;display:block;text-align:center"></span>
 
+<script src="adhkar.js"></script>
 <script>
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
@@ -438,7 +439,7 @@ let NAV=['home'];
 function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
- if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:()=>showDh('m'),prayer:initP,ruqya:loadRuqya,tasbeeh:setT}[id]||(()=>{}))()}}
+ if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 let OV=[],webDepth=0,exitArmed=false;
 function hPush(st){try{history.pushState(st,'')}catch(e){}webDepth++}
@@ -566,30 +567,33 @@ async function showH(n){const c=$('hc').value;
  try{const d=await j(HAD+'ara-bukhari/'+num+'.json');const h=d.hadiths[0];hbox(h.text,num,'صحيح البخاري')}catch(e){hbox('تعذر التحميل أو الرقم غير موجود','','')}}
 function randH(){const c=$('hc').value;if(c=='bukhari')showH(1+Math.floor(Math.random()*7000));else if(HN)showH(Math.floor(Math.random()*HN.length))}
 /* adhkar */
-const D={m:[['آية الكرسي (مرة)','q:2:255'],['سور الإخلاص والفلق والناس (ثلاث مرات)','q:112,113,114'],
-['«أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»','مرة'],
-['«اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ»','مرة'],
-['«اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ» (سيد الاستغفار)','مرة'],
-['«بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ»','ثلاث مرات'],
-['«سُبْحَانَ اللَّهِ وَبِحَمْدِهِ»','مئة مرة']],
-e:[['آية الكرسي (مرة)','q:2:255'],['سور الإخلاص والفلق والناس (ثلاث مرات)','q:112,113,114'],
-['«أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»','مرة'],
-['«اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ»','مرة'],
-['«أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ»','ثلاث مرات'],
-['«بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ»','ثلاث مرات'],
-['«سُبْحَانَ اللَّهِ وَبِحَمْدِهِ»','مئة مرة']],
-k:[['«لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ»','رواه البخاري ومسلم']],
-p:[['«أَسْتَغْفِرُ اللَّهَ» (ثلاثًا) ثم «اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ»','بعد السلام'],
-['«سُبْحَانَ اللَّهِ» ٣٣، «الْحَمْدُ لِلَّهِ» ٣٣، «اللَّهُ أَكْبَرُ» ٣٣، ثم «لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»','تمام المئة'],
-['آية الكرسي','q:2:255']]};
-async function qtext(ref){const p=ref.split(':');
- if(p.length==3)return clean((await j(API+'ayah/'+p[1]+':'+p[2]+'/quran-uthmani')).data.text);
- let out=[];for(const n of p[1].split(',')){out.push((await j(API+'surah/'+n+'/quran-uthmani')).data.ayahs.map(a=>clean(a.text)).join(' '))}return out.join(' ❖ ')}
-async function showDh(k){const box=$('dh');box.innerHTML='';
- for(const [t,c] of D[k]){const el=document.createElement('div');el.className='dhikr';
-  if(c.startsWith('q:')){el.innerHTML='<b>'+t+'</b><div class="ayah" style="font-size:23px">...</div>';box.appendChild(el);
-   try{el.querySelector('.ayah').textContent=await qtext(c)}catch(e){el.querySelector('.ayah').textContent='تعذر التحميل'}}
-  else{el.innerHTML=t+'<div class="cnt">التكرار: '+c+'</div>';box.appendChild(el)}}}
+function akEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function akLoad(g,c){try{const a=JSON.parse(localStorage.getItem('akp:'+g+':'+c)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function renderAK(){const box=$('ak');if(!box)return;
+ if(typeof ADK==='undefined'){box.textContent='تعذر تحميل بيانات الأذكار';return}
+ box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+ADK.map(function(g,i){return '<button class="b" style="font-size:17px" onclick="akG('+i+')">'+akEsc(g[0])+'</button>'}).join('')+'</div><div id="akb"></div>';
+ akG(0)}
+function akG(g){const b=$('akb');if(!b)return;
+ let h='<h3 style="color:#0f5d47;margin:12px 0 6px;font-size:21px">'+akEsc(ADK[g][0])+'</h3><div class="grid">';
+ ADK[g][1].forEach(function(c,ci){h+='<button class="b" style="font-size:17px" onclick="akC('+g+','+ci+')">'+akEsc(c[0])+' ('+c[1].length+')</button>'});
+ b.innerHTML=h+'</div>';window.scrollTo(0,0)}
+function akC(g,ci){const b=$('akb');if(!b)return;const cat=ADK[g][1][ci],items=cat[1];
+ let pr=akLoad(g,ci);if(pr.length!==items.length)pr=items.map(function(x){return Math.max(1,x[1]||1)});
+ function save(){try{localStorage.setItem('akp:'+g+':'+ci,JSON.stringify(pr))}catch(e){}}
+ let h='<div style="margin:6px 0"><button class="b" onclick="akG('+g+')">كل الأبواب ←</button></div><h3 style="color:#0f5d47;font-size:22px">'+akEsc(cat[0])+'</h3><div class="src" id="akpr"></div><div id="akl"></div><div style="margin-top:10px"><button class="b" onclick="akR('+g+','+ci+')">إعادة العدّ من الأول</button></div><p class="src">المصدر: حصن المسلم، الموقع الرسمي. التقدم يُحفظ على جهازك.</p>';
+ b.innerHTML=h;
+ const l=$('akl');
+ items.forEach(function(it,ix){const el=document.createElement('div');el.className='dhikr';el.id='akd'+ix;
+  el.innerHTML='<div style="font-size:23px;line-height:2">'+akEsc(it[0])+'</div>'+(it[2]?'<div class="src" style="margin-top:5px">التخريج: '+akEsc(it[2])+'</div>':'')+'<div style="margin-top:6px"><button class="b" id="akn'+ix+'"></button></div>';
+  l.appendChild(el)});
+ function upd(){let done=0;
+  items.forEach(function(it,ix){const btn=$('akn'+ix);
+   if(pr[ix]<=0){btn.textContent='تم ✓';btn.disabled=true;$('akd'+ix).style.opacity=.5;done++}
+   else{btn.disabled=false;$('akd'+ix).style.opacity=1;btn.textContent=(it[1]>1)?('الباقي '+pr[ix]+' من '+it[1]+' — اضغط للعدّ'):'اضغط بعد القراءة'}});
+  $('akpr').textContent='أتممت '+done+' من '+items.length+(done===items.length?' — تقبل الله ✓':'');save()}
+ items.forEach(function(it,ix){$('akn'+ix).onclick=function(){if(pr[ix]>0){pr[ix]--;upd();if(pr[ix]<=0){const nx=$('akd'+(ix+1));if(nx)nx.scrollIntoView({block:'center'})}}}});
+ upd();window.scrollTo(0,0)}
+function akR(g,ci){try{localStorage.removeItem('akp:'+g+':'+ci)}catch(e){}akC(g,ci)}
 const RQG=[['سورة الفاتحة',1,1,7],['آية الكرسي',2,255,255],['خواتيم سورة البقرة',2,285,286],['من سورة الأعراف',7,117,122],['من سورة يونس',10,79,82],['من سورة طه',20,69,69],['من سورة المؤمنون',23,115,118],['من سورة الصافات',37,1,10],['من سورة الأحقاف',46,29,32],['من سورة الرحمن',55,33,36],['من سورة الحشر',59,21,24],['من سورة الجن',72,1,9],['سورة الكافرون',109,1,6],['سورة الإخلاص',112,1,4],['سورة الفلق',113,1,5],['سورة الناس',114,1,6]];
 const RQH=[["دعاء النبي ﷺ للمريض", "أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا", "رواه البخاري (5675)", "صحيح، في صحيح البخاري", "حَدَّثَنَا مُوسَى بْنُ إِسْمَاعِيلَ، حَدَّثَنَا أَبُو عَوَانَةَ، عَنْ مَنْصُورٍ، عَنْ إِبْرَاهِيمَ، عَنْ مَسْرُوقٍ، عَنْ عَائِشَةَ ـ رضى الله عنها أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا أَتَى مَرِيضًا ـ أَوْ أُتِيَ بِهِ ـ قَالَ  \" أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا \". قَالَ عَمْرُو بْنُ أَبِي قَيْسٍ وَإِبْرَاهِيمُ بْنُ طَهْمَانَ عَنْ مَنْصُورٍ عَنْ إِبْرَاهِيمَ وَأَبِي الضُّحَى إِذَا أُتِيَ بِالْمَرِيضِ، وَقَالَ جَرِيرٌ عَنْ مَنْصُورٍ عَنْ أَبِي الضُّحَى وَحْدَهُ، وَقَالَ إِذَا أَتَى مَرِيضًا."], ["وضع اليد على موضع الألم", "ضَعْ يَدَكَ عَلَى الَّذِي تَأَلَّمَ مِنْ جَسَدِكَ وَقُلْ بِاسْمِ اللَّهِ . ثَلاَثًا . وَقُلْ سَبْعَ مَرَّاتٍ أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ", "رواه مسلم (2202)", "صحيح، في صحيح مسلم", "حَدَّثَنِي أَبُو الطَّاهِرِ، وَحَرْمَلَةُ بْنُ يَحْيَى، قَالاَ أَخْبَرَنَا ابْنُ وَهْبٍ، أَخْبَرَنِي يُونُسُ، عَنِ ابْنِ شِهَابٍ، أَخْبَرَنِي نَافِعُ بْنُ جُبَيْرِ بْنِ مُطْعِمٍ، عَنْ عُثْمَانَ بْنِ أَبِي الْعَاصِ الثَّقَفِيِّ، أَنَّهُ شَكَا إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم وَجَعًا يَجِدُهُ فِي جَسَدِهِ مُنْذُ أَسْلَمَ . فَقَالَ لَهُ رَسُولُ اللَّهِ صلى الله عليه وسلم  \" ضَعْ يَدَكَ عَلَى الَّذِي تَأَلَّمَ مِنْ جَسَدِكَ وَقُلْ بِاسْمِ اللَّهِ . ثَلاَثًا . وَقُلْ سَبْعَ مَرَّاتٍ أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ \" ."], ["رقية النبي ﷺ", "بِاسْمِ اللَّهِ تُرْبَةُ أَرْضِنَا بِرِيقَةِ بَعْضِنَا لِيُشْفَى بِهِ سَقِيمُنَا بِإِذْنِ رَبِّنَا", "رواه مسلم (2194)", "صحيح، في صحيح مسلم", "حَدَّثَنَا أَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ، وَزُهَيْرُ بْنُ حَرْبٍ، وَابْنُ أَبِي عُمَرَ، - وَاللَّفْظُ لاِبْنِ أَبِي عُمَرَ - قَالُوا حَدَّثَنَا سُفْيَانُ، عَنْ عَبْدِ رَبِّهِ بْنِ سَعِيدٍ، عَنْ عَمْرَةَ، عَنْ عَائِشَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا اشْتَكَى الإِنْسَانُ الشَّىْءَ مِنْهُ أَوْ كَانَتْ بِهِ قَرْحَةٌ أَوْ جَرْحٌ قَالَ النَّبِيُّ صلى الله عليه وسلم بِإِصْبَعِهِ هَكَذَا وَوَضَعَ سُفْيَانُ سَبَّابَتَهُ بِالأَرْضِ ثُمَّ رَفَعَهَا \" بِاسْمِ اللَّهِ تُرْبَةُ أَرْضِنَا بِرِيقَةِ بَعْضِنَا لِيُشْفَى بِهِ سَقِيمُنَا بِإِذْنِ رَبِّنَا \" . قَالَ ابْنُ أَبِي شَيْبَةَ \" يُشْفَى \" . وَقَالَ زُهَيْرٌ \" لِيُشْفَى سَقِيمُنَا \" ."], ["رقية جبريل عليه السلام للنبي ﷺ", "بِاسْمِ اللَّهِ أَرْقِيكَ مِنْ كُلِّ شَىْءٍ يُؤْذِيكَ مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ اللَّهُ يَشْفِيكَ", "رواه مسلم (2186)", "صحيح، في صحيح مسلم", "حَدَّثَنَا بِشْرُ بْنُ هِلاَلٍ الصَّوَّافُ، حَدَّثَنَا عَبْدُ الْوَارِثِ، حَدَّثَنَا عَبْدُ الْعَزِيزِ بْنُ صُهَيْبٍ، عَنْ أَبِي نَضْرَةَ، عَنْ أَبِي سَعِيدٍ، أَنَّ جِبْرِيلَ، أَتَى النَّبِيَّ صلى الله عليه وسلم فَقَالَ يَا مُحَمَّدُ اشْتَكَيْتَ فَقَالَ  \" نَعَمْ \" . قَالَ بِاسْمِ اللَّهِ أَرْقِيكَ مِنْ كُلِّ شَىْءٍ يُؤْذِيكَ مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ اللَّهُ يَشْفِيكَ بِاسْمِ اللَّهِ أَرْقِيكَ ."], ["تعويذ الحسن والحسين رضي الله عنهما", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ", "رواه البخاري (3371)", "صحيح، في صحيح البخاري", "حَدَّثَنَا عُثْمَانُ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا جَرِيرٌ، عَنْ مَنْصُورٍ، عَنِ الْمِنْهَالِ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنِ ابْنِ عَبَّاسٍ ـ رضى الله عنهما ـ قَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم يُعَوِّذُ الْحَسَنَ وَالْحُسَيْنَ وَيَقُولُ  \" إِنَّ أَبَاكُمَا كَانَ يُعَوِّذُ بِهَا إِسْمَاعِيلَ وَإِسْحَاقَ، أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ \"."], ["عيادة المريض (سبع مرات)", "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ", "رواه أبو داود (3106) والترمذي (2083)", "صحيح عند الألباني", "حَدَّثَنَا الرَّبِيعُ بْنُ يَحْيَى، حَدَّثَنَا شُعْبَةُ، حَدَّثَنَا يَزِيدُ أَبُو خَالِدٍ، عَنِ الْمِنْهَالِ بْنِ عَمْرٍو، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنِ ابْنِ عَبَّاسٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ  \" مَنْ عَادَ مَرِيضًا لَمْ يَحْضُرْ أَجَلُهُ فَقَالَ عِنْدَهُ سَبْعَ مِرَارٍ أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ إِلاَّ عَافَاهُ اللَّهُ مِنْ ذَلِكَ الْمَرَضِ \" ."], ["دعاء الفزع والوسوسة", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَعِقَابِهِ وَشَرِّ عِبَادِهِ وَمِنْ هَمَزَاتِ الشَّيَاطِينِ", "رواه الترمذي (3528)", "حسن عند الألباني", "حَدَّثَنَا عَلِيُّ بْنُ حُجْرٍ، حَدَّثَنَا إِسْمَاعِيلُ بْنُ عَيَّاشٍ، عَنْ مُحَمَّدِ بْنِ إِسْحَاقَ، عَنْ عَمْرِو بْنِ شُعَيْبٍ، عَنْ أَبِيهِ، عَنْ جَدِّهِ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ  \" إِذَا فَزِعَ أَحَدُكُمْ فِي النَّوْمِ فَلْيَقُلْ أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَعِقَابِهِ وَشَرِّ عِبَادِهِ وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ . فَإِنَّهَا لَنْ تَضُرَّهُ \" . قَالَ وَكَانَ عَبْدُ اللَّهِ بْنُ عَمْرٍو يُلَقِّنُهَا مَنْ بَلَغَ مِنْ وَلَدِهِ وَمَنْ لَمْ يَبْلُغْ مِنْهُمْ كَتَبَهَا فِي صَكٍّ ثُمَّ عَلَّقَهَا فِي عُنُقِهِ . قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ غَرِيبٌ ."]];
 let RQA=null,RQN=null;
@@ -750,7 +754,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v41';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v42';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
