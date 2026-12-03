@@ -106,6 +106,8 @@ html,body{overflow-x:hidden}
 .grid button{background:#fff;color:#12303c;border:2px solid #6ba3bd;font-weight:700;font-size:20px;min-height:68px;padding:10px 8px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .grid button .ic{width:26px;height:26px;color:#0f5c4a;flex:none}
 #dnav button .ic{width:22px;height:22px;color:#0f5c4a}
+.navg{font-size:14px;font-weight:800;color:#0d4f5c;opacity:.75;text-align:right;margin:12px 4px 2px;border-top:1px solid #cfe3ec;padding-top:8px}
+body.dark .navg{color:#9fd8c6;border-color:#2b5a70}
 #burger .ic{width:22px;height:22px;color:#fff}
 #hdr button .ic{width:20px;height:20px}
 .src{color:#2c4a58}
@@ -514,7 +516,8 @@ var ICM={
 };
 function icE(e){return ICM[e]?'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+ICM[e]+'</svg>':e}
 function tl(t){return icE(t[1])+' '+(L('nav_'+t[0])||t[2])}
-function buildNav(){$('dnav').innerHTML=tabs.map(t=>`<button data-id="${t[0]}" onclick="show('${t[0]}')">${tl(t)}</button>`).join('');
+var GRP=[['القرآن والتفسير',['quran','search','tafsir']],['الحديث والعلم',['hadith','htopic','fatwa','quiz']],['العبادة والذكر',['prayer','adhkar','tasbeeh','ruqya','radio']],['المواسم والأدوات',['ramadan','hijri','zakat']],['الأطفال والمكتبة',['kids','lib','heritage','sites']],['عن الموقع',['rights']]];
+function buildNav(){var m={};tabs.forEach(function(t){m[t[0]]=t});var out='',used={};var home=m['home'];if(home){out+='<button data-id="home" onclick="show(\'home\')">'+tl(home)+'</button>';used['home']=1}GRP.forEach(function(g){var btns=g[1].filter(function(id){return m[id]&&!used[id]});if(!btns.length)return;out+='<div class="navg">'+g[0]+'</div>';btns.forEach(function(id){used[id]=1;out+='<button data-id="'+id+'" onclick="show(\''+id+'\')">'+tl(m[id])+'</button>'})});tabs.forEach(function(t){if(used[t[0]])return;out+='<button data-id="'+t[0]+'" onclick="show(\''+t[0]+'\')">'+tl(t)+'</button>'});$('dnav').innerHTML=out;
  $('shortcuts').innerHTML=tabs.slice(1).filter(t=>t[0]!='sites').map(t=>`<button onclick="show('${t[0]}')">${tl(t)}</button>`).join('')}
 function hijriNow(){try{return new Intl.DateTimeFormat(LOC[LG]+'-u-ca-islamic-umalqura',{dateStyle:'full'}).format(new Date())}catch(e){return ''}}
 function setLang(l){LG=l;try{localStorage.setItem('lg',l)}catch(e){}
@@ -919,7 +922,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v68';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v69';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
