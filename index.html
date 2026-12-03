@@ -358,6 +358,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 </section>
 <section id="hijri"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm12 7H5v10h14V9zM6.6 11h3v3h-3z"/></svg> <span data-i="hjT">التاريخ الهجري</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">حوّل بين التاريخ الميلادي والهجري. الحساب يجري في جهازك بتقويم أم القرى، وهو تقديري وقد يختلف يوماً بحسب رؤية الهلال.</p>
+<div id="hjseason"></div>
 <div style="margin-top:12px;text-align:right">
  <div style="font-weight:800;color:#0d4f5c;font-size:18px;margin-bottom:6px">من ميلادي إلى هجري</div>
  <input id="hgd" type="date" style="color:#17303a">
@@ -900,7 +901,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v62';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v63';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1433,6 +1434,23 @@ function hjFindDate(hy,hm,hd){
  return null;
 }
 function hjGregFmt(d){return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+
+function hjSeason(){
+ var box=document.getElementById('hjseason');if(!box)return;
+ var h=hjParts(new Date());if(!h||!h.month){box.innerHTML='';return}
+ var M=['محرّم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوّال','ذو القعدة','ذو الحجة'];
+ var m=h.month,btns=[];
+ if(m==9)btns=[['خطة الختمة في رمضان',"show('ramadan')"],['أحاديث الصيام',"keGoHt('الصيام')"],['مواقيت الصلاة والقبلة',"show('prayer')"]];
+ else if(m==12)btns=[['أحاديث الحج',"keGoHt('الحج')"],['آية الحج في التفسير','openTaf(3,97)'],['الأذكار',"show('adhkar')"]];
+ else if(m==10)btns=[['أحاديث الصيام',"keGoHt('الصيام')"],['التوبة والاستغفار',"keGoHt('التوبة')"]];
+ else if(m==7||m==8)btns=[['الاستعداد لرمضان: خطة الختمة',"show('ramadan')"],['أحاديث الصيام',"keGoHt('الصيام')"]];
+ else if(m==1)btns=[['أحاديث الصيام',"keGoHt('الصيام')"],['الزهد والرقائق',"keGoHt('الزهد والرقائق')"]];
+ else btns=[['أذكار الصباح والمساء',"show('adhkar')"],['أحاديث الذكر والدعاء',"keGoHt('الذكر والدعاء')"]];
+ try{if(new Date().getDay()==5)btns.unshift(['تفسير سورة الكهف','openTaf(18,1)'])}catch(e){}
+ var t=(h.day||'')+' '+(M[m-1]||'')+' '+(typeof keAr=='function'?keAr(h.year):h.year)+'هـ';
+ box.innerHTML='<div class="src" style="text-align:right;font-size:16px;margin:12px 0 6px">موسمك الآن — '+t+'</div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:6px">'+btns.map(function(b){return '<button class="b" onclick="'+b[1]+'">'+b[0]+'</button>'}).join('')+'</div>';
+}
 function initHJ(){
  var now=new Date();
  if($('hgd'))$('hgd').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
@@ -1441,7 +1459,7 @@ function initHJ(){
   $('hjm').innerHTML=HJM.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join('');
  }
  if(h){ if($('hjy'))$('hjy').value=h.year; if($('hjm'))$('hjm').value=h.month; if($('hjd'))$('hjd').value=h.day; }
- hjFromGreg();hjFromHijri();
+ hjFromGreg();hjFromHijri();try{hjSeason()}catch(e){}
 }
 function hjFromGreg(){
  var v=$('hgd').value; if(!v){$('hgr').textContent='اختر تاريخاً';return}
