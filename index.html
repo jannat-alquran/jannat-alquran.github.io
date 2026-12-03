@@ -213,6 +213,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div class="mus" id="text"></div>
  <div style="margin:8px 0">🌐 <span data-i="trL">ترجمة معاني القرآن</span>: <select id="trs" onchange="trans()"><option value="">بدون ترجمة</option><option value="en.sahih">English - Sahih International</option><option value="en.transliteration">Transliteration (نقل صوتي)</option><option value="fr.hamidullah">Français - Hamidullah</option><option value="es.cortes">Español - Cortes</option><option value="de.aburida">Deutsch - Abu Rida</option><option value="tr.diyanet">Türkçe - Diyanet</option><option value="id.indonesian">Indonesia</option><option value="ur.jalandhry">اردو - جالندھری</option><option value="ru.kuliev">Русский - Kuliev</option><option value="zh.jian">中文 - 马坚</option><option value="ja.japanese">日本語 - 日本ムスリム協会</option><option value="bn.bengali">বাংলা - মুহিউদ্দীন খান</option><option value="hi.hindi">हिन्दी - सुहेल फ़ारूक़</option><option value="sw.barwani">Kiswahili - Barwani</option><option value="fa.ansarian">فارسی - انصاریان</option></select></div><div id="trb" style="display:none;line-height:1.9;font-size:17px;background:#f4fbff;border-radius:10px;padding:8px;margin-bottom:8px"></div>
 <div id="tf"><div>التفسير: <select id="ted" onchange="tafsir()"><option value="ar.muyassar">الميسر</option><option value="ar.jalalayn">الجلالين</option><option value="ar.qurtubi">القرطبي</option><option value="ar.baghawi">البغوي</option><option value="ar.waseet">الوسيط</option><option value="ar.miqbas">ابن عباس (تنوير المقباس)</option></select> <b id="tn"></b></div><div id="tb"></div></div>
+ <div style="text-align:center;margin:8px 0"><button class="b" onclick="vimg()">صورة الآية للمشاركة</button></div>
  <div style="text-align:center"><button class="b" onclick="go(-1)">السورة السابقة</button><button class="b" onclick="go(1)">السورة التالية</button></div>
  <div class="note">النص برواية حفص (alquran.cloud) والتفاسير منها أيضاً. راجع المصحف وكتب التفسير عند الحاجة.</div></div>
 </section>
@@ -856,7 +857,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v56';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v57';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1476,6 +1477,73 @@ function ttsT(el){
   if(i===chunks.length-1)m.onend=function(){TTST=false;btn.style.background=''};
   m.onerror=function(){TTST=false;btn.style.background=''};
   speechSynthesis.speak(m);
+ });
+}
+</script>
+<div id="vimgm" onclick="if(event.target==this)vimgClose()" style="display:none;position:fixed;inset:0;background:#000a;z-index:60;overflow:auto;padding:12px"><div style="max-width:560px;margin:24px auto;background:#fff;border-radius:16px;padding:12px;text-align:center"><h3 style="margin:6px 0;color:#17303a">صورة الآية</h3><canvas id="vimgc" style="width:100%;max-width:420px;border-radius:12px;display:block;margin:8px auto"></canvas><div id="vimgmsg" class="src" style="font-size:14px"></div><button class="b" onclick="vimgSave()">تحميل الصورة</button><button class="b" onclick="vimgShare()">مشاركة</button><button class="b" onclick="vimgClose()">إغلاق</button></div></div>
+<script>
+/* ===== v57: shareable verse image (canvas, no external assets) ===== */
+var VIM={};
+function vimgClose(){var m=document.getElementById('vimgm');if(m)m.style.display='none'}
+function vimgFonts(){return '"Traditional Arabic","Amiri","Scheherazade New",serif'}
+function vimgWrap(ctx,text,maxW){
+ var words=text.split(' '),lines=[],cur='';
+ for(var i=0;i<words.length;i++){var t=cur?cur+' '+words[i]:words[i];if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i]}else{cur=t}}
+ if(cur)lines.push(cur);return lines
+}
+function vimgDraw(text,ref,nref){
+ var c=document.getElementById('vimgc');if(!c)return;
+ var W=1080,H=1080;c.width=W;c.height=H;
+ var x=c.getContext('2d');
+ var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f4c46');g.addColorStop(.55,'#116b5d');g.addColorStop(1,'#0d3550');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#d9c07a';x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);
+ x.strokeStyle='#d9c07a66';x.lineWidth=2;x.strokeRect(60,60,W-120,H-120);
+ x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
+ var fs=54,lines=[],lh=0;
+ for(var k=0;k<40;k++){x.font='700 '+fs+'px '+vimgFonts();lines=vimgWrap(x,text,W-220);lh=fs*1.85;if(lines.length*lh<=H-420)break;fs-=3}
+ var total=lines.length*lh,y0=H/2-total/2+10;
+ x.fillStyle='#ffffff';
+ for(var i=0;i<lines.length;i++)x.fillText(lines[i],W/2,y0+i*lh+lh/2);
+ x.font='700 40px '+vimgFonts();x.fillStyle='#f0d98a';
+ x.fillText(ref,W/2,H-186);
+ x.font='700 34px '+vimgFonts();x.fillText(nref,W/2,H-140);
+ x.font='700 34px '+vimgFonts();x.fillStyle='#eaf6f3';
+ x.fillText('جنة القرءان',W/2,H-108);
+ x.font='26px '+vimgFonts();x.fillStyle='#cfe7e1';
+ x.fillText('jannat-alquran.github.io',W/2,H-56);
+}
+async function vimg(){
+ if(!cur||!sel){if(typeof toast=='function')toast('اختر آية من المصحف أولاً');return}
+ var m=document.getElementById('vimgm'),msg=document.getElementById('vimgmsg');
+ m.style.display='block';msg.textContent='جارٍ التحضير...';
+ try{
+  var d=(await j(API+'ayah/'+cur+':'+sel+'/quran-uthmani')).data;
+  var t=clean(d.text);
+  if(sel===1&&cur!==1&&cur!==9&&typeof stripBas=='function')t=stripBas(t);
+  VIM={s:cur,a:sel,t:t};
+  var nm2=(d.surah&&d.surah.name)?d.surah.name.replace('سُورَةُ ',''):('سورة '+cur);
+  var an=String(sel).replace(/[0-9]/g,function(dd){return '٠١٢٣٤٥٦٧٨٩'[+dd]});
+  vimgDraw(t,nm2,'الآية '+an);
+  msg.textContent='';
+ }catch(e){msg.textContent='تعذر تحضير الصورة، تحقق من الاتصال.'}
+}
+function vimgBlob(cb){var c=document.getElementById('vimgc');if(!c)return;if(c.toBlob)c.toBlob(cb,'image/png');else cb(null)}
+function vimgSave(){
+ vimgBlob(function(b){
+  if(!b){document.getElementById('vimgmsg').textContent='تعذر إنشاء الصورة';return}
+  var u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download='ayah-'+(VIM.s||'')+'-'+(VIM.a||'')+'.png';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  document.getElementById('vimgmsg').textContent='تم تحميل الصورة في مجلد التنزيلات.';
+ });
+}
+function vimgShare(){
+ vimgBlob(function(b){
+  if(!b)return;
+  var f=new File([b],'ayah.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'آية من جنة القرءان'}).catch(function(){})}
+  else{document.getElementById('vimgmsg').textContent='المشاركة غير مدعومة في هذا المتصفح، استخدم زر التحميل.'}
  });
 }
 </script>
