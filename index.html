@@ -229,7 +229,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div id="ttl" class="ttl"></div>
  <div id="tbody" class="tbody"></div>
  <button class="b" id="tmore" style="display:none" onclick="tafMore()">عرض التفسير كاملاً</button>
- <div id="ketf" class="chips" style="text-align:right;margin-top:8px"></div>
+ <div id="ketf" style="text-align:right;margin-top:8px"></div>
 <div class="note" id="tsrc"></div></div></section>
 <section id="prayer"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c3 2.5 5 5 5 8v9h-3v-4a2 2 0 1 0-4 0v4H7v-9c0-3 2-5.5 5-8zM3.5 6h2v14h-2zM18.5 6h2v14h-2zM2 20h20v2H2z"/></svg> <span data-i="prayT">مواقيت الصلاة والقبلة</span></h2>
  <div id="hj" class="src"></div>
@@ -331,7 +331,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div id="htq" style="margin-top:10px;text-align:right"></div>
 <div id="htm" class="src" style="margin-top:8px;text-align:right;font-size:16px"></div>
 <div id="htr" style="margin-top:6px"></div>
-<div id="keht" class="chips" style="text-align:right;margin-top:10px"></div>
+<div id="keht" style="text-align:right;margin-top:10px"></div>
 <div class="note" style="margin-top:10px;font-size:15px;line-height:1.8;text-align:right">الأحاديث مختارة من أبواب الكتابين المطابقة للموضوع، وليست فتوى ولا حصراً لكل ما ورد في الباب. للحكم في مسألتك اسأل عالماً موثوقاً.</div>
 </div></section>
 <section id="ramadan"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.5a7.2 7.2 0 0 0 11 11z"/></svg> <span data-i="rmT">رمضان</span></h2>
@@ -900,7 +900,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v61';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v62';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1763,14 +1763,14 @@ function keGoHt(t){try{show('htopic');htShow(t)}catch(e){}}
 function keTaf(s,a){
  var box=document.getElementById('ketf');if(!box)return;
  var ts=keTopicsFor(s,a),h='';
- if(ts.length){h='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">أحاديث في الموضوع نفسه</div>'+ts.map(keBtnHt).join('')}
+ if(ts.length){h='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">أحاديث في الموضوع نفسه</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+ts.map(keBtnHt).join('')+'</div>'}
  box.innerHTML=h;
 }
 function keHt(t){
  var box=document.getElementById('keht');if(!box)return;
  var ay=KE[t]||[];
  if(!ay.length){box.innerHTML='';return}
- box.innerHTML='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">آيات في هذا الموضوع (تُفتح في التفسير)</div>'+ay.map(keBtnAy).join('');
+ box.innerHTML='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">آيات في هذا الموضوع (تُفتح في التفسير)</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+ay.map(keBtnAy).join('')+'</div>';
 }
 </script>
 </body></html>
