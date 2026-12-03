@@ -419,6 +419,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 </div></div></section>
 <section id="sites"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg> <span data-i="sitesT">مواقع مفيدة</span></h2><p class="src">روابط لمواقع إسلامية معروفة تم التأكد من عملها. تفتح في صفحة جديدة.</p><div id="sl"></div>
 <div class="note">للفتوى اسأل أهل العلم الموثوقين ودار الإفتاء المصرية.</div></div></section>
+<section id="qasas"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c2.5 1.6 5.2 2.4 8 2.4v13.4c-2.8 0-5.5.8-8 2.4-2.5-1.6-5.2-2.4-8-2.4V5.4C6.8 5.4 9.5 4.6 12 3zm0 2.6c-1.8 1-3.8 1.6-6 1.7v9.6c2.1.2 4.1.7 6 1.6 1.9-.9 3.9-1.4 6-1.6V7.3c-2.2-.1-4.2-.7-6-1.7z"/></svg> <span id="qs_t">قصص الأنبياء</span></h2><p class="src" id="qs_d">قصة كل نبي من آيات القرآن نفسه: اختر النبي ثم اقرأ الآيات التي تحكي قصته، ومعها زر تفسير المقطع.</p><div id="qs_l"></div><div id="qs_v" style="display:none"><div style="margin:8px 0"><button class="b" onclick="qasBack()" style="font-size:19px">كل الأنبياء ←</button></div><h3 id="qsv_t" style="font-size:24px;color:#0f5d47;margin:10px 0 6px"></h3><p id="qsv_s" style="font-size:20px;line-height:1.9;color:#123;margin:0 0 12px"></p><div id="qsv_a"></div></div><div style="border-top:1px solid #dde;margin-top:18px;padding-top:12px"><p class="src" style="font-size:19px;line-height:1.9">سماع ومشاهدة السلسلة كاملة عند صاحبها: <a class="site" href="https://www.youtube.com/@DrAlSuwaidan" target="_blank" rel="noopener">قناة د. طارق السويدان الرسمية على يوتيوب ↗</a> و <a class="site" href="https://suwaidan.com/programs/%D9%82%D8%B5%D8%B5-%D8%A7%D9%84%D8%A7%D9%86%D8%A8%D9%8A%D8%A7%D8%A1-%D8%B7%D8%A7%D8%B1%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%D8%A7%D9%86/" target="_blank" rel="noopener">صفحة البرنامج في موقعه الرسمي ↗</a>. الموقع لا يستضيف أي فيديو أو صوت من السلسلة، والروابط تنقل إلى مصدرها الرسمي.</p></div></div></section>
 </main>
 <div class="ded" style="margin:14px 12px 0"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg> صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div><footer id="foot">جعله الله عملاً صالحاً متقبلاً يُنتفع به إلى يوم القيامة <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg></footer><span id="vstamp" style="opacity:.35;font-size:10px;display:block;text-align:center"></span>
 
@@ -1869,5 +1870,39 @@ function keHt(t){
  if(!ay.length){box.innerHTML='';return}
  box.innerHTML='<div class="src" style="text-align:right;font-size:16px;margin:2px 0 6px">آيات في هذا الموضوع (تُفتح في التفسير)</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+ay.map(keBtnAy).join('')+'</div>';
 }
+</script>
+<script>
+var QAS=[["آدم","أول إنسان خلقه الله وأسكنه الجنة، ثم أكل من الشجرة بعد وسوسة الشيطان فتاب الله عليه وهداه، وبدأت منه حياة البشر على الأرض.",[[2,30,38],[7,11,27],[20,115,123]]],["إدريس","من أوائل الأنبياء، وصفه الله بالصدق والنبوة، ورفعه مكانًا عليًّا.",[[19,56,57],[21,85,86]]],["نوح","دعا قومه إلى عبادة الله وحده سنين طويلة فكذّبوه، فنجّاه الله ومن آمن معه في السفينة، وأغرق المكذبين.",[[11,25,48],[23,23,30],[71,1,28],[29,14,15]]],["هود","أُرسل إلى قوم عاد الذين أعطاهم الله قوة وبنيانًا فاستكبروا، فحذّرهم من عاقبة الكبر، فكذّبوه فأهلكهم الله بريح شديدة.",[[11,50,60],[7,65,72],[41,15,16],[69,6,8]]],["صالح","أُرسل إلى ثمود وجاءهم بآية الناقة، فعقروها وتمادوا في الطغيان، فأخذتهم الصيحة ونجّى الله صالحًا ومن آمن.",[[11,61,68],[7,73,79],[26,141,159]]],["إبراهيم","خليل الله، حاجّ قومه في عبادة الأصنام وكسرها، وأُلقي في النار فجعلها الله بردًا وسلامًا، وهاجر في سبيل الله، وبنى الكعبة مع ابنه إسماعيل.",[[6,74,83],[21,51,70],[2,124,132],[37,99,111],[14,35,41]]],["لوط","أُرسل إلى قومه الذين ارتكبوا الفاحشة، فحذّرهم فتمادوا فيها، فقلب الله قريتهم وأنجاه وأهله إلا امرأته.",[[7,80,84],[11,69,83],[21,71,75],[26,160,175]]],["إسماعيل","ابن إبراهيم، وصفه الله بصدق الوعد، وشارك أباه في بناء الكعبة، ومن ذريته جاء النبي محمد ﷺ.",[[19,54,55],[2,125,129]]],["إسحاق","ابن إبراهيم، بشّرت به الملائكة، وجعله الله نبيًّا، ومن ذريته يعقوب وأنبياء بني إسرائيل.",[[11,69,73],[37,112,113],[6,84,84]]],["يعقوب","ابن إسحاق وأبو الأسباط، صبر على فقد يوسف سنين طويلة، ولم ييأس من رحمة الله.",[[2,132,133],[12,86,87],[12,99,101]]],["يوسف","ألقاه إخوته في الجُبّ، ثم صار عزيز مصر بعد سنوات من الابتلاء، وجمع الله شمله بأبيه وأهله وعفا عن إخوته.",[[12,4,101]]],["أيوب","ضرب المثل في الصبر على البلاء في المال والولد والجسد، فلما دعا ربه كشف عنه الضر وردّ عليه أهله ومثلهم معهم.",[[21,83,84],[38,41,44]]],["شعيب","أُرسل إلى أهل مدين، ودعاهم إلى العدل في الميزان وعدم بخس الناس أشياءهم، فكذّبوه فأخذهم عذاب يوم الظلة.",[[7,85,93],[11,84,95],[26,176,191]]],["موسى","كلّمه الله، وأُرسل إلى فرعون بآياته، وأنجى الله بني إسرائيل معه بعد أن شق له البحر، وأنزل عليه التوراة.",[[20,9,98],[28,3,46],[7,103,136],[26,10,68]]],["هارون","أخو موسى، جعله الله وزيره وشدّ به أزره، وكان لسانه في دعوة فرعون.",[[20,29,36],[20,88,94],[7,142,151]]],["داود","آتاه الله الملك والحكمة، وقتل جالوت، وسخّر الله له الجبال والطير يسبّحن معه، وأنزل عليه الزبور.",[[2,246,251],[34,10,11],[38,17,26]]],["سليمان","ابن داود، ورث النبوة والملك، وسخّر الله له الريح والجن، وعلّمه منطق الطير، ولم يغره الملك عن ذكر ربه.",[[27,15,44],[21,78,82],[34,12,14]]],["إلياس","أُرسل إلى قومه الذين عبدوا صنمًا، فدعاهم إلى الله وحده، وكذّبه أكثرهم.",[[37,123,132]]],["اليسع","من أنبياء بني إسرائيل، أثنى الله عليه وذكره مع الصالحين.",[[6,86,86],[38,48,48]]],["يونس","أُرسل إلى قومه فخرج من بينهم، فالتقمه الحوت، فدعا الله في الظلمات فنجّاه، وآمن قومه فمتعهم الله إلى حين.",[[21,87,88],[37,139,148],[68,48,50]]],["ذو الكفل","من الأنبياء الذين أثنى الله عليهم وذكرهم مع الصابرين الصالحين.",[[21,85,86],[38,48,48]]],["زكريا","دعا ربه في الكبر أن يرزقه ذرية طيبة، فبشّره الله بيحيى رحمة منه.",[[19,2,11],[3,37,41],[21,89,90]]],["يحيى","آتاه الله الحكم صبيًّا، وكان سيدًا ونبيًّا من الصالحين، وبرًّا بوالديه.",[[19,12,15],[3,39,39]]],["عيسى","ابن مريم، خلقه الله بكلمة منه من غير أب، وتكلّم في المهد، وأيّده بالمعجزات، وأنزل عليه الإنجيل، ورفعه الله إليه.",[[3,45,59],[19,16,36],[4,157,158],[5,110,120]]],["محمد ﷺ","خاتم الأنبياء، أرسله الله رحمة للعالمين، وبيّن به الدين وأتم به النعمة على الناس.",[[33,40,40],[21,107,107],[9,128,129],[68,4,4],[48,29,29]]]];
+var QSC={};
+function qasAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function renderQasas(){var l=document.getElementById('qs_l');if(!l)return;
+l.innerHTML=QAS.map(function(p,i){return '<button class="b" style="margin:5px 4px;font-size:19px;padding:10px 14px" onclick="qasOpen('+i+')">'+p[0]+'</button>'}).join('');}
+async function qasSur(n){if(QSC[n])return QSC[n];var d=(await j(API+'surah/'+n+'/quran-uthmani')).data.ayahs;QSC[n]=d;return d}
+async function qasOpen(i){var p=QAS[i];
+document.getElementById('qs_l').style.display='none';
+document.getElementById('qs_v').style.display='';
+document.getElementById('qsv_t').textContent=p[0];
+document.getElementById('qsv_s').textContent=p[1];
+var box=document.getElementById('qsv_a');box.innerHTML='<p class="src" style="font-size:19px">جارٍ تحميل الآيات…</p>';
+window.scrollTo(0,0);
+var html='';
+for(var k=0;k<p[2].length;k++){var s=p[2][k][0],a1=p[2][k][1],a2=p[2][k][2];
+ try{var ay=await qasSur(s);var nm=String(ay[0].surah.name||'').replace(/^سُورَةُ\s*/,'').replace(/^سُورَةَ\s*/,'');var out='';
+  for(var a=a1;a<=a2;a++){var t=ay[a-1].text;if(!(s==1&&a==1))t=stripBas(t);
+   out+='<div style="font-size:22px;line-height:2.1;color:#123;margin:12px 0">'+t+' <span style="color:#0f5d47;font-size:18px">﴿'+qasAr(a)+'﴾</span></div>';}
+  html+='<div style="border-top:1px solid #dde;margin:16px 0;padding-top:10px"><div style="font-size:19px;color:#0f5d47;margin-bottom:4px">سورة '+nm+' · الآيات '+qasAr(a1)+'–'+qasAr(a2)+'</div>'+out+'<button class="b" onclick="openTaf('+s+','+a1+')" style="font-size:19px">تفسير هذا المقطع</button></div>';
+ }catch(e){html+='<p class="src" style="font-size:19px">تعذر تحميل سورة رقم '+s+'، تحقق من الاتصال وحاول مرة أخرى.</p>';}
+}
+box.innerHTML=html;}
+function qasBack(){document.getElementById('qs_v').style.display='none';document.getElementById('qs_l').style.display='';document.getElementById('qsv_a').innerHTML='';window.scrollTo(0,0)}
+(function(){try{
+ var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]=='tafsir')ix=i;
+ if(ix<0)ix=tabs.length-1;
+ tabs.splice(ix+1,0,['qasas','📖','قصص الأنبياء']);
+ for(var g=0;g<GRP.length;g++)if(GRP[g][1].indexOf('tafsir')>=0&&GRP[g][1].indexOf('qasas')<0)GRP[g][1].splice(GRP[g][1].indexOf('tafsir')+1,0,'qasas');
+ var _tlQ=tl;tl=function(t){if(t[0]=='qasas')return navIco('qasas','📖')+' قصص الأنبياء';return _tlQ(t)};
+ setLang=(function(p){return function(l){p(l);renderQasas()}})(setLang);
+ renderQasas();buildNav();
+}catch(e){}})();
 </script>
 </body></html>
