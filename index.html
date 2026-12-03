@@ -277,6 +277,16 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <section id="lib"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h4a2 2 0 0 1 2 2v13a2.5 2.5 0 0 0-2.5-1.5H4zM20 4h-4a2 2 0 0 0-2 2v13a2.5 2.5 0 0 1 2.5-1.5H20z"/></svg> <span data-i="libT">المكتبات الكبرى ومراجع العلم</span></h2><p class="src">موسوعات الفقه والسنة والكتب العامة المجانية.</p><div id="fl"><h3 id="fl_t"></h3><p class="src" id="fl_d"></p><input id="fl_q" type="search" oninput="renderFL()" style="width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid #bcd7e6;border-radius:12px;box-sizing:border-box"><div id="fl_c" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div><div id="fl_l"></div><p class="src" id="fl_n"></p></div><hr>
 <div id="ll"></div></div></section>
 <section id="heritage"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6v3c2.8 1 4 3 4 5.5S17 16 15 17v3H9v-3c-2-1-4-3.5-4-6.5S6.2 6 9 5z"/></svg> <span data-i="herT">أرشيف التراث وتاريخ مصر</span></h2><p class="src">جولات وتوثيق للتاريخ والحضارة المصرية.</p><div id="hl"></div></div></section>
+<section id="zakat"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v1.1h1.4v1.5H13v.8h1.4v1.5H13V15h-2v-1.1H9.6v-1.5H11v-.8H9.6v-1.5H11z"/></svg> <span data-i="zkT">حاسبة الزكاة</span></h2>
+<p class="src" style="text-align:right;font-size:16px;line-height:1.7">أدخل المبالغ بعملتك نفسها (جنيه، ريال، دولار...). الحساب يجري في جهازك فقط، ولا يُرسل إلى أي مكان.</p>
+<div id="zkf" style="margin-top:10px"></div>
+<div id="zkr" style="margin-top:6px"></div>
+<div style="margin-top:12px;text-align:right" class="src">
+ <div style="font-size:15px;line-height:1.8">النصاب: 85 جراماً من الذهب أو 595 جراماً من الفضة، ومقدار الزكاة ربع العشر (2.5%).</div>
+ <div style="font-size:15px;line-height:1.8">لا تجب الزكاة إلا إذا حال الحول (سنة هجرية) على مال بلغ النصاب.</div>
+ <div style="font-size:15px;line-height:1.8">هذا تقدير حسابي وليس فتوى؛ لحالتك الخاصة استشر عالماً موثوقاً.</div>
+</div>
+</div></section>
 <section id="sites"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg> <span data-i="sitesT">مواقع مفيدة</span></h2><p class="src">روابط لمواقع إسلامية معروفة تم التأكد من عملها. تفتح في صفحة جديدة.</p><div id="sl"></div>
 <div class="note">للفتوى اسأل أهل العلم الموثوقين ودار الإفتاء المصرية.</div></div></section>
 </main>
@@ -287,7 +297,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['sites','🌐','مواقع مفيدة']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
 const SITES=[
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
@@ -440,7 +450,7 @@ let NAV=['home'];
 function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
- if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT}[id]||(()=>{}))()}}
+ if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 let OV=[],webDepth=0,exitArmed=false;
 function hPush(st){try{history.pushState(st,'')}catch(e){}webDepth++}
@@ -459,7 +469,7 @@ addEventListener('popstate',()=>{
 try{var _Cap=window.Capacitor;if(_Cap&&_Cap.Plugins&&_Cap.Plugins.App){_Cap.Plugins.App.addListener('backButton',()=>{if(document.body.classList.contains('open')){menu(0);return}if(webDepth>0){try{history.back()}catch(e){}}else _Cap.Plugins.App.exitApp()})}}catch(e){}
 function lkShow(){var l=$('lksheet');if(l.style.display!='block'){l.style.display='block';ovPush('lksheet')}}
 function lkHide(){if(OV.indexOf('lksheet')>-1)ovBack('lksheet');else $('lksheet').style.display='none'}
-document.querySelectorAll('section').forEach(sec=>{if(sec.id!='home')sec.insertAdjacentHTML('afterbegin','<div class="bk"><button onclick="goBack()"><span data-i="back">← رجوع</span></button><button onclick="show(\'home\')" aria-label="home">🏠</button></div>')});
+document.querySelectorAll('section').forEach(sec=>{if(sec.id!='home')sec.insertAdjacentHTML('afterbegin','<div class="bk"><button onclick="goBack()"><span data-i="back">← رجوع</span></button><button onclick="show(\'home\')" aria-label="home">الرئيسية</button></div>')});
 setLang(LG);
 /* external links */
 function toast(m){let t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
@@ -755,7 +765,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v45';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v46';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -855,6 +865,7 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitDed);}
  '📥':'M4 4h16a1.5 1.5 0 0 1 1.5 1.5V15h-5a3.5 3.5 0 0 1-7 0H2.5V5.5A1.5 1.5 0 0 1 4 4zM11 7h2v5l2-2 1.4 1.4L12 15.8 7.6 11.4 9 10l2 2zM2.5 17h6.2a4.5 4.5 0 0 0 6.6 0h6.2V20H2.5z',
  '🎯':'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
  '📗':'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 4h8v2H8z',
+ '💰':'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v1.1h1.4v1.5H13v.8h1.4v1.5H13V15h-2v-1.1H9.6v-1.5H11v-.8H9.6v-1.5H11z',
  '🌿':'M20 4C10 4 4 10 4 18v2h2c8 0 14-6 14-16zM6.5 17.5c2-5 5.5-8.5 9.5-10.5-3.5 3-7 7-8 11z',
  '🤍':'M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z',
  '☀':'M12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zM11 1.5h2V5h-2zM11 19h2v3.5h-2zM1.5 11h3.5v2H1.5zM19 11h3.5v2H19zM4.2 5.6l2.5 2.5-1.4 1.4-2.5-2.5zM18.7 20.1l-2.5-2.5 1.4-1.4 2.5 2.5zM4.2 18.4l1.4-1.4 2.5 2.5-1.4 1.4zM18.7 3.9l1.4 1.4-2.5 2.5-1.4-1.4z',
@@ -1020,4 +1031,53 @@ function copyTaf(){var t=document.getElementById('tayt'),a=document.getElementBy
 }
 .ded{font-size:15px;line-height:1.6}
 </style>
+<script>
+/* ===== v46: Zakat calculator (local only, no network) ===== */
+var ZKF=[['cash','نقد ومدخرات: حساب جارٍ، ودائع، كاش'],['gold','قيمة الذهب الذي تملكه'],['silver','قيمة الفضة التي تملكها'],['inv','أسهم وصناديق واستثمارات'],['recv','أموال لك عند الناس'],['debt','ديون عليك مستحقة الآن (تُخصم)']];
+function zkN(v){v=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(v)&&v>0?v:0}
+function zkGet(){try{return JSON.parse(localStorage.getItem('jq_zk')||'{}')}catch(e){return{}}}
+function zkPut(o){try{localStorage.setItem('jq_zk',JSON.stringify(o))}catch(e){}}
+function zkFmt(n){try{return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n)}catch(e){return String(Math.round(n*100)/100)}}
+function initZ(){
+ var box=document.getElementById('zkf');if(!box)return;
+ if(box.dataset.built)return;box.dataset.built='1';
+ var d=zkGet(),h='';
+ for(var i=0;i<ZKF.length;i++){
+  h+='<label style="display:block;margin:8px 0"><span style="display:block;font-size:16px;margin-bottom:4px">'+ZKF[i][1]+'</span>'
+   +'<input id="zk_'+ZKF[i][0]+'" type="number" min="0" step="any" inputmode="decimal" value="'+(d[ZKF[i][0]]||'')+'" style="width:100%;font-size:19px;padding:10px 12px" placeholder="0"></label>';
+ }
+ h+='<label style="display:block;margin:8px 0"><span style="display:block;font-size:16px;margin-bottom:4px">سعر جرام الذهب اليوم (بعملتك)</span>'
+  +'<input id="zk_pg" type="number" min="0" step="any" inputmode="decimal" value="'+(d.pg||'')+'" style="width:100%;font-size:19px;padding:10px 12px" placeholder="مثال: 3000"></label>';
+ h+='<label style="display:block;margin:8px 0"><span style="display:block;font-size:16px;margin-bottom:4px">سعر جرام الفضة اليوم (اختياري، لنصاب الفضة)</span>'
+  +'<input id="zk_ps" type="number" min="0" step="any" inputmode="decimal" value="'+(d.ps||'')+'" style="width:100%;font-size:19px;padding:10px 12px" placeholder="مثال: 40"></label>';
+ h+='<div style="margin:10px 0"><span style="display:block;font-size:16px;margin-bottom:6px">النصاب المعتمد</span>'
+  +'<select id="zk_metal" style="font-size:18px;padding:8px 12px"><option value="gold">الذهب (85 جراماً)</option><option value="silver">الفضة (595 جراماً)</option></select></div>';
+ h+='<div style="margin-top:12px"><button class="b" onclick="zkCalc()">احسب الزكاة</button> <button class="b" style="background:#8a99a3" onclick="zkClear()">مسح</button></div>';
+ box.innerHTML=h;
+ if(d.metal)document.getElementById('zk_metal').value=d.metal;
+ ['cash','gold','silver','inv','recv','debt','pg','ps'].forEach(function(k){var e=document.getElementById('zk_'+k);if(e)e.addEventListener('input',zkCalc)});
+ document.getElementById('zk_metal').addEventListener('change',zkCalc);
+ zkCalc();
+}
+function zkClear(){try{localStorage.removeItem('jq_zk')}catch(e){}var box=document.getElementById('zkf');if(box){box.dataset.built='';box.innerHTML=''}initZ();document.getElementById('zkr').innerHTML=''}
+function zkCalc(){
+ var box=document.getElementById('zkr');if(!box)return;
+ var o={},sum=0;
+ for(var i=0;i<ZKF.length;i++){var e=document.getElementById('zk_'+ZKF[i][0]);var v=zkN(e?e.value:0);o[ZKF[i][0]]=v;if(ZKF[i][0]!='debt')sum+=v;else sum-=v}
+ var pg=zkN((document.getElementById('zk_pg')||{}).value),ps=zkN((document.getElementById('zk_ps')||{}).value);
+ var metal=(document.getElementById('zk_metal')||{}).value||'gold';
+ o.pg=pg;o.ps=ps;o.metal=metal;zkPut(o);
+ var price=metal=='silver'?ps:pg,grams=metal=='silver'?595:85,nisab=price*grams;
+ var total=Math.max(0,sum),due=0,st='';
+ if(!(price>0)){st='<div style="font-size:16px;line-height:1.8">أدخل سعر جرام '+(metal=='silver'?'الفضة':'الذهب')+' اليوم لمعرفة النصاب.</div>'}
+ else if(total>=nisab){due=Math.round(total*0.025*100)/100;st='<div style="font-size:16px;line-height:1.8;color:#0f5c4a;font-weight:700">بلغ مالك النصاب، والزكاة الواجبة ربع العشر.</div>'}
+ else{st='<div style="font-size:16px;line-height:1.8">لم يبلغ مالك النصاب، ولا زكاة فيه حتى يبلغه ويحول عليه الحول. ينقصك '+zkFmt(Math.round((nisab-total)*100)/100)+'.</div>'}
+ box.innerHTML='<div style="background:#f3faf6;border:1px solid #bcd7e6;border-radius:14px;padding:12px;text-align:right">'
+  +'<div style="font-size:17px;line-height:1.9">مجموع المال الزكوي: <bdi><b>'+zkFmt(total)+'</b></bdi></div>'
+  +'<div style="font-size:17px;line-height:1.9">النصاب: <bdi><b>'+(price>0?zkFmt(Math.round(nisab*100)/100):'—')+'</b></bdi> ('+grams+' جراماً × <bdi>'+zkFmt(price)+'</bdi>)</div>'
+  +'<div style="font-size:20px;line-height:2;color:#0f5c4a">الزكاة الواجبة: <bdi><b>'+zkFmt(due)+'</b></bdi></div>'
+  +st+'</div>';
+}
+try{initZ()}catch(e){}
+</script>
 </body></html>
