@@ -473,7 +473,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.cp');if(c){e.pr
 async function j(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
 const clean=t=>t.replace(/^\uFEFF/,'');
 async function newVerse(){try{const n=1+Math.floor(Math.random()*6236);const d=(await j(API+'ayah/'+n+'/quran-uthmani')).data;
- $('vod').textContent=clean(d.text);$('vodsrc').textContent='سورة '+d.surah.name.replace('سُورَةُ ','')+' - آية '+d.numberInSurah}catch(e){}}
+ var _t=clean(d.text);if(!(d.surah.number==1&&d.numberInSurah==1))_t=stripBas(_t);$('vod').textContent=_t;$('vodsrc').textContent='سورة '+d.surah.name.replace('سُورَةُ ','')+' - آية '+d.numberInSurah}catch(e){}}
 /* quran */
 let S=[],cur=1,sel=0,RECS=[{n:'مشاري العفاسي',u:'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/',p:0},
 {n:'محمود خليل الحصري',u:'https://cdn.mp3quran.net/audio/mahmoud-husary/r5/',p:1},{n:'محمد صديق المنشاوي',u:'https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/',p:1},
@@ -931,7 +931,9 @@ function ayahCanvas(txt,ref){
  g.strokeStyle='#0f5c4a';g.lineWidth=7;g.stroke();
  g.textAlign='center';g.textBaseline='middle';g.direction='rtl';
  var body=String(txt||'').replace(/\s+/g,' ').trim(),maxW=W-260,fs=84,lines=[],lh=0;
- for(;fs>=42;fs-=4){g.font=_AF(fs,600);lines=_wrap(g,body,maxW);lh=Math.round(fs*1.72);if(lines.length*lh<bot-top-360)break}
+ var maxH=bot-top-300;
+ for(;fs>=26;fs-=2){g.font=_AF(fs,600);lines=_wrap(g,body,maxW);lh=Math.round(fs*1.72);if(lines.length*lh<=maxH)break}
+ if(lines.length*lh>maxH){var keep=[],hh=0;for(var q=0;q<lines.length;q++){if(hh+lh>maxH)break;keep.push(lines[q]);hh+=lh}lines=keep;if(lines.length){lines[lines.length-1]=lines[lines.length-1].replace(/\s+\S*$/,'')+'…'}}
  var textH=lines.length*lh,refH=110,gap=70,total=textH+gap+refH;
  var y0=top+Math.max(70,(bot-top-total)/2);
  g.fillStyle='#0f2b36';
@@ -942,6 +944,7 @@ function ayahCanvas(txt,ref){
  g.fillStyle='#2c4a58';g.font='500 32px "Segoe UI",Tahoma,sans-serif';g.fillText('jannat-alquran.github.io',W/2,bot-52);
  return c;
 }
+function stripBas(t){try{var a=String(t).trim().split(/\s+/);if(a.length>4&&/^ب[ِْ]?سْم/.test(a[0]))return a.slice(4).join(' ')}catch(e){}return t}
 function ayahSave(txt,ref){
  txt=String(txt||'').trim();
  if(!txt){toast('لا يوجد نص آية');return}
@@ -961,9 +964,9 @@ function ayahSave(txt,ref){
   },'image/png');
  }catch(e){toast('تعذر إنشاء الصورة')}
 }
-function shareVod(){var t=document.getElementById('vod'),r=document.getElementById('vodsrc');ayahSave(t?t.textContent:'',r?r.textContent:'')}
+function shareVod(){var t=document.getElementById('vod'),r=document.getElementById('vodsrc');ayahSave(t?stripBas(t.textContent):'',r?r.textContent:'')}
 function shareTaf(){var t=document.getElementById('tayt');var a=document.getElementById('tay'),s=document.getElementById('tsur');if(!t||!t.textContent||!a){toast('اختر آية أولاً');return}if(window.taytRef!==(s.value+':'+a.value)){toast('انتظر تحميل الآية كاملة');return}
- ayahSave(t.textContent,(typeof nm==='function'?nm(cur):'')+': '+(a?a.value:''))}
+ var s2=document.getElementById('tsur');var vv=a?a.value:'';var tt=t.textContent;if(!(s2&&s2.value=='1'&&vv=='1'))tt=stripBas(tt);ayahSave(tt,(typeof nm==='function'?nm(cur):'')+': '+vv)}
 function copyAyah(txt,ref){
  var s=String(txt||'').trim()+' ﴿'+ref+'﴾\n'+SITE;
  var done=function(){toast('تم نسخ الآية')};
@@ -972,9 +975,9 @@ function copyAyah(txt,ref){
 function fbCopy(s,done){
  try{var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){toast('تعذر النسخ')}
 }
-function copyVod(){var t=document.getElementById('vod'),r=document.getElementById('vodsrc');copyAyah(t?t.textContent:'',r?r.textContent:'')}
+function copyVod(){var t=document.getElementById('vod'),r=document.getElementById('vodsrc');copyAyah(t?stripBas(t.textContent):'',r?r.textContent:'')}
 function copyTaf(){var t=document.getElementById('tayt'),a=document.getElementById('tay'),s=document.getElementById('tsur');if(!t||!t.textContent||!a){toast('اختر آية أولاً');return}if(window.taytRef!==(s.value+':'+a.value)){toast('انتظر تحميل الآية كاملة');return}
- copyAyah(t.textContent,(typeof nm==='function'?nm(cur):'')+': '+(a?a.value:''))}
+ var s2=document.getElementById('tsur');var vv=a?a.value:'';var tt=t.textContent;if(!(s2&&s2.value=='1'&&vv=='1'))tt=stripBas(tt);copyAyah(tt,(typeof nm==='function'?nm(cur):'')+': '+vv)}
 
 </script>
 <style>
