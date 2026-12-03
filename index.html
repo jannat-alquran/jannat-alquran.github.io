@@ -298,6 +298,28 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div id="htr" style="margin-top:6px"></div>
 <div class="note" style="margin-top:10px;font-size:15px;line-height:1.8;text-align:right">الأحاديث مختارة من أبواب الكتابين المطابقة للموضوع، وليست فتوى ولا حصراً لكل ما ورد في الباب. للحكم في مسألتك اسأل عالماً موثوقاً.</div>
 </div></section>
+<section id="ramadan"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.5a7.2 7.2 0 0 0 11 11z"/></svg> <span data-i="rmT">رمضان</span></h2>
+<div id="rmc" style="margin-top:8px;text-align:right"></div>
+<div class="note" style="margin-top:8px;font-size:15px;line-height:1.8;text-align:right">التواريخ محسوبة من التقويم الهجري (أم القرى) وهي تقديرية؛ قد يختلف أول رمضان أو العيد يوماً بحسب رؤية الهلال في بلدك.</div>
+</div>
+<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px;color:#0d4f5c;font-size:20px">خطة ختمة القرآن في رمضان</h3>
+<p class="src" style="font-size:16px;line-height:1.7;text-align:right">المصحف 604 صفحات. اكتب عدد الأيام المتاحة لك، ويُحسب لك الورد اليومي.</p>
+<div style="margin-top:8px"><input id="rmd" type="number" min="1" max="400" value="30" style="width:110px;color:#17303a"> <button class="b" onclick="rmPlan()">احسب</button></div>
+<div id="rmp" style="margin-top:10px;text-align:right"></div>
+</div>
+<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px;color:#0d4f5c;font-size:20px">العشر الأواخر</h3>
+<div id="rml" style="text-align:right"></div>
+<div class="note" style="margin-top:8px;font-size:15px;line-height:1.8;text-align:right">ليلة القدر في العشر الأواخر، وأرجى لياليها أوتارها. هذه تواريخ تقديرية للتقويم.</div>
+</div>
+<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px;color:#0d4f5c;font-size:20px">ما يعينك في رمضان</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+<button class="b" onclick="show('adhkar')">أذكار الصيام</button>
+<button class="b" onclick="show('quran')">المصحف</button>
+<button class="b" onclick="show('prayer')">المواقيت</button>
+<button class="b" onclick="show('zakat')">زكاة الفطر والحساب</button>
+<button class="b" onclick="show('htopic')">أحاديث الصيام</button>
+</div></div>
+</section>
 <section id="zakat"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v1.1h1.4v1.5H13v.8h1.4v1.5H13V15h-2v-1.1H9.6v-1.5H11v-.8H9.6v-1.5H11z"/></svg> <span data-i="zkT">حاسبة الزكاة</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">أدخل المبالغ بعملتك نفسها (جنيه، ريال، دولار...). الحساب يجري في جهازك فقط، ولا يُرسل إلى أي مكان.</p>
 <div id="zkf" style="margin-top:10px"></div>
@@ -318,7 +340,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['ramadan','🌙','رمضان'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة']];
 const SITES=[
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
@@ -473,7 +495,7 @@ let NAV=['home'];
 function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
- if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt,htopic:initHT}[id]||(()=>{}))()}}
+ if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt,htopic:initHT,ramadan:initRM}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 let OV=[],webDepth=0,exitArmed=false;
 function hPush(st){try{history.pushState(st,'')}catch(e){}webDepth++}
@@ -788,7 +810,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v50';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v51';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -1236,6 +1258,73 @@ function htCopyBtn(btn){
 }
 function htDo(btn,txt){
  const done=function(){var o=btn.textContent;btn.textContent='تم النسخ';setTimeout(function(){btn.textContent=o},1400)};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb()}
+ catch(e){fb()}
+ function fb(){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){}}
+}
+</script>
+<script>
+/* ===== v51: Ramadan section (all dates computed locally from the hijri calendar) ===== */
+function rmDate(hy,hm,hd){
+ var t=new Date();t.setHours(12,0,0,0);
+ for(var i=-40;i<=400;i++){
+  var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);
+  var h=hjParts(d);
+  if(h&&h.year===hy&&h.month===hm&&h.day===hd)return d;
+ }
+ return null;
+}
+function rmFmt(d){return d?d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}
+function rmDiffDays(a,b){return Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5)}
+function initRM(){rmRender();rmPlan();}
+function rmRender(){
+ var box=$('rmc');if(!box)return;
+ var now=new Date();now.setHours(12,0,0,0);
+ var h=hjParts(now);
+ if(!h){box.innerHTML='<div class="src" style="font-size:16px">تعذر حساب التقويم الهجري على هذا الجهاز.</div>';return}
+ var ry=h.year;
+ if(h.month>9)ry=h.year+1;
+ var start=rmDate(ry,9,1), eid=rmDate(ry,10,1);
+ var html='';
+ if(h.month===9){
+  var end=eid?rmDiffDays(now,eid):(30-h.day+1);
+  html+='<div style="font-size:22px;font-weight:800;color:#0d4f5c;line-height:1.8">نحن في رمضان — اليوم <bdi>'+h.day+'</bdi></div>';
+  html+='<div style="font-size:18px;line-height:1.9">باقي <bdi><b>'+Math.max(0,end)+'</bdi></b> يوماً على العيد (تقديرياً).</div>';
+ }else if(start){
+  var days=rmDiffDays(now,start);
+  html+='<div style="font-size:22px;font-weight:800;color:#0d4f5c;line-height:1.8">باقي <bdi><b>'+days+'</bdi></b> يوماً على رمضان</div>';
+  html+='<div style="font-size:17px;line-height:1.9">أول يوم متوقع: <bdi>'+rmFmt(start)+'</bdi></div>';
+  html+='<div style="font-size:17px;line-height:1.9">سنة <bdi>'+ry+'</bdi>هـ</div>';
+  if(days<=30)html+='<div style="margin-top:6px;font-size:17px;line-height:1.9;color:#7a5a0c">قرّب رمضان، جهّز نيتك ووردك من الآن.</div>';
+ }else{
+  html+='<div class="src" style="font-size:16px">تعذر حساب تاريخ رمضان على هذا الجهاز.</div>';
+ }
+ box.innerHTML=html;
+ /* last ten nights */
+ var lst=$('rml');
+ if(lst&&start){
+  var rows=[];
+  [21,23,25,27,29].forEach(function(dn){
+   var d=rmDate(ry,9,dn);
+   if(d)rows.push('<div style="font-size:17px;line-height:2">ليلة <bdi>'+dn+'</bdi> — <bdi>'+rmFmt(d)+'</bdi></div>');
+  });
+  lst.innerHTML=rows.join('')||'<div class="src">تعذر الحساب.</div>';
+ }
+}
+function rmPlan(){
+ var days=parseInt($('rmd').value,10)||30;
+ if(days<1)days=1;if(days>400)days=400;
+ var pages=Math.ceil(604/days);
+ var juz=604/days/20.13;
+ var out='<div style="font-size:20px;line-height:1.9">عليك <bdi><b>'+pages+'</bdi></b> صفحة كل يوم.</div>';
+ out+='<div style="font-size:17px;line-height:1.9;margin-top:4px">أي نحو <bdi>'+ (Math.round((juz)*10)/10) +'</bdi> جزء يومياً، أو <bdi>'+Math.ceil(pages/4)+'</bdi> صفحات بعد كل صلاة.</div>';
+ out+='<div style="font-size:17px;line-height:1.9;margin-top:4px;color:#7a5a0c">لو أردت نصف ختمة: <bdi>'+Math.ceil(pages/2)+'</bdi> صفحة يومياً.</div>';
+ out+='<div style="margin-top:8px"><button class="b" onclick="rmCopy(this)">انسخ الخطة</button></div>';
+ $('rmp').innerHTML=out;
+}
+function rmCopy(btn){
+ var txt=$('rmp').innerText.replace('انسخ الخطة','').trim();
+ var done=function(){var o=btn.textContent;btn.textContent='تم النسخ';setTimeout(function(){btn.textContent=o},1400)};
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb()}
  catch(e){fb()}
  function fb(){try{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){}}
