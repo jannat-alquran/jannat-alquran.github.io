@@ -138,6 +138,17 @@ body.hc .ayah{color:#04141b}
 body.hc select,body.hc input{font-weight:600;border-width:2px}
 body.hc #i_apkc{color:#3a2c00;border:2px solid #7a5a0c}
 body.hc .ded{font-weight:700}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.scard{display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid #6ba3bd;border-radius:14px;padding:12px;text-decoration:none;color:#12303c;min-height:96px}
+.scard b{font-size:17px}
+.scard .sd{font-size:14px;color:#46616e;line-height:1.6}
+.scard .sic{color:#0f5c4a}.scard .sic .ic{width:28px;height:28px}
+body.dark .scard{background:#0e2a38;color:var(--tx);border-color:#2b5a70}body.dark .scard .sd{color:#9bb8c4}body.dark .scard .sic{color:#7fd8b5}
+body.hc .scard{border:2.5px solid #04141b;color:#04141b}
+body.hc .scard b{font-size:19px;font-weight:700}
+body.hc .scard .sd{font-size:16px;color:#1d3742;font-weight:600}
+body.hc .scard .sic .ic{width:32px;height:32px}
+body.hc.dark .scard{background:#000;color:#fff;border-color:#fff}body.hc.dark .scard .sd{color:#e6f1f5}
 #isheet{position:fixed;inset:0;z-index:40;display:none;background:#0006;align-items:flex-end;justify-content:center}
 #isheet.on{display:flex}
 #isbox{background:#fff;color:#123;width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:18px 18px 24px;box-shadow:0 -6px 24px #0003;animation:isup .25s}
@@ -170,6 +181,7 @@ body.dark #sbox{background:#12303f;color:#eee}body.dark #sbox h2{color:#9fd8ee}b
  <button class="b" onclick="newVerse()" data-i="another">آية أخرى</button></div>
  <div class="note" id="arn" style="display:none"></div>
  <div class="card"><h2 data-i="start">ابدأ من هنا</h2><div class="grid" id="shortcuts"></div></div>
+ <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg> <span data-i="sitesT">مواقع مفيدة</span></h2><p class="src">مواقع إسلامية موثوقة تم التأكد منها، تفتح في صفحة جديدة بأمان.</p><div class="sgrid" id="hsl"></div><div style="text-align:center;margin-top:12px"><button class="b" onclick="show('sites')">كل المواقع ←</button></div></div>
  <div class="card"><h2 data-i="shareT">انشر تؤجر</h2><p class="src">عدد زوار الموقع: <img loading="lazy" alt="عدد الزوار" height="23" src="https://counter9.optistats.ovh/private/freecounterstat.php?c=5p775x6b4h3c2w9y1k2z6d8f4g3h2j1k" style="vertical-align:middle;border-radius:4px"></p><a class="b" id="share" target="_blank" rel="noopener"><span data-i="shareB">شارك عبر واتساب</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#25d366"/></svg></a><p class="src">«الدال على الخير كفاعله»</p></div>
 </section>
 
@@ -401,6 +413,8 @@ function initP(){try{const s=JSON.parse(localStorage.getItem('pl')||'null');if(s
 
 buildNav();
 $('sl').innerHTML=mk(SITES);
+try{var HSITE=[[0,'\ud83d\udcd6'],[3,'\ud83d\udcda'],[7,'\ud83d\udca1'],[8,'\ud83d\udd4c'],[10,'\ud83d\udcdc'],[12,'\ud83d\udcda'],[2,'\ud83d\udcfb'],[17,'\ud83c\udffa']];
+document.getElementById('hsl').innerHTML=HSITE.map(function(h){var x=SITES[h[0]];return '<a class="scard" target="_blank" rel="noopener" href="'+x[2]+'"><span class="sic">'+icE(h[1])+'</span><b>'+x[0]+'</b><span class="sd">'+x[1]+'</span></a>'}).join('')}catch(e){}
 $('share').href='https://wa.me/?text='+encodeURIComponent('موقع جنة القرءان: القرآن والتفسير والحديث والأذكار والإذاعة. انشر تؤجر 🤍 '+SITE);
 function menu(o){document.body.classList.toggle('open',!!o)}
 try{if(localStorage.getItem('th')=='d')toggleTheme()}catch(e){}
@@ -725,7 +739,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v29';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v30';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
