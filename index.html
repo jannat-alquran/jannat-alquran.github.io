@@ -191,6 +191,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <button class="b" onclick="newVerse()" data-i="another">آية أخرى</button><button class="b" onclick="shareVod()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4l1.5-2h3L15 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg> <span data-i="imgB">حفظ الآية كصورة</span></button><button class="b" onclick="copyVod()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V3a1 1 0 0 1 1-1zm1 2v1h4V4z"/></svg> <span data-i="copyB2">نسخ الآية</span></button></div>
  <div class="note" id="arn" style="display:none"></div>
  <div class="card"><h2 data-i="start">ابدأ من هنا</h2><div class="grid" id="shortcuts"></div></div>
+ <div class="card" id="mydayc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> <span data-i="dayT">وردك اليوم</span></h2><div id="daybox"></div></div>
  <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg> <span data-i="sitesT">مواقع مفيدة</span></h2><p class="src">مواقع إسلامية موثوقة تم التأكد منها، تفتح في صفحة جديدة بأمان.</p><div class="sgrid" id="hsl"></div><div style="text-align:center;margin-top:12px"><button class="b" onclick="show('sites')">كل المواقع ←</button></div></div>
  <div class="card"><h2 data-i="shareT">انشر تؤجر</h2><p class="src">عدد زوار الموقع: <img loading="lazy" alt="عدد الزوار" height="23" src="https://counter9.optistats.ovh/private/freecounterstat.php?c=5p775x6b4h3c2w9y1k2z6d8f4g3h2j1k" style="vertical-align:middle;border-radius:4px"></p><a class="b" id="share" target="_blank" rel="noopener"><span data-i="shareB">شارك عبر واتساب</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#25d366"/></svg></a><p class="src">«الدال على الخير كفاعله»</p></div>
 </section>
@@ -210,7 +211,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <audio id="qa" controls preload="none"></audio>
  <div class="src">اضغط على أي آية لفتح تفسيرها في قسم التفسير</div>
  <div class="mus" id="text"></div>
- <div style="margin:8px 0">🌐 <span data-i="trL">ترجمة معاني القرآن</span>: <select id="trs" onchange="trans()"><option value="">بدون ترجمة</option><option value="en.sahih">English - Sahih International</option><option value="en.transliteration">Transliteration (نقل صوتي)</option><option value="fr.hamidullah">Français - Hamidullah</option><option value="es.cortes">Español - Cortes</option><option value="de.aburida">Deutsch - Abu Rida</option><option value="tr.diyanet">Türkçe - Diyanet</option><option value="id.indonesian">Indonesia</option><option value="ur.jalandhry">اردو - جالندھری</option><option value="ru.kuliev">Русский - Kuliev</option></select></div><div id="trb" style="display:none;line-height:1.9;font-size:17px;background:#f4fbff;border-radius:10px;padding:8px;margin-bottom:8px"></div>
+ <div style="margin:8px 0">🌐 <span data-i="trL">ترجمة معاني القرآن</span>: <select id="trs" onchange="trans()"><option value="">بدون ترجمة</option><option value="en.sahih">English - Sahih International</option><option value="en.transliteration">Transliteration (نقل صوتي)</option><option value="fr.hamidullah">Français - Hamidullah</option><option value="es.cortes">Español - Cortes</option><option value="de.aburida">Deutsch - Abu Rida</option><option value="tr.diyanet">Türkçe - Diyanet</option><option value="id.indonesian">Indonesia</option><option value="ur.jalandhry">اردو - جالندھری</option><option value="ru.kuliev">Русский - Kuliev</option><option value="zh.jian">中文 - 马坚</option><option value="ja.japanese">日本語 - 日本ムスリム協会</option><option value="bn.bengali">বাংলা - মুহিউদ্দীন খান</option><option value="hi.hindi">हिन्दी - सुहेल फ़ारूक़</option><option value="sw.barwani">Kiswahili - Barwani</option><option value="fa.ansarian">فارسی - انصاریان</option></select></div><div id="trb" style="display:none;line-height:1.9;font-size:17px;background:#f4fbff;border-radius:10px;padding:8px;margin-bottom:8px"></div>
 <div id="tf"><div>التفسير: <select id="ted" onchange="tafsir()"><option value="ar.muyassar">الميسر</option><option value="ar.jalalayn">الجلالين</option><option value="ar.qurtubi">القرطبي</option><option value="ar.baghawi">البغوي</option><option value="ar.waseet">الوسيط</option><option value="ar.miqbas">ابن عباس (تنوير المقباس)</option></select> <b id="tn"></b></div><div id="tb"></div></div>
  <div style="text-align:center"><button class="b" onclick="go(-1)">السورة السابقة</button><button class="b" onclick="go(1)">السورة التالية</button></div>
  <div class="note">النص برواية حفص (alquran.cloud) والتفاسير منها أيضاً. راجع المصحف وكتب التفسير عند الحاجة.</div></div>
@@ -754,7 +755,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v44';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v45';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -976,6 +977,29 @@ function fbCopy(s,done){
  try{var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){toast('تعذر النسخ')}
 }
 function copyVod(){var t=document.getElementById('vod'),r=document.getElementById('vodsrc');copyAyah(t?stripBas(t.textContent):'',r?r.textContent:'')}
+/* ===== v45: daily portion card on home ===== */
+function _lday(o){var d=new Date();d.setDate(d.getDate()+(o||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function _lget(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function renderDay(){
+ var el=document.getElementById('daybox');if(!el)return;
+ var TOT=6236,b=_lget('jq_read',''),done=(b.match(/1/g)||[]).length;if(done>TOT)done=TOT;
+ var goal=+_lget('jq_goal',10)||10,days={};
+ try{days=JSON.parse(_lget('jq_days','{}'))}catch(e){}
+ var t=days[_lday(0)]||0,pc=Math.min(100,Math.round(t*100/goal)),st=0,o=0;
+ if((days[_lday(0)]||0)<goal)o=-1;
+ while((days[_lday(o)]||0)>=goal){st++;o--}
+ var kc=(done*100/TOT).toFixed(1);
+ el.innerHTML='<div class="src" style="text-align:right;font-size:17px;font-weight:600">'+(t>=goal?'ما شاء الله، أتممت وردك اليوم':'باقي '+(goal-t)+' آية على وردك اليوم')+'</div>'
+ +'<div class="bar"><i style="width:'+pc+'%"></i></div>'
+ +'<div class="src" dir="rtl" style="text-align:right;font-size:15px;line-height:1.8">'
+ +'<div>آيات اليوم: <bdi>'+(t>=goal?t:t+' من '+goal)+'</bdi></div>'
+ +'<div>سلسلة <bdi>'+st+'</bdi> يوم &nbsp;•&nbsp; ختمتك <bdi>'+kc+'%</bdi></div>'
+ +'</div>'
+ +'<button class="b" onclick="openDay()">أكمل وردك الآن</button>';
+}
+function openDay(){show('quran');setTimeout(function(){var w=document.getElementById('mine');if(w)w.scrollIntoView({behavior:'smooth'})},180)}
+try{if(window.drawWird){var _dw=window.drawWird;window.drawWird=function(){var r=_dw.apply(this,arguments);try{renderDay()}catch(e){}return r}}}catch(e){}
+try{renderDay()}catch(e){}
 function copyTaf(){var t=document.getElementById('tayt'),a=document.getElementById('tay'),s=document.getElementById('tsur');if(!t||!t.textContent||!a){toast('اختر آية أولاً');return}if(window.taytRef!==(s.value+':'+a.value)){toast('انتظر تحميل الآية كاملة');return}
  var s2=document.getElementById('tsur');var vv=a?a.value:'';var tt=t.textContent;if(!(s2&&s2.value=='1'&&vv=='1'))tt=stripBas(tt);copyAyah(tt,(typeof nm==='function'?nm(cur):'')+': '+vv)}
 
