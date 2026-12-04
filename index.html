@@ -1101,7 +1101,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v117';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v118';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -3119,7 +3119,7 @@ function rtNext(){RT.ans=null;if(RT.i<9){RT.i++;rtShow();window.scrollTo(0,0);re
   if(!tabs.some(function(t){return t[0]===z[0]})){var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]===z[2])ix=i;if(ix<0)ix=tabs.length-1;tabs.splice(ix+1,0,[z[0],'\u2605',z[1]])}
   for(var g=0;g<GRP.length;g++){if(GRP[g][1].indexOf('quran')>=0){if(GRP[g][1].indexOf(z[0])<0)GRP[g][1].push(z[0]);break}}});
  buildNav()}catch(e){}})();
-(function(){try{var h=(location.hash||'').slice(1);if(h==='wirdp'||h==='rattil')setTimeout(function(){show(h)},400)}catch(e){}})();
+(function(){try{var h=(location.hash||'').slice(1);if(h==='wirdp'||h==='rattil')setTimeout(function(){inited[h]=0;show(h,1)},400)}catch(e){}})();
 
 </script>
 </body></html>
