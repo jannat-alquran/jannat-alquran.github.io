@@ -949,7 +949,7 @@ try{fetch('https://api.github.com/repos/jannat-alquran/jannat-alquran.github.io/
 setLang=(function(p){return function(l){p(l);renderApk()}})(setLang);renderApk();
 </script>
 <script>
-var ASD={ar:['أسماء الله الحسنى','اضغط على أي اسم لترى معناه.','المصدر: AlAdhan API (المعنى بالإنجليزية).'],en:['Names of Allah','Tap any name to see its meaning.','Source: AlAdhan API.'],fr:['Les noms d\'Allah','Touchez un nom pour voir sa signification.','Source : AlAdhan API (sens en anglais).'],ur:['اللہ کے اسمائے حسنیٰ','کسی نام پر دبائیں تاکہ معنی دیکھیں۔','ماخذ: AlAdhan API (معنی انگریزی میں)۔'],id:['Asmaul Husna','Ketuk nama untuk melihat artinya.','Sumber: AlAdhan API (arti dalam bahasa Inggris).'],tr:['Esmaü\'l-Hüsna','Anlamını görmek için bir isme dokunun.','Kaynak: AlAdhan API (anlam İngilizce).']};
+var ASD={ar:['أسماء الله الحسنى','اضغط على أي اسم لترى معناه.','المعاني العربية بكلمات الموقع، والمعنى الإنجليزي من AlAdhan API.'],en:['Names of Allah','Tap any name to see its meaning.','Source: AlAdhan API.'],fr:['Les noms d\'Allah','Touchez un nom pour voir sa signification.','Source : AlAdhan API (sens en anglais).'],ur:['اللہ کے اسمائے حسنیٰ','کسی نام پر دبائیں تاکہ معنی دیکھیں۔','ماخذ: AlAdhan API (معنی انگریزی میں)۔'],id:['Asmaul Husna','Ketuk nama untuk melihat artinya.','Sumber: AlAdhan API (arti dalam bahasa Inggris).'],tr:['Esmaü\'l-Hüsna','Anlamını görmek için bir isme dokunun.','Kaynak: AlAdhan API (anlam İngilizce).']};
 var ASN=null;
 var _tl=tl;tl=function(t){if(t[0]=='asma'){var d=ASD[LG]||ASD.ar;return navIco(t[0],t[1])+' '+d[0]}return _tl(t)};
 function renderAsmaT(){var d=ASD[LG]||ASD.ar;document.getElementById('as_t').textContent=d[0];document.getElementById('as_d').textContent=d[1];document.getElementById('as_s').textContent=d[2]}
@@ -961,7 +961,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v86';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v87';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
