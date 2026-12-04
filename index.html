@@ -229,7 +229,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div style="text-align:center"><button class="b" onclick="addBm()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"/></svg> حفظ علامة هنا</button></div><div id="tayt" class="tayt"></div><div class="src" style="text-align:right;font-size:13px;margin-top:2px">نص الآية من مشروع تنزيل (Tanzil) بترخيص CC BY 3.0 — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></div><div class="aud"><div class="audr"><button class="b" id="apl" onclick="audPlay()">▶ استماع للآية</button><button class="b" style="background:#8a99a3" onclick="audStop()" aria-label="إيقاف">إيقاف</button><button class="b" onclick="shareTaf()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4l1.5-2h3L15 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg> <span data-i="imgB">حفظ الآية كصورة</span></button><button class="b" onclick="copyTaf()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V3a1 1 0 0 1 1-1zm1 2v1h4V4z"/></svg> <span data-i="copyB2">نسخ الآية</span></button></div>
 <div class="audr"><label>القارئ <select id="arec"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">الحصري</option><option value="ar.minshawi">المنشاوي</option><option value="ar.shaatree">أبو بكر الشاطري</option><option value="ar.hudhaify">علي الحذيفي</option></select></label>
 <label>التكرار <select id="arep"><option value="1">مرة</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="0">بلا نهاية</option></select></label>
-<label><input type="checkbox" id="aauto" style="width:auto;margin:0 4px"> متابعة للآية التالية</label></div><div class="src" id="astat"></div></div>
+<input type="checkbox" id="aauto" style="display:none"></div><div style="margin:10px 0 0"><button class="b" id="aautoB" type="button" onclick="aautoTog()" style="font-size:18px;padding:10px 18px;width:100%;background:#8a99a3">&#9654; المتابعة التلقائية: متوقفة</button></div><div class="src" style="font-size:15px;line-height:1.7;text-align:right;margin-top:4px">شغّل «استماع للآية» ثم فعّل المتابعة التلقائية: إذا انتهت الآية تنتقل التلاوة إلى الآية التالية وتُمرَّر إلى وسط الشاشة.</div><div class="src" id="astat"></div></div>
  <div id="ttl" class="ttl"></div>
  <div id="tbody" class="tbody"></div>
  <button class="b" id="tmore" style="display:none" onclick="tafMore()">عرض التفسير كاملاً</button>
@@ -1017,7 +1017,7 @@ window.audPlay=function(){n=0;go()};
 function go(){try{au.src='https://cdn.islamic.network/quran/audio/128/'+document.getElementById('arec').value+'/'+gid()+'.mp3';au.play().then(function(){var r=+document.getElementById('arep').value;st('يُتلى الآن'+(r?' (المرة '+(n+1)+' من '+r+')':' (تكرار مستمر: '+(n+1)+')'))}).catch(function(){st('تعذر تشغيل الصوت، تأكد من الإنترنت')})}catch(e){st('تعذر التشغيل')}}
 window.audStop=function(){au.pause();n=0;st('')};
 au.onended=function(){n++;var r=+document.getElementById('arep').value;if(!r||n<r){go();return}
- n=0;if(document.getElementById('aauto').checked){var s=+document.getElementById('tsur').value,a=+document.getElementById('tay').value;if(s==114&&a==S[113].numberOfAyahs){st('انتهت السورة الأخيرة');return}tafGo(1);setTimeout(go,600)}else st('انتهى التكرار')};
+ n=0;if(document.getElementById('aauto').checked){var s=+document.getElementById('tsur').value,a=+document.getElementById('tay').value;if(s==114&&a==S[113].numberOfAyahs){st('انتهت السورة الأخيرة');return}tafGo(1);setTimeout(function(){go();try{var _e=document.getElementById('tayt');if(_e)_e.scrollIntoView({block:'center',behavior:'smooth'})}catch(_x){}},600)}else st('انتهى التكرار')};
 au.onerror=function(){st('تعذر تحميل الصوت')};
 })();
 </script><script>
@@ -1095,7 +1095,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v109';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v110';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2880,8 +2880,22 @@ function ltImg(i){var d=LTD[i];cgCustom(d.t+': '+d.x,mbAr(d.s))}
 (function(){try{
  var RN={};['ar','en','fr','ur','id','tr','es','hi','bn','pt','ru','ja','zh','de','sw','fa'].forEach(function(l){RN[l]='لطائف لغوية'});
  Object.keys(RN).forEach(function(l){if(!I[l])I[l]={};I[l].nav_lugha=RN[l]});
- if(!tabs.some(function(t){return t[0]==='lugha'})){var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]==='duaa')ix=i;if(ix<0)ix=tabs.length-1;tabs.splice(ix+1,0,['lugha','\u2605','وصايا نبوية مختصرة'])}
+ if(!tabs.some(function(t){return t[0]==='lugha'})){var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]==='duaa')ix=i;if(ix<0)ix=tabs.length-1;tabs.splice(ix+1,0,['lugha','\u2605','لطائف لغوية'])}
  for(var g=0;g<GRP.length;g++){if(GRP[g][1].indexOf('hadith')>=0){if(GRP[g][1].indexOf('lugha')<0)GRP[g][1].splice(GRP[g][1].indexOf('hadith')+1,0,'lugha');break}}
  buildNav()}catch(e){}})();
+</script>
+<script>
+(function(){
+var c=document.getElementById('aauto'),b=document.getElementById('aautoB'),K='jq_aa';
+function paint(){if(!c||!b)return;var on=c.checked;
+ b.textContent=on?'\u23F8 إيقاف المتابعة التلقائية':'\u25B6 المتابعة التلقائية: متوقفة';
+ b.style.background=on?'#0d6b52':'#8a99a3';
+ b.setAttribute('aria-pressed',on?'true':'false');}
+window.aautoTog=function(){if(!c)return;c.checked=!c.checked;
+ try{localStorage.setItem(K,c.checked?'1':'0')}catch(e){}
+ paint();try{toast(c.checked?'المتابعة التلقائية مفعّلة':'أُوقفت المتابعة التلقائية')}catch(e){}};
+try{c.checked=localStorage.getItem(K)=='1'}catch(e){}
+paint();
+})();
 </script>
 </body></html>
