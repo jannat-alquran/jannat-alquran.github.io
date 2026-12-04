@@ -999,8 +999,8 @@ function mark(s,a,cnt){if(!S||!S.length)return;var i=gi(s,a);if(i<0||i>=TOT)retu
 function streak(){var d=days(),goal=+g(GK,10),n=0,o=0;if((d[day(0)]||0)<goal)o=-1;while((d[day(o)]||0)>=goal){n++;o--}return n}
 window.drawWird=function(){var el=document.getElementById('wird');if(!el)return;var b=bits(),c=(b.match(/1/g)||[]).length,goal=+g(GK,10),t=days()[day()]||0,pc=Math.min(100,Math.round(t*100/goal)),kc=(c*100/TOT).toFixed(1);
  el.innerHTML='<div style="margin-bottom:8px"><b>'+icE('🎯')+' وردك اليوم:</b> <bdi>'+mbAr(t)+'</bdi> من <bdi>'+mbAr(goal)+'</bdi> آية <select id="goalsel" onchange="setGoal(this.value)" style="font-size:15px;padding:2px 8px">'+[5,10,20,50,100,200].map(function(x){return '<option value="'+x+'"'+(x==goal?' selected':'')+'>'+mbAr(x)+'</option>'}).join('')+'</select></div>'
- +'<div class="bar"><i style="width:'+pc+'%"></i></div><div class="src" style="text-align:right">'+(t>=goal?'ما شاء الله، أتممت وردك اليوم':((goal-t)==1?'باقي آية واحدة على وردك':'باقي <bdi>'+mbAr(goal-t)+'</bdi> آية على وردك'))+' &nbsp;|&nbsp; '+icE('🔥')+' سلسلة <bdi>'+mbAr(streak())+'</bdi> '+(streak()==1?'يوم':'يومًا')+'</div>'
- +'<div style="margin-top:8px"><b>'+icE('📗')+' ختمتك:</b> <bdi>'+mbAr(c)+'</bdi> من <bdi>'+mbAr(TOT)+'</bdi> آية (<bdi>'+mbAr(String(kc).replace('.','٫'))+'</bdi>٪)</div><div class="bar"><i style="width:'+kc+'%;background:var(--gold)"></i></div>'
+ +'<div class="bar"><i style="width:'+pc+'%"></i></div><div class="src" style="text-align:right">'+(t>=goal?'ما شاء الله، أتممت وردك اليوم':((goal-t)==1?'باقي آية واحدة على وردك':'باقي <bdi>'+mbAr(goal-t)+'</bdi> آية على وردك'))+' &nbsp;|&nbsp; '+icE('🔥')+(streak()?' سلسلة <bdi>'+mbAr(streak())+'</bdi> '+(streak()==1?'يوم':'يومًا'):' سلسلة: لم تبدأ بعد')+'</div>'
+ +'<div style="margin-top:8px"><b>'+icE('📗')+' ختمتك:</b> <bdi>'+mbAr(c)+'</bdi> من <bdi>'+mbAr(TOT)+'</bdi> آية '+(c?'(<bdi>'+mbAr(String(kc).replace('.','٫'))+'</bdi>٪)':'— لم تبدأ بعد')+'</div><div class="bar"><i style="width:'+kc+'%;background:var(--gold)"></i></div>'
  +(c?'<button class="b" style="font-size:14px;padding:4px 12px;background:#8a99a3" onclick="resetKh()">بدء ختمة جديدة</button>':'')};
 window.setGoal=function(v){p(GK,v);drawWird()};
 window.resetKh=function(){if(confirm('تبدأ ختمة جديدة؟ سيُصفَّر شريط الختمة (وردك اليومي يبقى).')){p(RK,'');drawWird()}};
@@ -1096,7 +1096,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v112';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v113';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
