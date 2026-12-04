@@ -387,6 +387,14 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div id="hhr" style="margin-top:8px;font-size:19px;line-height:1.9"></div>
 </div>
 </div></section>
+<section id="manasik"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2c1.3 0 2.5.3 3.5.9L12 8.6 8.5 5.1c1-.6 2.2-.9 3.5-.9zM5.1 8.5 8.6 12l-3.5 3.5A7.8 7.8 0 0 1 4.2 12c0-1.3.3-2.5.9-3.5zm.9 8.9L9.5 14l2.5 2.5 2.5-2.5 3.5 3.4c-1.6 1.3-3.7 2.1-6 2.1s-4.4-.8-6-2.1zM15.4 12 12 15.4 8.6 12 12 8.6 15.4 12zm3.5-3.5c.6 1 .9 2.2.9 3.5s-.3 2.5-.9 3.5L15.4 12l3.5-3.5z"/></svg> <span data-i="mnT">دليل الحج والعمرة</span></h2>
+<p class="src" style="text-align:right;font-size:16px;line-height:1.7">خطوات الحج والعمرة مرتّبة، علّم على كل خطوة تُتمّها ليحفظها جهازك وحدك. الترتيب والتفاصيل ملخّصة من دار الإفتاء المصرية، والفتوى في التفاصيل من المصدر الرسمي.</p>
+<div id="mnBox" style="margin-top:10px"></div>
+<div class="src" style="text-align:right;font-size:15px;line-height:1.8;margin-top:12px">
+ <div>هذا تلخيص للتنظيم والمتابعة، وليس فتوى. لحالتك أو لأي عارض أو خطأ في النسك اسأل دار الإفتاء أو عالماً موثوقاً.</div>
+ <div style="margin-top:6px">المصدر: <a href="https://www.dar-alifta.org/ar/haj" target="_blank" rel="noopener">صفحة الحج بدار الإفتاء المصرية</a> — وفتوى «<a href="https://www.dar-alifta.org/ar/fatwa/details/17207/%D8%A8%D9%8A%D8%A7%D9%86-%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%AD%D8%AC-%D9%85%D8%B1%D8%AA%D8%A8%D8%A9-%D8%A8%D8%AD%D8%B3%D8%A8-%D8%A7%D9%84%D8%A3%D9%8A%D8%A7%D9%85" target="_blank" rel="noopener">بيان أعمال الحج مرتبة بحسب الأيام</a>».</div>
+</div>
+</div></section>
 <section id="zakat"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zm0 2.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v1.1h1.4v1.5H13v.8h1.4v1.5H13V15h-2v-1.1H9.6v-1.5H11v-.8H9.6v-1.5H11z"/></svg> <span data-i="zkT">حاسبة الزكاة</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">أدخل المبالغ بعملتك نفسها (جنيه، ريال، دولار...). الحساب يجري في جهازك فقط، ولا يُرسل إلى أي مكان.</p>
 <div id="zkf" style="margin-top:10px"></div>
@@ -971,7 +979,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v88';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v89';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2206,6 +2214,105 @@ try{
  buildNav();
 }catch(e){}
 try{var _showIR=show;show=function(id,pop){_showIR(id,pop);try{if(id=='irth'&&window.buildIR)window.buildIR()}catch(e){}}}catch(e){}
+})();
+</script>
+<script>
+/* ===== دليل الحج والعمرة — خطوات تفاعلية ===== */
+(function(){
+var MN={
+ umrah:[
+  {t:'الإحرام من الميقات',d:'النية والدخول في النسك من الميقات الذي تمرّ به، ولبس ملابس الإحرام للرجل، ثم الإكثار من التلبية: «لبيك اللهم لبيك…». الإحرام ركن، ولا تصح العمرة بدونه.',r:1},
+  {t:'الطواف حول الكعبة سبعة أشواط',d:'تبدأ الشوط من الحجر الأسود وتنتهي عنده، والكعبة عن يسارك. الطهارة مطلوبة للطواف.',r:1},
+  {t:'ركعتان بعد الطواف',d:'تُصلَّى خلف مقام إبراهيم إن تيسّر، أو في أي موضع من المسجد.'},
+  {t:'السعي بين الصفا والمروة سبعة أشواط',d:'تبدأ من الصفا وتنتهي عند المروة، والذهاب شوط والرجوع شوط. السعي ركن في العمرة.',r:1},
+  {t:'الحلق أو التقصير',d:'الحلق أفضل للرجل، والمرأة تقصّ قدر أنملة الإصبع. به تتحلل من العمرة.'},
+  {t:'التحلل وانتهاء العمرة',d:'بانتهاء الحلق أو التقصير تمّت العمرة. والمتمتع يبقى حلالًا حتى يُحرم بالحج في يوم التروية.'}
+ ],
+ hajj:[
+  {t:'يوم ٨ — التروية: الإحرام بالحج والذهاب إلى منى',d:'المتمتع يُحرم بالحج صبيحة اليوم الثامن بعد أن تحلل من عمرته، ويُستحب الاغتسال ثم لبس الإحرام والإكثار من التلبية. يصلي بمنى الظهر والعصر والمغرب والعشاء والفجر، ويقصر الرباعية بلا جمع. والمبيت بمنى سنة.'},
+  {t:'يوم ٩ — عرفة: الوقوف إلى الغروب',d:'«الحج عرفة»: الوقوف ركن لا يصح الحج بدونه ولا يُقضى إن فات. يُستحب التبكير والتأكد من داخل حدود عرفة، وصلاة الظهر والعصر جمعًا وقصرًا، والإكثار من الذكر والدعاء مستقبلًا القبلة حتى تغرب الشمس. ويمتد الوقوف إلى فجر يوم العاشر.',r:1},
+  {t:'ليلة ١٠ — مزدلفة',d:'بعد الغروب يُدفع إلى مزدلفة، فيصلي بها المغرب والعشاء والفجر، ويبقى للذكر والدعاء إلى قرب طلوع الشمس. ويجوز الدفع بعد منتصف الليل الشرعي لأصحاب الأعذار.'},
+  {t:'يوم ١٠ — رمي جمرة العقبة',d:'سبع حصيات متعاقبات، لا دفعة واحدة، مع التكبير مع كل حصاة. تُجمع الحصى من أي مكان، والحصاة بقدر الحمصة.'},
+  {t:'يوم ١٠ — الهدي',d:'واجب على المتمتع والقارن، ويجوز دفع ثمنه للجهات الخيرية المعتمدة (الصكوك) ليقوموا بالذبح والتوزيع.'},
+  {t:'يوم ١٠ — الحلق أو التقصير',d:'الحلق أفضل، والمرأة تقصّ قدر أنملة. بالرمي والحلق يتحقق التحلل الأصغر، ويحل كل شيء إلا النساء.'},
+  {t:'يوم ١٠ — طواف الإفاضة والسعي',d:'طواف الإفاضة ركن: سبعة أشواط حول الكعبة، ثم السعي سبعة أشواط بين الصفا والمروة. به يكتمل التحلل الأكبر.',r:1},
+  {t:'أيام التشريق ١١–١٢ (و١٣ لمن تأخر)',d:'المبيت بمنى، ورمي الجمرات الثلاث كل واحدة بسبع حصيات: يبدأ بالجمرة الأولى (أبعدها عن مكة) ثم الوسطى ثم العقبة، ويقف للدعاء بعد الأولى والوسطى. ومن أتم رمي اليوم الثاني عشر جاز له التعجيل قبل غروب الشمس.'},
+  {t:'طواف الوداع',d:'سبعة أشواط عند مغادرة مكة ثم الخروج، ويسقط عن الحائض والنفساء.'}
+ ]};
+var RK={hajj:['الإحرام','الوقوف بعرفة','طواف الإفاضة','السعي'],umrah:['الإحرام','الطواف','السعي']};
+var CUR='umrah';
+function load(){try{return JSON.parse(localStorage.getItem('jqc_mn')||'{}')}catch(e){return {}}}
+function save(o){try{localStorage.setItem('jqc_mn',JSON.stringify(o))}catch(e){}}
+function ar(n){return String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x]})}
+function render(){
+ var box=document.getElementById('mnList');if(!box)return;
+ var st=load()[CUR]||[],out='';
+ MN[CUR].forEach(function(s,i){
+  var done=st.indexOf(i)>=0;
+  out+='<div style="border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:10px 12px;margin-bottom:8px;text-align:right;'+(done?'background:rgba(0,150,110,.10)':'')+'">'
+   +'<label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">'
+   +'<input type="checkbox" data-i="'+i+'"'+(done?' checked':'')+' style="width:22px;height:22px;margin-top:4px;flex:0 0 auto;accent-color:#0a7">'
+   +'<span style="flex:1"><span style="font-size:17px;font-weight:700">'+ar(i+1)+'. '+s.t+(s.r?' <span style="font-size:13px;color:#0a7;border:1px solid #0a7;border-radius:6px;padding:0 5px;white-space:nowrap">ركن</span>':'')+'</span>'
+   +'<span style="display:block;font-size:16px;line-height:1.8;opacity:.92;margin-top:4px">'+s.d+'</span></span></label></div>';
+ });
+ box.innerHTML=out;
+ box.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+  cb.addEventListener('change',function(){
+   var o=load(),arr=o[CUR]||[],i=+cb.dataset.i,p=arr.indexOf(i);
+   if(cb.checked){if(p<0)arr.push(i)}else if(p>=0)arr.splice(p,1);
+   o[CUR]=arr;save(o);
+   var card=cb.parentNode.parentNode;if(card)card.style.background=cb.checked?'rgba(0,150,110,.10)':'';
+   upd();
+  });
+ });
+ upd();
+}
+function upd(){
+ var st=load()[CUR]||[],n=MN[CUR].length,done=st.length;
+ var p=document.getElementById('mnProg');
+ if(p)p.textContent='أتممت '+ar(done)+' من '+ar(n)+' خطوة'+(done>=n?' — تقبل الله':'');
+ var b=document.getElementById('mnBar');
+ if(b)b.style.width=Math.round(done*100/n)+'%';
+}
+function tab(which){
+ CUR=which;
+ document.querySelectorAll('#mnTabs button').forEach(function(x){
+  var a=x.dataset.w==which;
+  x.style.background=a?'#0a7':'';
+  x.style.color=a?'#fff':'';
+  x.style.borderColor=a?'#0a7':'';
+  x.style.fontWeight=a?'700':'';
+ });
+ render();
+}
+window.mnTab=tab;
+window.buildMN=function(){
+ var box=document.getElementById('mnBox');if(!box||box.dataset.built)return;box.dataset.built='1';
+ box.innerHTML='<div class="bk" id="mnTabs" style="justify-content:flex-end;margin-bottom:10px">'
+  +'<button data-w="umrah" onclick="mnTab(\'umrah\')">العمرة</button>'
+  +'<button data-w="hajj" onclick="mnTab(\'hajj\')">الحج</button></div>'
+  +'<div style="font-size:16px;text-align:right;margin-bottom:6px"><b id="mnProg"></b></div>'
+  +'<div style="height:8px;background:rgba(0,0,0,.1);border-radius:6px;overflow:hidden;margin-bottom:12px"><div id="mnBar" style="height:100%;width:0;background:#0a7;transition:width .25s"></div></div>'
+  +'<div id="mnList"></div>'
+  +'<div class="src" style="text-align:right;font-size:15px;line-height:1.8;margin-top:10px">أركان الحج: '+RK.hajj.join('، ')+'. وأركان العمرة: '+RK.umrah.join('، ')+'.</div>';
+ render();
+};
+})();
+
+</script>
+<script>
+(function(){
+var MNNAMES={ar:'دليل الحج والعمرة',en:'Hajj & Umrah guide',fr:'Guide Hajj et Omra',ur:'حج و عمرہ رہنما',id:'Panduan Haji & Umrah',tr:'Hac ve Umre rehberi',es:'Guía de Hach y Umrah',hi:'हज और उमरा मार्गदर्शिका',bn:'হজ ও উমরাহ নির্দেশিকা',pt:'Guia de Hajj e Umrah',ru:'Гид по хаджу и умре',ja:'ハッジとウムラの手引き',zh:'朝觐与副朝指南',de:'Hadsch- und Umra-Leitfaden',sw:'Mwongozo wa Hija na Umra',fa:'راهنمای حج و عمره'};
+try{Object.keys(MNNAMES).forEach(function(l){if(!I[l])I[l]={};I[l].nav_manasik=MNNAMES[l];I[l].mnT=MNNAMES[l]})}catch(e){}
+try{
+ var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]=='hijri')ix=i;
+ if(ix<0)ix=tabs.length-1;
+ tabs.splice(ix+1,0,['manasik','🕋','دليل الحج والعمرة']);
+ var g=-1;for(var k=0;k<GRP.length;k++){if(GRP[k][1].indexOf('hijri')>=0){g=k;break}}
+ if(g>=0)GRP[g][1].push('manasik');
+ buildNav();
+}catch(e){}
+try{var _showMN=show;show=function(id,pop){_showMN(id,pop);try{if(id=='manasik'&&window.buildMN)window.buildMN()}catch(e){}}}catch(e){}
 })();
 </script>
 </body></html>
