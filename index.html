@@ -1082,7 +1082,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v102';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v103';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2779,7 +2779,7 @@ async function hfDaily(){var p=document.getElementById('hf_p');
  var opts=(typeof KMS!='undefined'?KMS:[]).map(function(x){return '<option value="'+x.number+'"'+(x.number==HF.s?' selected':'')+'>'+x.name+'</option>'}).join('');
  p.innerHTML='<label style="font-size:19px">السورة <select id="hf_s" style="font-size:19px;max-width:100%" onchange="hfPick(+this.value)">'+opts+'</select></label><div id="hf_d" style="margin-top:10px">جارٍ التحميل…</div>';
  try{var s=await hfSur(HF.s);var done=HF.done[HF.s]||[];var nx=null;for(var i=0;i<s.ay.length;i++){if(done.indexOf(s.ay[i].n)<0){nx=s.ay[i];break}}
-  var pct=Math.round(done.length*100/s.ay.length);var bar='<div style="height:16px;background:#dbe7ec;border-radius:8px;overflow:hidden;margin:8px 0"><div style="height:100%;width:'+pct+'%;background:#0f5d47"></div></div><div style="font-size:18px">'+mbAr(done.length)+' من '+mbAr(s.ay.length)+' آية</div>';
+  var pct=Math.round(done.length*100/s.ay.length);var bar='<div style="height:16px;background:#dbe7ec;border-radius:8px;overflow:hidden;margin:8px 0"><div style="height:100%;width:'+pct+'%;background:#0f5d47"></div></div><div style="font-size:19px">'+(done.length?'حفظت <bdi><b>'+mbAr(done.length)+'</b></bdi> من <bdi>'+mbAr(s.ay.length)+'</bdi> آية':'لم تبدأ بعد، السورة <bdi>'+mbAr(s.ay.length)+'</bdi> آية')+'</div>';
   var h=bar;
   if(!nx){h+='<div style="font-size:21px;margin:10px 0;color:#0f5d47;font-weight:700">أتممت سورة '+s.name+'. هنيئًا لك. اختر سورة أخرى.</div>'}
   else{var today=HF.last==mbToday();
@@ -2821,7 +2821,7 @@ function snEsc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&am
 function snRender(){var c=document.getElementById('sn_c');if(!c)return;var i=snIdx(),d=SND[i],st=snGet(),today=st.days[mbToday()];
  var h='<div style="font-size:21px;font-weight:700;margin:4px 0;color:#0f5d47">'+snEsc(d.t)+'</div><div style="font-size:23px;line-height:2.1;padding:10px;border-radius:12px;background:#f4fafc;color:#17303a">'+snEsc(d.x)+'</div><div class="src" style="font-size:16px;line-height:1.8;margin-top:6px">'+snEsc(d.s)+'</div>';
  h+='<div class="bk" style="margin-top:8px">'+(today?'<span style="font-size:19px;color:#0f5d47;padding:8px">أحسنت، سجّلت تطبيق سنة اليوم</span>':'<button type="button" onclick="snDone()">طبّقتُ سنة اليوم</button>')+'<button type="button" onclick="snNext()">سنة أخرى</button></div>';
- h+='<div style="font-size:18px;margin-top:6px">مرات التطبيق المسجّلة: <b>'+mbAr(st.n||0)+'</b></div><div class="src" style="font-size:15px">العدّاد محفوظ على جهازك فقط.</div>';c.innerHTML=h}
+ h+='<div style="font-size:19px;margin-top:6px">'+((st.n||0)?'طبّقت السنن <bdi><b>'+mbAr(st.n)+'</b></bdi> '+(st.n==1?'مرة':(st.n<=10?'مرات':'مرة')):'لم تسجّل تطبيقًا بعد')+'</div><div class="src" style="font-size:15px">العدّاد محفوظ على جهازك فقط.</div>';c.innerHTML=h}
 function snDone(){var st=snGet();var k=mbToday();if(st.days[k])return;st.days[k]=1;st.n=(st.n||0)+1;var id=SND[snIdx()].t;st.per[id]=(st.per[id]||0)+1;try{localStorage.setItem('jq_sn',JSON.stringify(st))}catch(e){toast('تعذّر الحفظ')}
  try{var hf=JSON.parse(localStorage.getItem('jq_hf')||'null')||{m:'d',s:78,done:{},bad:[],wq:[],w:null,days:{},last:''};hf.days=hf.days||{};hf.days[k]=1;localStorage.setItem('jq_hf',JSON.stringify(hf))}catch(e){}
  snRender()}
