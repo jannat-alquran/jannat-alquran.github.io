@@ -1059,7 +1059,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v94';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v95';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2447,6 +2447,43 @@ try{
  if(!placed){for(var g2=0;g2<GRP.length;g2++){if(GRP[g2][1].indexOf('rijal')<0){GRP[g2][1].push('rijal');break}}}
  buildNav();
 }catch(e){}
+})();
+</script>
+<script>
+(function(){
+function bkKeys(){var o=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('jqc:')===0||k==='jqc_ix')continue;o.push(k)}}catch(e){}return o}
+function bkMsg(t,bad){var m=document.getElementById('bk_msg');if(!m)return;m.textContent=t;m.style.color=bad?'#b00020':'#0f5d47'}
+window.bkSave=function(){
+ var d={app:'jannat-alquran',v:1,saved:new Date().toISOString(),data:{}},n=0;
+ bkKeys().forEach(function(k){try{d.data[k]=localStorage.getItem(k);n++}catch(e){}});
+ if(!n){bkMsg('لا توجد بيانات محفوظة بعد لتنسخها.',1);return}
+ var dt=new Date(),nm='jannat-backup-'+dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2)+'.json';
+ var ok=false;try{ok=dlBlob(new Blob([JSON.stringify(d)],{type:'application/json'}),nm)}catch(e){}
+ bkMsg(ok?'تم حفظ النسخة في ملف باسم '+nm+' (عدد العناصر: '+n+'). احتفظ به في مكان آمن.':'تعذّر إنشاء الملف على هذا المتصفح.',!ok)};
+window.bkPick=function(){var f=document.getElementById('bk_file');if(f){f.value='';f.click()}};
+window.bkLoad=function(inp){
+ var f=inp.files&&inp.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onerror=function(){bkMsg('تعذّرت قراءة الملف.',1)};
+ r.onload=function(){
+  var d;try{d=JSON.parse(r.result)}catch(e){bkMsg('هذا الملف ليس نسخة احتياطية صحيحة.',1);return}
+  if(!d||d.app!=='jannat-alquran'||!d.data||typeof d.data!=='object'){bkMsg('هذا الملف ليس نسخة احتياطية من جنة القرءان.',1);return}
+  var ks=Object.keys(d.data).filter(function(k){return k.indexOf('jqc:')!==0&&k!=='jqc_ix'&&typeof d.data[k]==='string'});
+  if(!ks.length){bkMsg('الملف لا يحتوي على بيانات.',1);return}
+  if(!confirm('سيتم استبدال تقدمك الحالي في هذا الجهاز بما في الملف ('+ks.length+' عنصر). هل تريد المتابعة؟'))return;
+  try{ks.forEach(function(k){localStorage.setItem(k,d.data[k])})}catch(e){bkMsg('تعذّر الحفظ: مساحة المتصفح ممتلئة أو التخزين معطّل.',1);return}
+  bkMsg('تمت الاستعادة. جارٍ إعادة تحميل الصفحة…');setTimeout(function(){location.reload()},900)};
+ r.readAsText(f)};
+var sec=document.querySelector('#mutab .card');
+if(sec&&!document.getElementById('bk_box')){
+ var b=document.createElement('div');b.id='bk_box';b.className='rjnote';
+ b.style.cssText='margin-top:18px;padding:12px;border:2px solid #6ba3bd;border-radius:14px';
+ b.innerHTML='<h3 style="margin:0 0 6px;font-size:20px">نسخة احتياطية من تقدمك</h3>'
+ +'<p style="margin:4px 0;font-size:17px;line-height:1.9">ختمتك وورْدك وعلاماتك وإعداداتك محفوظة في هذا الجهاز فقط. احفظ نسخة في ملف، وإذا غيّرت الهاتف أو مسحت بيانات المتصفح ارفع الملف لتعود كما كنت. يعمل بدون إنترنت ولا يُرسل شيئًا لأي مكان.</p>'
+ +'<div class="bk"><button type="button" onclick="bkSave()">حفظ نسخة في ملف</button><button type="button" onclick="bkPick()">استعادة من ملف</button></div>'
+ +'<input type="file" id="bk_file" accept=".json,application/json" style="display:none" onchange="bkLoad(this)">'
+ +'<p id="bk_msg" style="margin:6px 0;font-size:17px;line-height:1.8"></p>';
+ sec.appendChild(b)}
 })();
 </script>
 </body></html>
