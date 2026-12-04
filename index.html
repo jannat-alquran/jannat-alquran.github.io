@@ -311,6 +311,11 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <section id="tasbeeh"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM5 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.5 10.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm17 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6 15.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 15a2.2 2.2 0 0 1 2.2 2.2V22h-4.4v-4.8A2.2 2.2 0 0 1 12 15z"/></svg> <span data-i="tasT">السبحة الذكية</span></h2>
  <div style="text-align:center"><select id="tw" onchange="setT()"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صل وسلم على نبينا محمد</option></select></div>
  <button id="tas" onclick="tap()">0</button>
+ <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin:12px auto;max-width:320px;font-size:20px">
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="tv_v" style="width:28px;height:28px" onchange="tvSet('jq_tv',this.checked)"> اهتزاز مع كل تسبيحة</label>
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="tv_s" style="width:28px;height:28px" onchange="tvSet('jq_ts',this.checked)"> صوت نقر خفيف</label>
+  <div id="tv_n" class="src" style="font-size:16px;line-height:1.7"></div>
+ </div>
  <div style="text-align:center"><div id="tt" class="src"></div><button class="b" onclick="resetT()">تصفير</button></div>
  <p class="src">العدّاد محفوظ على جهازك (قد لا يُحفظ داخل بعض المتصفحات).</p></div></section>
 
@@ -951,7 +956,13 @@ function playRq(gi,btn){rqStopSeq();if(RQA&&!RQA.paused){RQA.pause();if(RQA._btn
 const MEM={},st={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]}},set(k,v){try{localStorage.setItem(k,v)}catch(e){MEM[k]=v}}};
 function key(){return 'tas_'+$('tw').value}
 function setT(){const v=+st.get(key())||0;$('tas').textContent=v;$('tt').textContent='الإجمالي المسجل: '+v}
-function tap(){const v=(+st.get(key())||0)+1;st.set(key(),v);setT();if(navigator.vibrate){try{navigator.vibrate(v%33==0?[40,40,120]:25)}catch(e){}}}
+function tvOn(k,d){var v=st.get(k);return v===null||v===undefined?d:v==='1'}
+function tvSet(k,on){st.set(k,on?'1':'0')}
+var TVC=null;
+function tvClick(big){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!TVC)TVC=new AC();if(TVC.state==='suspended')TVC.resume();var o=TVC.createOscillator(),g=TVC.createGain(),t=TVC.currentTime;o.type='sine';o.frequency.value=big?520:760;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.005);g.gain.exponentialRampToValueAtTime(0.0001,t+(big?0.16:0.05));o.connect(g);g.connect(TVC.destination);o.start(t);o.stop(t+(big?0.18:0.07))}catch(e){}}
+function tvInit(){var v=$('tv_v'),s=$('tv_s'),n=$('tv_n');if(!v)return;var canV=!!navigator.vibrate;v.checked=canV&&tvOn('jq_tv',true);s.checked=tvOn('jq_ts',false);if(!canV){v.disabled=true;n.textContent='الاهتزاز غير مدعوم في هذا المتصفح أو الجهاز.'}else n.textContent='يمكنك إيقاف الاهتزاز أو الصوت في أي وقت، والاختيار يُحفظ على جهازك.'}
+function tap(){const v=(+st.get(key())||0)+1;st.set(key(),v);setT();var big=v%33==0;if(navigator.vibrate&&tvOn('jq_tv',true)){try{navigator.vibrate(big?[40,40,120]:25)}catch(e){}}if(tvOn('jq_ts',false))tvClick(big)}
+setTimeout(tvInit,0);
 function resetT(){st.set(key(),0);setT()}
 if(location.hash){const h=location.hash.slice(1);if(h.startsWith('s')&&h.length>1&&!isNaN(h.slice(1))){show('quran');setTimeout(()=>{openS(+h.slice(1));setTimeout(()=>pick(1,document.querySelector('.v')),1500)},1500)}else if(h=='menu')menu(1);else if(h!='splash')show(h);if(h!='splash')hideSplash()}
 </script><script>
@@ -1083,7 +1094,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v106';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v107';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
