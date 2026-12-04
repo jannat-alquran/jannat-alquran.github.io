@@ -1,1 +1,55 @@
-{"name": "جنة القرءان", "short_name": "جنة القرءان", "description": "القرآن الكريم والتفسير والأذكار ومواقيت الصلاة", "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#e6f4fd", "theme_color": "#0f5c4a", "icons": [{"src": "icon.svg", "sizes": "192x192 512x512", "type": "image/svg+xml", "purpose": "any"}, {"src": "icon-maskable.svg", "sizes": "192x192 512x512", "type": "image/svg+xml", "purpose": "maskable"}]}
+{
+ "name": "جنة القرءان",
+ "short_name": "جنة القرءان",
+ "description": "القرآن الكريم والتفسير والأذكار ومواقيت الصلاة",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#e6f4fd",
+ "theme_color": "#0f5c4a",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "192x192 512x512",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.svg",
+   "sizes": "192x192 512x512",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "ورد",
+   "short_name": "ورد",
+   "description": "خطة ختمة القرآن",
+   "url": "./#wirdp",
+   "icons": [
+    {
+     "src": "icon.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
+  },
+  {
+   "name": "رتّل",
+   "short_name": "رتّل",
+   "description": "اختبار مراجعة الحفظ",
+   "url": "./#rattil",
+   "icons": [
+    {
+     "src": "icon.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
+  }
+ ]
+}
