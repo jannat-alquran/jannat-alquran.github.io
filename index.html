@@ -927,7 +927,7 @@ function playRq(gi,btn){rqStopSeq();if(RQA&&!RQA.paused){RQA.pause();if(RQA._btn
 const MEM={},st={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]}},set(k,v){try{localStorage.setItem(k,v)}catch(e){MEM[k]=v}}};
 function key(){return 'tas_'+$('tw').value}
 function setT(){const v=+st.get(key())||0;$('tas').textContent=v;$('tt').textContent='الإجمالي المسجل: '+v}
-function tap(){const v=(+st.get(key())||0)+1;st.set(key(),v);setT();if(navigator.vibrate&&v%33==0)navigator.vibrate(120)}
+function tap(){const v=(+st.get(key())||0)+1;st.set(key(),v);setT();if(navigator.vibrate){try{navigator.vibrate(v%33==0?[40,40,120]:25)}catch(e){}}}
 function resetT(){st.set(key(),0);setT()}
 if(location.hash){const h=location.hash.slice(1);if(h.startsWith('s')&&h.length>1&&!isNaN(h.slice(1))){show('quran');setTimeout(()=>{openS(+h.slice(1));setTimeout(()=>pick(1,document.querySelector('.v')),1500)},1500)}else if(h=='menu')menu(1);else if(h!='splash')show(h);if(h!='splash')hideSplash()}
 </script><script>
@@ -1059,7 +1059,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v96';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v97';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2532,6 +2532,61 @@ try{
  new MutationObserver(function(){if(document.body.classList.contains('dark'))sched()}).observe(document.body,{childList:true,subtree:true});
  if(document.body.classList.contains('dark'))sched();
 }catch(e){}
+})();
+</script>
+<script>
+(function(){
+var K='jq_nt';
+function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'{}');return {on:!!o.on,m:o.m||'05:30',e:o.e||'17:30',last:o.last||{}}}catch(e){return {on:false,m:'05:30',e:'17:30',last:{}}}}
+function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+function day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function mins(t){var p=(t||'').split(':');return (+p[0])*60+(+p[1])}
+function msg(t,bad){var m=document.getElementById('nt_msg');if(!m)return;m.textContent=t;m.style.color=bad?'#b00020':'#0f5d47'}
+function fire(kind,test){
+ var title=kind=='m'?'أذكار الصباح':'أذكار المساء';
+ var body=test?'هذا تنبيه تجريبي. هكذا سيظهر تذكير الأذكار.':(kind=='m'?'حان وقت أذكار الصباح. اضغط لفتحها.':'حان وقت أذكار المساء. اضغط لفتحها.');
+ var o={body:body,icon:'icon.svg',tag:'jq-'+kind,lang:'ar',dir:'rtl',data:{url:'./#adhkar'}};
+ try{
+  if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,o)}).catch(function(){try{new Notification(title,o)}catch(e){}});return true}
+ }catch(e){}
+ try{new Notification(title,o);return true}catch(e){return false}}
+function tick(){
+ var c=ld();if(!c.on||!('Notification' in window)||Notification.permission!=='granted')return;
+ var d=new Date(),now=d.getHours()*60+d.getMinutes(),t=day(),ch=false;
+ ['m','e'].forEach(function(k){var at=mins(c[k]);if(isNaN(at))return;
+  if(now>=at&&now-at<180&&c.last[k]!==t){c.last[k]=t;ch=true;fire(k,false)}});
+ if(ch)sv(c)}
+window.ntTick=tick;
+window.ntToggle=function(box){
+ var c=ld();
+ if(!box.checked){c.on=false;sv(c);msg('تم إيقاف التنبيهات.');return}
+ if(!('Notification' in window)){box.checked=false;msg('هذا المتصفح لا يدعم التنبيهات.',1);return}
+ if(Notification.permission==='denied'){box.checked=false;msg('التنبيهات محجوبة لهذا الموقع. يمكنك السماح بها من إعدادات الموقع في المتصفح.',1);return}
+ var go=function(p){
+  if(p==='granted'){c.on=true;sv(c);msg('تم التفعيل. سيظهر التنبيه في الأوقات التي اخترتها.');tick()}
+  else{box.checked=false;c.on=false;sv(c);msg('لم تُمنح الصلاحية، لذلك لم تُفعَّل التنبيهات. لن نطلبها مرة أخرى.',1)}};
+ try{var r=Notification.requestPermission(function(p){go(p)});if(r&&r.then)r.then(go)}catch(e){box.checked=false;msg('تعذّر طلب الصلاحية.',1)}};
+window.ntTime=function(k,v){var c=ld();c[k]=v;if(c.last)c.last[k]='';sv(c);msg('تم حفظ الوقت.');tick()};
+window.ntTest=function(){
+ if(!('Notification' in window)){msg('هذا المتصفح لا يدعم التنبيهات.',1);return}
+ if(Notification.permission!=='granted'){msg('فعّل التنبيهات أولًا.',1);return}
+ msg(fire('m',true)?'أُرسل التنبيه التجريبي.':'تعذّر إظهار التنبيه.',0)};
+var sec=document.getElementById('adhkar');
+if(sec&&!document.getElementById('nt_box')){
+ var c=ld(),b=document.createElement('div');b.className='card';b.id='nt_box';
+ b.innerHTML='<h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V3.5a2 2 0 0 0-4 0v.8A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg> تنبيهات أذكار الصباح والمساء</h2>'
+ +'<p class="src" style="text-align:right;font-size:16px;line-height:1.8">اختياري. تُفعّله أنت وتختار الوقت وتوقفه متى شئت. لا يوجد خادم ولا يُرسل شيء لأي مكان. التنبيه يظهر ما دام الموقع مفتوحًا أو مثبّتًا على جهازك وعاملًا في الخلفية، ولا يظهر إذا أُغلق المتصفح تمامًا.</p>'
+ +'<label style="display:flex;gap:10px;align-items:center;font-size:20px;margin:10px 0"><input type="checkbox" id="nt_on" style="width:26px;height:26px" onchange="ntToggle(this)"> تفعيل التنبيهات</label>'
+ +'<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:19px;margin:8px 0">'
+ +'<label>أذكار الصباح <input type="time" id="nt_m" style="font-size:20px;padding:6px;direction:ltr" onchange="ntTime(\'m\',this.value)"></label>'
+ +'<label>أذكار المساء <input type="time" id="nt_e" style="font-size:20px;padding:6px;direction:ltr" onchange="ntTime(\'e\',this.value)"></label></div>'
+ +'<div class="bk"><button type="button" onclick="ntTest()">تنبيه تجريبي</button></div>'
+ +'<p id="nt_msg" style="margin:6px 0;font-size:17px;line-height:1.8"></p>';
+ sec.appendChild(b);
+ document.getElementById('nt_m').value=c.m;document.getElementById('nt_e').value=c.e;
+ document.getElementById('nt_on').checked=c.on&&('Notification' in window)&&Notification.permission==='granted';
+}
+setInterval(tick,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});setTimeout(tick,4000);
 })();
 </script>
 </body></html>
