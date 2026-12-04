@@ -1,0 +1,52 @@
+name: تحديث حلقات رجال حول الرسول
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rijal-feed
+  cancel-in-progress: true
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: تحديث videos.json من تغذية القناة
+        run: |
+          python3 - <<'PY'
+          import json, re, html, urllib.request, datetime
+          CH = 'UCI44uZH_-zTTy1pncdu45iQ'
+          url = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + CH
+          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+          xml = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+          data = json.load(open('videos.json', encoding='utf-8'))
+          items = {i['id']: i for i in data.get('items', [])}
+          for e in re.findall(r'<entry>(.*?)</entry>', xml, re.S):
+              vid = re.search(r'<yt:videoId>([^<]+)', e).group(1)
+              title = html.unescape(re.search(r'<title>([^<]*)', e).group(1))
+              pub = re.search(r'<published>([^<]+)', e).group(1)[:10]
+              if '#Shorts' not in title:
+                  continue
+              name = title.split('|')[0].strip()
+              if not (2 <= len(name.split()) <= 5):
+                  continue
+              items[vid] = {'id': vid, 'title': title, 'published': pub}
+          out = {
+              'channel': CH,
+              'channel_url': 'https://www.youtube.com/@samisaleh26780',
+              'updated': datetime.date.today().isoformat(),
+              'items': sorted(items.values(), key=lambda x: (x.get('published') or '', x['id']), reverse=True),
+          }
+          json.dump(out, open('videos.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('items:', len(out['items']))
+          PY
+      - name: حفظ التغييرات
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos.json
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -m "تحديث قائمة حلقات رجال حول الرسول"
+          git push
