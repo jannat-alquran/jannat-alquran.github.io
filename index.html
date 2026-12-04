@@ -292,6 +292,18 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div id="as_big" style="display:none;text-align:center;background:var(--sky);border-radius:18px;padding:14px;margin:10px 0"><div id="as_n" style="font-size:44px;color:#0f5c4a;line-height:1.5"></div><div id="as_tr" class="src"></div><div id="as_m" style="font-size:19px"></div><div id="as_ar" style="font-size:20px;color:#0f5d47;line-height:1.9;margin-top:8px"></div></div>
  <div class="grid" id="as_g"></div><p class="src" id="as_s"></p></div></section>
 <section id="rijal"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c3 2.5 5 5 5 8v9h-3v-4a2 2 0 1 0-4 0v4H7v-9c0-3 2-5.5 5-8zM3.5 6h2v14h-2zM18.5 6h2v14h-2zM2 20h20v2H2z"/></svg> <span id="rj_t"></span></h2><p class="src" id="rj_d"></p><div id="rj_l"></div></div></section>
+<section id="cards"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v8l3.5-3.5 3 3 4-4.5L19 14V6zm4 1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg> <span>بطاقات الصور</span></h2>
+<p class="src" style="font-size:17px;line-height:1.9">اختر آية بتفسيرها أو حديثًا قصيرًا، واختر خلفية هادئة، ثم احفظها صورة تصلح لحالة واتساب أو القصص. النص من مصادر الموقع الموثقة والمصدر مكتوب على البطاقة.</p>
+<div class="bk"><button type="button" id="cg_ta" onclick="cgType('a')">آية</button><button type="button" id="cg_th" onclick="cgType('h')">حديث</button></div>
+<div id="cg_pa" style="margin:8px 0;font-size:19px"><label>السورة <select id="cg_s" style="font-size:19px;max-width:100%" onchange="cgSur()"></select></label><br><label>رقم الآية <select id="cg_n" style="font-size:19px"></select></label>
+<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="cg_tf" checked style="width:24px;height:24px" onchange="cgDraw()"> مع التفسير الميسر</label><div class="bk"><button type="button" onclick="cgLoadAyah()">اعرض الآية</button></div></div>
+<div id="cg_ph" style="margin:8px 0;font-size:19px;display:none"><label>الحديث <select id="cg_h" style="font-size:19px;max-width:100%" onchange="cgDraw()"></select></label></div>
+<div style="font-size:19px;margin:10px 0 4px">الخلفية</div><div class="bk" id="cg_bg"></div>
+<div style="font-size:19px;margin:10px 0 4px">المقاس</div><div class="bk"><button type="button" id="cg_z1" onclick="cgSize(1)">حالة واتساب (طولية)</button><button type="button" id="cg_z2" onclick="cgSize(2)">مربعة</button></div>
+<p id="cg_msg" class="src" style="font-size:17px;min-height:1.6em"></p>
+<canvas id="cg_cv" width="540" height="960" style="width:100%;max-width:340px;display:block;margin:8px auto;border-radius:12px;border:1px solid #9cc7dc"></canvas>
+<div class="bk"><button type="button" onclick="cgSave()">حفظ الصورة</button><button type="button" id="cg_sh" onclick="cgShare()">مشاركة</button></div>
+</div></section>
 <section id="prog"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5v2h3v2H6v-2h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 4v6l5-3z"/></svg> <span id="pg_t"></span></h2><p class="src" id="pg_d"></p><div id="pg_l"></div><div id="pg_view" style="display:none"><div style="margin:6px 0"><button class="b" onclick="pgBack()">كل البرامج ←</button></div><h3 id="pgv_t" style="font-size:22px;color:#0f5d47;margin:8px 0"></h3><div class="pgv" id="pgv_p"></div><p class="src"><a class="site" id="pgv_yt" target="_blank" rel="noopener" style="display:inline;padding:0 6px">فتح القائمة كاملة على يوتيوب ↗</a></p><div id="pgv_l"></div></div></div></section>
 <section id="tasbeeh"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM5 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.5 10.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm17 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6 15.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 15a2.2 2.2 0 0 1 2.2 2.2V22h-4.4v-4.8A2.2 2.2 0 0 1 12 15z"/></svg> <span data-i="tasT">السبحة الذكية</span></h2>
  <div style="text-align:center"><select id="tw" onchange="setT()"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صل وسلم على نبينا محمد</option></select></div>
@@ -690,7 +702,7 @@ let NAV=['home'];
 function show(id,pop){if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);try{if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel();document.querySelectorAll('.ttsb').forEach(function(b){b.style.background=''})}catch(e){}document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
  document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
- if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt,htopic:initHT,ramadan:initRM,hijri:initHJ,kids:kmInit,rijal:renderRijal}[id]||(()=>{}))()}}
+ if(!inited[id]){inited[id]=1;({quran:initQ,tafsir:initT,radio:initR,hadith:initH,adhkar:renderAK,prayer:initP,ruqya:loadRuqya,tasbeeh:setT,zakat:initZ,search:initSrch,fatwa:initFt,htopic:initHT,ramadan:initRM,hijri:initHJ,kids:kmInit,rijal:renderRijal,cards:cgInit}[id]||(()=>{}))()}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 function dlBlob(b,name){try{var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);if(a.parentNode)a.parentNode.removeChild(a)},8000);return true}catch(e){return false}}
 function dlText(name,txt){try{return dlBlob(new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'}),name)}catch(e){return false}}
@@ -1060,7 +1072,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v98';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v99';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2626,6 +2638,79 @@ function render(){
   box.innerHTML=hadithHtml(hi)+'<p class="src" style="font-size:15px">تعذّر تحميل آية اليوم الآن، فعرضنا حديث اليوم بدلًا منها.</p>'})}
 window.dmRender=render;
 try{render()}catch(e){}
+})();
+</script>
+<script>
+(function(){
+var BG=[['أخضر هادئ',['#0b4f43','#1b8a6b'],'#ffffff','#d9f3ea'],['ليل أزرق',['#0b1d27','#16465c'],'#ffffff','#bcd9e6'],['رمل',['#f6ecd7','#e6d3a8'],'#2b2a1f','#5a4a22'],['سماء',['#cfe8f7','#8fd0ee'],'#0d2f3f','#1d5873'],['ليلكي',['#2b2150','#5b4b8f'],'#ffffff','#d9d0f0']];
+var T='a',Z=1,bgi=0,AY=null,SUR=null,HD=[];
+function $c(i){return document.getElementById(i)}
+function toAr(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function msg(t,bad){var m=$c('cg_msg');if(m){m.textContent=t||'';m.style.color=bad?'#b00020':'#0f5d47'}}
+function hbody(h){return String(h.x||'').replace(/\s*\(\s*رواه[^)]*\)/,'').trim()}
+function hsrc(h){var m=String(h.x||'').match(/\(\s*رواه[^)]*\)/);if(!m)return '';var names=[];['البخاري','مسلم','الترمذي','أبو داود','النسائي','ابن ماجه','أحمد'].forEach(function(n){if(m[0].indexOf(n)>=0)names.push(n)});return names.length?'رواه '+names.join(' و '):''}
+function mark(){['cg_ta','cg_th'].forEach(function(i){var b=$c(i);if(b)b.style.cssText=(i=='cg_ta'&&T=='a'||i=='cg_th'&&T=='h')?'background:#0f5d47;color:#fff':''});
+ [1,2].forEach(function(z){var b=$c('cg_z'+z);if(b)b.style.cssText=(Z==z)?'background:#0f5d47;color:#fff':''});
+ [].slice.call(document.querySelectorAll('#cg_bg button')).forEach(function(b,i){b.style.outline=(i==bgi)?'4px solid #0f5d47':'none'})}
+window.cgType=function(t){T=t;$c('cg_pa').style.display=t=='a'?'block':'none';$c('cg_ph').style.display=t=='h'?'block':'none';mark();cgDraw()};
+window.cgSize=function(z){Z=z;mark();cgDraw()};
+window.cgBg=function(i){bgi=i;mark();cgDraw()};
+window.cgSur=function(){var s=SUR&&SUR[+$c('cg_s').value-1];var n=$c('cg_n');n.innerHTML='';if(!s)return;for(var i=1;i<=s.numberOfAyahs;i++){var o=document.createElement('option');o.value=i;o.textContent=toAr(i);n.appendChild(o)}};
+function loadSur(){
+ fetch('https://api.alquran.cloud/v1/surah').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){SUR=o.data;var s=$c('cg_s');s.innerHTML='';SUR.forEach(function(x){var op=document.createElement('option');op.value=x.number;op.textContent=toAr(x.number)+' - '+x.name.replace('سُورَةُ ','');s.appendChild(op)});cgSur()}).catch(function(){msg('تعذّر تحميل قائمة السور. تأكد من الاتصال.',1)})}
+window.cgLoadAyah=function(){
+ var s=+$c('cg_s').value,n=+$c('cg_n').value;if(!s||!n){msg('اختر السورة ورقم الآية.',1);return}
+ msg('جارٍ التحميل…');
+ fetch('https://api.alquran.cloud/v1/ayah/'+s+':'+n+'/editions/quran-uthmani,ar.muyassar').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
+  var d=o.data;if(!d||d.length<2||!d[0].text)throw 0;
+  var tx=String(d[0].text).replace(/^\uFEFF/,'').trim();if(!(s==1&&n==1))tx=stripBas(tx);
+  AY={text:tx,taf:String(d[1].text||'').trim(),ref:'سورة '+d[0].surah.name.replace('سُورَةُ ','')+' - آية '+toAr(d[0].numberInSurah)};msg('');cgDraw()}).catch(function(){AY=null;msg('تعذّر تحميل الآية الآن. تأكد من الاتصال.',1)})};
+function content(){
+ if(T=='a'){if(!AY)return null;var withT=$c('cg_tf').checked;return {main:AY.text,quote:true,sub:withT?'التفسير الميسر: '+AY.taf:'',src:AY.ref+(withT?' · التفسير الميسر':'')}}
+ var h=HD[+$c('cg_h').value];if(!h)return null;return {main:hbody(h),quote:false,sub:h.b?'الفائدة: '+h.b:'',src:'الأربعون النووية، '+(h.t||'')+(hsrc(h)?' · '+hsrc(h):'')}}
+function fit(g,text,maxW,maxH,fs0,fs1,wt,lhk){var lines=[],fs=fs0,lh;for(;fs>=fs1;fs-=2){g.font=_AF(fs,wt);lines=_wrap(g,text,maxW);lh=Math.round(fs*lhk);if(lines.length*lh<=maxH)return {fs:fs,lines:lines,lh:lh,cut:false}}
+ var keep=[],hh=0;for(var q=0;q<lines.length;q++){if(hh+lh>maxH)break;keep.push(lines[q]);hh+=lh}
+ if(keep.length){keep[keep.length-1]=keep[keep.length-1].replace(/\s+\S*$/,'')+'…'}
+ return {fs:fs1,lines:keep,lh:lh,cut:true}}
+function render(c,W,H){
+ var cv=c,g=cv.getContext('2d');cv.width=W;cv.height=H;
+ var P=BG[bgi],gr=g.createLinearGradient(0,0,W*0.3,H);gr.addColorStop(0,P[1][0]);gr.addColorStop(1,P[1][1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+ var C=content();g.textAlign='center';g.textBaseline='middle';g.direction='rtl';
+ g.strokeStyle=P[3];g.globalAlpha=.45;g.lineWidth=3;_rr(g,40,40,W-80,H-80,36);g.stroke();g.globalAlpha=1;
+ if(!C){g.fillStyle=P[2];g.font=_AF(46,600);g.fillText('اختر آية أو حديثًا لتظهر البطاقة',W/2,H/2);return}
+ var top=H*0.09,bot=H-190,areaH=bot-top,maxW=W-200;
+ var hasSub=!!C.sub,mainMax=hasSub?areaH*0.56:areaH-150;
+ var main=(C.quote?'\uFD3F '+C.main+' \uFD3E':C.main).replace(/\s+/g,' ');
+ var a=fit(g,main,maxW,mainMax,Z==1?78:70,28,600,1.75);
+ var b=null;if(hasSub){b=fit(g,C.sub.replace(/\s+/g,' '),maxW,areaH-a.lines.length*a.lh-170,44,24,500,1.65)}
+ var total=a.lines.length*a.lh+(b?60+b.lines.length*b.lh:0)+90;
+ var y=top+Math.max(0,(areaH-total)/2);
+ g.fillStyle=P[2];g.font=_AF(a.fs,600);
+ for(var i=0;i<a.lines.length;i++)g.fillText(a.lines[i],W/2,y+i*a.lh+a.lh/2);
+ y+=a.lines.length*a.lh+30;
+ if(b){g.globalAlpha=.4;g.fillStyle=P[3];g.fillRect(W/2-80,y,160,3);g.globalAlpha=1;y+=30;g.fillStyle=P[3];g.font=_AF(b.fs,500);for(var j=0;j<b.lines.length;j++)g.fillText(b.lines[j],W/2,y+j*b.lh+b.lh/2);y+=b.lines.length*b.lh+10}
+ g.fillStyle=P[3];g.font=_AF(40,600);var sl=fit(g,C.src,maxW,100,40,28,600,1.4);for(var k=0;k<sl.lines.length;k++)g.fillText(sl.lines[k],W/2,H-150+k*sl.lh);
+ g.globalAlpha=.75;g.fillStyle=P[3];g.font='500 28px "Segoe UI",Tahoma,sans-serif';g.fillText('جنة القرءان · jannat-alquran.github.io',W/2,H-72);g.globalAlpha=1}
+window.cgDraw=function(){var cv=$c('cg_cv');if(!cv)return;var W=1080,H=Z==1?1920:1080;var pv=document.createElement('canvas');render(pv,W,H);cv.width=540;cv.height=H/2;var g=cv.getContext('2d');g.drawImage(pv,0,0,540,H/2)};
+function blob(cb){var W=1080,H=Z==1?1920:1080,c=document.createElement('canvas');render(c,W,H);if(!content()){msg('اختر آية أو حديثًا أولًا.',1);return}c.toBlob(function(b){if(!b){msg('تعذّر إنشاء الصورة.',1);return}cb(b)},'image/png')}
+window.cgSave=function(){blob(function(b){var ok=dlBlob(b,'jannat-card-'+Date.now()+'.png');msg(ok?'تم حفظ الصورة في التنزيلات.':'تعذّر حفظ الصورة على هذا المتصفح.',!ok)})};
+window.cgShare=function(){blob(function(b){var f=null;try{f=new File([b],'jannat-card.png',{type:'image/png'})}catch(e){}
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'جنة القرءان'}).then(function(){msg('تمت المشاركة.')}).catch(function(){msg('أُلغيت المشاركة.')})}
+ else{var ok=dlBlob(b,'jannat-card-'+Date.now()+'.png');msg(ok?'المشاركة المباشرة غير متاحة هنا، فحفظنا الصورة في التنزيلات لتشاركها يدويًا.':'تعذّر الحفظ.',!ok)}})};
+var inited=false;
+window.cgInit=function(){
+ if(inited)return;inited=true;
+ var bgh='';BG.forEach(function(p,i){bgh+='<button type="button" onclick="cgBg('+i+')" style="font-size:17px;padding:6px 12px;color:'+p[2]+';background:linear-gradient(135deg,'+p[1][0]+','+p[1][1]+')">'+p[0]+'</button>'});$c('cg_bg').innerHTML=bgh;
+ var sel=$c('cg_h');HD=[];try{NWD.forEach(function(h){if(hbody(h).length<=480){HD.push(h)}})}catch(e){}
+ HD.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h.t+(h.b?' - '+h.b.slice(0,28):'');sel.appendChild(o)});
+ loadSur();mark();cgDraw()};
+try{
+ var RN={ar:'بطاقات الصور',en:'Share Cards',fr:'Cartes à partager',ur:'تصویری کارڈ',id:'Kartu Gambar',tr:'Görsel Kartlar',es:'Tarjetas',hi:'चित्र कार्ड',bn:'ছবির কার্ড',pt:'Cartões',ru:'Карточки',ja:'画像カード',zh:'分享图片',de:'Bildkarten',sw:'Kadi za Picha',fa:'کارت تصویری'};
+ Object.keys(RN).forEach(function(l){if(!I[l])I[l]={};I[l].nav_cards=RN[l]});
+ if(!tabs.some(function(t){return t[0]==='cards'})){var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]==='rijal')ix=i;if(ix<0)ix=tabs.length-1;tabs.splice(ix+1,0,['cards','\u25A3','بطاقات الصور'])}
+ for(var g=0;g<GRP.length;g++){if(GRP[g][1].indexOf('rijal')>=0){if(GRP[g][1].indexOf('cards')<0)GRP[g][1].push('cards');break}}
+ buildNav();
+}catch(e){}
 })();
 </script>
 </body></html>
