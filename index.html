@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>
+<html lang="ar" dir="rtl"><head><script>try{if(localStorage.getItem("th")=="d"){var s=document.createElement("style");s.textContent="html{background:#0b1d27}";document.head.appendChild(s)}}catch(e){}</script><script>
 (function(){
 var P='jqc:',IX='jqc_ix',MAX=2500000,of=window.fetch;if(!of)return;
 function ix(){try{return JSON.parse(localStorage.getItem(IX)||'{}')}catch(e){return{}}}
@@ -180,7 +180,7 @@ body.dark .epr{background:#0e2a38;border-color:#2b5a70}body.dark .epr b{color:#e
 body.hc .epr{border:2.5px solid #04141b}body.hc .epr b{font-size:19px;color:#04141b}
 body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#fff}.rjv span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;color:#fff;text-shadow:0 2px 10px #000}body.dark .rj{background:#12303f}body.dark .rj b{color:#9fe3cf}</style>
 <style>.fb{margin:10px 0;border:1px solid #bfe0f3;border-radius:16px;padding:12px;background:#fff}.fb b{display:block;font-size:19px;color:#0f5c4a}.fb .m{font-size:15px;color:#456;margin:4px 0}.fb a.dl{display:inline-block;margin-top:6px;padding:8px 16px;background:#1a8a6c;color:#fff;border-radius:12px;text-decoration:none;font-size:17px}.fc{border:1px solid #bcd7e6;background:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:16px;cursor:pointer}.fc.on{background:#0f5c4a;color:#fff}body.dark .fb{background:#12303f}body.dark .fb b{color:#9fe3cf}body.dark .fb .m{color:#cde}body.dark .fc{background:#12303f;color:#eee}</style>
-</head><body>
+</head><body><script>try{if(localStorage.getItem("th")=="d")document.body.classList.add("dark")}catch(e){}</script>
 <div id="splash" onclick="hideSplash()"><h2>جنة القرءان</h2><p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p><small>سورة الرعد ٢٨ &nbsp;•&nbsp; أهلاً بك، اضغط للدخول</small></div>
 <div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17303a;color:#fff;padding:8px 16px;border-radius:20px;z-index:60;font-size:16px"></div>
 <div id="lksheet" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;color:#17303a;z-index:60;padding:12px;box-shadow:0 -4px 18px #0004;border-radius:16px 16px 0 0;direction:ltr"><input id="lk" readonly style="width:100%;font-size:14px"><div style="text-align:center"><button class="b" onclick="copyU($('lk').value)" data-i="copyB">نسخ الرابط</button><a class="b" id="lkgo" target="_blank" data-i="openB">فتح</a><button class="b" onclick="lkHide()" data-i="closeB">إغلاق</button></div><div class="src" data-i="lkn">إن لم يفتح الرابط، انسخه والصقه في المتصفح.</div></div>
@@ -679,7 +679,7 @@ try{var HSITE=[[0,'\ud83d\udcd6'],[3,'\ud83d\udcda'],[7,'\ud83d\udca1'],[8,'\ud8
 document.getElementById('hsl').innerHTML=HSITE.map(function(h){var x=SITES[h[0]];return '<a class="scard" target="_blank" rel="noopener" href="'+x[2]+'"><span class="sic">'+icE(h[1])+'</span><b>'+x[0]+'</b><span class="sd">'+x[1]+'</span></a>'}).join('')}catch(e){}
 $('share').href='https://wa.me/?text='+encodeURIComponent('موقع جنة القرءان: القرآن والتفسير والحديث والأذكار والإذاعة. انشر تؤجر 🤍 '+SITE);
 function menu(o){document.body.classList.toggle('open',!!o)}
-try{if(localStorage.getItem('th')=='d')toggleTheme()}catch(e){}
+try{if(localStorage.getItem('th')=='d'){document.body.classList.add('dark');$('thm').innerHTML=icE('\u2600\ufe0f')}}catch(e){}
 try{if(localStorage.getItem('hc')=='1')document.body.classList.add('hc')}catch(e){}
 function hcT(){var on=document.body.classList.toggle('hc');try{localStorage.setItem('hc',on?'1':'0')}catch(e){}toast(on?'تم تفعيل المظهر الواضح':'تم التبديل للمظهر الفاتح')}
 setLang((()=>{let l='';try{l=localStorage.getItem('lg')||''}catch(e){}if(!l){const n=(navigator.language||'').slice(0,2);l=(n&&n!='ar'&&I[n])?n:'ar'}return l})());
@@ -1059,7 +1059,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v95';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v96';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2484,6 +2484,54 @@ if(sec&&!document.getElementById('bk_box')){
  +'<input type="file" id="bk_file" accept=".json,application/json" style="display:none" onchange="bkLoad(this)">'
  +'<p id="bk_msg" style="margin:6px 0;font-size:17px;line-height:1.8"></p>';
  sec.appendChild(b)}
+})();
+</script>
+<script>
+(function(){
+function P(c){var m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(',').map(parseFloat);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}}
+function Lm(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)}
+function CR(a,b){var x=Lm(a),y=Lm(b);if(x<y){var t=x;x=y;y=t}return(x+.05)/(y+.05)}
+var CARD={r:23,g:57,b:74,a:1};
+function bgOf(el){var e=el;while(e&&e.nodeType==1){if(e.tagName=='BODY'||e.tagName=='HTML')break;var cs=getComputedStyle(e);var c=P(cs.backgroundColor);if(c&&c.a>.6)return c;if(cs.backgroundImage&&cs.backgroundImage!='none')return null;e=e.parentElement}return{r:18,g:48,b:63,a:1}}
+function put(el,prop,val,key){if(!el.hasAttribute('data-dk'+key))el.setAttribute('data-dk'+key,el.style.getPropertyValue(prop)||'-');el.style.setProperty(prop,val,'important');el.classList.add('dkf')}
+function guard(){
+ if(!document.body.classList.contains('dark'))return;
+ var sec=document.querySelector('section.on');if(!sec)return;
+ var els=sec.querySelectorAll('*');
+ // pass 1: light backgrounds become dark cards
+ for(var i=0;i<els.length;i++){var el=els[i],tg=el.tagName;
+  if(tg=='SVG'||tg=='svg'||tg=='IMG'||tg=='IFRAME'||tg=='PATH'||tg=='INPUT'||tg=='SELECT'||tg=='OPTION'||tg=='CANVAS'||tg=='A'&&el.classList.contains('rjv'))continue;
+  if(el.classList.contains('rjv')||el.closest&&el.closest('.rjv'))continue;
+  var cs=getComputedStyle(el);if(cs.display=='none')continue;
+  var c=P(cs.backgroundColor);
+  if(c&&c.a>.6&&Lm(c)>.55&&!(cs.backgroundImage&&cs.backgroundImage!='none')){put(el,'background-color','#17394a','b')}}
+ // pass 2: unreadable text gets a readable color
+ for(var j=0;j<els.length;j++){var e2=els[j];
+  var own=0;for(var n=e2.firstChild;n;n=n.nextSibling)if(n.nodeType==3&&n.textContent.trim()){own=1;break}
+  if(!own)continue;var cs2=getComputedStyle(e2);if(cs2.display=='none'||cs2.visibility=='hidden')continue;
+  var fg=P(cs2.color),bg=bgOf(e2);if(!fg||!bg)continue;
+  if(CR(fg,bg)>=4)continue;
+  if(e2.tagName=='BUTTON'&&fg.r>200&&fg.g>200){put(e2,'background-color','#3d5a6b','b');continue}
+  var col;
+  if(e2.tagName=='A')col='#8fd0ff';
+  else if(fg.g>fg.r+15&&fg.g>=fg.b)col='#7fd8b5';
+  else if(fg.r>fg.b+40&&fg.g>fg.b)col='#e0b84a';
+  else col='#e6f1f5';
+  put(e2,'color',col,'c')}
+}
+function undo(){
+ [].slice.call(document.querySelectorAll('.dkf')).forEach(function(el){
+  ['b:background-color','c:color'].forEach(function(p){var k=p.split(':')[0],prop=p.split(':')[1],a='data-dk'+k;
+   if(el.hasAttribute(a)){var v=el.getAttribute(a);if(v=='-')el.style.removeProperty(prop);else el.style.setProperty(prop,v);el.removeAttribute(a)}});
+  el.classList.remove('dkf')})}
+var tm=0;function sched(){clearTimeout(tm);tm=setTimeout(guard,160)}
+window.dkGuard=sched;
+try{
+ var os=window.show;window.show=function(){var r=os.apply(this,arguments);sched();setTimeout(sched,900);return r};
+ var ot=window.toggleTheme;window.toggleTheme=function(){var r=ot.apply(this,arguments);if(document.body.classList.contains('dark'))sched();else undo();return r};
+ new MutationObserver(function(){if(document.body.classList.contains('dark'))sched()}).observe(document.body,{childList:true,subtree:true});
+ if(document.body.classList.contains('dark'))sched();
+}catch(e){}
 })();
 </script>
 </body></html>
