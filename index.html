@@ -397,6 +397,16 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div style="font-size:15px;line-height:1.8">هذا تقدير حسابي وليس فتوى؛ لحالتك الخاصة استشر عالماً موثوقاً.</div>
 </div>
 </div></section>
+<section id="irth"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v1.2l7 .02v2h-1.1l2.6 6.3a4.4 4.4 0 0 1-8.1 0L16 6.9h-3v9.6c1.9.4 3.3 1.6 3.8 3.2H21v2H3v-2h4.2c.5-1.6 1.9-2.8 3.8-3.2V6.9H8l2.6 6.3a4.4 4.4 0 0 1-8.1 0L5.1 6.9H4v-2l7-.02V4a1 1 0 0 1 1-1zM5.5 8.9 3.4 13.9h4.2zm13 0-2.1 5h4.2z"/></svg> <span data-i="irT">حاسبة الميراث</span></h2>
+<p class="src" style="text-align:right;font-size:16px;line-height:1.7">قسمة التركة على الورثة بالفروض والتعصيب: أدخل عدد كل وارث موجود عندكم، والحساب يجري في جهازك فقط.</p>
+<div id="irf" style="margin-top:10px"></div>
+<div id="irr" style="margin-top:6px"></div>
+<div style="margin-top:12px;text-align:right" class="src">
+ <div style="font-size:15px;line-height:1.8">يُخصم من التركة أولًا: الدَّين، ثم الوصية في حدود الثلث، ثم تُقسَّم البقية.</div>
+ <div style="font-size:15px;line-height:1.8">الحساب على الفروض المتفق عليها (عول وردّ)، وفي مسألة الجد مع الإخوة على قول من يحجبهم بالجد، وأصحاب الفروض من ذوي الأرحام لا يدخلون هنا.</div>
+ <div style="font-size:15px;line-height:1.8">هذا تقدير حسابي وليس فتوى؛ لحالتك الخاصة استشر عالماً موثوقاً أو اسأل دار الإفتاء.</div>
+</div>
+</div></section>
 <section id="rights"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg> <span data-i="rightsT">المصادر والحقوق</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.9">كل ما في هذا الموقع مجاني بلا إعلانات ولا متتبعات ولا حسابات مدفوعة. نعرض النصوص كما وردت من مصادرها دون تعديل، ولا نعيد استضافة كتب أو تسجيلات لا نملك حق نشرها.</p>
 <div style="text-align:right;margin-top:10px">
@@ -961,7 +971,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v87';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v88';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2023,5 +2033,179 @@ var ASMA_ARM=["ذو الرحمة الواسعة التي عمّت كل الخل�
 var _asShow=asShow;
 asShow=function(i){_asShow(i);try{var n=ASN&&ASN[i];var k=(n&&n.number)?n.number:(i+1);var el=document.getElementById('as_ar');if(el)el.textContent=ASMA_ARM[k-1]||''}catch(e){}};
 (function(){try{var d=document.getElementById('as_d');if(d)d.textContent='اضغط على أي اسم لترى معناه بالعربية، ومعناه الإنجليزي من AlAdhan API.'}catch(e){}})();
+</script>
+<script>
+/* ===== حاسبة الميراث (المواريث) — محرك فروض وتعصيب ===== */
+(function(){
+var HE=['h','w','f','m','gf','gm','s','d','gs','gd','fb','fs','pb','ps','mb','ms'];
+var HEN={h:'الزوج',w:'الزوجة',f:'الأب',m:'الأم',gf:'الجد (أب الأب)',gm:'الجدة (أم الأب أو أم الأم)',s:'الابن',d:'البنت',gs:'ابن الابن',gd:'بنت الابن',fb:'الأخ الشقيق',fs:'الأخت الشقيقة',pb:'الأخ لأب',ps:'الأخت لأب',mb:'الأخ لأم',ms:'الأخت لأم'};
+function g(a,b){while(b){var t=a%b;a=b;b=t}return a||1}
+function fr(n,d){if(d<0){n=-n;d=-d}var k=g(Math.abs(n),d);return {n:n/k,d:d/k}}
+function fadd(a,b){return fr(a.n*b.d+b.n*a.d,a.d*b.d)}
+function fsub(a,b){return fr(a.n*b.d-b.n*a.d,a.d*b.d)}
+function fmul(a,b){return fr(a.n*b.n,a.d*b.d)}
+function fdiv(a,b){return fr(a.n*b.d,a.d*b.n)}
+function F0(){return {n:0,d:1}}
+function solve(c,notes){
+ var C={},i,k;for(i=0;i<HE.length;i++){k=HE[i];C[k]=Math.max(0,parseInt(c[k]||0,10)||0)}
+ if(C.s>0){C.gs=0;C.gd=0}
+ if(C.f>0){C.gf=0}
+ if(C.m>0){C.gm=0}
+ var desc=(C.s+C.d+C.gs+C.gd)>0, maleDesc=(C.s+C.gs)>0;
+ if(desc){C.fb=0;C.fs=0;C.pb=0;C.ps=0;C.mb=0;C.ms=0}
+ if(C.f>0){C.fb=0;C.fs=0;C.pb=0;C.ps=0;C.mb=0;C.ms=0}
+ if(C.gf>0&&C.f===0){C.fb=0;C.fs=0;C.pb=0;C.ps=0;C.mb=0;C.ms=0}
+ if(C.fb>0){C.pb=0;C.ps=0}
+ var sib=C.fb+C.fs+C.pb+C.ps+C.mb+C.ms;
+ var S={};function add(kk,v){S[kk]=S[kk]?fadd(S[kk],v):v}
+ if(C.h)add('h',desc?fr(1,4):fr(1,2));
+ if(C.w)add('w',desc?fr(1,8):fr(1,4));
+ var umari=false;
+ if(C.m){
+  if(desc||sib>=2)add('m',fr(1,6));
+  else if(C.f&&!desc&&sib===0&&(C.h||C.w)&&C.gm===0)umari=true;
+  else add('m',fr(1,3));
+ }
+ var fg=null;
+ if(C.f){if(maleDesc)add('f',fr(1,6));else if(desc){add('f',fr(1,6));fg='f'}else fg='f'}
+ else if(C.gf){if(maleDesc)add('gf',fr(1,6));else if(desc){add('gf',fr(1,6));fg='gf'}else fg='gf'}
+ if(C.gm)add('gm',fr(1,6));
+ if(C.s===0){
+  if(C.d===1)add('d',fr(1,2));else if(C.d>=2)add('d',fr(2,3));
+  if(C.gs===0&&C.gd>0){
+   if(C.d===0)add('gd',C.gd===1?fr(1,2):fr(2,3));
+   else if(C.d===1)add('gd',fr(1,6));
+  }
+ }
+ if(C.fb===0&&C.fs>0)add('fs',C.fs===1?fr(1,2):fr(2,3));
+ if(C.fb===0&&C.pb===0&&C.ps>0){if(C.fs===0)add('ps',C.ps===1?fr(1,2):fr(2,3));else if(C.fs===1)add('ps',fr(1,6))}
+ var msib=C.mb+C.ms;
+ if(msib===1)add(C.mb?'mb':'ms',fr(1,6));
+ else if(msib>=2){if(C.mb)add('mb',fr(C.mb,3*msib));if(C.ms)add('ms',fr(C.ms,3*msib))}
+ if(umari){var sp=fadd(S.h||F0(),S.w||F0());add('m',fdiv(fsub(fr(1,1),sp),fr(3,1)))}
+ var tot=F0(),kk2;for(kk2 in S)tot=fadd(tot,S[kk2]);
+ var R=fsub(fr(1,1),tot), asaba=null;
+ if(R.n>0){
+  if(C.s>0)asaba='children';
+  else if(C.gs>0)asaba='grandchildren';
+  else if(fg)asaba=fg;
+  else if(C.fb>0)asaba='fullbro';
+  else if(C.pb>0)asaba='patbro';
+  else if(C.fs>0&&(C.d>0||C.gd>0))asaba='sisters';
+  else if(C.ps>0&&(C.d>0||C.gd>0))asaba='psisters';
+ }
+ if(asaba==='children'){var m1=2*C.s+C.d;if(C.s)add('s',fr(R.n*2*C.s,R.d*m1));if(C.d)add('d',fr(R.n*C.d,R.d*m1))}
+ else if(asaba==='grandchildren'){var m2=2*C.gs+C.gd;if(C.gs)add('gs',fr(R.n*2*C.gs,R.d*m2));if(C.gd)add('gd',fr(R.n*C.gd,R.d*m2))}
+ else if(asaba==='f'||asaba==='gf')add(asaba,R);
+ else if(asaba==='fullbro'){var m3=2*C.fb+C.fs;if(C.fb)add('fb',fr(R.n*2*C.fb,R.d*m3));if(C.fs)add('fs',fr(R.n*C.fs,R.d*m3))}
+ else if(asaba==='patbro'){var m4=2*C.pb+C.ps;if(C.pb)add('pb',fr(R.n*2*C.pb,R.d*m4));if(C.ps)add('ps',fr(R.n*C.ps,R.d*m4))}
+ else if(asaba==='sisters')add('fs',R);
+ else if(asaba==='psisters')add('ps',R);
+ tot=F0();for(kk2 in S)tot=fadd(tot,S[kk2]);
+ R=fsub(fr(1,1),tot);
+ var radd=false,awl=false;
+ if(R.n>0&&!asaba){
+  var pool={},psum=F0(),key;for(key in S){if(key==='h'||key==='w')continue;pool[key]=S[key];psum=fadd(psum,S[key])}
+  if(psum.n>0){for(key in pool){var add_=fmul(R,fdiv(pool[key],psum));S[key]=fadd(S[key],add_)}radd=true;R=fr(0,1)}
+  else notes.push('لا يوجد صاحب فرض غير الزوج/الزوجة، والباقي يذهب إلى ذوي الأرحام أو بيت المال.');
+ }
+ if(R.n<0){
+  var sum2=F0(),k3;for(k3 in S)sum2=fadd(sum2,S[k3]);
+  for(k3 in S)S[k3]=fdiv(S[k3],sum2);
+  awl=true;
+ }
+ return {shares:S,awl:awl,radd:radd,umari:umari,asaba:asaba,C:C,notes:notes};
+}
+/* ===== واجهة ===== */
+var ARN=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function ar(s){return String(s).replace(/[0-9]/g,function(x){return ARN[+x]})}
+function money(v){var n=Math.round(v*100)/100;var p=n.toFixed(2).split('.');var i=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'٬');var out=i+(p[1]==='00'?'':'٫'+p[1]);return ar(out)}
+function pct(f){var v=f.n/f.d*100;return ar(v.toFixed(v<1?2:1).replace(/\.0$/,'').replace('.','٫'))+'٪'}
+function fracTxt(f){if(f.d===1)return ar(f.n)+' صحيح';return ar(f.n)+' من '+ar(f.d)}
+var GROUPS=[['الزوجية',['h','w']],['الأصول',['f','m','gf','gm']],['الفروع',['s','d','gs','gd']],['الإخوة والأخوات',['fb','fs','pb','ps','mb','ms']]];
+function buildIR(){
+ var box=document.getElementById('irf');if(!box)return;if(box.dataset.built)return;box.dataset.built='1';
+ var saved={};try{saved=JSON.parse(localStorage.getItem('jq_ir')||'{}')}catch(e){saved={}}
+ var h='<div class="src" style="text-align:right;font-size:16px;line-height:1.8;margin-bottom:8px">اكتب قيمة التركة، ثم عدد كل وارث موجود عندكم (اكتب ٠ أو اتركه فارغًا لمن لا وجود له). الحساب في جهازك فقط.</div>';
+ h+='<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:flex-end">';
+ h+='<label style="font-size:16px">قيمة التركة<br><input id="irAmt" inputmode="decimal" value="'+(saved.amt||'')+'" placeholder="مثال: 100000" style="width:150px;padding:8px;font-size:17px;border-radius:10px;border:1px solid #9bb"></label>';
+ h+='<label style="font-size:16px">ديون ووصية تُخصم أولًا<br><input id="irDebt" inputmode="decimal" value="'+(saved.debt||'')+'" placeholder="اختياري" style="width:130px;padding:8px;font-size:17px;border-radius:10px;border:1px solid #9bb"></label>';
+ h+='</div>';
+ GROUPS.forEach(function(gp){
+  h+='<div class="navg" style="margin-top:12px">'+gp[0]+'</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">';
+  gp[1].forEach(function(k){
+   h+='<label style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px;background:rgba(0,0,0,.04);border-radius:10px;padding:6px 8px"><span>'+HEN[k]+'</span><input data-h="'+k+'" inputmode="numeric" value="'+(saved[k]||'')+'" style="width:58px;padding:6px;font-size:17px;text-align:center;border-radius:8px;border:1px solid #9bb"></label>';
+  });
+  h+='</div>';
+ });
+ h+='<div class="bk" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:flex-end"><button class="btn" onclick="irGo()">احسب الميراث</button><button class="btn" onclick="irClear()">مسح</button></div>';
+ box.innerHTML=h;
+}
+function irClear(){
+ try{localStorage.removeItem('jq_ir')}catch(e){}
+ var box=document.getElementById('irf');if(box){box.dataset.built='';box.innerHTML=''}
+ var r=document.getElementById('irr');if(r)r.innerHTML='';
+ buildIR();
+}
+function irGo(){
+ var c={},amt=0,debt=0,notes=[];
+ try{amt=parseFloat((document.getElementById('irAmt').value||'').replace(/[٫,٬\s]/g,'').replace(/[٠-٩]/g,function(x){return ARN.indexOf(x)}))||0}catch(e){amt=0}
+ try{debt=parseFloat((document.getElementById('irDebt').value||'').replace(/[٫,٬\s]/g,'').replace(/[٠-٩]/g,function(x){return ARN.indexOf(x)}))||0}catch(e){debt=0}
+ document.querySelectorAll('#irf input[data-h]').forEach(function(inp){var v=parseInt((inp.value||'').replace(/[٠-٩]/g,function(x){return ARN.indexOf(x)}),10)||0;c[inp.dataset.h]=v});
+ try{localStorage.setItem('jq_ir',JSON.stringify(Object.assign({amt:document.getElementById('irAmt').value,debt:document.getElementById('irDebt').value},c)))}catch(e){}
+ var total=amt-debt;if(total<0)total=0;
+ var res=solve(c,notes);
+ var rows=[],sum=0;for(var k in res.shares){var f=res.shares[k];sum+=f.n/f.d;rows.push([k,f])}
+ rows.sort(function(a,b){return b[1].n/b[1].d-a[1].n/a[1].d});
+ var out='';
+ if(!rows.length){
+  out+='<div style="padding:10px;border-radius:10px;background:rgba(200,120,0,.12);font-size:17px">لم تحدد أي وارث. اكتب عدد الورثة ثم اضغط «احسب الميراث».</div>';
+  document.getElementById('irr').innerHTML=out;return;
+ }
+ out+='<div style="margin-top:14px">';
+ rows.forEach(function(r){
+  var f=r[1],amount=total*(f.n/f.d);
+  var cnt=(res.C&&res.C[r[0]])||1, sub='';
+  if(cnt>1){var pf=fr(f.n,f.d*cnt);sub='<div style="font-size:15px;opacity:.9;margin-top:2px">لكل واحد: '+fracTxt(pf)+' — '+money(amount/cnt)+'</div>'}
+  out+='<div style="border-bottom:1px solid rgba(0,0,0,.12);padding:9px 2px">'
+   +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">'
+   +'<span style="font-size:18px;font-weight:700">'+HEN[r[0]]+(cnt>1?' <span style="font-size:15px;font-weight:400;opacity:.75">('+ar(cnt)+')</span>':'')+'</span>'
+   +'<span style="font-size:18px;font-weight:700;white-space:nowrap">'+money(amount)+'</span></div>'
+   +'<div style="font-size:16px;opacity:.9;margin-top:2px;white-space:nowrap">النصيب: '+fracTxt(f)+' — '+pct(f)+'</div>'
+   +sub+'</div>';
+ });
+ out+='</div>';
+ out+='<div class="src" style="text-align:right;font-size:15px;line-height:1.8;margin-top:8px">قيمة التركة بعد الدين والوصية: <b>'+money(total)+'</b>'+(debt?' (خُصم '+money(debt)+' قبل التقسيم)':'')+'</div>';
+ var nts=[];
+ if(res.awl)nts.push('المسألة فيها «عَوْل»: مجموع الفروض أكبر من التركة، فنُقص نصيب كل وارث بنسبة واحدة.');
+ if(res.radd)nts.push('المسألة فيها «رَدّ»: بقي فضل بعد الفروض ولا يوجد عاصب، فرُدّ الباقي على أصحاب الفروض (ما عدا الزوج/الزوجة) بنسبة فروضهم.');
+ if(res.umari)nts.push('هذه من مسائل «العُمَريَّتين»: الأم تأخذ ثلث الباقي بعد نصيب الزوج/الزوجة، والأب الباقي.');
+ if(res.asaba)nts.push('الباقي بعد الفروض يأخذه العاصب: '+(res.asaba==='children'?(res.C.d>0?'الأبناء مع البنات (للذكر مثل حظ الأنثيين)':'الأبناء'):res.asaba==='grandchildren'?(res.C.gd>0?'أبناء الابن مع بنات الابن (للذكر مثل حظ الأنثيين)':'أبناء الابن'):res.asaba==='f'?'الأب':res.asaba==='gf'?'الجد':res.asaba==='fullbro'?(res.C.fs>0?'الإخوة الأشقاء مع الأخوات الشقيقات':'الإخوة الأشقاء'):res.asaba==='patbro'?(res.C.ps>0?'الإخوة لأب مع الأخوات لأب':'الإخوة لأب'):'الأخوات مع البنات (تعصيبًا)')+'.');
+ notes.forEach(function(n){nts.push(n)});
+ var blocked=[];
+ document.querySelectorAll('#irf input[data-h]').forEach(function(inp){var v=parseInt(inp.value||'0',10)||0;if(v>0&&!res.shares[inp.dataset.h])blocked.push(HEN[inp.dataset.h])});
+ if(blocked.length)nts.push('محجوب: '+blocked.join('، ')+' — وجودُ من هو أقرب يمنعهم من الميراث.');
+ if(nts.length){out+='<div style="margin-top:10px;text-align:right"><div class="navg">ملاحظات</div><ul style="font-size:16px;line-height:1.9;padding-inline-start:18px">'+nts.map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul></div>'}
+ document.getElementById('irr').innerHTML=out;
+ try{window.__irLast=res}catch(e){}
+}
+window.irGo=irGo;window.irClear=irClear;window.buildIR=buildIR;window.irSolve=solve;
+})();
+
+</script>
+<script>
+(function(){
+var IRN={ar:'حاسبة الميراث',en:'Inheritance calculator',fr:"Calculateur d'héritage",ur:'وراثت کیلکولیٹر',id:'Kalkulator waris',tr:'Miras hesaplayıcı',es:'Calculadora de herencia',hi:'विरासत कैलकुलेटर',bn:'উত্তরাধিকার ক্যালকুলেটর',pt:'Calculadora de herança',ru:'Калькулятор наследства',ja:'相続計算',zh:'遗产分配计算',de:'Erbschaftsrechner',sw:'Kikokotoo cha mirathi',fa:'ماشین‌حساب ارث'};
+try{Object.keys(IRN).forEach(function(l){if(!I[l])I[l]={};I[l].nav_irth=IRN[l];I[l].irT=IRN[l]})}catch(e){}
+try{
+ var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]=='zakat')ix=i;
+ if(ix<0)ix=tabs.length-1;
+ tabs.splice(ix+1,0,['irth','📊','حاسبة الميراث']);
+ var g=-1;for(var k=0;k<GRP.length;k++){if(GRP[k][1].indexOf('zakat')>=0){g=k;break}}
+ if(g>=0)GRP[g][1].push('irth');
+ buildNav();
+}catch(e){}
+try{var _showIR=show;show=function(id,pop){_showIR(id,pop);try{if(id=='irth'&&window.buildIR)window.buildIR()}catch(e){}}}catch(e){}
+})();
 </script>
 </body></html>
