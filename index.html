@@ -1083,7 +1083,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v105';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v106';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2847,4 +2847,13 @@ function wsImg(i){var d=WSD[i];cgCustom(d.x,mbAr(d.s))}
  for(var g=0;g<GRP.length;g++){if(GRP[g][1].indexOf('hadith')>=0){if(GRP[g][1].indexOf('wasaya')<0)GRP[g][1].splice(GRP[g][1].indexOf('hadith')+1,0,'wasaya');break}}
  buildNav()}catch(e){}})();
 </script>
+<style>
+body.dark [style*="color:#0f5d47"],body.dark [style*="color: #0f5d47"]{color:#7fe0bd!important}
+body.dark [style*="background:#f4fafc"]{background:#16323f!important;color:#eef7fa!important}
+body.dark [style*="background:#e6f4ee"]{background:#134234!important;color:#d9f3ea!important}
+body.dark [style*="background:#fff8e1"]{background:#4a3a10!important;color:#ffe9a8!important}
+body.dark [style*="color:#8a5a00"]{color:#ffd27a!important}
+body.dark [style*="background:#dbe7ec"]{background:#2c4350!important}
+body.dark .du_i{border-color:#4d7488!important}
+</style>
 </body></html>
