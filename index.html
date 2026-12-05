@@ -215,11 +215,11 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div class="grid" id="surahs"></div></div>
  <div class="card" id="reader" style="display:none"><h2 id="sname"></h2><div style="text-align:center"><button class="b" onclick="markSur()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 13.5l-4-4 1.6-1.6 2.4 2.4 5.9-5.9 1.6 1.6z"/></svg> أتممت قراءة هذه السورة</button></div>
  <div>القارئ: <select id="rec"></select> <button class="b" onclick="playSurah()"><span data-i="listen">▶ استماع</span></button></div>
- <audio id="qa" controls preload="none"></audio>
+ <audio id="qa" controls preload="none"></audio><div class="src" style="font-size:15px;line-height:1.8">المصدر: mp3quran.net، ويصرّح الموقع بأن مواده متاحة للجميع. روابط استماع فقط ولا نستضيف أي ملف.</div>
  <div class="src">اضغط على أي آية لفتح تفسيرها في قسم التفسير</div>
  <div class="mus" id="text"></div>
  <div style="margin:8px 0"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg> <span data-i="trL">ترجمة معاني القرآن</span>: <select id="trs" onchange="trans()"><option value="">بدون ترجمة</option><option value="en.sahih">English - Sahih International</option><option value="en.transliteration">Transliteration (نقل صوتي)</option><option value="fr.hamidullah">Français - Hamidullah</option><option value="es.cortes">Español - Cortes</option><option value="de.aburida">Deutsch - Abu Rida</option><option value="tr.diyanet">Türkçe - Diyanet</option><option value="id.indonesian">Indonesia</option><option value="ur.jalandhry">اردو - جالندھری</option><option value="ru.kuliev">Русский - Kuliev</option><option value="zh.jian">中文 - 马坚</option><option value="ja.japanese">日本語 - 日本ムスリム協会</option><option value="bn.bengali">বাংলা - মুহিউদ্দীন খান</option><option value="hi.hindi">हिन्दी - सुहेल फ़ारूक़</option><option value="sw.barwani">Kiswahili - Barwani</option><option value="fa.ansarian">فارسی - انصاریان</option></select></div><div id="trb" style="display:none;line-height:1.9;font-size:17px;background:#f4fbff;border-radius:10px;padding:8px;margin-bottom:8px"></div>
-<div id="tf"><div>التفسير: <select id="ted" onchange="tafsir()"><option value="ar.muyassar">الميسر</option><option value="ar.jalalayn">الجلالين</option><option value="ar.qurtubi">القرطبي</option><option value="ar.baghawi">البغوي</option><option value="ar.waseet">الوسيط (قيد التحقق)</option><option value="ar.miqbas">ابن عباس (تنوير المقباس)</option></select> <b id="tn"></b></div><div id="tb"></div></div>
+<div id="tf"><div>التفسير: <select id="ted" onchange="tafsir()"><option value="ar.muyassar">الميسر</option><option value="ar.jalalayn">الجلالين</option><option value="ar.qurtubi">القرطبي</option><option value="ar.baghawi">البغوي</option><option value="ar.waseet">الوسيط (ترخيصه غير مؤكد)</option><option value="ar.miqbas">ابن عباس (تنوير المقباس)</option></select> <b id="tn"></b></div><div id="tb"></div></div>
  <div style="text-align:center;margin:8px 0"><button class="b" onclick="vimg()">صورة الآية للمشاركة</button></div>
  <div style="text-align:center"><button class="b" onclick="go(-1)">السورة السابقة</button><button class="b" onclick="go(1)">السورة التالية</button></div>
  <div class="note">النص برواية حفص (alquran.cloud) والتفاسير منها أيضاً. راجع المصحف وكتب التفسير عند الحاجة.</div></div>
@@ -230,10 +230,10 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div class="tfnav"><button class="b" onclick="tafGo(-1)" aria-label="السابقة">›</button><select id="tay" onchange="tafLoad()" aria-label="الآية"></select><button class="b" onclick="tafGo(1)" aria-label="التالية">‹</button></div>
  <div class="chips" id="tchips"></div><div class="src" style="text-align:right;font-size:15px;line-height:1.8;margin:6px 0 0;color:#6b5320"> * قيد التحقق من الحقوق: «السعدي» و«الوسيط» يُعرضان كما وردا ولا يُصدَّران. والباقي ملك عام لوفاة مؤلفيه: الطبري (923م)، ابن كثير (1373م)، القرطبي (1273م)، البغوي (1123م)، الجلالين (المحلي 1459م والسيوطي 1505م)، تنوير المقباس. و«الميسر» يُجلب من quranenc.com، ويذكر المشروع أن مخرجاته وقف مجاني وأن النسخ وإعادة النشر متاح للجميع.</div>
  <div style="text-align:center"><button class="b" onclick="addBm()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"/></svg> حفظ علامة هنا</button></div><div id="tayt" class="tayt"></div><div class="src" style="text-align:right;font-size:13px;margin-top:2px">نص الآية من مشروع تنزيل (Tanzil) بترخيص CC BY 3.0 — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></div><div class="aud"><div class="audr"><button class="b" id="apl" onclick="audPlay()">▶ استماع للآية</button><button class="b" style="background:#8a99a3" onclick="audStop()" aria-label="إيقاف">إيقاف</button><button class="b" onclick="shareTaf()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4l1.5-2h3L15 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg> <span data-i="imgB">حفظ الآية كصورة</span></button><button class="b" onclick="copyTaf()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V3a1 1 0 0 1 1-1zm1 2v1h4V4z"/></svg> <span data-i="copyB2">نسخ الآية</span></button></div>
-<div class="audr"><label>القارئ <select id="arec"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">الحصري</option><option value="ar.minshawi">المنشاوي</option><option value="ar.shaatree">أبو بكر الشاطري</option><option value="ar.hudhaify">علي الحذيفي</option></select></label>
+<div class="licw">تنبيه الحقوق: تلاوة الآية بعد الآية تأتي من <bdi>cdn.islamic.network</bdi> (<bdi>Islamic Network</bdi>). لا يوجد لديهم تصريح مكتوب بإعادة الاستخدام، فهي للاستماع المباشر فقط. تلاوات السور الكاملة تأتي من mp3quran.net.</div><div class="audr"><label>القارئ <select id="arec"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">الحصري</option><option value="ar.minshawi">المنشاوي</option><option value="ar.shaatree">أبو بكر الشاطري</option><option value="ar.hudhaify">علي الحذيفي</option></select></label>
 <label>التكرار <select id="arep"><option value="1">مرة</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="0">بلا نهاية</option></select></label>
 <input type="checkbox" id="aauto" style="display:none"></div><div style="margin:10px 0 0"><button class="b" id="aautoB" type="button" onclick="aautoTog()" style="font-size:18px;padding:10px 18px;width:100%;background:#8a99a3">&#9654; المتابعة التلقائية: متوقفة</button></div><div class="src" style="font-size:15px;line-height:1.7;text-align:right;margin-top:4px">شغّل «استماع للآية» ثم فعّل المتابعة التلقائية: إذا انتهت الآية تنتقل التلاوة إلى الآية التالية وتُمرَّر إلى وسط الشاشة.</div><div class="src" id="astat"></div></div>
- <div id="ttl" class="ttl"></div>
+ <div id="tlic" class="licw" style="display:none"></div><div id="ttl" class="ttl"></div>
  <div id="tbody" class="tbody"></div>
  <button class="b" id="tmore" style="display:none" onclick="tafMore()">عرض التفسير كاملاً</button>
  <div id="ketf" style="text-align:right;margin-top:8px"></div>
@@ -248,7 +248,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div class="note" data-i="pnote">المواقيت من واجهة Aladhan المجانية حسب طريقة الحساب المختارة. اختر الطريقة المعتمدة في بلدك. تحقق من التقويم المحلي.</div></div></div><div class="card" id="fastc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.5a7.2 7.2 0 0 0 11 11z"/></svg> <span data-i="fsT">الصيام التطوعي</span></h2><div id="fsb"></div></div></section>
 <section id="radio"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.8 5.2l10 3-.3 1.3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h9.7L6.2 6.6zM7.5 18.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm9.5-5h4v2h-4z"/></svg> <span data-i="radioT">البث الصوتي المباشر</span></h2>
  <select id="rs"></select> <button class="b" onclick="playRadio()"><span data-i="play">▶ تشغيل</span></button>
- <audio id="ra" controls preload="none"></audio><p class="src" id="rmsg"></p></div>
+ <audio id="ra" controls preload="none"></audio><div class="src" style="font-size:15px;line-height:1.8">المصدر: بث مباشر من mp3quran.net وQurango. روابط استماع فقط ولا نستضيف أي ملف.</div><p class="src" id="rmsg"></p></div>
  <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7zm0 4v5l3.5 2 .9-1.6-2.6-1.5V7z"/></svg> غرفة التركيز</h2>
   <p class="src" style="text-align:right;font-size:16px;line-height:1.7">شغّل إذاعة القرآن من الأعلى، ثم أضف صوت مطر أو أمواج هادئاً بمستوى منخفض، واضبط مؤقتاً لوقت تركيزك. الأصوات تُولَّد داخل الموقع نفسه بلا ملفات ولا تحميل، والإذاعة من mp3quran.</p>
   <div style="margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
@@ -331,7 +331,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <p class="src">العدّاد محفوظ على جهازك (قد لا يُحفظ داخل بعض المتصفحات).</p></div></section>
 
 <section id="ruqya"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5.5-3.4 9.4-8 11-4.6-1.6-8-5.5-8-11V5z"/></svg> <span data-i="ruqT">الرقية الشرعية من الكتاب والسنة</span></h2>
- <div style="margin:8px 0;display:flex;flex-wrap:wrap;gap:8px"><button class="b" id="rqallb" onclick="rqAll()">تشغيل الرقية كاملة</button><button class="b" id="rqloopb" onclick="rqLoop(this)">تكرار: متوقف</button><button class="b" id="rqtahb" onclick="rqTahsin()">تشغيل التحصين متكرراً</button></div><div id="rq">جارٍ التحميل...</div>
+ <div class="licw">تنبيه الحقوق: صوت آيات الرقية من <bdi>cdn.islamic.network</bdi> (<bdi>Islamic Network</bdi>). لا يوجد لديهم تصريح مكتوب بإعادة الاستخدام، فهو للاستماع المباشر فقط.</div><div style="margin:8px 0;display:flex;flex-wrap:wrap;gap:8px"><button class="b" id="rqallb" onclick="rqAll()">تشغيل الرقية كاملة</button><button class="b" id="rqloopb" onclick="rqLoop(this)">تكرار: متوقف</button><button class="b" id="rqtahb" onclick="rqTahsin()">تشغيل التحصين متكرراً</button></div><div id="rq">جارٍ التحميل...</div>
  <div id="rqh"></div>
  <div class="note"><b>أحكام مهمة:</b> الرقية قراءة قرآن وأدعية ثابتة عن النبي صلى الله عليه وسلم. تُشرع بكلام الله وما ثبت من الأدعية بلا شرك ولا تمائم ولا رُقى مجهولة المصدر، ولا يُلجأ إلى السحرة والمشعوذين. الشفاء بيد الله وحده، والرقية لا تُغني عن الطبيب.</div>
  <p class="src">نصوص القرآن من المصحف العثماني بالرسم والتشكيل الكامل، والأحاديث من كتب السنة المعتمدة مع درجتها. الاستماع بصوت الشيخ مشاري العفاسي.</p></div></section>
@@ -564,7 +564,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 </main>
 <div class="ded" style="margin:14px 12px 0"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg> صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div><footer id="foot">جعله الله عملاً صالحاً متقبلاً يُنتفع به إلى يوم القيامة <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg></footer><span id="vstamp" style="opacity:.35;font-size:10px;display:block;text-align:center"></span>
 
-<script src="adhkar.js"></script>
+
 <script>
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
@@ -818,7 +818,7 @@ const TG='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/';
 let tEd=0,tFull='',tReq=0;
 async function initT(){if(!S.length){try{S=(await j(API+'surah')).data}catch(e){$('tbody').textContent='تعذر تحميل القائمة. تأكد من الإنترنت.';return}}tafInit()}
 function tafInit(){$('tsur').innerHTML=S.map(s=>`<option value="${s.number}">${s.number}. ${s.name.replace('سُورَةُ ','')}</option>`).join('');
- $('tchips').innerHTML=TED.map((e,i)=>`<button onclick="tafEd(${i})" id="te${i}">${e[1]}</button>`).join('');tafSur(1)}
+ $('tchips').innerHTML=TED.map((e,i)=>`<button onclick="tafEd(${i})" id="te${i}">${e[1].replace('*',' (غير مؤكد)')}</button>`).join('');tafSur(1)}
 function tafSur(keep){const n=+$('tsur').value||1,c=(S[n-1]||{numberOfAyahs:7}).numberOfAyahs;let o='';for(let i=1;i<=c;i++)o+=`<option value="${i}">آية ${i}</option>`;$('tay').innerHTML=o;if(!keep)$('tay').value=1;tafLoad()}
 function tafGo(d){let n=+$('tsur').value,a=+$('tay').value+d,c=S[n-1].numberOfAyahs;
  if(a>c){if(n>=114)return;$('tsur').value=n+1;tafSur();return}
@@ -840,11 +840,11 @@ async function tafLoad(){if(!S.length)return;const my=++tReq,s=+$('tsur').value,
   if(!t){for(let k=a-1;k>=Math.max(1,a-12)&&!t;k--){t=await tafText(tEd,s,k);from=k}}
   if(my!=tReq)return;
   if(!t){$('tbody').textContent='لا يوجد نص لهذه الآية في هذا التفسير.';return}
-  $('ttl').textContent='تفسير '+TED[tEd][1]+(from!=a?' (التفسير مذكور مع الآية '+from+')':'');
+  $('ttl').textContent='تفسير '+TED[tEd][1].replace('*','')+(from!=a?' (التفسير مذكور مع الآية '+from+')':'');
   tFull=t;const L=3500;
   if(t.length>L){$('tbody').textContent=t.slice(0,L)+'…';$('tmore').style.display='inline-block'}else $('tbody').textContent=t;
   var srcTxt=TED[tEd][2]=='q'?'المصدر: quranenc.com — التفسير الميسر. المشروع يذكر أن مخرجاته وقف مجاني وأن النسخ وإعادة النشر متاح للجميع، والنص كما ورد دون تعديل.':(TED[tEd][2]=='a'?'المصدر: api.alquran.cloud (نص التفسير كما ورد من المصدر دون تعديل).':'المصدر: مشروع tafsir_api المفتوح (نص التفسير كما ورد دون تعديل).');
-  $('tsrc').textContent=srcTxt+(TED[tEd][1].indexOf('*')>-1?' — قيد التحقق من الحقوق، للعرض فقط.':(TED[tEd][2]=='q'?'':' — ملك عام.'));
+  var _w=TED[tEd][1].indexOf('*')>-1,_tl=$('tlic');if(_tl){_tl.style.display=_w?'block':'none';_tl.textContent=_w?'تنبيه الحقوق: ترخيص هذا التفسير غير مؤكد. يُعرض هنا للقراءة فقط كما ورد من مصدره، ويُحذف فورًا مع أي اعتراض من صاحب الحق.':''}$('tsrc').textContent=srcTxt+(TED[tEd][1].indexOf('*')>-1?' — قيد التحقق من الحقوق، للعرض فقط.':(TED[tEd][2]=='q'?'':' — ملك عام.'));
  }catch(e){if(my==tReq)$('tbody').textContent='تعذر تحميل التفسير. تأكد من الإنترنت وجرب تفسيراً آخر.'}}
 function tafMore(){$('tbody').textContent=tFull;$('tmore').style.display='none'}
 /* radio */
@@ -896,7 +896,7 @@ function randH(){const c=$('hc').value;if(c=='bukhari')showH(1+Math.floor(Math.r
 function akEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function akLoad(g,c){try{const a=JSON.parse(localStorage.getItem('akp:'+g+':'+c)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function renderAK(){const box=$('ak');if(!box)return;
- if(typeof ADK==='undefined'){box.textContent='تعذر تحميل بيانات الأذكار';return}
+ if(typeof ADK==='undefined'){if(!window._akL){window._akL=1;box.textContent='جارٍ تحميل الأذكار...';var _s=document.createElement('script');_s.src='adhkar.js';_s.onload=function(){renderAK()};_s.onerror=function(){window._akL=0;box.textContent='تعذر تحميل بيانات الأذكار'};document.head.appendChild(_s)}return}
  box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+ADK.map(function(g,i){return '<button class="b" style="font-size:17px" onclick="akG('+i+')">'+akEsc(g[0])+'</button>'}).join('')+'</div><div id="akb"></div>';
  akG(0)}
 function akG(g){const b=$('akb');if(!b)return;
@@ -1105,10 +1105,10 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v122';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v123';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
- chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
+ setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
 </script>
 <script>
 /* قائمة الفيديوهات المصححة فقط: [معرّف يوتيوب, الاسم, السطر] */
@@ -3127,7 +3127,7 @@ function rtNext(){RT.ans=null;if(RT.i<9){RT.i++;rtShow();window.scrollTo(0,0);re
 
 </script>
 <script>
-var QRL=[['MenTorathenaAlEzaey10061973','خطبة الجمعة 16 رمضان 1393\u00A0هـ للشيخ عبد الحليم محمود'],['MenTorathena_MostafaAlmaraghey','الحديث الديني الثالث للشيخ محمد مصطفى المراغي أمام الملك فاروق، تفسير آيات من سورة الملك (1952)'],['MenTorathena_TahaHussien','حديث للدكتور طه حسين عن الفاروق عمر بن الخطاب'],['MenTorathena_AhmedAlsharabasy','محاضرة للدكتور أحمد الشرباصي'],['MenTorathenaAlEzaey272013','خطبة للشيخ محمد الغزالي حول الإعجاز القرآني في سورة الشعراء'],['MenTorathenaAlEzaey1982014','خطبة للشيخ أحمد عبد الجواد الدومي حول سورة الرحمن'],['MenTorathenaAlEzaey7102014','حديث للشيخ جاد الحق علي جاد الحق'],['MenTorathenaAlEzaey10122013','حلقة حول الشيخ طه الفشني'],['MenTorathenaAlEzaey21102014','حلقة حول الشيخ محمد أحمد فرج السنهوري'],['MenTorathenaAlEzaey4112014','حلقة حول المبتهل الشيخ ممدوح عبد الجليل'],['MenTorathenaAlEzaey28102014','حلقة عن المبتهل إبراهيم فتح الله الإسكندراني'],['MenTorathena_AlyMahmoud','حلقة عن المنشد علي محمود'],['MenTorathenaAlEzaey25112014','حلقة حول د. فوزي خليل'],['MenTorathenaAlEzaey18112014','حلقة حول د. محمد كمال إمام وبرنامج «عيون التراث الإسلامي»'],['MenTorathenaAlEzaey912122014','حلقتان من برنامج «شفاء للناس»'],['QutufMenHadaekAlEman','«قطوف من حدائق الإيمان»']];
+var QRL=[['MenTorathena_MostafaAlmaraghey','الحديث الديني الثالث للشيخ محمد مصطفى المراغي أمام الملك فاروق، تفسير آيات من سورة الملك (1952)'],['MenTorathena_TahaHussien','حديث للدكتور طه حسين عن الفاروق عمر بن الخطاب'],['MenTorathena_AhmedAlsharabasy','محاضرة للدكتور أحمد الشرباصي'],['MenTorathenaAlEzaey272013','خطبة للشيخ محمد الغزالي حول الإعجاز القرآني في سورة الشعراء'],['MenTorathenaAlEzaey1982014','خطبة للشيخ أحمد عبد الجواد الدومي حول سورة الرحمن'],['MenTorathenaAlEzaey7102014','حديث للشيخ جاد الحق علي جاد الحق'],['MenTorathenaAlEzaey10122013','حلقة حول الشيخ طه الفشني'],['MenTorathenaAlEzaey21102014','حلقة حول الشيخ محمد أحمد فرج السنهوري'],['MenTorathenaAlEzaey4112014','حلقة حول المبتهل الشيخ ممدوح عبد الجليل'],['MenTorathenaAlEzaey28102014','حلقة عن المبتهل إبراهيم فتح الله الإسكندراني'],['MenTorathena_AlyMahmoud','حلقة عن المنشد علي محمود'],['MenTorathenaAlEzaey25112014','حلقة حول د. فوزي خليل'],['MenTorathenaAlEzaey18112014','حلقة حول د. محمد كمال إمام وبرنامج «عيون التراث الإسلامي»'],['MenTorathenaAlEzaey912122014','حلقتان من برنامج «شفاء للناس»'],['QutufMenHadaekAlEman','«قطوف من حدائق الإيمان»']];
 var QRH='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
 function qrEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function qrInit(){var b=document.getElementById('qr_b');if(!b||b.getAttribute('data-ok'))return;b.setAttribute('data-ok','1');
@@ -3168,4 +3168,6 @@ for(var g=0;g<GRP.length;g++){if(GRP[g][1].indexOf('quran')>=0){if(GRP[g][1].ind
 var m=document.getElementById("vstamp");buildNav()}catch(e){}})();
 (function(){try{var h=(location.hash||"").slice(1);if(h==="fahras")setTimeout(function(){inited[h]=0;show(h,1)},400)}catch(e){}})();
 </script>
+<style>.licw{font-size:17px;line-height:1.9;background:#fff3cd;color:#4a3500;border:2px solid #b8860b;border-radius:10px;padding:10px 12px;margin:10px 0;text-align:right}body.dark .licw{background:#3a3010;color:#ffe9a8;border-color:#d9b44a}#toTop{position:fixed;left:12px;bottom:16px;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#0f7a4f;color:#fff;display:none;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:15;box-shadow:0 2px 8px #0005}#toTop.on{display:flex}body.dark #toTop{background:#0f7a4f;border-color:#7fd8b5}</style>
+<button type="button" id="toTop" aria-label="العودة لأعلى" title="العودة لأعلى"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 5l8 8-1.8 1.8L13.3 9.9V20h-2.6V9.9l-4.9 4.9L4 13z"/></svg></button><script>(function(){var b=document.getElementById("toTop"),t=0;function u(){t=0;var y=window.pageYOffset||document.documentElement.scrollTop||0;b.className=y>500?"on":""}window.addEventListener("scroll",function(){if(!t)t=setTimeout(u,100)},{passive:true});b.onclick=function(){try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}};u()})();</script>
 </body></html>
