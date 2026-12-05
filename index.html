@@ -17,7 +17,7 @@ window.fetch=function(inp,opt){var u=typeof inp==='string'?inp:(inp&&inp.url)||'
 })();
 </script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>جنة القرءان</title><meta name="description" content="جنة القرءان: القرآن الكريم كاملًا بالرسم العثماني قراءة واستماعًا وتفسيرًا وترجمة، أذكار الصباح والمساء، الحديث الشريف، الرقية الشرعية، مواقيت الصلاة واتجاه القبلة، وكتب مجانية. Free Quran reader with audio, tafsir, translations, adhkar, prayer times and Qibla.">
+<title>جنة القرءان | القرآن الكريم كامل، التفسير، أذكار الصباح والمساء، مواقيت الصلاة، الرقية الشرعية</title><meta name="description" content="اقرأ القرآن الكريم كاملًا بالرسم العثماني واستمع إليه، مع تفسير السور، وأذكار الصباح والمساء، ومواقيت الصلاة، والرقية الشرعية، مجانًا وبدون إعلانات. Free Quran reader with audio, tafsir, adhkar and prayer times.">
 <link rel="canonical" href="https://jannat-alquran.github.io/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان">
@@ -1104,7 +1104,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v127';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v128';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
