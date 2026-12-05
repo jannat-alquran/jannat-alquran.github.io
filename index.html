@@ -200,7 +200,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div class="card"><h2 data-i="start">ابدأ من هنا</h2><div class="grid" id="shortcuts"></div></div>
  <div class="card" id="mydayc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> <span data-i="dayT">وردك اليوم</span></h2><div id="daybox"></div></div>
  <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg> <span data-i="sitesT">مواقع مفيدة</span></h2><p class="src">مواقع إسلامية موثوقة تم التأكد منها، تفتح في صفحة جديدة بأمان.</p><div class="sgrid" id="hsl"></div><div style="text-align:center;margin-top:12px"><button class="b" onclick="show('sites')">كل المواقع ←</button></div></div>
- <div class="card"><h2 data-i="shareT">انشر تؤجر</h2><p class="src">عدد زوار الموقع: <img loading="lazy" alt="عدد الزوار" height="23" src="https://counter9.optistats.ovh/private/freecounterstat.php?c=5p775x6b4h3c2w9y1k2z6d8f4g3h2j1k" style="vertical-align:middle;border-radius:4px"></p><a class="b" id="share" target="_blank" rel="noopener"><span data-i="shareB">شارك عبر واتساب</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#25d366"/></svg></a><p class="src">«الدال على الخير كفاعله»</p></div>
+ <div class="card"><h2 data-i="shareT">انشر تؤجر</h2><a class="b" id="share" target="_blank" rel="noopener"><span data-i="shareB">شارك عبر واتساب</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#25d366"/></svg></a><p class="src">«الدال على الخير كفاعله»</p></div>
 </section>
 
 <section id="quran"><div class="card" id="mine"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v18l-7-4.5L5 22V4a2 2 0 0 1 2-2z"/></svg> علاماتي</h2><div id="wird"></div><div id="lastb"></div><div id="bms"></div>
@@ -230,7 +230,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <div class="tfnav"><button class="b" onclick="tafGo(-1)" aria-label="السابقة">›</button><select id="tay" onchange="tafLoad()" aria-label="الآية"></select><button class="b" onclick="tafGo(1)" aria-label="التالية">‹</button></div>
  <div class="chips" id="tchips"></div><div class="src" style="text-align:right;font-size:15px;line-height:1.8;margin:6px 0 0;color:#6b5320"> * قيد التحقق من الحقوق: «السعدي» و«الوسيط» يُعرضان كما وردا ولا يُصدَّران. والباقي ملك عام لوفاة مؤلفيه: الطبري (923م)، ابن كثير (1373م)، القرطبي (1273م)، البغوي (1123م)، الجلالين (المحلي 1459م والسيوطي 1505م)، تنوير المقباس. و«الميسر» يُجلب من quranenc.com، ويذكر المشروع أن مخرجاته وقف مجاني وأن النسخ وإعادة النشر متاح للجميع.</div>
  <div style="text-align:center"><button class="b" onclick="addBm()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"/></svg> حفظ علامة هنا</button></div><div id="tayt" class="tayt"></div><div class="src" style="text-align:right;font-size:13px;margin-top:2px">نص الآية من مشروع تنزيل (Tanzil) بترخيص CC BY 3.0 — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a></div><div class="aud"><div class="audr"><button class="b" id="apl" onclick="audPlay()">▶ استماع للآية</button><button class="b" style="background:#8a99a3" onclick="audStop()" aria-label="إيقاف">إيقاف</button><button class="b" onclick="shareTaf()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4l1.5-2h3L15 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg> <span data-i="imgB">حفظ الآية كصورة</span></button><button class="b" onclick="copyTaf()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V3a1 1 0 0 1 1-1zm1 2v1h4V4z"/></svg> <span data-i="copyB2">نسخ الآية</span></button></div>
-<div class="licw">تنبيه الحقوق: تلاوة الآية بعد الآية تأتي من <bdi>cdn.islamic.network</bdi> (<bdi>Islamic Network</bdi>). لا يوجد لديهم تصريح مكتوب بإعادة الاستخدام، فهي للاستماع المباشر فقط. تلاوات السور الكاملة تأتي من mp3quran.net.</div><div class="audr"><label>القارئ <select id="arec"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">الحصري</option><option value="ar.minshawi">المنشاوي</option><option value="ar.shaatree">أبو بكر الشاطري</option><option value="ar.hudhaify">علي الحذيفي</option></select></label>
+<div class="src" style="font-size:15px;line-height:1.8">المصدر: تلاوة الآية تُشغَّل من ملف السورة الكامل على mp3quran.net، بحسب جدول توقيت الآيات في واجهتهم. يصرّح الموقع بأن مواده متاحة للجميع. روابط استماع فقط ولا نستضيف أي ملف.</div><div class="audr"><label>القارئ <select id="arec"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">الحصري</option><option value="ar.minshawi">المنشاوي</option><option value="ar.shaatree">أبو بكر الشاطري</option><option value="ar.hudhaify">علي الحذيفي</option></select></label>
 <label>التكرار <select id="arep"><option value="1">مرة</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="0">بلا نهاية</option></select></label>
 <input type="checkbox" id="aauto" style="display:none"></div><div style="margin:10px 0 0"><button class="b" id="aautoB" type="button" onclick="aautoTog()" style="font-size:18px;padding:10px 18px;width:100%;background:#8a99a3">&#9654; المتابعة التلقائية: متوقفة</button></div><div class="src" style="font-size:15px;line-height:1.7;text-align:right;margin-top:4px">شغّل «استماع للآية» ثم فعّل المتابعة التلقائية: إذا انتهت الآية تنتقل التلاوة إلى الآية التالية وتُمرَّر إلى وسط الشاشة.</div><div class="src" id="astat"></div></div>
  <div id="tlic" class="licw" style="display:none"></div><div id="ttl" class="ttl"></div>
@@ -331,7 +331,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
  <p class="src">العدّاد محفوظ على جهازك (قد لا يُحفظ داخل بعض المتصفحات).</p></div></section>
 
 <section id="ruqya"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5.5-3.4 9.4-8 11-4.6-1.6-8-5.5-8-11V5z"/></svg> <span data-i="ruqT">الرقية الشرعية من الكتاب والسنة</span></h2>
- <div class="licw">تنبيه الحقوق: صوت آيات الرقية من <bdi>cdn.islamic.network</bdi> (<bdi>Islamic Network</bdi>). لا يوجد لديهم تصريح مكتوب بإعادة الاستخدام، فهو للاستماع المباشر فقط.</div><div style="margin:8px 0;display:flex;flex-wrap:wrap;gap:8px"><button class="b" id="rqallb" onclick="rqAll()">تشغيل الرقية كاملة</button><button class="b" id="rqloopb" onclick="rqLoop(this)">تكرار: متوقف</button><button class="b" id="rqtahb" onclick="rqTahsin()">تشغيل التحصين متكرراً</button></div><div id="rq">جارٍ التحميل...</div>
+ <div class="src" style="font-size:15px;line-height:1.8">المصدر: صوت آيات الرقية تُشغَّل من ملفات السور الكاملة على mp3quran.net، بحسب جدول توقيت الآيات في واجهتهم. يصرّح الموقع بأن مواده متاحة للجميع. روابط استماع فقط ولا نستضيف أي ملف.</div><div style="margin:8px 0;display:flex;flex-wrap:wrap;gap:8px"><button class="b" id="rqallb" onclick="rqAll()">تشغيل الرقية كاملة</button><button class="b" id="rqloopb" onclick="rqLoop(this)">تكرار: متوقف</button><button class="b" id="rqtahb" onclick="rqTahsin()">تشغيل التحصين متكرراً</button></div><div id="rq">جارٍ التحميل...</div>
  <div id="rqh"></div>
  <div class="note"><b>أحكام مهمة:</b> الرقية قراءة قرآن وأدعية ثابتة عن النبي صلى الله عليه وسلم. تُشرع بكلام الله وما ثبت من الأدعية بلا شرك ولا تمائم ولا رُقى مجهولة المصدر، ولا يُلجأ إلى السحرة والمشعوذين. الشفاء بيد الله وحده، والرقية لا تُغني عن الطبيب.</div>
  <p class="src">نصوص القرآن من المصحف العثماني بالرسم والتشكيل الكامل، والأحاديث من كتب السنة المعتمدة مع درجتها. الاستماع بصوت الشيخ مشاري العفاسي.</p></div></section>
@@ -503,7 +503,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div style="font-weight:800;color:#0d4f5c;font-size:18px;margin-bottom:4px">مصادر المحتوى وتراخيصه</div>
 <div style="border:1px solid #cfe3ec;border-radius:12px;padding:12px;margin:8px 0;background:#fff">
 <div style="font-size:17px;line-height:1.9"><b>نص القرآن الكريم</b> — مشروع تنزيل (Tanzil Project)، ترخيص CC BY 3.0: يُسمح بالنسخ والتوزيع دون تغيير مع ذكر المصدر والرابط. <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a><br>يُجلب النص عبر واجهة alquran.cloud المجانية التابعة لـ Islamic Network ويُعرض كما هو.</div>
-<div style="font-size:17px;line-height:1.9;margin-top:8px"><b>التلاوات الصوتية</b> — mp3quran.net، ويُصرّح الموقع بأن المواد والروابط متاحة للجميع، وواجهته البرمجية بترخيص MIT. <a href="https://www.mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a><br><span style="color:#8a5a00">قيد التحقق: التلاوة آية بآية من cdn.islamic.network (Islamic Network) بلا تصريح مكتوب، تُعرض للاستماع فقط. أما تلاوات السور فكلها من mp3quran.net.</span></div>
+<div style="font-size:17px;line-height:1.9;margin-top:8px"><b>التلاوات الصوتية</b> — mp3quran.net، ويُصرّح الموقع بأن المواد والروابط متاحة للجميع، وواجهته البرمجية بترخيص MIT. <a href="https://www.mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a><br>التلاوة آية بآية وصوت الرقية يُشغَّلان من ملفات السور الكاملة على mp3quran.net، بحسب جدول توقيت الآيات في واجهتهم.</div>
 <div style="font-size:17px;line-height:1.9;margin-top:8px"><b>التفاسير</b> — النصوص لمؤلّفيها كما وردت. «الميسر» يُجلب من quranenc.com؛ ويذكر المشروع في صفحة «حول المشروع» أن مخرجاته وقف مجاني وأن النسخ وإعادة النشر متاح للجميع: <a href="https://quranenc.com" target="_blank" rel="noopener">quranenc.com</a> · <a href="https://quranenc.com/ar/home/about" target="_blank" rel="noopener">حول المشروع</a>.<br><span style="color:#0d4f5c">ملك عام (مؤلفوها توفوا قبل قرون): الطبري (ت 923م)، ابن كثير (ت 1373م)، القرطبي (ت 1273م)، البغوي (ت 1123م)، الجلالين (المحلي ت 1459م والسيوطي ت 1505م)، تنوير المقباس.</span><br><span style="color:#8a5a00">قيد التحقق: «السعدي» (ت 1956م) لا تصرّح مكتبة QUL بترخيصه، و«الوسيط» لا يذكر المصدر مؤلفه. يُعرضان كما وردا ولا يُصدَّران ولا يُحمَّلان، ومع أي اعتراض تُحذف فورًا.</span></div>
 <div style="font-size:17px;line-height:1.9;margin-top:8px"><b>الأحاديث</b> — fawazahmed0/hadith-api بترخيص Unlicense (ملكية عامة)، وأرقام الأحاديث مطابقة لترقيم صحيح البخاري وصحيح مسلم. <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener">hadith-api</a></div>
 <div style="font-size:17px;line-height:1.9;margin-top:8px"><b>مواقيت الصلاة والتاريخ الهجري</b> — واجهة Aladhan المجانية من Islamic Network، والحساب الهجري في جهاز الزائر بتقويم أم القرى. <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener">aladhan.com</a></div>
@@ -511,7 +511,7 @@ body.hc.dark .epr{background:#000;border-color:#fff}body.hc.dark .epr b{color:#f
 <div style="font-size:17px;line-height:1.9;margin-top:8px"><b>الصور والأيقونات</b> — كل الأيقونات SVG مرسومة داخل الموقع، وبطاقات الآيات والنتائج تُرسم في جهاز الزائر، ولا نستخدم أي صورة أو خط من خارج الموقع.</div>
 </div>
 <div style="font-weight:800;color:#8a5a00;font-size:18px;margin:14px 0 4px">قيد التحقق الآن</div>
-<div style="font-size:17px;line-height:1.9">التفاسير: «السعدي» و«الوسيط» لم يُوثَّق ترخيصهما بعد، و«الميسر» من مصدر يذكر إتاحة النسخ وإعادة النشر.<br>الصوت من Islamic Network: لا تصريح مكتوب.<br>حتى التأكد: لا تصدير ولا تحميل لهذه المواد، وتبقى للعرض والاستماع فقط، ومع أي اعتراض من صاحب حق تُحذف فورًا.</div>
+<div style="font-size:17px;line-height:1.9">التفاسير: «السعدي» و«الوسيط» لم يُوثَّق ترخيصهما بعد، و«الميسر» من مصدر يذكر إتاحة النسخ وإعادة النشر.<br>حتى التأكد: لا تصدير ولا تحميل لهذه المواد، وتبقى للعرض والاستماع فقط، ومع أي اعتراض من صاحب حق تُحذف فورًا.</div>
 <div style="font-weight:800;color:#0d4f5c;font-size:18px;margin:14px 0 4px">ما لا نفعله</div>
 <div style="font-size:17px;line-height:1.9">لا إعلانات، لا متتبعات ولا تحليلات، لا إعادة استضافة لمحتوى محمي، لا فتوى طبية أو قانونية، ولا نسبة أقوال غير موثقة إلى النبي صلى الله عليه وسلم. الحاسبات (الزكاة والمواريث) تعتمد على قواعد منشورة وتنتهي بتنبيه: راجع عالمًا موثوقًا.</div>
 <div style="font-weight:800;color:#0d4f5c;font-size:18px;margin:14px 0 4px">إن كنت صاحب حق</div>
@@ -925,7 +925,7 @@ const RQH=[["دعاء النبي صلى الله عليه وسلم للمريض"
 let RQA=null,RQN=null,RQF=[],RQT=[],RQS=null,RQLOOP=false;
 async function loadRuqya(){const box=$('rq');box.innerHTML='جارٍ التحميل...';
  try{const sur={},need=[...new Set(RQG.map(g=>g[1]))];
-  await Promise.all(need.map(async n=>{sur[n]=(await j(API+'surah/'+n+'/quran-uthmani')).data.ayahs}));
+  for(const n of need){let tr=0;while(true){try{sur[n]=(await j(API+'surah/'+n+'/quran-uthmani')).data.ayahs;break}catch(er){tr++;if(tr>2)throw er;await new Promise(function(r){setTimeout(r,500*tr)})}}}
   const bas=clean(sur[1][0].text);RQN=[];
   let h='<h3 style="margin:6px 0">📖 آيات الرقية من القرآن الكريم</h3>';
   RQG.forEach((g,gi)=>{const t=g[0],sn=g[1],a=g[2],b=g[3],ays=sur[sn].slice(a-1,b);
@@ -939,30 +939,29 @@ async function loadRuqya(){const box=$('rq');box.innerHTML='جارٍ التحم�
   RQH.forEach(e=>{hh+='<div class="dhikr"><b>'+e[0]+'</b><div class="ayah" style="font-size:23px;text-align:right">«'+e[1]+'»</div><div class="src">'+e[2]+' — '+e[3]+'</div><details style="margin-top:6px"><summary class="src" style="cursor:pointer">نص الحديث كاملاً</summary><div class="src" style="text-align:right;line-height:2;font-size:16px;color:#33505e">'+e[4]+'</div></details></div>'});
   $('rqh').innerHTML=hh;
  }catch(e){box.innerHTML='تعذر التحميل. تحقق من الاتصال ثم أعد فتح القسم.'}}
-function rqStopSeq(){if(RQS){RQS.onended=null;RQS.onerror=null;RQS.pause();RQS=null}var b=document.getElementById('rqallb');if(b)b.textContent='تشغيل الرقية كاملة';var t=document.getElementById('rqtahb');if(t)t.textContent='تشغيل التحصين متكرراً'}
+function rqStopSeq(){if(RQS){mqStop(RQS);RQS.onended=null;RQS.onerror=null;RQS.pause();RQS=null}var b=document.getElementById('rqallb');if(b)b.textContent='تشغيل الرقية كاملة';var t=document.getElementById('rqtahb');if(t)t.textContent='تشغيل التحصين متكرراً'}
 function rqPlaySeq(list,btnId){
  if(RQS){rqStopSeq();return}
  if(!list||!list.length)return;
- var a=RQS=new Audio(),i=0,b=document.getElementById(btnId);
- if(RQA){RQA.pause();if(RQA._btn)RQA._btn.textContent='▶ استماع';RQA=null}
+ var a=RQS=new Audio(),i=0,fails=0,b=document.getElementById(btnId);
+ if(RQA){mqStop(RQA);RQA.pause();if(RQA._btn)RQA._btn.textContent='▶ استماع';RQA=null}
  if(b)b.textContent='إيقاف';
  function next(){
+  if(RQS!==a)return;
   if(i>=list.length){if(RQLOOP){i=0}else{rqStopSeq();return}}
-  a.src='https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+list[i]+'.mp3';i++;
-  a.play().catch(function(){rqStopSeq()});
+  var x=list[i++];
+  mqSeg(a,MQ['ar.alafasy'],x[0],x[1],x[2],function(){fails=0;next()}).catch(function(){if(RQS!==a)return;fails++;if(fails>3){rqStopSeq();return}next()});
  }
- a.onended=next;a.onerror=function(){i++;next()};next();
+ next();
 }
-function rqAll(){rqPlaySeq(RQF,'rqallb')}
-function rqTahsin(){rqPlaySeq(RQT,'rqtahb')}
+function rqAll(){rqPlaySeq(RQG.map(function(g){return [g[1],g[2],g[3]]}),'rqallb')}
+function rqTahsin(){rqPlaySeq(RQG.filter(function(g){return (g[1]===2&&(g[2]===255||g[2]===285))||[112,113,114].indexOf(g[1])>-1}).map(function(g){return [g[1],g[2],g[3]]}),'rqtahb')}
 function rqLoop(btn){RQLOOP=!RQLOOP;btn.textContent=RQLOOP?'تكرار: مفعّل':'تكرار: متوقف';btn.style.background=RQLOOP?'#0d6b52':''}
-function playRq(gi,btn){rqStopSeq();if(RQA&&!RQA.paused){RQA.pause();if(RQA._btn)RQA._btn.textContent='▶ استماع';if(RQA._btn===btn){RQA=null;return}}
- const nums=RQN[gi];if(!nums)return;let i=0;
+function playRq(gi,btn){rqStopSeq();if(RQA&&!RQA.paused){mqStop(RQA);RQA.pause();if(RQA._btn)RQA._btn.textContent='▶ استماع';if(RQA._btn===btn){RQA=null;return}}
+ const g=RQG[gi];if(!g)return;
  if(!RQA)RQA=new Audio();RQA._btn=btn;btn.textContent='⏸ إيقاف';
- RQA.onended=()=>{i++;if(i<nums.length){RQA.src='https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+nums[i]+'.mp3';RQA.play().catch(()=>{})}else{btn.textContent='▶ استماع';RQA=null}};
- RQA.onerror=()=>{btn.textContent='▶ استماع';RQA=null};
- RQA.src='https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+nums[0]+'.mp3';
- RQA.play().catch(()=>{btn.textContent='▶ استماع'})}
+ var au=RQA;
+ mqSeg(au,MQ['ar.alafasy'],g[1],g[2],g[3],function(){btn.textContent='▶ استماع';if(RQA===au)RQA=null}).catch(function(){btn.textContent='▶ استماع';if(RQA===au)RQA=null})}
 /* tasbeeh */
 const MEM={},st={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]}},set(k,v){try{localStorage.setItem(k,v)}catch(e){MEM[k]=v}}};
 function key(){return 'tas_'+$('tw').value}
@@ -1024,9 +1023,9 @@ var au=new Audio(),n=0;au.preload='none';
 function gid(){var s=+document.getElementById('tsur').value,a=+document.getElementById('tay').value,t=0;for(var i=0;i<s-1;i++)t+=S[i].numberOfAyahs;return t+a}
 function st(m){document.getElementById('astat').textContent=m||''}
 window.audPlay=function(){n=0;go()};
-function go(){try{au.src='https://cdn.islamic.network/quran/audio/128/'+document.getElementById('arec').value+'/'+gid()+'.mp3';au.play().then(function(){var r=+document.getElementById('arep').value;st('يُتلى الآن'+(r?' (المرة '+(n+1)+' من '+r+')':' (تكرار مستمر: '+(n+1)+')'))}).catch(function(){st('تعذر تشغيل الصوت، تأكد من الإنترنت')})}catch(e){st('تعذر التشغيل')}}
-window.audStop=function(){au.pause();n=0;st('')};
-au.onended=function(){n++;var r=+document.getElementById('arep').value;if(!r||n<r){go();return}
+function go(){try{var _a=+document.getElementById('tay').value;mqSeg(au,MQ[document.getElementById('arec').value]||MQ['ar.alafasy'],+document.getElementById('tsur').value,_a,_a,audEnd).then(function(){var r=+document.getElementById('arep').value;st('يُتلى الآن'+(r?' (المرة '+(n+1)+' من '+r+')':' (تكرار مستمر: '+(n+1)+')'))}).catch(function(){st('تعذر تشغيل الصوت، تأكد من الإنترنت')})}catch(e){st('تعذر التشغيل')}}
+window.audStop=function(){mqStop(au);au.pause();n=0;st('')};
+var audEnd=function(){n++;var r=+document.getElementById('arep').value;if(!r||n<r){go();return}
  n=0;if(document.getElementById('aauto').checked){var s=+document.getElementById('tsur').value,a=+document.getElementById('tay').value;if(s==114&&a==S[113].numberOfAyahs){st('انتهت السورة الأخيرة');return}tafGo(1);setTimeout(function(){go();try{var _e=document.getElementById('tayt');if(_e)_e.scrollIntoView({block:'center',behavior:'smooth'})}catch(_x){}},600)}else st('انتهى التكرار')};
 au.onerror=function(){st('تعذر تحميل الصوت')};
 })();
@@ -1105,7 +1104,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v123';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v124';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -3170,4 +3169,22 @@ var m=document.getElementById("vstamp");buildNav()}catch(e){}})();
 </script>
 <style>.licw{font-size:17px;line-height:1.9;background:#fff3cd;color:#4a3500;border:2px solid #b8860b;border-radius:10px;padding:10px 12px;margin:10px 0;text-align:right}body.dark .licw{background:#3a3010;color:#ffe9a8;border-color:#d9b44a}#toTop{position:fixed;left:12px;bottom:16px;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#0f7a4f;color:#fff;display:none;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:15;box-shadow:0 2px 8px #0005}#toTop.on{display:flex}body.dark #toTop{background:#0f7a4f;border-color:#7fd8b5}</style>
 <button type="button" id="toTop" aria-label="العودة لأعلى" title="العودة لأعلى"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 5l8 8-1.8 1.8L13.3 9.9V20h-2.6V9.9l-4.9 4.9L4 13z"/></svg></button><script>(function(){var b=document.getElementById("toTop"),t=0;function u(){t=0;var y=window.pageYOffset||document.documentElement.scrollTop||0;b.className=y>500?"on":""}window.addEventListener("scroll",function(){if(!t)t=setTimeout(u,100)},{passive:true});b.onclick=function(){try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}};u()})();</script>
+<script>(function(){var P=function(n){return String(n).padStart(3,"0")};
+window.MQ={"ar.alafasy":{id:123,u:"https://cdn.mp3quran.net/audio/mishary-alafasy/r1/"},"ar.husary":{id:118,u:"https://cdn.mp3quran.net/audio/mahmoud-husary/r1/"},"ar.minshawi":{id:112,u:"https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/"},"ar.shaatree":{id:4,u:"https://cdn.mp3quran.net/audio/abubakr-shatri/r1/"},"ar.hudhaify":{id:74,u:"https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/"}};
+var TC={};
+function tim(m,s){var k=m.id+"_"+s;if(TC[k])return Promise.resolve(TC[k]);return fetch("https://www.mp3quran.net/api/v3/ayat_timing?surah="+s+"&read="+m.id).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){TC[k]=d;return d})}
+window.mqStop=function(au){if(!au)return;au._tk=(au._tk||0)+1;clearInterval(au._iv)};
+window.mqSeg=function(au,m,sur,a,b,done){mqStop(au);var tk=au._tk;
+ return tim(m,sur).then(function(T){
+  var ta=null,tb=null;T.forEach(function(x){if(x.ayah===a)ta=x;if(x.ayah===b)tb=x});if(!ta||!tb)throw 0;
+  var from=ta.start_time/1000,to=tb.end_time/1000,src=m.u+P(sur)+".mp3",fired=0;
+  function fin(){if(fired||au._tk!==tk)return;fired=1;clearInterval(au._iv);au.pause();done()}
+  return new Promise(function(res,rej){
+   function begin(){if(au._tk!==tk)return res();try{au.currentTime=from}catch(e){}au.onended=fin;
+    au._iv=setInterval(function(){if(au._tk!==tk){clearInterval(au._iv);return}if(au.currentTime>=to-0.04)fin()},50);
+    var p=au.play();if(p&&p.then)p.then(res,rej);else res()}
+   if(au.src===src&&au.readyState>0)begin();
+   else{au.preload="metadata";au.onloadedmetadata=function(){au.onloadedmetadata=null;begin()};au.src=src;au.load()}
+  })})};
+})();</script>
 </body></html>
