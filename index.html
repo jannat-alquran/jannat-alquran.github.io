@@ -1118,7 +1118,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v143';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v144';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -3219,4 +3219,102 @@ function updDates(){try{var g=document.getElementById('gnow');if(g)g.textContent
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',updDates)}else{updDates()}
 (function(){var _s=window.setLang;if(typeof _s==='function'&&!_s.__gd){var w=function(){var r=_s.apply(this,arguments);updDates();return r};w.__gd=1;window.setLang=w}})();
 document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'){setTimeout(updDates,80)}},true);
+</script><script>
+(function(){
+function msg(t,bad){var m=document.getElementById('bk_msg');if(!m)return;m.textContent=t;m.style.color=bad?'#b00020':'#0f5d47'}
+function lkeys(){var o=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('jqc:')===0||k==='jqc_ix')continue;o.push(k)}}catch(e){}return o}
+function build(){var d={app:'jannat-alquran',v:1,saved:new Date().toISOString(),data:{}},n=0;lkeys().forEach(function(k){try{d.data[k]=localStorage.getItem(k);n++}catch(e){}});return{json:JSON.stringify(d),n:n}}
+function el(id){return document.getElementById(id)}
+function panel(mode){
+ var p=el('bk_panel');if(!p)return null;
+ p.hidden=false;var ta=el('bk_ta');
+ ta.readOnly=(mode==='copy');
+ ta.value='';
+ ta.style.background=(mode==='copy')?'#f4f9fb':'#fff';
+ var a=el('bk_actions');a.innerHTML='';
+ if(mode==='paste'){
+  var b1=document.createElement('button');b1.type='button';b1.textContent='استعادة الآن';b1.onclick=restore;
+  var b2=document.createElement('button');b2.type='button';b2.textContent='إلغاء';b2.onclick=function(){p.hidden=true;ta.value='';msg('')};
+  a.appendChild(b1);a.appendChild(b2);
+  el('bk_hint').textContent='الصق نص النسخة اللي نسخته من «انسخ نسختك» في المربع اللي فوق.';
+ }else{
+  var b3=document.createElement('button');b3.type='button';b3.textContent='تم';b3.onclick=function(){p.hidden=true;msg('')};
+  a.appendChild(b3);
+ }
+ return ta;
+}
+window.bkCopy=function(){
+ var r=build();
+ if(!r.n){msg('لا توجد بيانات محفوظة بعد لتنسخها.',1);return}
+ var t=r.json, ta=panel('copy');
+ if(!ta)return;
+ ta.value=t;
+ function okCopy(){
+  try{ta.focus();ta.select();var ok=document.execCommand('copy');if(ok){msg('تم نسخ نسختك ('+r.n+' عنصر). الصقها في ملاحظة أو رسالة لنفسك واحتفظ بها — دي اللي هترجّع تقدمك.');el('bk_hint').textContent='';return true}}catch(e){}
+  return false;
+ }
+ function fallback(){
+  if(!okCopy()){
+   msg('الحافظة مش متاحة على الجهاز ده — النسخة ظاهرة في المربع تحت، اضغط عليها مطوّلًا واختار «تحديد الكل» ثم «نسخ».');
+   el('bk_hint').textContent='عدد العناصر: '+r.n+'.';
+  }
+ }
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(t).then(function(){
+    msg('تم نسخ نسختك ('+r.n+' عنصر). الصقها في ملاحظة أو رسالة لنفسك واحتفظ بها — دي اللي هترجّع تقدمك.');
+    el('bk_hint').textContent='لو عايز تشوف النص، هو ظاهر في المربع تحت.';ta.focus();ta.select();
+   },fallback);
+  }else{fallback()}
+ }catch(e){fallback()}
+};
+window.bkPaste=function(){
+ var ta=panel('paste');
+ if(!ta)return;
+ msg('');
+ ta.focus();
+};
+function restore(){
+ var ta=el('bk_ta');if(!ta)return;
+ var txt=(ta.value||'').trim();
+ if(!txt){msg('الصق نص النسخة الأول.',1);return}
+ var d;try{d=JSON.parse(txt)}catch(e){msg('النص ده مش نسخة صحيحة — اتأكد إنك نسخته كامل من «انسخ نسختك».',1);return}
+ if(!d||d.app!=='jannat-alquran'||!d.data||typeof d.data!=='object'){msg('النص ده مش نسخة احتياطية من جنة القرءان.',1);return}
+ var ks=Object.keys(d.data).filter(function(k){return k.indexOf('jqc:')!==0&&k!=='jqc_ix'&&typeof d.data[k]==='string'});
+ if(!ks.length){msg('النسخة مفيهاش بيانات.',1);return}
+ var a=el('bk_actions');a.innerHTML='';
+ el('bk_hint').textContent='';
+ msg('النسخة دي فيها '+ks.length+' عنصر. هنسجلها فوق تقدمك الحالي في الجهاز ده. متأكد؟');
+ var y=document.createElement('button');y.type='button';y.textContent='نعم، استعيد';
+ var n=document.createElement('button');n.type='button';n.textContent='إلغاء';
+ y.onclick=function(){
+  try{ks.forEach(function(k){localStorage.setItem(k,d.data[k])})}catch(e){msg('تعذّر الحفظ: مساحة المتصفح ممتلئة أو التخزين معطّل.',1);return}
+  msg('تمت الاستعادة. جارٍ إعادة تحميل الصفحة…');
+  setTimeout(function(){location.reload()},900);
+ };
+ n.onclick=function(){a.innerHTML='';msg('اتلغت الاستعادة.');};
+ a.appendChild(y);a.appendChild(n);
+}
+function setup(){
+ var box=el('bk_box');
+ if(!box||el('bk_panel'))return;
+ var bar=box.querySelector('.bk');
+ var row=document.createElement('div');row.className='bk';row.style.marginTop='8px';
+ var c=document.createElement('button');c.type='button';c.textContent='انسخ نسختك';c.onclick=function(){bkCopy()};
+ var p2=document.createElement('button');p2.type='button';p2.textContent='استعادة من نص';p2.onclick=function(){bkPaste()};
+ row.appendChild(c);row.appendChild(p2);
+ if(bar&&bar.parentNode===box){box.insertBefore(row,bar.nextSibling)}else{box.appendChild(row)}
+ var pn=document.createElement('div');pn.id='bk_panel';pn.hidden=true;pn.style.marginTop='10px';
+ pn.innerHTML='<textarea id="bk_ta" spellcheck="false" placeholder="الصق نص النسخة هنا" style="width:100%;min-height:130px;font-size:15px;line-height:1.6;direction:ltr;text-align:left;border:2px solid #6ba3bd;border-radius:10px;padding:8px;box-sizing:border-box"></textarea>'
+  +'<div id="bk_actions" class="bk" style="margin-top:8px"></div>'
+  +'<p id="bk_hint" style="margin:6px 0;font-size:16px;line-height:1.8"></p>';
+ box.appendChild(pn);
+}
+var tries=0;
+(function tick(){
+ tries++;
+ if(el('bk_box')){setup();return}
+ if(tries<40){setTimeout(tick,250)}
+})();
+})();
 </script><script src="share.js" defer></script></body></html>
