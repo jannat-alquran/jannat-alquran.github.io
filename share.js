@@ -147,3 +147,79 @@ function go(){fixEmoji();addBtn();hideNote();biggerSmallText()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 }catch(e){}
 })();
+/* جنة القرءان — شريط أعلى صفحات الأقسام: أيقونة اللغة + عداد الزوار + عداد التحميلات */
+(function(){
+try{
+if(window.__jBar)return;window.__jBar=1;
+var GLOBE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px;vertical-align:-4px"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg>';
+var EYE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px;vertical-align:-4px"><path d="M12 5C6.5 5 2.7 9.2 1.5 12c1.2 2.8 5 7 10.5 7s9.3-4.2 10.5-7C21.3 9.2 17.5 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>';
+var DL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px;vertical-align:-4px"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 0 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM4 19a1 1 0 0 1 1-1h14a1 1 0 0 1 0 2H5a1 1 0 0 1-1-1z"/></svg>';
+var LANGS=[['ar','العربية'],['en','English'],['fr','Français'],['ur','اردو'],['id','Bahasa Indonesia'],['tr','Türkçe'],['es','Español'],['hi','हिन्दी'],['bn','বাংলা'],['pt','Português'],['ru','Русский'],['ja','日本語'],['zh','中文'],['de','Deutsch'],['sw','Kiswahili'],['fa','فارسی']];
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function dlWord(n){var a=arNum(n);if(n===1)return 'تحميل واحد';if(n===2)return 'تحميلين';if(n>=3&&n<=10)return a+' تحميلات';return a+' تحميلًا'}
+function pill(){var e=document.createElement('span');e.style.cssText='display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #9cc7dc;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;color:#17303a;line-height:1.6';return e}
+function openLang(btn){
+ var old=document.getElementById('si_lgm');
+ if(old){old.parentNode.removeChild(old);return}
+ var m=document.createElement('div');m.id='si_lgm';
+ m.style.cssText='position:absolute;z-index:9999;background:#fff;border:2px solid #9cc7dc;border-radius:14px;padding:8px;box-shadow:0 8px 24px rgba(15,92,74,.18);display:grid;grid-template-columns:1fr 1fr;gap:4px;min-width:240px;max-width:92vw';
+ LANGS.forEach(function(l){
+  var a=document.createElement('a');a.href='https://jannat-alquran.github.io/';a.textContent=l[1];
+  a.style.cssText='display:block;padding:8px 10px;font-size:16px;text-decoration:none;color:#0f5c4a;border-radius:8px;text-align:center';
+  a.onclick=function(){try{localStorage.setItem('lg',l[0])}catch(e){}};
+  m.appendChild(a);
+ });
+ document.body.appendChild(m);
+ var r=btn.getBoundingClientRect();
+ var top=r.bottom+window.pageYOffset+6, left=Math.max(8,Math.min(r.left+window.pageXOffset, window.innerWidth-250));
+ m.style.top=top+'px';m.style.left=left+'px';
+ setTimeout(function(){document.addEventListener('click',function h(ev){if(!m.contains(ev.target)&&ev.target!==btn){if(m.parentNode)m.parentNode.removeChild(m);document.removeEventListener('click',h)}})},0);
+}
+function build(){
+ if(!document.querySelector('.wrap'))return;
+ if(document.getElementById('si_bar'))return;
+ var hd=document.querySelector('header');
+ if(!hd)return;
+ var bar=document.createElement('div');bar.id='si_bar';
+ bar.style.cssText='display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px auto 2px;max-width:96%;position:relative';
+ var lg=document.createElement('button');lg.type='button';lg.id='si_lg';
+ lg.style.cssText='display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #bcd9ea;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;color:#0f5c4a;cursor:pointer;font-family:inherit';
+ lg.innerHTML=GLOBE+' اللغة';
+ lg.setAttribute('aria-label','اختيار لغة الموقع');
+ lg.onclick=function(ev){ev.stopPropagation();openLang(lg)};
+ bar.appendChild(lg);
+ var vp=pill(),dp=pill();
+ vp.id='si_vc';vp.innerHTML=EYE+' <span>الزائرون: …</span>';
+ dp.id='si_dc';dp.innerHTML=DL+' <span>التحميلات: …</span>';
+ bar.appendChild(vp);bar.appendChild(dp);
+ hd.parentNode.insertBefore(bar,hd.nextSibling);
+ try{
+  fetch('https://abacus.jasoncameron.dev/get/jannat-alquran.github.io/visits').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+   var n=+d.value;if(!(n>=0))return;
+   vp.innerHTML=EYE+' <span>الزائرون: <bdi>'+arNum(n)+'</bdi></span>';
+  }).catch(function(){});
+ }catch(e){}
+ try{
+  fetch('https://api.github.com/repos/jannat-alquran/jannat-alquran.github.io/releases?per_page=100').then(function(r){return r.json()}).then(function(ls){
+   if(!ls||!ls.length)return;var tot=0;
+   ls.forEach(function(rel){(rel.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name||''))tot+=(a.download_count||0)})});
+   if(!tot)return;
+   dp.innerHTML=DL+' <span>التحميلات: <bdi>'+dlWord(tot)+'</bdi></span>';
+  }).catch(function(){});
+ }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+}catch(e){}
+})();
+
+/* ?owner=1 — يوقف عدّ الزوار على جهاز المالك وأجهزة الاختبار */
+(function(){
+try{
+var p=new URLSearchParams(location.search);
+if(p.get('owner')==='1'){
+ try{localStorage.setItem('vc_owner','1')}catch(e){}
+ p.delete('owner');var q=p.toString();
+ try{history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}
+}
+}catch(e){}
+})();
