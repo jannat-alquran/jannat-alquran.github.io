@@ -20,7 +20,7 @@
 .si-steps>li::before{content:counter(si);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--sibg);border:1px solid var(--sil);color:var(--si);font-size:14px;font-weight:700;display:grid;place-items:center}
 .si-k{font-family:system-ui,Segoe UI,Tahoma,sans-serif;font-size:15px;background:#f2eefb;border:1px solid #ddd3f3;border-radius:7px;padding:1px 6px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .si-br{border:1px solid var(--sil);border-radius:16px;padding:12px 14px;margin:0 0 12px;background:#fcfbff}
-.si-br h4,.si-br summary{margin:0 0 8px;font-size:17px;color:var(--si);display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.si-br h4,.si-br summary{margin:0 0 8px;font-size:17px;color:var(--si);display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;flex-wrap:wrap}
 .si-br summary{list-style:none;margin:0}
 .si-br summary::-webkit-details-marker{display:none}
 .si-br summary::after{content:"▾";margin-inline-start:auto;font-size:14px;color:#7a6fa0}
