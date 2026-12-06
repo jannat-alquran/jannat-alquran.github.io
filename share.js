@@ -238,33 +238,53 @@ st.textContent='body{font-size:17px;line-height:1.8}.card h2{font-size:20px}.b{f
 (document.head||document.documentElement).appendChild(st);
 }catch(e){}
 })();
-/* تكبير وتصغير الخط — يحفظ الاختيار ويعمل في كل الصفحات */
+
+/* تكبير وتصغير الخط — في الصفحات اللي مفيهاش أزرار الموقع الأصلية، بنفس مفتاح الحفظ jq_z */
 (function(){
 try{
-var FS=[0.9,1,1.1,1.2,1.3],K='jqc_fs';
-function get(){try{var v=parseInt(localStorage.getItem(K),10);return (v>=0&&v<FS.length)?v:1}catch(e){return 1}}
-var cur=get();
-function apply(i,save){
- cur=Math.max(0,Math.min(FS.length-1,i));
- try{document.documentElement.style.zoom=(FS[cur]===1?'':String(FS[cur]))}catch(e){}
- if(save){try{localStorage.setItem(K,String(cur))}catch(e){}}
+var K='jq_z';
+function getZ(){var v=parseFloat(localStorage.getItem(K));return isNaN(v)?1:Math.min(1.8,Math.max(0.9,v))}
+var z=getZ();
+function applyZ(v,save){z=Math.min(1.8,Math.max(0.9,Math.round(v*10)/10));
+ try{document.body.style.zoom=z}catch(e){}
+ if(save){try{localStorage.setItem(K,String(z))}catch(e){}}
  var m=document.getElementById('si_fsm'),p=document.getElementById('si_fsp');
- if(m)m.disabled=(cur===0); if(p)p.disabled=(cur===FS.length-1);
+ if(m)m.disabled=(z<=0.9); if(p)p.disabled=(z>=1.8);
 }
-apply(cur,false);
-function build(){
+function buildFS(){
+ if(document.getElementById('fm'))return;
  var bar=document.getElementById('si_bar');
  if(!bar||document.getElementById('si_fs'))return;
  var g=document.createElement('div');g.id='si_fs';
  g.style.cssText='display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #bcd9ea;border-radius:999px;padding:3px;margin-inline-start:8px';
- g.innerHTML='<button type="button" id="si_fsm" aria-label="تصغير الخط" title="تصغير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0f5c4a;font:inherit;font-size:19px;font-weight:800;line-height:1;cursor:pointer">أ−</button>'
+ g.innerHTML='<button type="button" id="si_fsm" aria-label="تصغير الخط" title="تصغير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0f5c4a;font:inherit;font-size:19px;font-weight:800;line-height:1;cursor:pointer">أ\u2212</button>'
   +'<button type="button" id="si_fsp" aria-label="تكبير الخط" title="تكبير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0f5c4a;font:inherit;font-size:21px;font-weight:800;line-height:1;cursor:pointer">أ+</button>';
  bar.appendChild(g);
- document.getElementById('si_fsm').onclick=function(){apply(cur-1,true)};
- document.getElementById('si_fsp').onclick=function(){apply(cur+1,true)};
- apply(cur,false);
+ document.getElementById('si_fsm').onclick=function(){applyZ(z-0.1,true)};
+ document.getElementById('si_fsp').onclick=function(){applyZ(z+0.1,true)};
+ applyZ(z,false);
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
-var n=0;(function t(){n++;if(!document.getElementById('si_fs')&&n<25){build();setTimeout(t,300)}})();
+if(!document.getElementById('fm'))applyZ(z,false);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buildFS);else buildFS();
+var n=0;(function t(){n++;if(!document.getElementById('si_fs')&&!document.getElementById('fm')&&n<20){buildFS();setTimeout(t,300)}})();
+}catch(e){}
+})();
+
+/* كل روابطي — أيقونة صغيرة في الفوتر */
+(function(){
+try{
+function addLinks(){
+ var ft=document.querySelector('footer');
+ if(!ft||document.getElementById('si_links'))return;
+ var a=document.createElement('a');
+ a.id='si_links';a.href='https://sami-links.pages.dev';a.target='_blank';a.rel='noopener';
+ a.setAttribute('aria-label','كل روابطي');a.title='كل روابطي';
+ a.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:6px auto 4px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:inherit;text-decoration:none;opacity:.85';
+ a.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.5 13.4a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>';
+ var wrap=document.createElement('div');wrap.style.cssText='text-align:center';
+ wrap.appendChild(a);ft.appendChild(wrap);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLinks);else addLinks();
+var n=0;(function t(){n++;if(!document.getElementById('si_links')&&n<25){addLinks();setTimeout(t,300)}})();
 }catch(e){}
 })();
