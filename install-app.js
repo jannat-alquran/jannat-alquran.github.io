@@ -29,39 +29,30 @@
 
   /* ---------- markup ---------- */
   function chromeSteps() {
-    return '<div class="si-br"><h4>كروم على ويندوز ٧ <span class="si-k">Chrome 109</span></h4>' +
-      '<div class="si-mock"><div class="si-bar"><i></i><i></i><i class="on"></i></div>' +
-      '<div class="si-menu"><span>New tab</span><span>History</span><span>Downloads</span><span class="on">More tools ›</span><span>Print</span></div></div>' +
-      '<div class="si-mock"><div class="si-menu"><span>Save page as…</span><span class="on">Create shortcut…</span><span>Developer tools</span></div></div>' +
+    return '<details class="si-br" open><summary>التثبيت على الكمبيوتر (كروم)</summary>' +
       '<ol class="si-steps">' +
-      '<li>افتح الموقع في كروم</li>' +
-      '<li>دوس على النقط التلاتة ' + k('⋮') + ' اللي فوق على اليمين</li>' +
-      '<li>اختار ' + k('More tools') + ' وبعدين ' + k('Create shortcut') + '</li>' +
-      '<li>علّم على ' + k('Open as window') + ' واضغط ' + k('Create') + '</li>' +
+      '<li>افتح الموقع في كروم.</li>' +
+      '<li>دوس على النقط التلاتة <span class="si-k">\u22ee</span> اللي فوق على اليمين.</li>' +
+      '<li>اختار <span class="si-k">\u0623\u062f\u0648\u0627\u062a \u0623\u062e\u0631\u0649</span> \u2190 <span class="si-k">\u0625\u0646\u0634\u0627\u0621 \u0627\u062e\u062a\u0635\u0627\u0631</span>.</li>' +
+      '<li>\u0639\u0644\u0651\u0645 \u0639\u0644\u0649 <span class="si-k">\u0641\u062a\u062d \u0643\u0646\u0627\u0641\u0630\u0629</span> \u0648\u0627\u0636\u063a\u0637 <span class="si-k">\u0625\u0646\u0634\u0627\u0621</span>.</li>' +
       '</ol>' +
-      '<p class="si-foot">النتيجة: أيقونة على سطح المكتب، بتفتح في نافذة لوحدها زي أي برنامج — من غير أي ملف تنزيل.</p></div>';
+      '<p class="si-foot">\u0627\u0644\u0646\u062a\u064a\u062c\u0629: \u0623\u064a\u0642\u0648\u0646\u0629 \u0639\u0644\u0649 \u0633\u0637\u062d \u0627\u0644\u0645\u0643\u062a\u0628 \u062a\u0641\u062a\u062d \u0641\u064a \u0646\u0627\u0641\u0630\u0629 \u0644\u0648\u062d\u062f\u0647\u0627\u060c \u0645\u0646 \u063a\u064a\u0631 \u0623\u064a \u0645\u0644\u0641 \u062a\u0646\u0632\u064a\u0644.</p></details>';
   }
   function newChromeSteps() {
-    return '<details class="si-br"><summary>كروم جديد؟ <span class="si-k">Chrome 119+</span></summary>' +
-      '<div class="si-mock"><div class="si-bar"><i></i><i></i><i class="on"></i></div>' +
-      '<div class="si-menu"><span>New tab</span><span>History</span><span class="on">Cast, save, and share ›</span><span>Print</span></div></div>' +
+    return '<details class="si-br"><summary>\u0643\u0631\u0648\u0645 \u062c\u062f\u064a\u062f</summary>' +
       '<ol class="si-steps">' +
-      '<li>دوس على ' + k('⋮') + ' وبعدين ' + k('Cast, save, and share') + '</li>' +
-      '<li>اختار ' + k('Install page as app') + ' واضغط ' + k('Install') + '</li>' +
-      '</ol>' +
-      '<p class="si-foot">بالعربي: «بث وحفظ ومشاركة» ← «تثبيت الصفحة كتطبيق».</p></details>';
+      '<li>\u062f\u0648\u0633 \u0639\u0644\u0649 <span class="si-k">\u22ee</span> \u2190 <span class="si-k">\u0628\u062b \u0648\u062d\u0641\u0638 \u0648\u0645\u0634\u0627\u0631\u0643\u0629</span>.</li>' +
+      '<li>\u0627\u062e\u062a\u0627\u0631 <span class="si-k">\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u0635\u0641\u062d\u0629 \u0643\u062a\u0637\u0628\u064a\u0642</span> \u2190 <span class="si-k">\u062a\u062b\u0628\u064a\u062a</span>.</li>' +
+      '</ol></details>';
   }
   function edgeSteps() {
-    return '<details class="si-br"><summary>بتستخدم إيدج؟ <span class="si-k">Edge</span></summary>' +
-      '<div class="si-mock"><div class="si-bar"><i></i><i></i><i class="on"></i></div>' +
-      '<div class="si-menu"><span>Favorites</span><span class="on">Apps ›</span><span>Print</span><span>Settings</span></div></div>' +
+    return '<details class="si-br"><summary>\u0639\u0646\u062f\u0643 \u0625\u064a\u062f\u062c\u061f</summary>' +
       '<ol class="si-steps">' +
-      '<li>افتح الموقع في إيدج</li>' +
-      '<li>دوس على النقط التلاتة ' + k('⋯') + ' فوق على اليمين</li>' +
-      '<li>اختار ' + k('Apps') + ' وبعدين ' + k('Install this site as an app') + '</li>' +
-      '<li>اضغط ' + k('Install') + '</li>' +
-      '</ol>' +
-      '<p class="si-foot">بالعربي: «التطبيقات» ← «تثبيت هذا الموقع كتطبيق».</p></details>';
+      '<li>\u0627\u0641\u062a\u062d \u0627\u0644\u0645\u0648\u0642\u0639 \u0641\u064a \u0625\u064a\u062f\u062c.</li>' +
+      '<li>\u062f\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0646\u0642\u0637 \u0627\u0644\u062a\u0644\u0627\u062a\u0629 <span class="si-k">\u22ef</span> \u0641\u0648\u0642 \u0639\u0644\u0649 \u0627\u0644\u064a\u0645\u064a\u0646.</li>' +
+      '<li>\u0627\u062e\u062a\u0627\u0631 <span class="si-k">\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a</span> \u2190 <span class="si-k">\u062a\u062b\u0628\u064a\u062a \u0647\u0630\u0627 \u0627\u0644\u0645\u0648\u0642\u0639 \u0643\u062a\u0637\u0628\u064a\u0642</span>.</li>' +
+      '<li>\u0627\u0636\u063a\u0637 <span class="si-k">\u062a\u062b\u0628\u064a\u062a</span>.</li>' +
+      '</ol></details>';
   }
   function androidBody() {
     var h = '';
@@ -69,7 +60,7 @@
       h += '<a class="si-btn" href="' + esc(APK) + '" download>حمّل تطبيق أندرويد</a>';
       h += '<p class="si-hint">لما تفتح الملف، لو ظهر تحذير اختار «السماح من هذا المصدر» وبعدين «تثبيت». التطبيق بعد كده بيفتح من أيقونته على طول.</p>';
     }
-    h += '<p class="si-hint">على أندرويد تقدر كمان تثبّت الموقع نفسه من كروم: ' + k('⋮') + ' ← ' + k('Install app') + ' أو ' + k('Add to Home screen') + '.</p>';
+    h += '<p class="si-hint">على أندرويد تقدر كمان تثبّت الموقع نفسه من كروم: ' + k('⋮') + ' ← ' + k('تثبيت التطبيق') + ' أو ' + k('إضافة إلى الشاشة الرئيسية') + '.</p>';
     return h;
   }
   function desktopBody() {
@@ -88,9 +79,9 @@
   }
   function iosBody() {
     return '<ol class="si-steps">' +
-      '<li>افتح الموقع في ' + k('Safari') + '.</li>' +
+      '<li>افتح الموقع في ' + k('سفاري') + '.</li>' +
       '<li>دوس على زر المشاركة (المربع اللي فيه سهم طالع).</li>' +
-      '<li>اختار ' + k('Add to Home Screen') + ' ← ' + k('Add') + '.</li>' +
+      '<li>اختار ' + k('إضافة إلى الشاشة الرئيسية') + ' ← ' + k('إضافة') + '.</li>' +
       '</ol><p class="si-foot">الأيقونة هتظهر على الشاشة الرئيسية وتفتح بشكل تطبيق.</p>';
   }
 
