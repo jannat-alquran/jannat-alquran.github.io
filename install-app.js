@@ -29,19 +29,30 @@
 
   /* ---------- markup ---------- */
   function chromeSteps() {
-    return '<div class="si-br"><h4>كروم <span class="si-k">Chrome</span></h4>' +
+    return '<div class="si-br"><h4>كروم على ويندوز ٧ <span class="si-k">Chrome 109</span></h4>' +
       '<div class="si-mock"><div class="si-bar"><i></i><i></i><i class="on"></i></div>' +
-      '<div class="si-menu"><span>New tab</span><span>History</span><span class="on">Cast, save, and share ›</span><span>Print</span></div></div>' +
+      '<div class="si-menu"><span>New tab</span><span>History</span><span>Downloads</span><span class="on">More tools ›</span><span>Print</span></div></div>' +
+      '<div class="si-mock"><div class="si-menu"><span>Save page as…</span><span class="on">Create shortcut…</span><span>Developer tools</span></div></div>' +
       '<ol class="si-steps">' +
       '<li>افتح الموقع في كروم</li>' +
       '<li>دوس على النقط التلاتة ' + k('⋮') + ' اللي فوق على اليمين</li>' +
-      '<li>اختار ' + k('Cast, save, and share') + ' وبعدين ' + k('Install page as app') + '</li>' +
-      '<li>اضغط ' + k('Install') + ' — والأيقونة هتنزل على سطح المكتب</li>' +
+      '<li>اختار ' + k('More tools') + ' وبعدين ' + k('Create shortcut') + '</li>' +
+      '<li>علّم على ' + k('Open as window') + ' واضغط ' + k('Create') + '</li>' +
       '</ol>' +
-      '<p class="si-foot">لو مالقيتش الخطوة دي: ' + k('More tools') + ' ← ' + k('Create shortcut') + ' وعلّم على ' + k('Open as window') + '.<br>ولو الكروم بالعربي: «بث وحفظ ومشاركة» ← «تثبيت الصفحة كتطبيق».</p></div>';
+      '<p class="si-foot">النتيجة: أيقونة على سطح المكتب، بتفتح في نافذة لوحدها زي أي برنامج — من غير أي ملف تنزيل.</p></div>';
+  }
+  function newChromeSteps() {
+    return '<details class="si-br"><summary>كروم جديد؟ <span class="si-k">Chrome 119+</span></summary>' +
+      '<div class="si-mock"><div class="si-bar"><i></i><i></i><i class="on"></i></div>' +
+      '<div class="si-menu"><span>New tab</span><span>History</span><span class="on">Cast, save, and share ›</span><span>Print</span></div></div>' +
+      '<ol class="si-steps">' +
+      '<li>دوس على ' + k('⋮') + ' وبعدين ' + k('Cast, save, and share') + '</li>' +
+      '<li>اختار ' + k('Install page as app') + ' واضغط ' + k('Install') + '</li>' +
+      '</ol>' +
+      '<p class="si-foot">بالعربي: «بث وحفظ ومشاركة» ← «تثبيت الصفحة كتطبيق».</p></details>';
   }
   function edgeSteps() {
-    return '<details class="si-br"><summary>عندك إيدج؟ <span class="si-k">Edge</span></summary>' +
+    return '<details class="si-br"><summary>بتستخدم إيدج؟ <span class="si-k">Edge</span></summary>' +
       '<div class="si-mock"><div class="si-bar"><i></i><i></i><i class="on"></i></div>' +
       '<div class="si-menu"><span>Favorites</span><span class="on">Apps ›</span><span>Print</span><span>Settings</span></div></div>' +
       '<ol class="si-steps">' +
@@ -70,9 +81,9 @@
       h += '<p class="si-hint">هيتعمل أيقونة على سطح المكتب وفي قائمة ابدأ، وتفتح في نافذة لوحدها زي أي برنامج.</p>';
     }
     if (WEB) h += '<a class="si-btn ghost" href="' + esc(WEB) + '">افتح ' + esc(NAME) + ' في المتصفح الأول</a>';
-    h += '<p class="si-hint warn">مفيش ملف تنزيل للكمبيوتر. على الكمبيوتر بتثبّت الموقع نفسه كتطبيق من المتصفح — مرة واحدة بس، وبيشتغل على ويندوز ٧ و١٠ و١١ وماك.</p>';
-    h += chromeSteps() + edgeSteps();
-    h += '<p class="si-foot">بعد التثبيت: الأيقونة على سطح المكتب، والنافذة من غير شريط عنوان، والتحديثات بتيجي لوحدها أول ما تفتح.</p>';
+    h += '<p class="si-hint warn">الكمبيوتر مفيش ليه ملف تنزيل خالص — مش أبك ومش أي حاجة تتحمّل. بتثبّت الموقع نفسه كتطبيق من المتصفح، مرة واحدة بس: أيقونة على سطح المكتب وتفتح في نافذة لوحدها. بيشتغل على ويندوز ٧ و١٠ و١١ وماك.</p>';
+    h += chromeSteps() + newChromeSteps() + edgeSteps();
+    h += '<p class="si-foot">بعد التثبيت: الأيقونة على سطح المكتب، والنافذة من غير شريط عنوان، والتحديثات بتيجي لوحدها أول ما تفتح — مفيش تحديث تنزّله بإيدك.</p>';
     return h;
   }
   function iosBody() {
@@ -194,5 +205,5 @@
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bindOpeners); else bindOpeners();
 
-  w.SamiInstall = { mount: mount, open: open, auto: auto, isInstalled: function () { return installed; }, canPrompt: function () { return !!deferred; } };
+  w.SamiInstall = { version: '2', mount: mount, open: open, auto: auto, isInstalled: function () { return installed; }, canPrompt: function () { return !!deferred; } };
 })(window, document);
