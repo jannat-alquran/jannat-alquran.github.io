@@ -1,0 +1,99 @@
+/* جنة القرءان - زر المشاركة (ملف مشترك لكل صفحات الموقع) */
+(function(){
+var SITE='https://jannat-alquran.github.io/';
+var RTL={ar:1,ur:1,fa:1};
+var D={
+ ar:['شارك جنة القرءان','مشاركة عبر الهاتف','نسخ الرابط','تم نسخ الرابط','تعذر النسخ، انسخ الرابط يدويًا','واتساب','تيليجرام','فيسبوك','إكس','جنة القرءان: القرآن الكريم كاملًا بالرسم العثماني، مع التفسير والأذكار والرقية الشرعية ومواقيت الصلاة، مجانًا وبدون إعلانات. «الدال على الخير كفاعله»'],
+ en:['Share Jannat Al-Quran','Share via phone','Copy link','Link copied','Could not copy, please copy the link manually','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran: the full Quran in the Uthmani script, with tafsir, adhkar, ruqya and prayer times. Free, no ads.'],
+ fr:['Partager Jannat Al-Quran','Partager via le téléphone','Copier le lien','Lien copié','Copie impossible, copiez le lien','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran : le Coran complet en écriture uthmanienne, avec tafsir, adhkar, rouqya et horaires de prière. Gratuit, sans publicité.'],
+ ur:['جنۃ القرآن شیئر کریں','فون سے شیئر کریں','لنک کاپی کریں','لنک کاپی ہو گیا','کاپی نہیں ہوا، لنک خود کاپی کریں','واٹس ایپ','ٹیلی گرام','فیس بک','ایکس','جنۃ القرآن: عثمانی رسم الخط میں مکمل قرآن، تفسیر، اذکار، رقیہ اور نماز کے اوقات۔ مفت، بغیر اشتہارات۔'],
+ id:['Bagikan Jannat Al-Quran','Bagikan lewat ponsel','Salin tautan','Tautan disalin','Gagal menyalin, salin tautan secara manual','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran: Al-Qur\'an lengkap dengan rasam Utsmani, tafsir, zikir, ruqyah, dan jadwal salat. Gratis tanpa iklan.'],
+ tr:['Jannat Al-Quran paylaş','Telefonla paylaş','Bağlantıyı kopyala','Bağlantı kopyalandı','Kopyalanamadı, bağlantıyı elle kopyalayın','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran: tam Kur\'an-ı Kerim (Osmanlı hattı), tefsir, zikirler, rukye ve namaz vakitleri. Ücretsiz, reklamsız.'],
+ es:['Compartir Jannat Al-Quran','Compartir desde el móvil','Copiar enlace','Enlace copiado','No se pudo copiar, copie el enlace','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran: el Corán completo en escritura otomana, con tafsir, adhkar, ruqya y horarios de oración. Gratis y sin anuncios.'],
+ hi:['जन्नत अल-क़ुरआन साझा करें','फ़ोन से साझा करें','लिंक कॉपी करें','लिंक कॉपी हो गया','कॉपी नहीं हुआ, लिंक खुद कॉपी करें','व्हाट्सऐप','टेलीग्राम','फ़ेसबुक','X','जन्नत अल-क़ुरआन: उस्मानी लिपि में पूरा क़ुरआन, तफ़सीर, अज़्कार, रुक़्या और नमाज़ के समय के साथ। मुफ़्त, बिना विज्ञापन।'],
+ bn:['জান্নাত আল-কুরআন শেয়ার করুন','ফোন থেকে শেয়ার','লিংক কপি','লিংক কপি হয়েছে','কপি হয়নি, নিজে কপি করুন','হোয়াটসঅ্যাপ','টেলিগ্রাম','ফেসবুক','X','জান্নাত আল-কুরআন: উসমানী লিপিতে সম্পূর্ণ কুরআন, তাফসীর, আযকার, রুকইয়া ও নামাজের সময়সূচি। বিনামূল্যে, বিজ্ঞাপনমুক্ত।'],
+ pt:['Compartilhar Jannat Al-Quran','Compartilhar pelo celular','Copiar link','Link copiado','Não foi possível copiar, copie o link','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran: o Alcorão completo em escrita otomana, com tafsir, adhkar, ruqya e horários de oração. Grátis e sem anúncios.'],
+ ru:['Поделиться Jannat Al-Quran','Поделиться с телефона','Копировать ссылку','Ссылка скопирована','Не удалось, скопируйте ссылку вручную','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran: полный Коран в усманской графике, с тафсиром, азкарами, рукьей и временем намаза. Бесплатно, без рекламы.'],
+ ja:['Jannat Al-Quran を共有','スマホで共有','リンクをコピー','リンクをコピーしました','コピーできません。手動でコピーしてください','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran：ウスマーン体の完全なクルアーン、タフスィール、ズィクル、ルクヤ、礼拝時刻。無料・広告なし。'],
+ zh:['分享 Jannat Al-Quran','通过手机分享','复制链接','链接已复制','复制失败，请手动复制链接','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran：完整《古兰经》（奥斯曼体），附经注、祈祷词、鲁格叶和礼拜时间。免费、无广告。'],
+ de:['Jannat Al-Quran teilen','Per Handy teilen','Link kopieren','Link kopiert','Kopieren nicht möglich, bitte manuell kopieren','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran: der vollständige Koran in uthmanischer Schrift, mit Tafsir, Adhkar, Ruqya und Gebetszeiten. Kostenlos und werbefrei.'],
+ sw:['Shiriki Jannat Al-Quran','Shiriki kwa simu','Nakili kiungo','Kiungo kimenakiliwa','Imeshindwa, nakili kiungo mwenyewe','WhatsApp','Telegram','Facebook','X','Jannat Al-Quran: Kurani kamili kwa maandishi ya Uthmani, pamoja na tafsiri, adhkari, ruqya na nyakati za swala. Bure, bila matangazo.'],
+ fa:['اشتراک‌گذاری جنة القرآن','اشتراک با گوشی','کپی پیوند','پیوند کپی شد','کپی نشد، پیوند را دستی کپی کنید','واتس‌اپ','تلگرام','فیسبوک','ایکس','جنة القرآن: قرآن کریم کامل با رسم عثمانی، همراه تفسیر، اذکار، رقیه و اوقات نماز. رایگان و بدون تبلیغات.']
+};
+var SHORT={ar:'شارك',en:'Share',fr:'Partager',ur:'شیئر',id:'Bagikan',tr:'Paylaş',es:'Compartir',hi:'साझा',bn:'শেয়ার',pt:'Compartilhar',ru:'Поделиться',ja:'共有',zh:'分享',de:'Teilen',sw:'Shiriki',fa:'اشتراک'};
+function curLang(){var l='ar';try{var t=(document.documentElement.getAttribute('lang')||'').toLowerCase().slice(0,2);if(D[t])l=t}catch(e){}return l}
+function d(){return D[curLang()]}
+var ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8a3 3 0 1 0-3-3c0 .2 0 .5.1.7L8 9.8A3 3 0 1 0 8 14.2l7.1 4.2c-.1.2-.1.4-.1.6a3 3 0 1 0 3-2.9z"/></svg>';
+var CSS='#shbtn,#shlb{cursor:pointer}#shov{position:fixed;inset:0;z-index:9999;background:#000b;display:none;align-items:center;justify-content:center;padding:14px}'
++'#shov.on{display:flex}#shbox{background:#fff;color:#17303a;border-radius:20px;width:100%;max-width:440px;max-height:94vh;overflow:auto;padding:14px 14px 12px;box-sizing:border-box;box-shadow:0 10px 40px #0008;font-family:"Amiri","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}'
++'#shbox.rtl{direction:rtl}#shbox h3{margin:0 0 8px;font-size:22px;line-height:1.35;color:#0b5c3e;display:flex;justify-content:space-between;align-items:center;gap:10px}'
++'#shx{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1px solid #9cc7dc;background:#fff;color:#17303a;font-size:26px;line-height:1;cursor:pointer;margin:0;padding:0}'
++'#shbox .shu{display:block;width:100%;box-sizing:border-box;direction:ltr;text-align:left;font-size:16px;line-height:1.4;padding:8px 12px;border:1px solid #9cc7dc;border-radius:12px;background:#f2f9fd;color:#17303a;margin:4px 0 6px;cursor:default;overflow-wrap:anywhere}'
++'#shbox .shb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;min-height:50px;margin:7px 0;padding:6px 14px;line-height:1.3;border:0;border-radius:14px;background:#1b8a6b;color:#fff;font:inherit;font-size:21px;text-decoration:none;cursor:pointer}'
++'#shbox .shb svg{width:26px;height:26px;fill:currentColor;flex:0 0 auto}#shbox .shb.w{background:#128c4a}#shbox .shb.t{background:#1c7fb8}#shbox .shb.f{background:#1a5fc2}#shbox .shb.x{background:#222}'
++'#shbox .shb:focus-visible,#shx:focus-visible{outline:3px solid #e2b13c;outline-offset:2px}#shmsg{min-height:28px;margin:6px 0 0;font-size:19px;line-height:1.4;font-weight:700;color:#0b5c3e;text-align:center}'
++'body.dark #shbox{background:#0e2a38;color:#e6f1f5}body.dark #shbox h3{color:#7fd8b5}body.dark #shx{background:#0e2a38;color:#e6f1f5;border-color:#4a7d94}body.dark #shbox .shu{background:#14374a;color:#e6f1f5;border-color:#4a7d94}body.dark #shmsg{color:#7fd8b5}'
++'#shlb{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:10px 6px 2px;padding:4px 16px;border:2px solid #0f5c4a;border-radius:22px;background:#fff;color:#0f5c4a;font:inherit;font-size:19px;font-weight:700;line-height:1.2}'
++'#shlb svg{width:22px;height:22px;fill:currentColor}';
+var CSS2='#shbtn{font:inherit;font-size:15px;margin:0;padding:4px 8px;border-radius:10px;border:1px solid #9cc7dc;background:#fff;color:var(--tx,#17303a);cursor:pointer;min-width:44px;min-height:42px;display:inline-flex;align-items:center;justify-content:center}'+'body.dark #shbtn{background:#0e2a38;color:#e6f1f5;border-color:#2b5a70}';
+var built=0,lastFocus=null,cssDone=0;
+function ensureCSS(){if(cssDone)return;cssDone=1;var st=document.createElement('style');st.textContent=CSS+CSS2;(document.head||document.documentElement).appendChild(st);}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e}
+function build(){
+ if(built)return;built=1;ensureCSS();
+ var ov=el('div');ov.id='shov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','sht');
+ var box=el('div');box.id='shbox';
+ var h=el('h3');var t=el('span');t.id='sht';var x=el('button');x.id='shx';x.type='button';x.innerHTML='&times;';x.onclick=shClose;
+ h.appendChild(t);h.appendChild(x);box.appendChild(h);
+ var u=el('div','shu');u.id='shu';box.appendChild(u);
+ var sys=el('button','shb','<span>'+ICON.replace('viewBox','id="shic" viewBox')+'</span><span id="shsl"></span>');sys.type='button';sys.id='shsys';sys.onclick=shSys;box.appendChild(sys);
+ var cp=el('button','shb','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg><span id="shcl"></span>');cp.type='button';cp.id='shcp';cp.onclick=shCopy;box.appendChild(cp);
+ box.appendChild(el('a','shb w','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg><span></span>'));
+ box.lastChild.id='shwa';box.lastChild.target='_blank';box.lastChild.rel='noopener noreferrer';
+ box.appendChild(el('a','shb t','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.1 18.7 19.2c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 12.9 1.8 11.4c-1-.3-1-1 .2-1.5L20.4 2.8c.9-.3 1.6.2 1.5 1.3z"/></svg><span></span>'));
+ box.lastChild.id='shtg';box.lastChild.target='_blank';box.lastChild.rel='noopener noreferrer';
+ box.appendChild(el('a','shb f','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.2 2 10 3.7 10 6.1V8H7.5v3H10v11h4V11h2.7l.4-3H14z"/></svg><span></span>'));
+ box.lastChild.id='shfb';box.lastChild.target='_blank';box.lastChild.rel='noopener noreferrer';
+ box.appendChild(el('a','shb x','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 2.5h3.1l-6.8 7.8L22 21.5h-6.2l-4.8-6.3-5.6 6.3H2.3l7.3-8.3L2 2.5h6.4l4.4 5.8 5-5.8zm-1.1 17.2h1.7L7.4 4.2H5.6l11.1 15.5z"/></svg><span></span>'));
+ box.lastChild.id='shxl';box.lastChild.target='_blank';box.lastChild.rel='noopener noreferrer';
+ var m=el('div');m.id='shmsg';m.setAttribute('role','status');m.setAttribute('aria-live','polite');box.appendChild(m);
+ ov.appendChild(box);document.body.appendChild(ov);
+ ov.onclick=function(e){if(e.target===ov)shClose()};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.className.indexOf('on')>-1)shClose()});
+}
+function fill(){
+ var a=d();var l=curLang();var box=document.getElementById('shbox');
+ box.className=RTL[l]?'rtl':'';
+ document.getElementById('sht').textContent=a[0];
+ document.getElementById('shsl').textContent=a[1];
+ document.getElementById('shcl').textContent=a[2];
+ var spans=box.querySelectorAll('a.shb span');for(var i=0;i<spans.length;i++)spans[i].textContent=a[5+i];
+ var e=encodeURIComponent,txt=a[9];
+ document.getElementById('shu').textContent=SITE;
+ document.getElementById('shwa').href='https://wa.me/?text='+e(txt+' '+SITE);
+ document.getElementById('shtg').href='https://t.me/share/url?url='+e(SITE)+'&text='+e(txt);
+ document.getElementById('shfb').href='https://www.facebook.com/sharer/sharer.php?u='+e(SITE);
+ document.getElementById('shxl').href='https://twitter.com/intent/tweet?text='+e(txt)+'&url='+e(SITE);
+ document.getElementById('shsys').style.display=navigator.share?'flex':'none';
+ document.getElementById('shmsg').textContent='';
+}
+function shOpen(){build();lastFocus=document.activeElement;fill();
+ document.getElementById('shov').className='on';
+ setTimeout(function(){try{document.getElementById('shcp').focus()}catch(e){}},30)}
+function shClose(){var o=document.getElementById('shov');if(o)o.className='';try{lastFocus&&lastFocus.focus()}catch(e){}}
+function shSys(){var a=d();try{navigator.share({title:a[0],text:a[9],url:SITE}).catch(function(){})}catch(e){}}
+function shCopy(){var a=d(),m=document.getElementById('shmsg');
+ function ok(){m.textContent=a[3]}function no(){m.textContent=a[4]}
+ function fb(){try{var t=document.createElement('textarea');t.value=SITE;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,999);var r=document.execCommand('copy');document.body.removeChild(t);r?ok():no()}catch(e){no()}}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(SITE).then(ok,fb)}else fb()}
+window.shOpen=shOpen;window.shClose=shClose;window.shCopy=shCopy;window.shSys=shSys;
+function install(){
+ ensureCSS();
+ if(document.getElementById('shbtn'))return;
+ var a=d();var hd=document.querySelector('header')||document.querySelector('.wrap')||document.body;
+ var b=el('button',null,ICON+'<span>'+(SHORT[curLang()]||'Share')+'</span>');b.id='shlb';b.type='button';
+ b.setAttribute('aria-label',a[0]);b.title=a[0];b.onclick=shOpen;
+ hd.appendChild(b);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
+})();
