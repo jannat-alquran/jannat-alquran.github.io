@@ -1118,7 +1118,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v145';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v146';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2518,7 +2518,7 @@ window.bkSave=function(){
  if(!n){bkMsg('لا توجد بيانات محفوظة بعد لتنسخها.',1);return}
  var dt=new Date(),nm='jannat-backup-'+dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2)+'.json';
  var ok=false;try{ok=dlBlob(new Blob([JSON.stringify(d)],{type:'application/json'}),nm)}catch(e){}
- bkMsg(ok?'تم حفظ النسخة في ملف باسم '+nm+' (عدد العناصر: '+n+'). احتفظ به في مكان آمن.':'تعذّر إنشاء الملف على هذا المتصفح.',!ok)};
+ bkMsg(ok?'تم حفظ النسخة في ملف باسم '+nm+' (عدد العناصر: '+((window.bkArNum&&window.bkArNum(n))||n)+'). احتفظ به في مكان آمن.':'تعذّر إنشاء الملف على هذا المتصفح.',!ok)};
 window.bkPick=function(){var f=document.getElementById('bk_file');if(f){f.value='';f.click()}};
 window.bkLoad=function(inp){
  var f=inp.files&&inp.files[0];if(!f)return;
@@ -2529,7 +2529,7 @@ window.bkLoad=function(inp){
   if(!d||d.app!=='jannat-alquran'||!d.data||typeof d.data!=='object'){bkMsg('هذا الملف ليس نسخة احتياطية من جنة القرءان.',1);return}
   var ks=Object.keys(d.data).filter(function(k){return k.indexOf('jqc:')!==0&&k!=='jqc_ix'&&typeof d.data[k]==='string'});
   if(!ks.length){bkMsg('الملف لا يحتوي على بيانات.',1);return}
-  if(!confirm('سيتم استبدال تقدمك الحالي في هذا الجهاز بما في الملف ('+ks.length+' عنصر). هل تريد المتابعة؟'))return;
+  if(!confirm('سيتم استبدال تقدمك الحالي في هذا الجهاز بما في الملف ('+((window.bkCnt&&window.bkCnt(ks.length))||ks.length)+'). هل تريد المتابعة؟'))return;
   try{ks.forEach(function(k){localStorage.setItem(k,d.data[k])})}catch(e){bkMsg('تعذّر الحفظ: مساحة المتصفح ممتلئة أو التخزين معطّل.',1);return}
   bkMsg('تمت الاستعادة. جارٍ إعادة تحميل الصفحة…');setTimeout(function(){location.reload()},900)};
  r.readAsText(f)};
@@ -3244,6 +3244,7 @@ function panel(mode){
  }
  return ta;
 }
+window.bkArNum=arNum;window.bkCnt=cnt;
 window.bkCopy=function(){
  var r=build();
  if(!r.n){msg('لسه مفيش تقدم محفوظ في الجهاز ده تنسخه.',1);return}
@@ -3295,14 +3296,15 @@ function setup(){
  var box=el('bk_box');
  if(!box||el('bk_panel'))return;
  var bar=box.querySelector('.bk');
- var row=document.createElement('div');row.className='bk';row.style.marginTop='8px';
+ var row=document.createElement('div');row.className='bk';row.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px';
  var c=document.createElement('button');c.type='button';c.textContent='انسخ نسختك';c.onclick=function(){bkCopy()};
- var p2=document.createElement('button');p2.type='button';p2.textContent='استعادة من نص';p2.onclick=function(){bkPaste()};
+ var p2=document.createElement('button');p2.type='button';p2.textContent='لصق نسخة';p2.onclick=function(){bkPaste()};
  row.appendChild(c);row.appendChild(p2);
+ if(bar){bar.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px'}
  if(bar&&bar.parentNode===box){box.insertBefore(row,bar.nextSibling)}else{box.appendChild(row)}
  var pn=document.createElement('div');pn.id='bk_panel';pn.hidden=true;pn.style.cssText='margin-top:10px;position:relative';
  pn.innerHTML='<textarea id="bk_ta" spellcheck="false" placeholder="الصق نص النسخة هنا" style="width:100%;min-height:130px;font-size:15px;line-height:1.6;direction:ltr;text-align:left;border:2px solid #6ba3bd;border-radius:10px;padding:8px;box-sizing:border-box"></textarea>'
-  +'<div id="bk_actions" class="bk" style="margin-top:8px"></div>';
+  +'<div id="bk_actions" class="bk" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div>';
  box.appendChild(pn);
 }
 var tries=0;
