@@ -137,7 +137,7 @@ function hideNote(){
  for(var i=0;i<ps.length;i++){if(/ويمكن تثبيته على هاتفك/.test(ps[i].textContent))ps[i].style.display='none'}
 }
 function biggerSmallText(){
- if(!document.querySelector('.wrap'))return;
+ if(!document.querySelector('.wrap')&&!document.querySelector('header'))return;
  if(document.getElementById('si_css'))return;
  var st=document.createElement('style');st.id='si_css';
  st.textContent='.ded{font-size:14px!important;line-height:1.7}.wrap footer,footer{font-size:14.5px!important}';
@@ -176,7 +176,7 @@ function openLang(btn){
  setTimeout(function(){document.addEventListener('click',function h(ev){if(!m.contains(ev.target)&&ev.target!==btn){if(m.parentNode)m.parentNode.removeChild(m);document.removeEventListener('click',h)}})},0);
 }
 function build(){
- if(!document.querySelector('.wrap'))return;
+ if(!document.querySelector('.wrap')&&!document.querySelector('header'))return;
  if(document.getElementById('si_bar'))return;
  var hd=document.querySelector('header');
  if(!hd)return;
