@@ -199,8 +199,8 @@ function build(){
  if(ft){ft.appendChild(fbar)}else{var wr=document.querySelector('.wrap');(wr||document.body).appendChild(fbar)}
  hd.parentNode.insertBefore(bar,hd.nextSibling);
  try{
-  fetch('https://abacus.jasoncameron.dev/get/jannat-alquran.github.io/visits').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-   var n=+d.value;if(!(n>=0))return;
+  fetch('https://jannat-counter.samisaleh875.workers.dev/stats').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+   var n=+(d.views!==undefined?d.views:d.value);if(!(n>=0))return;
    vp.innerHTML=EYE+' <span>الزائرون: <bdi>'+arNum(n)+'</bdi></span>';
   }).catch(function(){});
  }catch(e){}
