@@ -191,7 +191,11 @@ function build(){
  var vp=pill(),dp=pill();
  vp.id='si_vc';vp.innerHTML=EYE+' <span>الزائرون: …</span>';
  dp.id='si_dc';dp.innerHTML=DL+' <span>التحميلات: …</span>';
- bar.appendChild(vp);bar.appendChild(dp);
+ var ft=document.querySelector('footer');
+ var fbar=document.createElement('div');fbar.id='si_fbar';
+ fbar.style.cssText='display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px auto 6px;max-width:96%';
+ fbar.appendChild(vp);fbar.appendChild(dp);
+ if(ft){ft.appendChild(fbar)}else{var wr=document.querySelector('.wrap');(wr||document.body).appendChild(fbar)}
  hd.parentNode.insertBefore(bar,hd.nextSibling);
  try{
   fetch('https://abacus.jasoncameron.dev/get/jannat-alquran.github.io/visits').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
