@@ -722,7 +722,7 @@ function menu(o){document.body.classList.toggle('open',!!o)}
 try{if(localStorage.getItem('th')=='d'){document.body.classList.add('dark');$('thm').innerHTML=icE('\u2600\ufe0f')}}catch(e){}
 try{if(localStorage.getItem('hc')=='1')document.body.classList.add('hc')}catch(e){}
 function hcT(){var on=document.body.classList.toggle('hc');try{localStorage.setItem('hc',on?'1':'0')}catch(e){}toast(on?'تم تفعيل المظهر الواضح':'تم التبديل للمظهر الفاتح')}
-setLang((()=>{let l='';try{l=localStorage.getItem('lg')||''}catch(e){}if(!l)l='ar'return l})());
+setLang((()=>{let l='';try{l=localStorage.getItem('lg')||''}catch(e){}if(!l)l='ar';return l})());
 function hideSplash(){$('splash').classList.add('hide')}setTimeout(hideSplash,3200);
 const inited={};
 let NAV=['home'];
@@ -1104,7 +1104,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v134';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v135';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
