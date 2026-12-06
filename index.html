@@ -32,7 +32,17 @@ window.fetch=function(inp,opt){var u=typeof inp==='string'?inp:(inp&&inp.url)||'
 <meta name="twitter:description" content="القرآن الكريم قراءة واستماعًا وتفسيرًا وترجمة، أذكار ومواقيت صلاة وقبلة، مجانًا. Free Quran, adhkar, prayer times.">
 <meta name="twitter:image" content="https://github.com/jannat-alquran/jannat-alquran.github.io/releases/download/v1.1/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"جنة القرءان","alternateName":"Jannat Al-Quran","url":"https://jannat-alquran.github.io/","inLanguage":["ar","en","fr","ur","id","tr","es","hi","bn","pt","ru","ja","zh","de","sw","fa"],"description":"Free Quran reading, listening, tafsir and translations, adhkar, hadith, ruqyah, prayer times, Qibla and free books.","isAccessibleForFree":true}</script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f5c4a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جنة القرءان"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="install-app.css"><style>
+.si-card{--si:#0f5c4a;--si2:#1a8a6c;--sibg:#f0f8f4;--sil:#cfe3da;font-family:inherit!important;font-size:18px}
+.si-card .si-btn{background:linear-gradient(135deg,#1a8a6c,#0f5c4a);font-size:19px;font-weight:700}
+.si-sheet .si-in{max-height:calc(100% - 16px)}
+.si-host{margin:6px 0 12px}
+.si-x{background:#eef4f1;color:#17303a}
+body.dark .si-card{background:#0f2b26;color:#e9f6f1;border-color:#1d4a3f}
+body.dark .si-card .si-k{background:#153b33;color:#bfe9da}
+body.dark .si-sheet .si-in{background:#0f2b26}
+body.dark .si-sheet .si-in h4,body.dark .si-sheet .si-in li{color:#e9f6f1}
+</style><meta name="theme-color" content="#0f5c4a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جنة القرءان"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{--sky:#e6f4fd;--sky2:#cfe9f9;--g:#0f5c4a;--g2:#1b8a6b;--gold:#b58a1b;--tx:#17303a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1108,7 +1118,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v140';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v141';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -3200,4 +3210,7 @@ buildNav()}catch(e){}})();(function(){try{var h=(location.hash||"").slice(1);if(
 var K='https://abacus.jasoncameron.dev/',P='jannat-alquran.github.io/visits';var first=false;try{first=!sessionStorage.getItem('vc1');sessionStorage.setItem('vc1','1')}catch(e){first=true}
 var c=new AbortController();var to=setTimeout(function(){c.abort()},8000);
 fetch(K+(first?'hit/':'get/')+P,{signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){clearTimeout(to);var v=+d.value;if(!(v>=0))return;var lg=(typeof LG!=='undefined'&&LG)||'ar';var s=String(v);if(lg==='ar'||lg==='ur'||lg==='fa'){s=s.replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})}else{try{s=v.toLocaleString(lg)}catch(e){}}
-document.getElementById('vcl').textContent=L[lg]||L.ar;document.getElementById('vcn').innerHTML='<bdi>'+s+'</bdi>';document.getElementById('vc').hidden=false}).catch(function(){})}catch(e){}})();</script><style>*,*::before,*::after{cursor:default!important}a,a *,button,button *,[role=button],[role=button] *,summary,label[for],select,.clickable,.b,[onclick],input[type=button],input[type=submit],input[type=range],input[type=checkbox],input[type=radio],input[type=file]{cursor:pointer!important}</style><script src="share.js" defer></script></body></html>
+document.getElementById('vcl').textContent=L[lg]||L.ar;document.getElementById('vcn').innerHTML='<bdi>'+s+'</bdi>';document.getElementById('vc').hidden=false}).catch(function(){})}catch(e){}})();</script><style>*,*::before,*::after{cursor:default!important}a,a *,button,button *,[role=button],[role=button] *,summary,label[for],select,.clickable,.b,[onclick],input[type=button],input[type=submit],input[type=range],input[type=checkbox],input[type=radio],input[type=file]{cursor:pointer!important}</style><script>window.SAMI_INSTALL={name:'جنة القرءان',apk:'https://github.com/jannat-alquran/jannat-alquran.github.io/releases/latest',web:'./',manifest:'manifest.webmanifest',sw:'sw.js'};</script><script src="install-app.js" defer></script><script>
+(function(){function mountAll(){try{var pairs=[['isbox','i_btn'],['bkbox',null]];pairs.forEach(function(p){var sheet=document.getElementById(p[0]);if(!sheet||sheet.querySelector('.si-card'))return;var host=document.createElement('div');host.className='si-host';var a=p[1]?document.getElementById(p[1]):null;if(a&&a.parentNode===sheet){sheet.insertBefore(host,a)}else{sheet.appendChild(host)}if(window.SamiInstall&&SamiInstall.mount)SamiInstall.mount(host)})}catch(e){}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',mountAll)}else{mountAll()}})();
+</script><script src="share.js" defer></script></body></html>
