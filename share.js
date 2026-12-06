@@ -228,3 +228,43 @@ if(p.get('owner')==='1'){
 }
 }catch(e){}
 })();
+
+/* أحجام خط أساسية موحّدة في كل صفحات الموقع */
+(function(){
+try{
+if(document.getElementById('jqc_type_shared'))return;
+var st=document.createElement('style');st.id='jqc_type_shared';
+st.textContent='body{font-size:17px;line-height:1.8}.card h2{font-size:20px}.b{font-size:18px;padding:8px 14px}.src{font-size:15px;line-height:1.75}.note{font-size:15px}';
+(document.head||document.documentElement).appendChild(st);
+}catch(e){}
+})();
+/* تكبير وتصغير الخط — يحفظ الاختيار ويعمل في كل الصفحات */
+(function(){
+try{
+var FS=[0.9,1,1.1,1.2,1.3],K='jqc_fs';
+function get(){try{var v=parseInt(localStorage.getItem(K),10);return (v>=0&&v<FS.length)?v:1}catch(e){return 1}}
+var cur=get();
+function apply(i,save){
+ cur=Math.max(0,Math.min(FS.length-1,i));
+ try{document.documentElement.style.zoom=(FS[cur]===1?'':String(FS[cur]))}catch(e){}
+ if(save){try{localStorage.setItem(K,String(cur))}catch(e){}}
+ var m=document.getElementById('si_fsm'),p=document.getElementById('si_fsp');
+ if(m)m.disabled=(cur===0); if(p)p.disabled=(cur===FS.length-1);
+}
+apply(cur,false);
+function build(){
+ var bar=document.getElementById('si_bar');
+ if(!bar||document.getElementById('si_fs'))return;
+ var g=document.createElement('div');g.id='si_fs';
+ g.style.cssText='display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #bcd9ea;border-radius:999px;padding:3px;margin-inline-start:8px';
+ g.innerHTML='<button type="button" id="si_fsm" aria-label="تصغير الخط" title="تصغير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0f5c4a;font:inherit;font-size:19px;font-weight:800;line-height:1;cursor:pointer">أ−</button>'
+  +'<button type="button" id="si_fsp" aria-label="تكبير الخط" title="تكبير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0f5c4a;font:inherit;font-size:21px;font-weight:800;line-height:1;cursor:pointer">أ+</button>';
+ bar.appendChild(g);
+ document.getElementById('si_fsm').onclick=function(){apply(cur-1,true)};
+ document.getElementById('si_fsp').onclick=function(){apply(cur+1,true)};
+ apply(cur,false);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+var n=0;(function t(){n++;if(!document.getElementById('si_fs')&&n<25){build();setTimeout(t,300)}})();
+}catch(e){}
+})();
