@@ -135,7 +135,14 @@ function hideNote(){
  var ps=document.querySelectorAll('main p,.wrap p');
  for(var i=0;i<ps.length;i++){if(/ويمكن تثبيته على هاتفك/.test(ps[i].textContent))ps[i].style.display='none'}
 }
-function go(){fixEmoji();addBtn();hideNote()}
+function biggerSmallText(){
+ if(!document.querySelector('.wrap'))return;
+ if(document.getElementById('si_css'))return;
+ var st=document.createElement('style');st.id='si_css';
+ st.textContent='.ded{font-size:14px!important;line-height:1.7}.wrap footer,footer{font-size:14.5px!important}';
+ document.head.appendChild(st);
+}
+function go(){fixEmoji();addBtn();hideNote();biggerSmallText()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 }catch(e){}
 })();
