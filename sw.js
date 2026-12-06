@@ -1,7 +1,8 @@
-const V='jannat-v44',CORE=['./','index.html','adhkar.js','manifest.webmanifest','icon.svg'];
+const V='jannat-v140',CORE=['./','index.html','adhkar.js','manifest.webmanifest','icon.svg','share.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.indexOf(V)!==0).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
  if(/\.mp3$|stream|radio/i.test(u.pathname+u.hostname))return;
  if(u.origin===location.origin){e.respondWith(fetch(r,{cache:'no-cache'}).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));return}
- if(/alquran\.cloud|jsdelivr|aladhan|open-meteo|mp3quran|github/.test(u.hostname)){e.respondWith(caches.open(V+'-api').then(c=>c.match(r).then(m=>{const n=fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}).catch(()=>m);return m||n})))}});
+ if(/alquran\.cloud|jsdelivr|aladhan|open-meteo|mp3quran|quranenc|github/.test(u.hostname)){e.respondWith(caches.open(V+'-api').then(c=>c.match(r).then(m=>{const n=fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}).catch(()=>m);return m||n})))}});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c){c.navigate&&c.navigate('./#adhkar').catch(()=>{});return c.focus()}}return self.clients.openWindow('./#adhkar')}))});
