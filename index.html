@@ -219,6 +219,117 @@ body{font-size:17px;line-height:1.8}
 .si_fs button:active{background:#d7ecfa}
 .si_fs button[disabled]{opacity:.35;cursor:default}
 </style>
+<style id="jq_designA">
+/* ===== اتجاه «مصحف تحريري» — طبقة تنسيق موحّدة لكل الصفحات ===== */
+:root{
+  --jq-paper:#f6f2e8; --jq-card:#fffdf8; --jq-ink:#1d2a24; --jq-muted:#5f6f67;
+  --jq-line:#e2dccb; --jq-green:#0f5c4a; --jq-green-d:#0a4335; --jq-gold:#a9824c;
+}
+html{background:var(--jq-paper)}
+body{
+  background:var(--jq-paper)!important;
+  background-image:none!important;
+  color:var(--jq-ink)!important;
+  font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Segoe UI",Tahoma,sans-serif!important;
+  font-size:19px!important; line-height:1.95!important;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:none!important}
+
+/* الحاوية: عرض واسع متمركز */
+main{max-width:1180px!important;margin:0 auto!important;padding:14px 18px 26px!important}
+@media(min-width:1240px){main{padding-left:24px!important;padding-right:24px!important}}
+
+/* الشريط العلوي */
+header,#phd{
+  background:rgba(246,242,232,.96)!important;
+  border-bottom:1px solid var(--jq-line)!important;
+  box-shadow:none!important;
+  color:var(--jq-ink)!important;
+}
+header *,#phd *{color:var(--jq-ink)}
+header button,#phd button{background:transparent!important;border:1px solid var(--jq-line)!important;color:var(--jq-green)!important}
+#phd .ic,#phd svg{color:var(--jq-green)!important}
+
+/* الكروت */
+.card{
+  background:var(--jq-card)!important;
+  border:1px solid var(--jq-line)!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+  padding:18px!important;
+  margin-bottom:14px!important;
+}
+.card h2,.card h3{
+  font-size:17px!important;line-height:1.65!important;font-weight:800!important;
+  color:var(--jq-green)!important;letter-spacing:0;
+  display:flex;align-items:center;gap:9px;flex-wrap:nowrap;
+  margin:0 0 10px!important;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--jq-line);
+}
+.card h2 .ic,.card h3 svg{width:19px;height:19px;flex:none;color:var(--jq-green)}
+.card h2 span,.card h3 span{min-width:0;overflow-wrap:anywhere}
+.card p{font-size:17.5px!important;line-height:1.95!important;color:#28352f!important}
+
+/* العناوين الفرعية/الشرح */
+.src,.note,.ayahsrc{color:var(--jq-muted)!important;font-size:14.5px!important;line-height:1.8!important}
+
+/* الأزرار */
+.b{
+  background:var(--jq-green)!important;color:#fff!important;
+  border:0!important;border-radius:14px!important;
+  min-height:52px;padding:13px 20px!important;
+  font-size:17.5px!important;font-weight:800!important;
+  box-shadow:0 2px 0 var(--jq-green-d)!important;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+}
+.b:active{transform:translateY(2px);box-shadow:none!important}
+.b.sec,.b[onclick*="reset"],.b[onclick*="share"]{background:#fff!important;color:var(--jq-green)!important;border:1.5px solid #cfd9d2!important;box-shadow:none!important}
+
+/* الآيات */
+.ayah{font-size:27px!important;line-height:2.1!important;color:#16302a!important}
+@media(min-width:900px){.ayah{font-size:31px!important}}
+
+/* الرئيسية: شبكة بعرض الصفحة */
+.home-cols{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+.hgroup{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;align-content:start}
+.hlabel{
+  font-size:13.5px!important;font-weight:800!important;color:var(--jq-gold)!important;
+  letter-spacing:2px;display:flex;align-items:center;gap:12px;margin:6px 2px -6px;
+}
+.hlabel:after{content:"";flex:1;height:1px;background:var(--jq-line)}
+@media(min-width:900px){
+  .home-cols{grid-template-columns:1fr 1fr 1fr!important;gap:18px!important;align-items:start!important}
+  .hgroup{grid-column:span 1;grid-template-columns:1fr!important}
+  .hgroup.wide{grid-column:span 1}
+}
+/* الهيرو */
+.card.hero{border-radius:20px!important;padding:22px!important}
+.hero-cta{margin:14px 0 4px;text-align:center}
+.bprimary{background:var(--jq-green)!important;color:#fff!important;border:0!important;border-radius:14px!important;
+  min-height:56px;padding:15px 26px!important;font-size:19px!important;font-weight:800!important;
+  display:inline-flex;align-items:center;gap:10px;box-shadow:0 2px 0 var(--jq-green-d)!important}
+
+/* الفوتر */
+footer{
+  background:transparent!important;color:var(--jq-muted)!important;
+  border-top:1px solid var(--jq-line)!important;margin-top:22px!important;
+  padding:20px 14px 30px!important;font-size:14.5px!important;line-height:2!important;
+}
+footer *{color:var(--jq-muted)!important}
+footer a{color:var(--jq-green)!important}
+#si_links{background:var(--jq-card)!important;border:1px solid var(--jq-line)!important;color:var(--jq-green)!important;opacity:1!important}
+#si_links svg{color:var(--jq-green)!important}
+
+/* الصفحات الفرعية والعناصر العامة */
+.sheet,.modal,.bottom-sheet{background:var(--jq-card)!important;color:var(--jq-ink)!important}
+select,input,textarea{font-family:inherit!important;font-size:17px!important;color:var(--jq-ink)!important}
+a{color:var(--jq-green)}
+.grid{gap:12px!important}
+button{font-family:inherit}
+
+</style>
 </head><body><script>try{if(localStorage.getItem("th")=="d")document.body.classList.add("dark")}catch(e){}</script>
 <div id="splash" onclick="hideSplash()"><h2>جنة القرءان</h2><p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p><small>سورة الرعد ٢٨ &nbsp;•&nbsp; أهلاً بك، اضغط للدخول</small></div>
 <div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17303a;color:#fff;padding:8px 16px;border-radius:20px;z-index:60;font-size:16px"></div>
@@ -1161,7 +1272,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v155';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v160';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -3360,5 +3471,6 @@ var tries=0;
 })();
 })();
 </script><script src="share.js" defer></script><script src="app_vayah.js" defer></script></body></html>
+
 
 
