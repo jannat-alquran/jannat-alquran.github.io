@@ -97,3 +97,45 @@ function install(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
 })();
+/* جنة القرءان — تثبيت التطبيق على صفحات الأقسام + أيقونة SVG بدل الإيموجي */
+(function(){
+try{
+if(window.__jInst)return;window.__jInst=1;
+var HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;vertical-align:-0.15em;margin-inline-end:4px"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg>';
+var DL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-0.22em;margin-inline-end:6px"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 0 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM4 19a1 1 0 0 1 1-1h14a1 1 0 0 1 0 2H5a1 1 0 0 1-1-1z"/></svg>';
+function fixEmoji(){
+ var ds=document.querySelectorAll('.ded'),re=/[\u{1F54A}\u{FE0F}]/gu;
+ for(var i=0;i<ds.length;i++){
+  var d=ds[i];if(d.getAttribute('data-si'))continue;d.setAttribute('data-si','1');
+  var t=d.innerHTML.replace(re,'').replace(/^\s+/,'');
+  d.innerHTML=HEART+t;
+ }
+}
+function loadMod(){
+ if(window.SamiInstall)return Promise.resolve();
+ if(window.__siP)return window.__siP;
+ window.__siP=new Promise(function(res){
+  if(!document.querySelector('link[href$="install-app.css"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='install-app.css';document.head.appendChild(l)}
+  if(!window.SAMI_INSTALL)window.SAMI_INSTALL={name:'جنة القرءان',apk:'https://github.com/jannat-alquran/jannat-alquran.github.io/releases/latest',web:'./',manifest:'manifest.webmanifest',sw:'sw.js'};
+  var s=document.createElement('script');s.src='install-app.js';s.onload=function(){res()};s.onerror=function(){res()};document.head.appendChild(s);
+ });
+ return window.__siP;
+}
+function addBtn(){
+ if(document.querySelector('script[src*="install-app.js"]'))return;
+ var cta=document.querySelector('.cta');
+ if(!cta||document.getElementById('si_btn'))return;
+ var b=document.createElement('button');b.type='button';b.id='si_btn';b.className='cta';
+ b.style.cssText='width:100%;border:0;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#1b8a6b,#0f5c4a);margin-top:10px';
+ b.innerHTML=DL+'ثبّت التطبيق على جهازك';
+ b.onclick=function(){b.disabled=true;loadMod().then(function(){b.disabled=false;if(window.SamiInstall){SamiInstall.open()}else{window.location.href='https://jannat-alquran.github.io/'}})};
+ cta.parentNode.insertBefore(b,cta.nextSibling);
+}
+function hideNote(){
+ var ps=document.querySelectorAll('main p,.wrap p');
+ for(var i=0;i<ps.length;i++){if(/ويمكن تثبيته على هاتفك/.test(ps[i].textContent))ps[i].style.display='none'}
+}
+function go(){fixEmoji();addBtn();hideNote()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+}catch(e){}
+})();
