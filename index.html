@@ -581,6 +581,7 @@ const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawaz
 const $=id=>document.getElementById(id);
 const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['quiz','❓','اختبارات ومعلومات'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة'],['rights','©','المصادر والحقوق']];
 const SITES=[
+['موسوعة الشيوخ','خطب ودروس وسلاسل من القنوات الرسمية','https://jannat-alquran.github.io/shuyukh/'],
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
 ['مجمع الملك فهد لطباعة المصحف','المصحف الشريف وإصداراته من المصدر الرسمي.','https://qurancomplex.gov.sa/'],
 ['موقع mp3quran','تلاوات مئات القراء بروايات مختلفة.','https://www.mp3quran.net/ar'],
@@ -725,7 +726,7 @@ function initP(){try{const s=JSON.parse(localStorage.getItem('pl')||'null');if(s
 
 buildNav();
 $('sl').innerHTML=mk(SITES);
-try{var HSITE=[[0,'\ud83d\udcd6'],[3,'\ud83d\udcda'],[7,'\ud83d\udca1'],[8,'\ud83d\udd4c'],[10,'\ud83d\udcdc'],[12,'\ud83d\udcda'],[2,'\ud83d\udcfb'],[17,'\ud83c\udffa']];
+try{var HSITE=[[1,'\ud83d\udcd6'],[4,'\ud83d\udcda'],[8,'\ud83d\udca1'],[9,'\ud83d\udd4c'],[11,'\ud83d\udcdc'],[13,'\ud83d\udcda'],[3,'\ud83d\udcfb'],[18,'\ud83c\udffa']];
 document.getElementById('hsl').innerHTML=HSITE.map(function(h){var x=SITES[h[0]];return '<a class="scard" target="_blank" rel="noopener" href="'+x[2]+'"><span class="sic">'+icE(h[1])+'</span><b>'+x[0]+'</b><span class="sd">'+x[1]+'</span></a>'}).join('')}catch(e){}
 $('share').href='https://wa.me/?text='+encodeURIComponent('موقع جنة القرءان: القرآن والتفسير والحديث والأذكار والإذاعة. انشر تؤجر 🤍 '+SITE);
 function menu(o){document.body.classList.toggle('open',!!o)}
@@ -1118,7 +1119,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v146';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v147';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
