@@ -104,9 +104,10 @@ if(window.__jInst)return;window.__jInst=1;
 var HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1em;height:1em;vertical-align:-0.15em;margin-inline-end:4px"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg>';
 var DL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-0.22em;margin-inline-end:6px"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 0 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM4 19a1 1 0 0 1 1-1h14a1 1 0 0 1 0 2H5a1 1 0 0 1-1-1z"/></svg>';
 function fixEmoji(){
- var ds=document.querySelectorAll('.ded'),re=/[\u{1F54A}\u{FE0F}]/gu;
+ var ds=document.querySelectorAll('.ded'),re=/[\u{1F54A}\u{FE0F}]/gu,test=/[\u{1F54A}\u{FE0F}]/u;
  for(var i=0;i<ds.length;i++){
   var d=ds[i];if(d.getAttribute('data-si'))continue;d.setAttribute('data-si','1');
+  if(!test.test(d.innerHTML))continue;
   var t=d.innerHTML.replace(re,'').replace(/^\s+/,'');
   d.innerHTML=HEART+t;
  }
