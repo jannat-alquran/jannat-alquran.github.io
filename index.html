@@ -34,7 +34,7 @@ window.fetch=function(inp,opt){var u=typeof inp==='string'?inp:(inp&&inp.url)||'
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"جنة القرءان","alternateName":"Jannat Al-Quran","url":"https://jannat-alquran.github.io/","inLanguage":["ar","en","fr","ur","id","tr","es","hi","bn","pt","ru","ja","zh","de","sw","fa"],"description":"Free Quran reading, listening, tafsir and translations, adhkar, hadith, ruqyah, prayer times, Qibla and free books.","isAccessibleForFree":true}</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="install-app.css"><style>
 .si-card{--si:#0f5c4a;--si2:#1a8a6c;--sibg:#f0f8f4;--sil:#cfe3da;font-family:inherit!important;font-size:18px}
-.si-card .si-btn{background:linear-gradient(135deg,#1a8a6c,#0f5c4a);font-size:19px;font-weight:700}
+.si-card .si-btn:not(.ghost){background:linear-gradient(135deg,#1a8a6c,#0f5c4a);font-size:19px;font-weight:700}.si-card .si-btn.ghost{background:#fff;color:#0f5c4a;border:2px solid #cfe3da}
 .si-sheet .si-in{max-height:calc(100% - 16px)}
 .si-host{margin:6px 0 12px}
 .si-x{background:#eef4f1;color:#17303a}
@@ -1118,7 +1118,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v141';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v142';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
