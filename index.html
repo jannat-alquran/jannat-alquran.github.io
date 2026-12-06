@@ -48,11 +48,11 @@ body.dark .si-sheet .si-in h4,body.dark .si-sheet .si-in li{color:#e9f6f1}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;background:linear-gradient(160deg,#0d4f5c,#2e86ab 60%,#8fd0ee) fixed;color:var(--tx);font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Segoe UI",Tahoma,sans-serif;font-size:20px;line-height:1.9}
-#splash{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#0d4f5c,#2e86ab 60%,#8fd0ee);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .8s,visibility .8s}
+#splash{position:fixed;inset:0;z-index:50;background:#f6f2e8;color:#16302a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .8s,visibility .8s}
 #splash.hide{opacity:0;visibility:hidden}
-#splash h2{font-size:34px;margin:0 0 6px;animation:up 1s both}
-#splash p{font-size:24px;margin:8px 0;animation:up 1s .5s both;max-width:520px}
-#splash small{opacity:.97;animation:up 1s 1s both;font-size:21px;font-weight:600}
+#splash h2{font-size:34px;color:#0f5c4a;margin:0 0 6px;animation:up 1s both}
+#splash p{font-size:26px;color:#16302a;margin:8px 0;animation:up 1s .5s both;max-width:520px}
+#splash small{color:#5f6f67;opacity:1;animation:up 1s 1s both;font-size:21px;font-weight:600}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 header{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);position:sticky;top:0;z-index:10;padding:8px 12px;box-shadow:0 1px 8px #2e86ab33}
 header h1{font-size:23px;margin:0;color:var(--g);flex:1}
@@ -1324,7 +1324,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v163';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v164';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
