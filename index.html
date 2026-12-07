@@ -339,16 +339,15 @@ button{font-family:inherit}
 .mx-chips button{flex:none;white-space:nowrap;font-family:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid #e2dccb;background:#fffdf8;color:#33423b;cursor:pointer;min-height:42px}
 .mx-chips button.on{background:#0f5c4a;border-color:#0f5c4a;color:#fff}
 .shelf{margin:6px 0 4px}
+.allbtn{display:block;width:100%;margin-top:12px;background:#fff;color:#0f5d47;border:2px solid #0f5d47;border-radius:14px;padding:13px;font:inherit;font-size:19px;font-weight:700;cursor:pointer}
 .shelf-h{display:flex;align-items:center;gap:12px;margin:14px 0 10px}
 .shelf-h h2{margin:0;font-size:16px;font-weight:800;color:#0f5c4a;white-space:nowrap}
 .shelf-h .ln{flex:1;height:1px;background:#e2dccb}
 .shelf-h a{font-size:14px;font-weight:700;color:#a9824c;text-decoration:none;white-space:nowrap}
-.shelf-row{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;scroll-snap-type:x mandatory}
-.shelf-row::-webkit-scrollbar{display:none}
-.shelf-row>*{scroll-snap-align:start}
+.shelf-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
 .shelf-row .card{margin:0!important}
 @media(min-width:900px){
-  .shelf-row{grid-auto-flow:row;grid-template-columns:1fr 1fr 1fr;grid-auto-columns:auto;overflow:visible}
+  .shelf-row{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
   .mx-chips{flex-wrap:wrap;overflow:visible}
 }
 </style>
@@ -373,8 +372,8 @@ button{font-family:inherit}
  <div class="shelf">
   <div class="shelf-h"><h2>يومك مع القرآن</h2><span class="ln"></span><a href="#quran" onclick="show('quran');return false">عرض الكل ←</a></div>
   <div class="shelf-row">
-<div class="card" id="mydayc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> <span data-i="dayT">وردك اليوم</span></h2><div id="daybox"></div></div>
-<div class="card"><h2 data-i="start">ابدأ من هنا</h2><div class="grid" id="shortcuts"></div></div>
+<div class="card" id="mydayc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 3.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> <span data-i="dayT">وردك اليوم</span></h2><div id="daybox"></div></div><div class="card"><h2 data-i="start">ابدأ من هنا</h2><div class="grid" id="shortcuts"></div><button class="allbtn" onclick="menu(1)">كل الأقسام ←</button></div>
+
   </div>
 </div>
 <div class="shelf">
@@ -385,7 +384,7 @@ button{font-family:inherit}
   </div>
 </div>
 <div class="shelf">
-  <div class="shelf-h"><h2>الصلاة والمواقيت</h2><span class="ln"></span><a href="#prayer" onclick="show('prayer');return false">عرض الكل ←</a></div>
+  <div class="shelf-h"><h2>مواقع موثوقة</h2><span class="ln"></span></div>
   <div class="shelf-row">
 <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg> <span data-i="sitesT">مواقع مفيدة</span></h2><p class="src">مواقع إسلامية موثوقة تم التأكد منها، تفتح في صفحة جديدة بأمان.</p><div class="sgrid" id="hsl"></div><div style="text-align:center;margin-top:12px"><button class="b" onclick="show('sites')">كل المواقع ←</button></div></div>
   </div>
@@ -767,7 +766,7 @@ button{font-family:inherit}
 const SITE='https://jannat-alquran.github.io/';
 const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['quiz','❓','اختبارات ومعلومات'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة'],['rights','©','المصادر والحقوق']];
+const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','بحث في القرآن'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['quiz','❓','اختبارات ومعلومات'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى ومعانيها'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة'],['rights','©','المصادر والحقوق']];
 const SITES=[
 ['موسوعة الشيوخ','خطب ودروس وسلاسل من القنوات الرسمية','https://jannat-alquran.github.io/shuyukh/'],
 ['القرآن الكريم (Quran.com)','قراءة واستماع وتفسير بواجهة سهلة.','https://quran.com/ar'],
@@ -875,7 +874,7 @@ function navIco(id,glyph){var d=secIcon(id);if(d)return '<svg class="ic" viewBox
 function tl(t){return navIco(t[0],t[1])+' '+(L('nav_'+t[0])||t[2])}
 var GRP=[['القرآن والتفسير',['quran','search','tafsir']],['الحديث والعلم',['hadith','htopic','fatwa','quiz']],['العبادة والذكر',['prayer','adhkar','tasbeeh','ruqya','radio']],['المواسم والأدوات',['ramadan','hijri','zakat']],['الأطفال والمكتبة',['kids','lib','heritage','sites']],['عن الموقع',['rights']]];
 function buildNav(){var m={};tabs.forEach(function(t){m[t[0]]=t});var out='',used={};var home=m['home'];if(home){out+='<button data-id="home" onclick="show(\'home\')">'+tl(home)+'</button>';used['home']=1}GRP.forEach(function(g){var btns=g[1].filter(function(id){return m[id]&&!used[id]});if(!btns.length)return;out+='<div class="navg">'+g[0]+'</div>';btns.forEach(function(id){used[id]=1;out+='<button data-id="'+id+'" onclick="show(\''+id+'\')">'+tl(m[id])+'</button>'})});tabs.forEach(function(t){if(used[t[0]])return;out+='<button data-id="'+t[0]+'" onclick="show(\''+t[0]+'\')">'+tl(t)+'</button>'});$('dnav').innerHTML=out;
- $('shortcuts').innerHTML=tabs.slice(1).filter(t=>t[0]!='sites').map(t=>`<button onclick="show('${t[0]}')">${tl(t)}</button>`).join('')}
+ var S8=['quran','prayer','search','fahras','adhkar','hadith','tafsir','kids'];$('shortcuts').innerHTML=S8.map(function(id){var t=tabs.filter(function(x){return x[0]===id})[0];return t?`<button onclick="show('${id}')">${tl(t)}</button>`:''}).join('')}
 function hijriNow(){try{return new Intl.DateTimeFormat(LOC[LG]+'-u-ca-islamic-umalqura',{dateStyle:'full'}).format(new Date()).replace(/\s(\S+)\s(\S+)$/,' $1\u00A0$2')}catch(e){return ''}}
 function setLang(l){LG=l;try{localStorage.setItem('lg',l)}catch(e){}
  const rtl=(l=='ar'||l=='ur'||l=='fa');document.documentElement.lang=l;document.documentElement.dir=rtl?'rtl':'ltr';$('lang').value=l;
@@ -1308,7 +1307,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v168';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v165';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -3137,8 +3136,8 @@ function asInit(){var b=document.getElementById('as_b');if(!b||b.getAttribute('d
 function asCopy(){var t=ASDL.join('، ')+'\n\n'+'سنن الترمذي ٣٥٠٧ (ضعّفه الألباني)\nجنة القرءان';var done=function(){var m=document.getElementById('as_m');if(m){m.textContent='تم النسخ';setTimeout(function(){m.textContent=''},2000)}};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){duCopy2(t,done)})}else duCopy2(t,done)}
 (function(){try{
- ['ar','en','fr','ur','id','tr','es','hi','bn','pt','ru','ja','zh','de','sw','fa'].forEach(function(l){if(!I[l])I[l]={};I[l].nav_asmaa='أسماء الله الحسنى'});
- if(!tabs.some(function(t){return t[0]==='asmaa'})){var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]==='tadabbur')ix=i;if(ix<0)ix=tabs.length-1;tabs.splice(ix+1,0,['asmaa','\u2605','أسماء الله الحسنى'])}
+ ['ar','en','fr','ur','id','tr','es','hi','bn','pt','ru','ja','zh','de','sw','fa'].forEach(function(l){if(!I[l])I[l]={};I[l].nav_asmaa='فضل الأسماء الحسنى'});
+ if(!tabs.some(function(t){return t[0]==='asmaa'})){var ix=-1;for(var i=0;i<tabs.length;i++)if(tabs[i][0]==='tadabbur')ix=i;if(ix<0)ix=tabs.length-1;tabs.splice(ix+1,0,['asmaa','\u2605','فضل الأسماء الحسنى'])}
  for(var g=0;g<GRP.length;g++){if(GRP[g][1].indexOf('tadabbur')>=0){if(GRP[g][1].indexOf('asmaa')<0)GRP[g][1].splice(GRP[g][1].indexOf('tadabbur')+1,0,'asmaa');break}}
  buildNav()}catch(e){}})();
 </script>
@@ -3521,19 +3520,35 @@ var tries=0;
   var q=document.getElementById('mxq');
   if(q)q.addEventListener('input',function(){
     var t=q.value.trim();
+    var tot=0;
     document.querySelectorAll('#home .shelf').forEach(function(sh){
       var hit=0;
       sh.querySelectorAll('.card').forEach(function(c){
         var ok=!t||c.textContent.indexOf(t)>-1;
-        c.style.display=ok?'':'none'; if(ok)hit++;
+        c.style.display=ok?'':'none'; if(ok){hit++;tot++;}
       });
       sh.style.display=(hit||!t)?'':'none';
     });
+    var fb=document.getElementById('mxfb');
+    if(t&&tot===0){
+      if(!fb){
+        fb=document.createElement('div');fb.id='mxfb';fb.className='card';fb.style.margin='14px 0';
+        fb.innerHTML='<h2>لا نتائج في هذه الصفحة</h2><p class="src" style="text-align:right;font-size:17px;line-height:1.9">لم نجد هذا اللفظ في بطاقات الصفحة. يمكنك البحث عنه داخل نص القرآن الكريم.</p><div style="text-align:center"><button class="b" type="button" id="mxfbb">ابحث في القرآن ←</button></div>';
+        var st=document.getElementById('shortcuts');
+        var host=st?(st.closest('.shelf-row')||st.closest('.card')):null;
+        (host||document.getElementById('home')).appendChild(fb);
+        document.getElementById('mxfbb').addEventListener('click',function(){
+          var e=document.getElementById('sqi'); if(e)e.value=q.value.trim();
+          show('search');
+          if(typeof srGo==='function')srGo();
+        });
+      }
+      fb.style.display='';
+    } else if(fb){ fb.style.display='none'; }
   });
  });
 })();
 </script>
 </body></html>
-
 
 
