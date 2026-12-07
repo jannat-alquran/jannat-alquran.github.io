@@ -199,3 +199,23 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
  setTimeout(boot,2500);
 })();
+
+/* ===== v265: نص إسناد تلاوة السورة بنص ترخيص mp3quran الحرفي ===== */
+(function(){
+ if(window.__jqAudioTxt)return; window.__jqAudioTxt=1;
+ var AR='المصدر: mp3quran.net — الموقع يذكر: «جميع الحقوق متاحة للجميع ويحق لأي زائر أو مطور استخدام أي مادة أو رابط من الموقع». روابط استماع فقط ولا نستضيف أي ملف.';
+ var EN='Source: mp3quran.net — the site states: "All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website." Streaming links only; we host no files.';
+ function fix(){try{
+  var rd=document.getElementById('reader');if(!rd)return;
+  var en=(document.documentElement.lang||'').indexOf('en')===0;
+  [].forEach.call(rd.children,function(c){
+   if(c.children&&c.children.length)return;
+   var x=(c.textContent||'').trim();
+   if(/^المصدر: mp3quran/.test(x)||/^Source: mp3quran/.test(x)){
+    var want=en?EN:AR; if(x!==want)c.textContent=want;
+   }
+  });
+ }catch(e){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setTimeout(fix,1500);setInterval(fix,900);
+})();
