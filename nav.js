@@ -115,13 +115,13 @@
  function open(a){
   var s=surahNo();
   if(!a){var m=/pick\((\d+)/;a=curA}
-  curS=s;curA=a;shown=true;try{var _tf=document.querySelector('section#tafsir.on'),_ty=document.getElementById('tayt');if(_tf&&_ty&&_ty.parentNode){_ty.parentNode.insertBefore(card,_ty.nextSibling)}else{var _rd=document.getElementById('reader');if(_rd&&card.parentNode!==_rd)_rd.appendChild(card)}}catch(e){}card.classList.add('on');paint();load();
+  curS=s;curA=a;shown=true;try{var _rd=document.getElementById('reader');if(_rd&&card.parentNode!==_rd)_rd.appendChild(card)}catch(e){}card.classList.add('on');paint();load();
   try{card.scrollIntoView({block:'nearest'})}catch(e){}
  }
  ready(function(){
   if(!build())return;
   var _o=window.openS;if(typeof _o==='function'){window.openS=function(n){var r=_o.apply(this,arguments);curS=n;cache[n]=cache[n]||null;if(shown){curA=1;paint();load()}return r}}
-  var _p=window.pick;if(typeof _p==='function'){window.pick=function(a,e){var r=_p.apply(this,arguments);try{open(a)}catch(x){}return r}}
+  var _p=window.pick;if(typeof _p==='function'){window.pick=function(a,e){var r=_p.apply(this,arguments);try{show('quran')}catch(x){}try{open(a)}catch(x){}return r}}
   label();
  });
 })();
