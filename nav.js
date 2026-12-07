@@ -307,7 +307,7 @@
  setTimeout(fix,1500);setInterval(fix,900);
 })();
 
-/* ===== v275: قسم «أسئلة وأجوبة» — بنك أسئلة موثّق، يتوسّع على دفعات =====
+/* ===== v276: قسم «أسئلة وأجوبة» — بنك أسئلة موثّق، يتوسّع على دفعات =====
    البيانات في qa.json بجوار الصفحة. كل عنصر: {t: الموضوع, q/a: السؤال والجواب بالعربية,
    qe/ae: بالإنجليزية, s/se: سطر المصدر, u: رابط المصدر الذي يُفتح}.
    قواعد الإدخال: لا سؤال بلا مصدر (آية بسورتها ورقمها، أو حديث بكتابه ورقمه ودرجته،
@@ -334,8 +334,8 @@
   st2.textContent=[
    '#msq{text-align:right;direction:rtl}',
    '#msq .msq_top{background:linear-gradient(135deg,#0e7490,#12a3b8);color:#fff;border-radius:22px;padding:18px 20px;margin:0 0 16px}',
-   '#msq .msq_top h3{margin:0 0 6px;font-size:26px;line-height:1.5;color:#fff}',
-   '#msq .msq_top p{margin:0;font-size:16px;line-height:1.9;color:#e6fbff}',
+   '#msq .msq_top h3{margin:0 0 8px !important;font-size:25px !important;line-height:1.5 !important;color:#fff !important}',
+   '#msq .msq_top p{margin:0 !important;font-size:16.5px !important;line-height:1.85 !important;color:#eafcff !important}',
    '#msq .msq_mode{display:flex;gap:10px;margin:0 0 12px;flex-wrap:wrap}',
    '#msq .msq_mode button{font:inherit;font-size:19px;font-weight:800;padding:12px 20px;border-radius:16px;border:2px solid #0e7490;background:#fff;color:#0d4f5c;cursor:pointer}',
    '#msq .msq_mode button.on{background:#0e7490;color:#fff}',
@@ -350,7 +350,7 @@
    '#msq .msq_b{font:inherit;font-size:19px;margin-top:12px;padding:12px 22px;border-radius:14px;border:0;background:#0e7490;color:#fff;font-weight:700;cursor:pointer}',
    '#msq .msq_a{display:none;margin-top:12px;font-size:21px;line-height:1.95;color:#0b3f4a;text-align:right}',
    '#msq .msq_a.on{display:block}',
-   '#msq .msq_a b{color:#0e7490}',
+   '#msq .msq_a b{color:#0e7490 !important}',
    '#msq .msq_s{font-size:16px;line-height:1.85;color:#4a6b74;margin-top:10px;padding-top:8px;border-top:1px dashed #d6ecf3}',
    '#msq .msq_s a{color:#0e7490;font-weight:700}',
    '#msq .msq_more{display:block;width:100%;font:inherit;font-size:19px;font-weight:800;padding:14px;border-radius:16px;border:2px solid #0e7490;background:#fff;color:#0d4f5c;cursor:pointer;margin:6px 0 4px}',
@@ -400,8 +400,8 @@
   box.innerHTML=''; box.setAttribute('data-l',E?'en':'ar'); box.className=E?'en':'';
   var top=el('div','msq_top');
   top.appendChild(el('h3',null,T(NAME_AR+': سؤال وجواب موثّق',NAME_EN+': questions with sources')));
-  top.appendChild(el('p',null,T('كل سؤال هنا متحقَّق منه من القرآن أو من حديث ثابت، ومصدره مكتوب تحت الإجابة. أجب في نفسك أولاً، ثم اكشف الإجابة وقيّم نفسك بصدق.',
-   'Every question here is checked against the Quran or an authentic hadith, and its source is written under the answer. Answer it yourself first, then reveal the answer.')));
+  top.appendChild(el('p',null,T('كل سؤال هنا متحقَّق من القرآن أو من حديث ثابت، ومصدره مكتوب تحت كل إجابة.',
+   'Every question is checked against the Quran or an authentic hadith, and the source is written under each answer.')));
   box.appendChild(top);
   if(loadState==='loading'){box.appendChild(el('p','msq_count',T('جارٍ التحميل…','Loading…')));return}
   if(loadState==='error'){box.appendChild(el('p','msq_count',T('تعذّر تحميل الأسئلة. حدّث الصفحة.','Could not load the questions. Please reload.')));return}
