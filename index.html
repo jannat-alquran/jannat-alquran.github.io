@@ -3591,6 +3591,36 @@ function go(){
   }).observe(document.body,{childList:true,subtree:true});
 }
 setTimeout(go,600);
+})();</script><script>/* v200: daybox card follows the page language */
+(function(){
+function en(){try{return window.jqLang==="en"||document.documentElement.lang==="en"}catch(e){return false}}
+var R=[["باقي آية واحدة على وردك","One verse left in your portion"],
+["ما شاء الله، أتممت وردك اليوم","Well done, you finished today's portion"],
+["آيات اليوم:","Today's verses:"],
+[" سلسلة: لم تبدأ بعد"," series: not started yet"],
+[" سلسلة "," series "],
+[" يومًا"," days"],
+[" يوم"," days"],
+["باقي ",""],
+[" آية على وردك"," verses left in your portion"],
+["ختمتك:","Your khatmah:"],
+[" من "," of "],
+[" آية"," verses"],
+["٪","%"],
+["— لم تبدأ بعد","— not started yet"]];
+function fix(el){
+  if(!en()||!el)return;
+  var h=el.innerHTML,o=h,i;
+  for(i=0;i<R.length;i++)h=h.split(R[i][0]).join(R[i][1]);
+  h=h.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-1632)});
+  if(h!==o){el.innerHTML=h;el.setAttribute("dir","ltr");el.style.textAlign="left"}
+}
+function go(){
+  var d=document.getElementById("daybox");if(!d)return;
+  fix(d);
+  new MutationObserver(function(){fix(d)}).observe(d,{childList:true,subtree:true,characterData:true});
+}
+setTimeout(go,900);
 })();</script></body></html>
 
 
