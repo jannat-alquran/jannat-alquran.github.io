@@ -354,7 +354,7 @@ button{font-family:inherit}
   .mx-chips{flex-wrap:wrap;overflow:visible}
 }
 </style>
-</head><body><script>try{if(localStorage.getItem("th")=="d")document.body.classList.add("dark")}catch(e){}</script>
+<style id="jqm360">@media(max-width:480px){.bk{flex-wrap:nowrap!important;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.bk::-webkit-scrollbar{display:none}.bk>button{flex:0 0 auto!important;white-space:nowrap;font-size:15px;padding:5px 12px}.btt,.toTop{display:none!important}}</style></head><body><script>try{if(localStorage.getItem("th")=="d")document.body.classList.add("dark")}catch(e){}</script>
 <div id="splash" onclick="hideSplash()"><h2>جنة القرءان</h2><p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p><small>سورة الرعد ٢٨ &nbsp;•&nbsp; أهلاً بك، اضغط للدخول</small></div>
 <div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17303a;color:#fff;padding:8px 16px;border-radius:20px;z-index:60;font-size:16px"></div>
 <div id="lksheet" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;color:#17303a;z-index:60;padding:12px;box-shadow:0 -4px 18px #0004;border-radius:16px 16px 0 0;direction:ltr"><input id="lk" readonly style="width:100%;font-size:14px"><div style="text-align:center"><button class="b" onclick="copyU($('lk').value)" data-i="copyB">نسخ الرابط</button><a class="b" id="lkgo" target="_blank" data-i="openB">فتح</a><button class="b" onclick="lkHide()" data-i="closeB">إغلاق</button></div><div class="src" data-i="lkn">إن لم يفتح الرابط، انسخه والصقه في المتصفح.</div></div>
@@ -413,7 +413,7 @@ button{font-family:inherit}
  <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 5.5h5a3.5 3.5 0 0 1 3.5 3.5V20a3 3 0 0 0-3-3H2.5zM21.5 5.5h-5A3.5 3.5 0 0 0 13 9V20a3 3 0 0 1 3-3h5.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg> <span data-i="quranT">القرآن الكريم</span></h2>
  <input id="q" placeholder="ابحث عن سورة..." data-ip="searchS" style="width:100%;color:#17303a;cursor:text">
  <div class="grid" id="surahs"></div></div>
- <div class="card" id="reader" style="display:none"><h2 id="sname"></h2><div style="text-align:center;margin:6px 0"><button class="b" type="button" onclick="jqIdx()" style="font-size:17px">فهرس السور</button><button class="b" type="button" onclick="jqPage()" style="font-size:17px">رقم الصفحة</button></div><div style="text-align:center"><button class="b" onclick="markSur()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 13.5l-4-4 1.6-1.6 2.4 2.4 5.9-5.9 1.6 1.6z"/></svg> أتممت قراءة هذه السورة</button></div>
+ <div class="card" id="reader" style="display:none"><h2 id="sname"></h2><div style="text-align:center;margin:6px 0"><button class="b" type="button" onclick="jqIdx()" style="font-size:17px">فهرس السور</button><button class="b" type="button" onclick="jqPage()" style="font-size:17px">رقم الصفحة</button><button class="b" type="button" onclick="jqAyahs()" style="font-size:17px">آية بآية</button></div><div style="text-align:center"><button class="b" onclick="markSur()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 13.5l-4-4 1.6-1.6 2.4 2.4 5.9-5.9 1.6 1.6z"/></svg> أتممت قراءة هذه السورة</button></div>
  <div>القارئ: <select id="rec"></select> <button class="b" onclick="playSurah()"><span data-i="listen">▶ استماع</span></button></div>
  <audio id="qa" controls preload="none"></audio><div class="src" style="font-size:15px;line-height:1.8">المصدر: mp3quran.net، ويصرّح الموقع بأن مواده متاحة للجميع. روابط استماع فقط ولا نستضيف أي ملف.</div>
  <div class="src">اضغط على أي آية لتسمعها وتقرأ تفسيرها الميسر في مكانها</div>
@@ -3724,6 +3724,37 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  ready(function(){
   try{window.drawS=window.jqDrawS}catch(e){}
   fetch('https://api.alquran.cloud/v1/meta').then(function(r){return r.json()}).then(function(d){var m=d.data;function pos(refs,n){var b=0;for(var i=0;i<refs.length;i++){var r=refs[i];if(r.surah<n||(r.surah===n&&r.ayah<=1))b=i+1}return b||1}m.surahs.references.forEach(function(s){IDX.pg[s.number]=pos(m.pages.references,s.number);IDX.jz[s.number]=pos(m.juzs.references,s.number)});IDX.ok=1;if(typeof S!=='undefined'&&S.length)window.jqDrawS()}).catch(function(){});
+ });
+})();
+</script><script>
+(function(){
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ window.jqAyahs=function(){
+  var au=document.getElementById('qa');if(!au)return;
+  if(window.__jqPlaying){window.jqStopAyah();return}
+  var s=(typeof cur!=='undefined'&&cur)?cur:1;
+  fetch('https://api.quran.com/api/v4/recitations/7/by_chapter/'+s+'?per_page=300').then(function(r){return r.json()}).then(function(d){
+   var f=(d.audio_files||[]).map(function(x){return {a:+String(x.verse_key).split(':')[1],u:x.url}});
+   if(!f.length)return;
+   window.__jqList=f;window.__jqPlaying=1;
+   var start=0;try{if(typeof sel!=='undefined'&&sel){for(var i=0;i<f.length;i++){if(f[i].a===sel){start=i;break}}}}catch(e){}
+   jqPlayIx(start);
+  }).catch(function(){window.__jqPlaying=0});
+ };
+ window.jqPlayIx=function(i){
+  var au=document.getElementById('qa'),f=window.__jqList||[];
+  if(!f[i]){window.jqStopAyah();return}
+  window.__jqIx=i;
+  au.src='https://verses.quran.com/'+f[i].u;
+  try{var p=au.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+  [].forEach.call(document.querySelectorAll('#text .v.sel'),function(x){x.classList.remove('sel')});
+  var el=document.querySelectorAll('#text .v')[f[i].a-1];
+  if(el){el.classList.add('sel');try{el.scrollIntoView({block:'center'})}catch(e){}}
+ };
+ window.jqStopAyah=function(){window.__jqPlaying=0;var au=document.getElementById('qa');try{au.pause()}catch(e){}};
+ ready(function(){
+  var au=document.getElementById('qa');
+  if(au)au.addEventListener('ended',function(){if(window.__jqPlaying)window.jqPlayIx((window.__jqIx||0)+1)});
  });
 })();
 </script></body></html>
