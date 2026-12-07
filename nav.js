@@ -322,7 +322,7 @@
  var CAT_EN={'العقيدة':'Creed','الطهارة':'Purification','الصلاة':'Prayer','الزكاة':'Zakat','الصوم':'Fasting','الحج':'Hajj','الأيمان والنذور':'Oaths and vows','الأسرة':'Family','المعاملات':'Dealings','الأخلاق':'Manners','القرآن والتفسير':'Quran and tafsir','الحديث':'Hadith','السيرة':'Seerah','الدعاء والذكر':'Supplication and dhikr','الأنبياء':'Prophets','الصحابة':'The Companions','الملائكة':'The Angels','يوم القيامة':'The Day of Resurrection','العبادات':'Worship','الكعبة والحرم':'The Kaaba and the Sanctuary'};
  var ICON='<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4z"/></svg>';
 
- function en(){try{return window.jqLang==='en'||/^en/i.test(document.documentElement.lang||'')}catch(e){return false}}
+ function en(){try{var l=(document.documentElement.lang||'').toLowerCase();if(l)return l.indexOf('en')===0;return window.jqLang==='en'}catch(e){return false}}
  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
  function T(ar,enTxt){return en()?enTxt:ar}
 
