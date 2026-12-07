@@ -3552,6 +3552,6 @@ var tries=0;
 })();
 </script>
 <script src="nav.js" defer></script>
-</body></html>
+<style>.nav4h{opacity:0!important;pointer-events:none!important}</style><script>/* v193: keep the side nav cluster from covering text */(function(){var lastY=window.scrollY||0,tid=null;function small(){return window.innerWidth<=560}function get(){return document.querySelector('.nav4')}function setHide(h){var n=get();if(!n)return;if(h)n.classList.add('nav4h');else n.classList.remove('nav4h')}function onScroll(){var y=window.scrollY||0;if(small()){if(y<lastY-8){setHide(false);clearTimeout(tid);tid=setTimeout(function(){setHide(true)},2600)}else if(y>lastY+8){setHide(true);clearTimeout(tid)}}else{if(y>lastY+8)setHide(true);else if(y<lastY-8)setHide(false)}lastY=y}function init(){var n=get();if(!n)return;n.style.transition='opacity .25s ease';if(small())setHide(true);window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){if(!small())setHide(false)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1500)})();</script></body></html>
 
 
