@@ -3844,6 +3844,23 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
   [600,1500,3000].forEach(function(ms){setTimeout(function(){setLabel();shortEn()},ms)});
  });
 })();
+</script><script>
+(function(){
+ if(window.__v239)return;window.__v239=1;
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ function short(){
+  if(window.innerWidth>480)return;
+  var en=(document.documentElement.lang||'').indexOf('en')===0;
+  [].forEach.call(document.querySelectorAll('.bk button'),function(b){
+   var x=(b.textContent||'').trim();
+   if(/^Listen to the page/.test(x)){b.setAttribute('aria-label',x);b.textContent='Listen'}
+   else if(/^Download the page/.test(x)){b.setAttribute('aria-label',x);b.textContent='Download'}
+   else if(x==='استمع للصفحة'){b.setAttribute('aria-label',x);b.textContent='استمع'}
+   else if(x==='تنزيل الصفحة'){b.setAttribute('aria-label',x);b.textContent='تنزيل'}
+  });
+ }
+ ready(function(){short();[500,1500,3000].forEach(function(ms){setTimeout(short,ms)});window.addEventListener('resize',short);});
+})();
 </script></body></html>
 
 
