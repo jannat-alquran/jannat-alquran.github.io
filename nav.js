@@ -558,6 +558,8 @@
     anchor.parentNode.insertBefore(sec, anchor.nextSibling);
    }
    css(); render(); navAdd(); homeAdd(); _msqLang=en();
+   if(!window.__msqHash){window.__msqHash=1;try{window.addEventListener('hashchange',function(){if(location.hash==='#msq'){try{show('msq')}catch(e){}}})}catch(e){}}
+   if(location.hash==='#msq')setTimeout(function(){try{show('msq')}catch(e){}},400);
   }catch(e){}
  }
  function boot(){build();setTimeout(build,1200);setTimeout(build,3000)}
