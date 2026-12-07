@@ -307,7 +307,7 @@
  setTimeout(fix,1500);setInterval(fix,900);
 })();
 
-/* ===== v274: قسم «أسئلة وأجوبة» — بنك أسئلة موثّق، يتوسّع على دفعات =====
+/* ===== v275: قسم «أسئلة وأجوبة» — بنك أسئلة موثّق، يتوسّع على دفعات =====
    البيانات في qa.json بجوار الصفحة. كل عنصر: {t: الموضوع, q/a: السؤال والجواب بالعربية,
    qe/ae: بالإنجليزية, s/se: سطر المصدر, u: رابط المصدر الذي يُفتح}.
    قواعد الإدخال: لا سؤال بلا مصدر (آية بسورتها ورقمها، أو حديث بكتابه ورقمه ودرجته،
@@ -323,7 +323,9 @@
  var ICON='<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4z"/></svg>';
 
  function en(){try{var l=(document.documentElement.lang||'').toLowerCase();if(l)return l.indexOf('en')===0;return window.jqLang==='en'}catch(e){return false}}
- function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+ function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(txt!=null){var s=String(txt);e.textContent=(/^(button|b|a|h3)$/i.test(tag)&&s.length<=42)?s+'\u200B':s}
+  return e}
  function T(ar,enTxt){return en()?enTxt:ar}
 
  function css(){
@@ -527,7 +529,7 @@
     var q=d.querySelector('button[data-id="quiz"]');
     if(q&&q.parentNode)q.parentNode.insertBefore(b,q.nextSibling); else d.appendChild(b);
    }
-   b.innerHTML=ICON+' '+T(NAME_AR,NAME_EN);
+   b.innerHTML=ICON+' '+T(NAME_AR,NAME_EN)+'\u200B';
   }catch(e){}
  }
  function homeAdd(){
@@ -536,15 +538,15 @@
    if(chips){
     var c=chips.querySelector('[data-sec="msq"]');
     if(!c){c=document.createElement('button');c.type='button';c.setAttribute('data-sec','msq');chips.appendChild(c)}
-    c.textContent=T(NAME_AR,NAME_EN);
+    c.textContent=T(NAME_AR,NAME_EN)+'\u200B';
    }
    var row=document.querySelector('.shelf-row');
    if(row){
     var card=document.getElementById('msq_home');
     if(!card){card=document.createElement('div');card.className='card';card.id='msq_home';row.appendChild(card)}
-    card.innerHTML='<h2>'+ICON+' '+T(NAME_AR,NAME_EN)+'</h2><p class="src" style="text-align:right;font-size:16px;line-height:1.7">'+
+    card.innerHTML='<h2>'+ICON+' '+T(NAME_AR,NAME_EN)+'\u200B</h2><p class="src" style="text-align:right;font-size:16px;line-height:1.7">'+
      T('أسئلة متحقَّق منها من القرآن والحديث الثابت، والمصدر مكتوب تحت كل إجابة.','Questions checked against the Quran and authentic hadith, with the source under every answer.')+
-     '</p><button class="b bprimary" onclick="show(\'msq\')">'+T('افتح الأسئلة','Open the questions')+'</button>';
+     '</p><button class="b bprimary" onclick="show(\'msq\')">'+T('افتح الأسئلة','Open the questions')+'\u200B</button>';
    }
   }catch(e){}
  }
