@@ -3552,6 +3552,45 @@ var tries=0;
 })();
 </script>
 <script src="nav.js" defer></script>
-<style>.nav4h{opacity:0!important;pointer-events:none!important}</style><script>/* v193: keep the side nav cluster from covering text */(function(){var lastY=window.scrollY||0,tid=null;function small(){return window.innerWidth<=560}function get(){return document.querySelector('.nav4')}function setHide(h){var n=get();if(!n)return;if(h)n.classList.add('nav4h');else n.classList.remove('nav4h')}function onScroll(){var y=window.scrollY||0;if(small()){if(y<lastY-8){setHide(false);clearTimeout(tid);tid=setTimeout(function(){setHide(true)},2600)}else if(y>lastY+8){setHide(true);clearTimeout(tid)}}else{if(y>lastY+8)setHide(true);else if(y<lastY-8)setHide(false)}lastY=y}function init(){var n=get();if(!n)return;n.style.transition='opacity .25s ease';if(small())setHide(true);window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){if(!small())setHide(false)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1500)})();</script></body></html>
+<style>.nav4h{opacity:0!important;pointer-events:none!important}</style><script>/* v193: keep the side nav cluster from covering text */(function(){var lastY=window.scrollY||0,tid=null;function small(){return window.innerWidth<=560}function get(){return document.querySelector('.nav4')}function setHide(h){var n=get();if(!n)return;if(h)n.classList.add('nav4h');else n.classList.remove('nav4h')}function onScroll(){var y=window.scrollY||0;if(small()){if(y<lastY-8){setHide(false);clearTimeout(tid);tid=setTimeout(function(){setHide(true)},2600)}else if(y>lastY+8){setHide(true);clearTimeout(tid)}}else{if(y>lastY+8)setHide(true);else if(y<lastY-8)setHide(false)}lastY=y}function init(){var n=get();if(!n)return;n.style.transition='opacity .25s ease';if(small())setHide(true);window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){if(!small())setHide(false)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1500)})();</script><style>.jqarw{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang="en"] .jqarw{transform:scaleX(-1)}.jqtri{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:currentColor}</style>
+<script>/* v194: text arrows/triangles become inline SVG (no font glyphs) */
+(function(){
+var CH={"\\u2190":1,"\\u2192":1,"\\u25C0":1,"\\u25B6":1};
+function arw(){return '<svg class="jqarw" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>'}
+function tri(){return '<svg class="jqtri" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'}
+function make(kind){var s=document.createElement('span');s.className='jqx';s.innerHTML=(kind==='t')?tri():arw();return s}
+function fix(n){
+  var v=n.nodeValue;if(!v)return;
+  var m=v.match(/^(.*?)([\u2190\u2192\u25C0\u25B6])(.*)$/);
+  if(!m)return;
+  var ch=m[2],kind=(ch==='\u25B6'||ch==='\u25C0')?'t':'a';
+  var frag=document.createDocumentFragment();
+  if(m[1])frag.appendChild(document.createTextNode(m[1]));
+  frag.appendChild(make(kind));
+  if(m[3])frag.appendChild(document.createTextNode(m[3]));
+  n.parentNode.replaceChild(frag,n);
+}
+function scan(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),list=[],x;
+  while((x=w.nextNode())){
+    if(!x.nodeValue||!/[\u2190\u2192\u25C0\u25B6]/.test(x.nodeValue))continue;
+    var p=x.parentNode;
+    if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName))continue;
+    if(p.closest&&p.closest('svg,script,style,[data-noi18n]'))continue;
+    list.push(x);
+  }
+  for(var i=0;i<list.length;i++)fix(list[i]);
+}
+function go(){
+  scan(document.body);
+  new MutationObserver(function(ms){
+    for(var i=0;i<ms.length;i++){var m=ms[i];
+      if(m.type==='childList'&&m.addedNodes){for(var j=0;j<m.addedNodes.length;j++){var nd=m.addedNodes[j];
+        if(nd.nodeType===3){if(/[\u2190\u2192\u25C0\u25B6]/.test(nd.nodeValue||''))fix(nd)}
+        else if(nd.nodeType===1)scan(nd)}}}
+  }).observe(document.body,{childList:true,subtree:true});
+}
+setTimeout(go,600);
+})();</script></body></html>
 
 
