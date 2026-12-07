@@ -115,7 +115,7 @@
  function open(a){
   var s=surahNo();
   if(!a){var m=/pick\((\d+)/;a=curA}
-  curS=s;curA=a;shown=true;card.classList.add('on');paint();load();
+  curS=s;curA=a;shown=true;try{var _tf=document.querySelector('section#tafsir.on'),_ty=document.getElementById('tayt');if(_tf&&_ty&&_ty.parentNode){_ty.parentNode.insertBefore(card,_ty.nextSibling)}else{var _rd=document.getElementById('reader');if(_rd&&card.parentNode!==_rd)_rd.appendChild(card)}}catch(e){}card.classList.add('on');paint();load();
   try{card.scrollIntoView({block:'nearest'})}catch(e){}
  }
  ready(function(){
@@ -145,30 +145,11 @@
  }
  function hide(){
   try{
-   ['api.quran.com','verses.quran.com'].forEach(function(k){
+   ['api.quran.com','mp3quran.net'].forEach(function(k){
     leaf(k).forEach(function(e){e.style.display='none'});
    });
   }catch(e){}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hide);else hide();
  setTimeout(hide,1500);setTimeout(hide,4000);
-})();
-
-/* ===== v260: مسافة أسفل كارت التفسير + إيقاف صوت quran.com نهائيًا =====
-   سبب إيقاف الصوت: شروط موقع quran.com تمنع الاستخدام غير الشخصي/غير التجاري ونشر المحتوى
-   https://quran.com/terms-and-conditions  §1.4 «...FOR YOUR PERSONAL, NON-COMMERCIAL USE ONLY...»
-   §2.3 «...you will not copy, reproduce, alter, modify, create derivative works from, rent, lease,
-   loan, sell, distribute or publicly display any of the Content (except for your own personal,
-   non commercial use) accessed by the Service without the prior written consent of Quran.com.»
-   لذلك أُلغي طلب api.quran.com وأُخفي زر «استمع للآية» وأُبقيت تلاوات mp3quran كما هي بإسنادها. */
-(function(){
- function addCss(){try{var st=document.createElement('style');
-  st.textContent='#jqtaf.on{margin-bottom:96px!important}#reader{padding-bottom:6px}';
-  document.head.appendChild(st);}catch(e){}}
- function hideListen(){try{[].forEach.call(document.querySelectorAll('button'),function(b){
-  var t=(b.textContent||'').trim();if(/استمع للآية|Listen to the verse|Listen to verse/.test(t))b.style.display='none';});}catch(e){}}
- function init(){addCss();hideListen();setTimeout(hideListen,1500);setTimeout(hideListen,4000);}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- setTimeout(init,2000);
- try{Object.defineProperty(window,'jqAyahs',{configurable:true,get:function(){return function(){}},set:function(){}});}catch(e){window.jqAyahs=function(){};}
 })();
