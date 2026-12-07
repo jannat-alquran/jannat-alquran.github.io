@@ -260,3 +260,23 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
  setTimeout(add,1500);
 })();
+
+/* ===== v268: ترجمة ملاحظة المصحف إلى الإنجليزية في وضع EN =====
+   النص الأصلي في index.html: <div class="note">النص برواية حفص (alquran.cloud) والتفاسير منها أيضاً. راجع المصحف وكتب التفسير عند الحاجة.</div> */
+(function(){
+ if(window.__jqNoteEn)return; window.__jqNoteEn=1;
+ var AR='النص برواية حفص (alquran.cloud) والتفاسير منها أيضاً. راجع المصحف وكتب التفسير عند الحاجة.';
+ var EN='Quran text in the Hafs narration (alquran.cloud); the tafsirs come from the same source. Check the mushaf and printed tafsirs when needed.';
+ function en(){try{return window.jqLang==='en'||/^en/i.test(document.documentElement.lang||'')}catch(e){return false}}
+ function fix(){
+  try{
+   var want=en()?EN:AR;
+   [].forEach.call(document.querySelectorAll('div.note'),function(n){
+    var t=(n.textContent||'').trim();
+    if(t===AR||t===EN){if(t!==want)n.textContent=want;}
+   });
+  }catch(e){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setTimeout(fix,1200);setInterval(fix,900);
+})();
