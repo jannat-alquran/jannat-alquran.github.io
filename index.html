@@ -3861,6 +3861,26 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  }
  ready(function(){short();[500,1500,3000].forEach(function(ms){setTimeout(short,ms)});window.addEventListener('resize',short);});
 })();
+</script><script>
+(function(){
+ if(window.__v240)return;window.__v240=1;
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ function short(){
+  if(window.innerWidth>480)return;
+  var en=(document.documentElement.lang||'').indexOf('en')===0;
+  [].forEach.call(document.querySelectorAll('.bk button'),function(b){
+   var x=(b.textContent||'').trim();
+   if(en){
+    if(/^Listen to the page/.test(x)||x==='استمع للصفحة'||x==='استمع'){b.setAttribute('aria-label','Listen to the page');b.textContent='Listen'}
+    else if(/^Download the page/.test(x)||x==='تنزيل الصفحة'||x==='تنزيل'){b.setAttribute('aria-label','Download the page');b.textContent='Download'}
+   }else{
+    if(x==='استمع للصفحة'){b.setAttribute('aria-label',x);b.textContent='استمع'}
+    else if(x==='تنزيل الصفحة'){b.setAttribute('aria-label',x);b.textContent='تنزيل'}
+   }
+  });
+ }
+ ready(function(){short();[400,900,1600,2600,4000].forEach(function(ms){setTimeout(short,ms)});window.addEventListener('resize',short);});
+})();
 </script></body></html>
 
 
