@@ -3921,6 +3921,21 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  }
  ready(function(){hide();setInterval(hide,900);});
 })();
+</script><script>
+(function(){
+ if(window.__v245)return;window.__v245=1;
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ function hideHint(){
+  var rd=document.getElementById('reader');if(!rd)return;
+  [].forEach.call(rd.querySelectorAll('*'),function(c){
+   if(c.children.length)return;
+   var x=(c.textContent||'').trim();
+   if(!x)return;
+   if(/لتسمعها|to listen to it|listen to it/i.test(x)){var p=c.closest('div,p');(p||c).style.display='none';}
+  });
+ }
+ ready(function(){hideHint();setInterval(hideHint,900);});
+})();
 </script></body></html>
 
 
