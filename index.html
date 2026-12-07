@@ -43,7 +43,7 @@ body.dark .si-card .si-k{background:#153b33;color:#bfe9da}
 body.dark .si-sheet .si-in{background:#0f2b26}
 body.dark .si-sheet .si-in h4,body.dark .si-sheet .si-in li{color:#e9f6f1}
 @media(max-width:420px){.mx-chips{flex-wrap:wrap;overflow:visible;justify-content:center}.mx-chips button{font-size:16px;padding:9px 13px}}
-@media(max-width:400px){#adhkar button,#cards button,#tasbeeh button{min-height:40px}#manasik input:not([type=checkbox]):not([type=radio]),#manasik select{min-height:40px}}
+@media(max-width:400px){#adhkar button,#cards button,#tasbeeh button{min-height:40px}#adhkar input,#cards input,#tasbeeh input,#manasik input{min-width:32px;min-height:32px}#adhkar label,#cards label,#tasbeeh label,#manasik label{min-height:40px;display:flex;align-items:center;gap:8px}#manasik select{min-height:40px}}
 </style><meta name="theme-color" content="#0f5c4a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="جنة القرءان"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{--sky:#e6f4fd;--sky2:#cfe9f9;--g:#0f5c4a;--g2:#1b8a6b;--gold:#b58a1b;--tx:#17303a}
@@ -1307,7 +1307,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v172';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v173';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
