@@ -3902,6 +3902,25 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  }
  ready(function(){tidy();[500,1500,3000].forEach(function(ms){setTimeout(tidy,ms)});window.addEventListener('resize',tidy);});
 })();
+</script><script>
+(function(){
+ if(window.__v244)return;window.__v244=1;
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ function hide(){
+  var rd=document.getElementById('reader');if(!rd)return;
+  [].forEach.call(rd.children,function(c){
+   var x=(c.textContent||'');
+   if(c.id==='qa'||/القارئ|Reciter/.test(x)||/المصدر|mp3quran|Source/i.test(x)){
+    c.style.display='none';
+    if(c.id==='qa'){try{c.pause();c.removeAttribute('src')}catch(e){}}
+   }
+  });
+  [].forEach.call(rd.querySelectorAll('button'),function(b){
+   if(/آية بآية|Verse by verse/.test((b.textContent||'').trim()))b.style.display='none';
+  });
+ }
+ ready(function(){hide();setInterval(hide,900);});
+})();
 </script></body></html>
 
 
