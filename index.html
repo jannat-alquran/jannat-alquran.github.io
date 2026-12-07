@@ -1307,7 +1307,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v173';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v174';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -2820,6 +2820,7 @@ window.ntTest=function(){
  if(!('Notification' in window)){msg('هذا المتصفح لا يدعم التنبيهات.',1);return}
  if(Notification.permission!=='granted'){msg('فعّل التنبيهات أولًا.',1);return}
  msg(fire('m',true)?'أُرسل التنبيه التجريبي.':'تعذّر إظهار التنبيه.',0)};
+function ntOpts(cur){var ar='٠١٢٣٤٥٦٧٨٩',f=function(n){return String(n).replace(/\d/g,function(d){return ar[+d]})},o='';for(var h=0;h<24;h++){for(var mi=0;mi<60;mi+=30){var v=(h<10?'0':'')+h+':'+(mi?'30':'00');var h12=h%12;if(h12===0)h12=12;o+='<option value="'+v+'"'+(v===cur?' selected':'')+'>'+f(h12)+':'+f(mi)+' '+(h<12?'ص':'م')+'</option>'}}return o}
 var sec=document.getElementById('adhkar');
 if(sec&&!document.getElementById('nt_box')){
  var c=ld(),b=document.createElement('div');b.className='card';b.id='nt_box';
@@ -2827,12 +2828,12 @@ if(sec&&!document.getElementById('nt_box')){
  +'<p class="src" style="text-align:right;font-size:16px;line-height:1.8">اختياري. تُفعّله أنت وتختار الوقت وتوقفه متى شئت. لا يوجد خادم ولا يُرسل شيء لأي مكان. التنبيه يظهر ما دام الموقع مفتوحًا أو مثبّتًا على جهازك وعاملًا في الخلفية، ولا يظهر إذا أُغلق المتصفح تمامًا.</p>'
  +'<label style="display:flex;gap:10px;align-items:center;font-size:20px;margin:10px 0"><input type="checkbox" id="nt_on" style="width:26px;height:26px" onchange="ntToggle(this)"> تفعيل التنبيهات</label>'
  +'<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:19px;margin:8px 0">'
- +'<label>أذكار الصباح <input type="time" id="nt_m" style="font-size:20px;padding:6px;direction:ltr" onchange="ntTime(\'m\',this.value)"></label>'
- +'<label>أذكار المساء <input type="time" id="nt_e" style="font-size:20px;padding:6px;direction:ltr" onchange="ntTime(\'e\',this.value)"></label></div>'
+ +'<label>أذكار الصباح <select id="nt_m" style="font-size:19px;padding:8px;min-height:44px" onchange="ntTime(\'m\',this.value)">'+ntOpts(c.m)+'</select></label>'
+ +'<label>أذكار المساء <select id="nt_e" style="font-size:19px;padding:8px;min-height:44px" onchange="ntTime(\'e\',this.value)">'+ntOpts(c.e)+'</select></label></div>'
  +'<div class="bk"><button type="button" onclick="ntTest()">تنبيه تجريبي</button></div>'
  +'<p id="nt_msg" style="margin:6px 0;font-size:17px;line-height:1.8"></p>';
  sec.appendChild(b);
- document.getElementById('nt_m').value=c.m;document.getElementById('nt_e').value=c.e;
+ document.getElementById('nt_m').value=c.m;document.getElementById('nt_e').value=c.e;['m','e'].forEach(function(k){var el=document.getElementById('nt_'+k);if(el&&el.value!==c[k]){var op=document.createElement('option');op.value=c[k]||'06:00';op.textContent=(c[k]||'06:00');el.appendChild(op);el.value=op.value}});
  document.getElementById('nt_on').checked=c.on&&('Notification' in window)&&Notification.permission==='granted';
 }
 setInterval(tick,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});setTimeout(tick,4000);
