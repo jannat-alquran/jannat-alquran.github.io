@@ -219,3 +219,34 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
  setTimeout(fix,1500);setInterval(fix,900);
 })();
+
+/* ===== v266: عنوان كارت التفسير بالإنجليزية في وضع EN (اسم السورة كما في الفهرس) ===== */
+(function(){
+ if(window.__jqTafEnTitle)return; window.__jqTafEnTitle=1;
+ function en(){try{return window.jqLang==='en'||/^en/i.test(document.documentElement.lang||'')}catch(e){return false}}
+ function idxName(n){
+  try{
+   var b=document.querySelector('#surahs button[onclick="openS('+n+')"]');
+   if(b){var t=(b.childNodes[0]&&b.childNodes[0].nodeValue||'').trim();var m=/^\s*\d+\s*[.\u0660-\u0669]*\s*(.+)$/.exec(t);if(m&&m[1])return m[1].trim()}
+  }catch(e){}
+  try{if(typeof S!=='undefined'&&S[n-1]&&S[n-1].englishName)return S[n-1].englishName}catch(e){}
+  return '';
+ }
+ function ayah(){
+  try{var all=document.querySelectorAll('#text .v');for(var i=0;i<all.length;i++)if(all[i].classList.contains('sel'))return i+1}catch(e){}
+  return null;
+ }
+ function fix(){
+  try{
+   if(!en())return;
+   var c=document.getElementById('jqtaf');if(!c||c.className.indexOf('on')===-1)return;
+   var h=c.querySelector('h2');if(!h)return;
+   var n=(typeof cur!=='undefined'&&cur)?cur:null;if(!n)return;
+   var a=ayah();if(!a)return;
+   var nm=idxName(n);if(!nm)return;
+   var want=nm+' \u2014 Verse '+a;
+   if((h.textContent||'').trim()!==want)h.textContent=want;
+  }catch(e){}
+ }
+ setTimeout(fix,1200);setInterval(fix,800);
+})();
