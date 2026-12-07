@@ -354,7 +354,7 @@ button{font-family:inherit}
   .mx-chips{flex-wrap:wrap;overflow:visible}
 }
 </style>
-<style id="jqm360">@media(max-width:480px){.bk{flex-wrap:nowrap!important;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.bk::-webkit-scrollbar{display:none}.bk>button{flex:0 0 auto!important;white-space:nowrap;font-size:15px;padding:5px 12px}.btt,.toTop{display:none!important}}</style><style id="jqv236">#idxcard{scroll-margin-top:56px}.jqres{display:block;width:100%;margin:2px 0 10px;padding:10px 14px;font:inherit;font-size:17px;text-align:center;border:1px solid #9cc7dc;background:#eaf6fb;color:#123;border-radius:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jqres b{color:#0b6f8f}body.dark .jqres{background:#0e2a38;color:#dff;border-color:#2b5a70}body.dark .jqres b{color:#7fd6ef}</style><link rel="preload" href="fonts/KFGQPC%20Hafs%20V30.ttf" as="font" type="font/ttf" crossorigin id="kfq_pre"><style id="kfq_css">@font-face{font-family:"KFGQPC Hafs";src:url("fonts/KFGQPC%20Hafs%20V30.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}#text,#text .v,#text .num,.v{font-family:"KFGQPC Hafs","Amiri","Noto Naskh Arabic","Traditional Arabic",Tahoma,sans-serif!important}#text{font-size:var(--qfs,30px);line-height:2.3}</style></head><body><script>try{if(localStorage.getItem("th")=="d")document.body.classList.add("dark")}catch(e){}</script>
+<style id="jqm360">@media(max-width:480px){.bk{flex-wrap:nowrap!important;overflow-x:auto;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.bk::-webkit-scrollbar{display:none}.bk>button{flex:0 0 auto!important;white-space:nowrap;font-size:15px;padding:5px 12px}.btt,.toTop{display:none!important}}</style><style id="jqv236">#idxcard{scroll-margin-top:56px}.jqres{display:block;width:100%;margin:2px 0 10px;padding:10px 14px;font:inherit;font-size:17px;text-align:center;border:1px solid #9cc7dc;background:#eaf6fb;color:#123;border-radius:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jqres b{color:#0b6f8f}body.dark .jqres{background:#0e2a38;color:#dff;border-color:#2b5a70}body.dark .jqres b{color:#7fd6ef}</style><link rel="preload" href="fonts/KFGQPC%20Hafs%20V30.ttf" as="font" type="font/ttf" crossorigin id="kfq_pre"><style id="kfq_css">@font-face{font-family:"KFGQPC Hafs";src:url("fonts/KFGQPC%20Hafs%20V30.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}#text,#text .v,#text .num,.v{font-family:"KFGQPC Hafs","Amiri","Noto Naskh Arabic","Traditional Arabic",Tahoma,sans-serif!important}#text{font-size:var(--qfs,30px);line-height:2.3}</style><style id="jqv242">@media(max-width:480px){#btt,#toTop{display:none!important}#dnav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;scrollbar-width:none}#dnav::-webkit-scrollbar{display:none}#dnav button{flex:0 0 auto!important;white-space:nowrap;font-size:15px!important;padding:6px 10px!important;margin:0!important}}</style></head><body><script>try{if(localStorage.getItem("th")=="d")document.body.classList.add("dark")}catch(e){}</script>
 <div id="splash" onclick="hideSplash()"><h2>جنة القرءان</h2><p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p><small>سورة الرعد ٢٨ &nbsp;•&nbsp; أهلاً بك، اضغط للدخول</small></div>
 <div id="toast" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17303a;color:#fff;padding:8px 16px;border-radius:20px;z-index:60;font-size:16px"></div>
 <div id="lksheet" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;color:#17303a;z-index:60;padding:12px;box-shadow:0 -4px 18px #0004;border-radius:16px 16px 0 0;direction:ltr"><input id="lk" readonly style="width:100%;font-size:14px"><div style="text-align:center"><button class="b" onclick="copyU($('lk').value)" data-i="copyB">نسخ الرابط</button><a class="b" id="lkgo" target="_blank" data-i="openB">فتح</a><button class="b" onclick="lkHide()" data-i="closeB">إغلاق</button></div><div class="src" data-i="lkn">إن لم يفتح الرابط، انسخه والصقه في المتصفح.</div></div>
@@ -3883,6 +3883,25 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
 })();
 </script><script>
 (function(){window.qfsSet=function(px){px=Math.max(22,Math.min(56,px|0));document.documentElement.style.setProperty('--qfs',px+'px');try{localStorage.setItem('qfs',px)}catch(e){}};try{var v=+localStorage.getItem('qfs');if(v)window.qfsSet(v)}catch(e){}})();
+</script><script>
+(function(){
+ if(window.__v242)return;window.__v242=1;
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ function tidy(){
+  if(window.innerWidth>480)return;
+  var en=(document.documentElement.lang||'').indexOf('en')===0;
+  var d=document.getElementById('dnav');if(!d)return;
+  var map=en?{'فهرس السور':'Index','رقم الصفحة':'Page','آية بآية':'Verse by verse','أتممت قراءة هذه السورة':'Done'}:{'فهرس السور':'الفهرس','رقم الصفحة':'صفحة','آية بآية':'آية بآية','أتممت قراءة هذه السورة':'أتممت'};
+  var all=[].slice.call(document.querySelectorAll('#reader button'));
+  var done=all.filter(function(b){return /أتممت|finish|Finished reading/i.test((b.textContent||'').trim())})[0];
+  all.forEach(function(b){
+   var x=(b.textContent||'').trim();
+   if(map[x]){b.setAttribute('title',x);b.textContent=map[x];}
+  });
+  if(done&&done.parentElement!==d){d.appendChild(done)}
+ }
+ ready(function(){tidy();[400,1200,2500].forEach(function(ms){setTimeout(tidy,ms)});window.addEventListener('resize',tidy);});
+})();
 </script></body></html>
 
 
