@@ -3723,7 +3723,7 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  window.jqDrawS=function(){try{var box=document.getElementById('surahs');if(!box)return;var q=document.getElementById('q');q=q?q.value.trim():'';box.innerHTML=S.filter(function(s){return !q||s.name.indexOf(q)>-1}).map(function(s){var pg=IDX.pg[s.number],jz=IDX.jz[s.number],bits=[];if(pg)bits.push('صفحة '+dig(pg));if(jz)bits.push('جزء '+dig(jz));bits.push(dig(s.numberOfAyahs)+' آية');return '<button onclick="openS('+s.number+')" style="text-align:right">'+s.number+'. '+s.name.replace('سُورَةُ ','')+'<span class="src" style="display:block;font-size:14px;line-height:1.6;font-weight:400">'+bits.join(' · ')+'</span></button>'}).join('')}catch(e){}};
  ready(function(){
   try{window.drawS=window.jqDrawS}catch(e){}
-  fetch('https://api.alquran.cloud/v1/meta').then(function(r){return r.json()}).then(function(d){var m=d.data;m.pages.references.forEach(function(x,i){if(!IDX.pg[x.surah])IDX.pg[x.surah]=i+1});m.juzs.references.forEach(function(x,i){if(!IDX.jz[x.surah])IDX.jz[x.surah]=i+1});IDX.ok=1;if(typeof S!=='undefined'&&S.length)window.jqDrawS()}).catch(function(){});
+  fetch('https://api.alquran.cloud/v1/meta').then(function(r){return r.json()}).then(function(d){var m=d.data;function pos(refs,n){var b=0;for(var i=0;i<refs.length;i++){var r=refs[i];if(r.surah<n||(r.surah===n&&r.ayah<=1))b=i+1}return b||1}m.surahs.references.forEach(function(s){IDX.pg[s.number]=pos(m.pages.references,s.number);IDX.jz[s.number]=pos(m.juzs.references,s.number)});IDX.ok=1;if(typeof S!=='undefined'&&S.length)window.jqDrawS()}).catch(function(){});
  });
 })();
 </script></body></html>
