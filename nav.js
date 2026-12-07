@@ -172,3 +172,30 @@
  setTimeout(init,2000);
  try{Object.defineProperty(window,'jqAyahs',{configurable:true,get:function(){return function(){}},set:function(){}});}catch(e){window.jqAyahs=function(){};}
 })();
+
+/* ===== v264: إرجاع مشغّل تلاوة السورة (mp3quran.net) بعد التحقق من ترخيصه =====
+   المصدر: https://www.mp3quran.net/ar/privacy — «الحقوق: جميع الحقوق متاحة للجميع و يحق لأي زائر أو مطور استخدام اي مادة أو رابط من الموقع»
+   النسخة الإنجليزية: https://www.mp3quran.net/privacy-en.html — «Copyrights: All rights are available to everyone, and we allow any visitor or developer to copy any material or use any link on the website.»
+   بناءً على ذلك: يُعرض مشغّل التلاوة وسطر المصدر mp3quran.net كما في باقي الأقسام.
+   ملاحظة: صوت quran.com (api.quran.com / verses.quran.com) يظل ملغيًا لعدم السماح به في شروطه. */
+(function(){
+ if(window.__jqAudioBack)return; window.__jqAudioBack=1;
+ function show(el){try{if(el&&el.style.display==='none'){el.style.display='';}}catch(e){}}
+ function targets(){
+  var out=[],rd=document.getElementById('reader');if(!rd)return out;
+  [].forEach.call(rd.children,function(c){
+   if(c.children&&c.children.length&&c.querySelector&&c.querySelector('div,section,audio'))return;
+   var x=c.textContent||'';
+   if(c.id==='qa'||/mp3quran/i.test(x)||/القارئ|Reciter/.test(x))out.push(c);
+  });
+  return out;
+ }
+ function boot(){
+  var rd=document.getElementById('reader');if(!rd)return;
+  var run=function(){targets().forEach(show)};
+  try{var mo=new MutationObserver(run);mo.observe(rd,{attributes:true,subtree:true,attributeFilter:['style'],childList:true});}catch(e){}
+  run();setInterval(run,500);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+ setTimeout(boot,2500);
+})();
