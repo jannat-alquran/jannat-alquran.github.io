@@ -3938,7 +3938,7 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
 })();
 </script><script>
 (function(){
- if(window.__v248)return;window.__v248=1;
+ if(window.__v249)return;window.__v249=1;
  var TX=null,DT=null,SURA=[],PG=[],JZ=[],LOAD=null,AC=0;
  window.__acCalls=0;
  function parseTxt(s){var L=s.split(/\r?\n/),out=[];for(var i=0;i<L.length;i++){var x=L[i];if(!x||x.charAt(0)==='#')continue;var p=x.indexOf('|');if(p<0)continue;var q=x.indexOf('|',p+1);if(q<0)continue;var sn=+x.slice(0,p),an=+x.slice(p+1,q),tx=x.slice(q+1);if(!sn||!an)continue;(out[sn]=out[sn]||[])[an]=tx}return out}
@@ -3947,7 +3947,7 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  function gIdx(sn,an){return SURA[sn-1].start+an-1}
  function fromG(g){var sn=1;for(var i=SURA.length-1;i>=0;i--){if(SURA[i].start<=g){sn=SURA[i].index;break}}return{sn:sn,an:g-SURA[sn-1].start+1}}
  function sName(sn){return 'سُورَةُ '+SURA[sn-1].name}
- function ayahObj(sn,an){var g=gIdx(sn,an),tx=TX[sn][an];if(an===1&&sn!==1&&sn!==9){var w=tx.split(' ');if(w.length>4)tx=w.slice(4).join(' ')}return{number:g+1,text:tx,numberInSurah:an,juz:at(JZ,g),page:at(PG,g),surah:{number:sn,name:sName(sn),englishName:SURA[sn-1].ename}}}
+ function ayahObj(sn,an){var g=gIdx(sn,an);return{number:g+1,text:TX[sn][an],numberInSurah:an,juz:at(JZ,g),page:at(PG,g),surah:{number:sn,name:sName(sn),englishName:SURA[sn-1].ename}}}
  function resp(o){return new Response(JSON.stringify(o),{status:200,headers:{'Content-Type':'application/json'}})}
  function load(){if(LOAD)return LOAD;LOAD=Promise.all([fetch('quran-uthmani.txt').then(function(r){return r.text()}),fetch('quran-data.xml').then(function(r){return r.text()})]).then(function(a){TX=parseTxt(a[0]);var d=parseXml(a[1]);SURA=d.su;PG=d.pg;JZ=d.jz;return 1});return LOAD}
  function surahJson(n){var ay=[];for(var i=1;i<=SURA[n-1].ayas;i++)ay.push(ayahObj(n,i));return{code:200,status:'OK',data:{number:n,name:sName(n),englishName:SURA[n-1].ename,englishNameTranslation:SURA[n-1].ename,revelationType:SURA[n-1].type==='Meccan'?'Meccan':'Medinan',numberOfAyahs:SURA[n-1].ayas,ayahs:ay}}}
