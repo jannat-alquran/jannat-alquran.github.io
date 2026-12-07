@@ -3812,6 +3812,38 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
   fix(0);
  });
 })();
+</script><script>
+(function(){
+ if(window.__v238)return;window.__v238=1;
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ function isEn(){return (document.documentElement.lang||'').indexOf('en')===0}
+ function jl(){try{return JSON.parse(localStorage.getItem('jq_last')||'{}')||{}}catch(e){return {}}}
+ function gridName(s){
+  try{var g=document.getElementById('surahs');if(g&&g.children[s-1]){var tx=(g.children[s-1].textContent||'').replace(/^[\s\d\u0660-\u0669.]+/,'').split(/صفحة|Page/)[0].trim();if(tx)return tx}}catch(e){}
+  return '';
+ }
+ function setLabel(){
+  var b=document.getElementById('jqres');if(!b)return;
+  var o=jl(),s=o.s||1,nm=gridName(s)||o.n||'';
+  if(!nm)return;
+  var h=(isEn()?'Continue from Surah ':'أكمل القراءة من سورة ')+'<b>'+nm+'</b>';
+  if(b.innerHTML!==h)b.innerHTML=h;
+ }
+ function shortEn(){
+  if(!isEn()||window.innerWidth>480)return;
+  [].forEach.call(document.querySelectorAll('.bk button'),function(b){
+   var x=(b.textContent||'').trim();
+   if(/^Listen to the page/.test(x)){b.setAttribute('aria-label',x);b.textContent='Listen'}
+   else if(/^Download the page/.test(x)){b.setAttribute('aria-label',x);b.textContent='Download'}
+  });
+ }
+ ready(function(){
+  setLabel();shortEn();
+  var g=document.getElementById('surahs');
+  if(g&&window.MutationObserver)new MutationObserver(function(){setLabel();shortEn()}).observe(g,{childList:true});
+  [600,1500,3000].forEach(function(ms){setTimeout(function(){setLabel();shortEn()},ms)});
+ });
+})();
 </script></body></html>
 
 
