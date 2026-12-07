@@ -566,7 +566,7 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
  setInterval(function(){try{
    if(!document.getElementById('msq_in')){build();return}
-   var l=document.getElementById('msq_in').getAttribute('data-l'); if(l!==(en()?'en':'ar'))render(); if(en()!==_msqLang){_msqLang=en();navAdd();homeAdd()}
+   var l=document.getElementById('msq_in').getAttribute('data-l'); if(l!==(en()?'en':'ar'))render(); var _nb=document.querySelector('#dnav button[data-id="msq"]'); if(en()!==_msqLang||!_nb){_msqLang=en();navAdd();if(!_nb)homeAdd()}
  }catch(e){}},1500);
 })();
 
