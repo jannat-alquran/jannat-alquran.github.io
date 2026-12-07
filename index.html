@@ -1080,7 +1080,7 @@ function playRadio(){var a=$('ra'),m=$('rmsg'),L2=radioList(),sel=R[$('rs').valu
  next()}
 /* hadith */
 let HN=null;
-function initH(){hsel()}
+function initH(){hsel().then(function(){try{showH(0)}catch(e){}})}
 async function hsel(){const c=$('hc').value;$('hb').style.display='none';
  $('hnum').style.display=c=='bukhari'?'inline-block':'none';$('hnw').style.display=c=='bukhari'?'none':'inline';
  if(c!='bukhari'){$('hn').innerHTML='<option>...</option>';try{HN=(await j(HAD+'ara-'+c+'.json')).hadiths.filter(h=>h.text);
@@ -1101,8 +1101,8 @@ function renderAK(){const box=$('ak');if(!box)return;
 function akG(g){const b=$('akb');if(!b)return;
  let h='<h3 style="color:#0e7490;margin:12px 0 6px;font-size:21px">'+akEsc(ADK[g][0])+'</h3><div class="grid">';
  ADK[g][1].forEach(function(c,ci){h+='<button class="b" style="font-size:17px" onclick="akC('+g+','+ci+')">'+akEsc(c[0])+' ('+c[1].length+')</button>'});
- b.innerHTML=h+'</div>';window.scrollTo(0,0)}
-function akC(g,ci){const b=$('akb');if(!b)return;const cat=ADK[g][1][ci],items=cat[1];
+ b.innerHTML=h+'</div><div id="akc"></div>';window.scrollTo(0,0);try{akC(g,0)}catch(e){}}
+function akC(g,ci){const b=$('akc')||$('akb');if(!b)return;const cat=ADK[g][1][ci],items=cat[1];
  let pr=akLoad(g,ci);if(pr.length!==items.length)pr=items.map(function(x){return Math.max(1,x[1]||1)});
  function save(){try{localStorage.setItem('akp:'+g+':'+ci,JSON.stringify(pr))}catch(e){}}
  let h='<div style="margin:6px 0"><button class="b" onclick="akG('+g+')">كل الأبواب ←</button></div><h3 style="color:#0e7490;font-size:22px">'+akEsc(cat[0])+'</h3><div class="src" id="akpr"></div><div id="akl"></div><div style="margin-top:10px"><button class="b" onclick="akR('+g+','+ci+')">إعادة العدّ من الأول</button></div><p class="src">المصدر: حصن المسلم، الموقع الرسمي. التقدم يُحفظ على جهازك.</p>';
