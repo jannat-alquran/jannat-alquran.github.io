@@ -295,3 +295,6 @@ var n=0;(function t(){n++;if(!document.getElementById('si_links')&&n<25){addLink
 
 /* Jannat: turquoise palette restored */
 (function(){try{var s=document.createElement('style');s.id='jq_turq';s.textContent=":root{--g:#0e7490;--g2:#1595a8;--jq-green:#0e7490;--jq-green-d:#0a4f5c;--si:#0e7490;--si2:#1595a8}.brand,a.brand{color:#0e7490!important}.bprimary{background:#0e7490!important;border-color:#0e7490!important}.nav a{border-color:#cfe8ee!important}.nav a:hover{background:#eef8fa!important;color:#0e7490!important}.card h1,.card h2{color:#0e7490!important}footer a,.ded a{color:#0e7490!important}";document.head.appendChild(s)}catch(e){}})();
+
+/* Jannat: turquoise page identity */
+(function(){try{var s=document.createElement('style');s.id='jq_turq2';s.textContent="html body{background:linear-gradient(160deg,#cdeff7 0%,#a5dfec 55%,#7fd1e2 100%) fixed!important;background-attachment:fixed!important}header,#phd{background:rgba(255,255,255,.86)!important;box-shadow:0 2px 12px rgba(13,95,112,.22)!important;border-bottom:1px solid rgba(14,116,144,.20)!important}.card{background:#fffdf8!important}.ded,footer{color:#0a3f4b!important}";document.head.appendChild(s)}catch(e){}})();
