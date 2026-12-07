@@ -307,74 +307,42 @@
  setTimeout(fix,1500);setInterval(fix,900);
 })();
 
-/* ===== v270: قسم «مسابقات» — سؤال وجواب موثّق =====
-   كل سؤال تحقّق من مصدره وفتح نصّه قبل الإدخال. المصادر:
-   https://quran.com
-   https://quran.com/10/98
-   https://quran.com/11/42-46
-   https://quran.com/11/44
-   https://quran.com/15/44
-   https://quran.com/19/57
-   https://quran.com/2/97
-   https://quran.com/23/20
-   https://quran.com/28/7-9
-   https://quran.com/3/37
-   https://quran.com/3/46
-   https://quran.com/31/12
-   https://quran.com/48/29
-   https://quran.com/58
-   https://quran.com/66/10
-   https://sunnah.com/bukhari:1041
-   https://sunnah.com/bukhari:1131
-   https://sunnah.com/bukhari:2010
-   https://sunnah.com/bukhari:3257
-   https://sunnah.com/bukhari:3329
-   https://sunnah.com/bukhari:3803
-   https://sunnah.com/bukhari:4712
-   https://sunnah.com/bukhari:6533
-   https://sunnah.com/muslim:173
-   https://sunnah.com/muslim:2401
-   https://sunnah.com/muslim:2940
-   https://sunnah.com/muslim:384
-   https://sunnah.com/muslim:809
-   https://sunnah.com/muslim:81
-   https://sunnah.com/tirmidhi:2545
-   https://sunnah.com/tirmidhi:2891
-   https://sunnah.com/tirmidhi:3333
-   https://sunnah.com/tirmidhi:3791
-   https://sunnah.com/tirmidhi:3878
-   https://sunnah.com/tirmidhi:877
-   نصوص القرآن من المصحف عبر alquran.cloud، وأرقام الآيات مذكورة مع كل سؤال.
-   لا يوجد نص منقول حرفياً من موقع محمي، وإنما أرقام الأحاديث وأسماء الكتب.
-   الشكل: باب مستقل (#masabqat) مع مدخل من الرئيسية، موضوعات، عدّاد نتيجة، إجابة مخفية. */
+/* ===== v274: قسم «أسئلة وأجوبة» — بنك أسئلة موثّق، يتوسّع على دفعات =====
+   البيانات في qa.json بجوار الصفحة. كل عنصر: {t: الموضوع, q/a: السؤال والجواب بالعربية,
+   qe/ae: بالإنجليزية, s/se: سطر المصدر, u: رابط المصدر الذي يُفتح}.
+   قواعد الإدخال: لا سؤال بلا مصدر (آية بسورتها ورقمها، أو حديث بكتابه ورقمه ودرجته،
+   أو فتوى معتمدة). ما لا يُوثَّق يُحذف ولا يُلطَّف.
+   المصادر: https://quran.com — https://sunnah.com — https://dorar.net — https://islamqa.info */
 (function(){
- if(window.__jqMsq)return; window.__jqMsq=1;
+ if(window.__jqMsq2)return; window.__jqMsq2=1;
  var NAME_AR='أسئلة وأجوبة', NAME_EN='Questions & Answers';
- var DATA=[{"t":"يوم القيامة","q":"ما هي أعمار أهل الجنة؟","a":"أبناء ثلاث وثلاثين سنة، ولا يزيدون على ذلك","qe":"How old will the people of Paradise be?","ae":"Thirty-three years old, and no more.","s":"جامع الترمذي ٢٥٤٥ (صحّحه الألباني)","se":"Jami' at-Tirmidhi 2545 (graded authentic)","u":"https://sunnah.com/tirmidhi:2545"},{"t":"يوم القيامة","q":"ما هو أول ما يُقضى فيه بين الناس يوم القيامة؟","a":"الدماء","qe":"What is the first matter judged among people on the Day of Resurrection?","ae":"Bloodshed.","s":"صحيح البخاري ٦٥٣٣","se":"Sahih al-Bukhari 6533","u":"https://sunnah.com/bukhari:6533"},{"t":"القرآن والسور","q":"ما هي السورة التي ذكر اسم الله في جميع آياتها؟","a":"سورة المجادلة","qe":"Which surah mentions the name of Allah in every one of its verses?","ae":"Surah Al-Mujadila.","s":"سورة المجادلة: اسم الله في كل آية من آياتها الـ٢٢","se":"Surah Al-Mujadila: the name of Allah in all 22 of its verses","u":"https://quran.com/58"},{"t":"القرآن والسور","q":"ما هي الآية التي جمعت كل حروف اللغة العربية؟","a":"آخر آية في سورة الفتح","qe":"Which verse contains all the letters of the Arabic language?","ae":"The last verse of Surah Al-Fath.","s":"سورة الفتح، الآية ٢٩: فيها حروف الهجاء كلها","se":"Surah Al-Fath, verse 29: it contains all the letters of the alphabet","u":"https://quran.com/48/29"},{"t":"القرآن والسور","q":"ما هي الآيات العشر التي تعصم الإنسأن من الدجال؟","a":"أول عشر آيات من سورة الكهف","qe":"Which verses protect a person from the Dajjal?","ae":"The first ten verses of Surah Al-Kahf.","s":"صحيح مسلم ٨٠٩","se":"Sahih Muslim 809","u":"https://sunnah.com/muslim:809"},{"t":"القرآن والسور","q":"ما هي السورة التي تسمى المنجية؟","a":"سورة الملك","qe":"Which surah is called the one that saves (Al-Munjiya)?","ae":"Surah Al-Mulk.","s":"جامع الترمذي ٢٨٩١ (حسّنه الألباني)","se":"Jami' at-Tirmidhi 2891 (graded good)","u":"https://sunnah.com/tirmidhi:2891"},{"t":"القرآن والسور","q":"ما هي السور التي قال عنها الرسول صلى الله عليه وسلم من سره أن يري القيامة رأي العين فليقرأها؟","a":"التكوير والانفطار والانشقاق","qe":"Which surahs did the Prophet (peace be upon him) name for one who longs to see the Day of Resurrection?","ae":"At-Takwir, Al-Infitar and Al-Inshiqaq.","s":"جامع الترمذي ٣٣٣٣ (حسّنه الألباني)","se":"Jami' at-Tirmidhi 3333 (graded good)","u":"https://sunnah.com/tirmidhi:3333"},{"t":"الصحابة","q":"من هو الصحابي الذي كانت تستحى منه الملائكة؟","a":"عثمان بن عفان","qe":"Which Companion were the angels shy of?","ae":"Uthman ibn Affan.","s":"صحيح مسلم ٢٤٠١","se":"Sahih Muslim 2401","u":"https://sunnah.com/muslim:2401"},{"t":"الصحابة","q":"من هو الملقب بسيد القراء؟","a":"أبي بن كعب، ووصفه النبي صلى الله عليه وسلم بأنه أقرأ الأمة","qe":"Who is described as the best reciter of this Ummah?","ae":"Ubayy ibn Ka'b, whom the Prophet (peace be upon him) described as the best reciter of the Ummah.","s":"جامع الترمذي ٣٧٩١ (وصفه النبي ﷺ بأنه أقرأ الأمة)","se":"Jami' at-Tirmidhi 3791","u":"https://sunnah.com/tirmidhi:3791"},{"t":"يوم القيامة","q":"ما هي أعلى درجات الجنة؟","a":"الوسيلة، ولا ينالها إلا رجل واحد","qe":"What is the highest degree of Paradise?","ae":"Al-Wasila, and only one man attains it.","s":"صحيح مسلم ٣٨٤","se":"Sahih Muslim 384","u":"https://sunnah.com/muslim:384"},{"t":"الصحابة","q":"من هو الذي جمع الناس في التراويح؟","a":"عمر بن الخطاب","qe":"Who gathered the people for Tarawih prayer?","ae":"Umar ibn al-Khattab.","s":"صحيح البخاري ٢٠١٠","se":"Sahih al-Bukhari 2010","u":"https://sunnah.com/bukhari:2010"},{"t":"يوم القيامة","q":"كم عدد أبواب الجنة؟","a":"ثمانية أبواب","qe":"How many gates does Paradise have?","ae":"Eight gates.","s":"صحيح البخاري ٣٢٥٧","se":"Sahih al-Bukhari 3257","u":"https://sunnah.com/bukhari:3257"},{"t":"يوم القيامة","q":"كم عدد أبواب النار؟","a":"سبعة أبواب","qe":"How many gates does the Fire have?","ae":"Seven gates.","s":"سورة الحجر، الآية ٤٤","se":"Surah Al-Hijr, verse 44","u":"https://quran.com/15/44"},{"t":"الأنبياء","q":"رجلُ أوتي الحكمة ولم يؤت النبوة؟","a":"لقمان الحكيم، كما في سورة لقمان الآية ١٢","qe":"Which man was given wisdom but not prophethood?","ae":"Luqman the Wise, as in Surah Luqman, verse 12.","s":"سورة لقمان، الآية ١٢","se":"Surah Luqman, verse 12","u":"https://quran.com/31/12"},{"t":"الأنبياء","q":"من هو النبي الذي كأن يصوم يوم ويفطر يوم؟","a":"داوود عليه السلام","qe":"Which Prophet used to fast one day and break his fast the next?","ae":"Dawud, peace be upon him.","s":"صحيح البخاري ١١٣١","se":"Sahih al-Bukhari 1131","u":"https://sunnah.com/bukhari:1131"},{"t":"الأنبياء","q":"من هو النبي الذي رباه عدوه؟","a":"موسى عليه السلام","qe":"Which Prophet was brought up by his enemy?","ae":"Musa, peace be upon him.","s":"سورة القصص، الآيات ٧-٩","se":"Surah Al-Qasas, verses 7-9","u":"https://quran.com/28/7-9"},{"t":"الأنبياء","q":"من هو النبي الذي تكلم في المهد ولا يزال حياً حتى يومنا هذا؟","a":"عيسى عليه السلام","qe":"Which Prophet spoke in the cradle and is still alive today?","ae":"Isa (Jesus), peace be upon him.","s":"سورة آل عمران، الآية ٤٦","se":"Surah Aal-Imran, verse 46","u":"https://quran.com/3/46"},{"t":"الأنبياء","q":"من هو كفيل السيدة مريم؟","a":"زكريا عليه السلام","qe":"Who was the guardian of Maryam?","ae":"Zakariyya, peace be upon him.","s":"سورة آل عمران، الآية ٣٧","se":"Surah Aal-Imran, verse 37","u":"https://quran.com/3/37"},{"t":"الأنبياء","q":"نجى الله أهل نوح عليه السلام إلا اثنين مَن هما؟","a":"ابنه وامرأته","qe":"Allah saved the household of Nuh except two. Who are they?","ae":"His son and his wife.","s":"سورة هود ٤٢-٤٦ وسورة التحريم ١٠","se":"Surah Hud, verses 42-46, and Surah At-Tahrim, verse 10","u":"https://quran.com/11/42-46"},{"t":"الأنبياء","q":"نبيأن امرأة كل واحد منهما كافرة من هما؟","a":"نوح ولوط عليهما السلام","qe":"Two Prophets had disbelieving wives. Who are they?","ae":"Nuh and Lut, peace be upon them.","s":"سورة التحريم، الآية ١٠","se":"Surah At-Tahrim, verse 10","u":"https://quran.com/66/10"},{"t":"يوم القيامة","q":"أي من الأنبياء سيقتل المسيح الدجال؟","a":"عيسى عليه السلام","qe":"Which Prophet will kill the Dajjal?","ae":"Isa, peace be upon him.","s":"صحيح مسلم ٢٩٤٠","se":"Sahih Muslim 2940","u":"https://sunnah.com/muslim:2940"},{"t":"الأنبياء","q":"أين هبطت سفينة نوح بعد الطوفان؟","a":"استوت على جبل الجودي، كما في سورة هود الآية ٤٤","qe":"Where did the ark of Nuh come to rest after the flood?","ae":"On Mount Al-Judi, as in Surah Hud, verse 44.","s":"سورة هود، الآية ٤٤ (حُذفت زيادة «يوم عاشوراء وستة أشهر» لعدم ثبوتها)","se":"Surah Hud, verse 44","u":"https://quran.com/11/44"},{"t":"يوم القيامة","q":"ماهو أول طعام أهل الجنة؟","a":"زيادة كبد الحوت","qe":"What is the first food of the people of Paradise?","ae":"The caudate lobe of the fish liver.","s":"صحيح البخاري ٣٣٢٩","se":"Sahih al-Bukhari 3329","u":"https://sunnah.com/bukhari:3329"},{"t":"يوم القيامة","q":"ما هي سدرة المنتهى؟","a":"شجرة عظيمة في السماء السابعة","qe":"What is Sidrat al-Muntaha?","ae":"A great tree in the seventh heaven.","s":"صحيح مسلم ١٧٣ وسورة النجم ١٤","se":"Sahih Muslim 173, and Surah An-Najm, verse 14","u":"https://sunnah.com/muslim:173"},{"t":"الملائكة","q":"من هو روح القدس؟","a":"جبريل عليه السلام","qe":"Who is the Holy Spirit (Ruh al-Qudus)?","ae":"Jibril (Gabriel), peace be upon him.","s":"سورة البقرة ٩٧ والنحل ١٠٢","se":"Surah Al-Baqara, verse 97, and Surah An-Nahl, verse 102","u":"https://quran.com/2/97"},{"t":"يوم القيامة","q":"من هن سيدات أهل الجنة؟","a":"مريم ابنة عمران، وخديجة بنت خويلد، وفاطمة بنت محمد صلى الله عليه وسلم، وآسية امرأة فرعون","qe":"Who are the mistresses of the people of Paradise?","ae":"Maryam bint Imran, Khadija bint Khuwaylid, Fatima bint Muhammad (peace be upon him), and Asiya the wife of Pharaoh.","s":"جامع الترمذي ٣٨٧٨ (صحّحه الألباني)","se":"Jami' at-Tirmidhi 3878 (graded authentic)","u":"https://sunnah.com/tirmidhi:3878"},{"t":"القرآن والسور","q":"ما هي الشجرة التي تم ذكرها في القرآن الكريم بقوله تعالى وشجرة تخرج من طور سيناء؟","a":"شجرة الزيتون","qe":"Which tree is meant by the verse 'a tree that grows on Mount Sinai'?","ae":"The olive tree.","s":"سورة المؤمنون، الآية ٢٠","se":"Surah Al-Muminun, verse 20","u":"https://quran.com/23/20"},{"t":"العبادات","q":"ما هي الصلاة التي يركع فيها المصلي أربع ركعات ويسجد أربع سجدات؟","a":"صلاة الخسوف والكسوف","qe":"Which prayer has four bowings and four prostrations?","ae":"The eclipse prayer.","s":"صحيح البخاري ١٠٤١","se":"Sahih al-Bukhari 1041","u":"https://sunnah.com/bukhari:1041"},{"t":"الأنبياء","q":"من هو أول رسول بعث في الارض؟","a":"نوح عليه السلام، ويلقب بشيخ المرسلين","qe":"Who was the first Messenger sent on earth?","ae":"Nuh, peace be upon him, known as the elder of the Messengers.","s":"صحيح البخاري ٤٧١٢","se":"Sahih al-Bukhari 4712","u":"https://sunnah.com/bukhari:4712"},{"t":"الكعبة والحرم","q":"قطعة من الجنة توجد على الأرض؟","a":"الحجر الأسود","qe":"What is the piece of Paradise that is found on earth?","ae":"The Black Stone.","s":"جامع الترمذي ٨٧٧ (حسّنه الألباني)","se":"Jami' at-Tirmidhi 877 (graded good)","u":"https://sunnah.com/tirmidhi:877"},{"t":"القرآن والسور","q":"كم عدد آيات القرآن الكريم؟","a":"٦٢٣٦ آية في العدّ الكوفي","qe":"How many verses are there in the Quran?","ae":"6,236 verses in the Kufi count.","s":"العدد المتعارف عليه في العدّ الكوفي: ٦٢٣٦ آية","se":"The well-known Kufi count: 6,236 verses","u":"https://quran.com"},{"t":"الأنبياء","q":"من هو النبي الذي آمن به كل قومه؟","a":"يونس عليه السلام","qe":"Which Prophet did all of his people believe in?","ae":"Yunus, peace be upon him.","s":"سورة يونس، الآية ٩٨","se":"Surah Yunus, verse 98","u":"https://quran.com/10/98"},{"t":"الصحابة","q":"من هو الصحابي الذي عند موته اهتز عرش الرحمن؟","a":"سعد بن معاذ رضي الله عنه","qe":"Whose death made the Throne of Allah shake?","ae":"Sa'd ibn Mu'adh, may Allah be pleased with him.","s":"صحيح البخاري ٣٨٠٣","se":"Sahih al-Bukhari 3803","u":"https://sunnah.com/bukhari:3803"},{"t":"الأنبياء","q":"من هو النبي الذي قبضت روحه في السماء؟","a":"إدريس عليه السلام","qe":"Which Prophet's soul was taken up in heaven?","ae":"Idris, peace be upon him.","s":"سورة مريم، الآية ٥٧","se":"Surah Maryam, verse 57","u":"https://quran.com/19/57"},{"t":"القرآن والسور","q":"ما هي السورة التي يبكي الشيطأن عند سماعها؟","a":"ليست خاصة بسورة السجدة: الشيطان يبكي إذا قرأ ابن آدم آية سجدة فسجد","qe":"Which surah makes Shaytan weep when he hears it?","ae":"Not only Surah As-Sajdah: Shaytan weeps whenever a person recites a verse of prostration and prostrates.","s":"صحيح مسلم ٨١ (عام في كل آية سجدة، وليست خاصة بسورة السجدة)","se":"Sahih Muslim 81 (general for every verse of prostration)","u":"https://sunnah.com/muslim:81"}];
- var ORDER=["الأنبياء", "يوم القيامة", "القرآن والسور", "الصحابة", "الملائكة", "العبادات", "الكعبة والحرم"];
- var TPE={"الأنبياء": "Prophets", "يوم القيامة": "The Day of Resurrection", "القرآن والسور": "The Quran and its Surahs", "الصحابة": "The Companions", "الملائكة": "The Angels", "العبادات": "Worship", "الكعبة والحرم": "The Kaaba and the Sanctuary"};
+ var SRC='qa.json?v=20261208a', PAGE=20, TESTN=10;
+ var DATA=[], state={cat:'all', q:'', shown:PAGE, mode:'bank'}, loadState='loading';
+ var CAT_ORDER=['العقيدة','الطهارة','الصلاة','الزكاة','الصوم','الحج','الأيمان والنذور','الأسرة','المعاملات','الأخلاق','القرآن والتفسير','الحديث','السيرة','الدعاء والذكر','الأنبياء','الصحابة','الملائكة','يوم القيامة','العبادات','الكعبة والحرم'];
+ var CAT_EN={'العقيدة':'Creed','الطهارة':'Purification','الصلاة':'Prayer','الزكاة':'Zakat','الصوم':'Fasting','الحج':'Hajj','الأيمان والنذور':'Oaths and vows','الأسرة':'Family','المعاملات':'Dealings','الأخلاق':'Manners','القرآن والتفسير':'Quran and tafsir','الحديث':'Hadith','السيرة':'Seerah','الدعاء والذكر':'Supplication and dhikr','الأنبياء':'Prophets','الصحابة':'The Companions','الملائكة':'The Angels','يوم القيامة':'The Day of Resurrection','العبادات':'Worship','الكعبة والحرم':'The Kaaba and the Sanctuary'};
+ var ICON='<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4z"/></svg>';
+
  function en(){try{return window.jqLang==='en'||/^en/i.test(document.documentElement.lang||'')}catch(e){return false}}
  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+ function T(ar,enTxt){return en()?enTxt:ar}
+
  function css(){
   if(document.getElementById('msq_css'))return;
-  var st=document.createElement('style');st.id='msq_css';
-  st.textContent=[
+  var st2=document.createElement('style');st2.id='msq_css';
+  st2.textContent=[
    '#msq{text-align:right;direction:rtl}',
-   '#msq .msq_q,#msq .msq_a,#msq .msq_g,#msq .msq_s{text-align:right !important}',
-   '#msq .msq_s a{white-space:nowrap}',
-   'html[lang="en"] #msq,body.en #msq{direction:ltr;text-align:left}',
    '#msq .msq_top{background:linear-gradient(135deg,#0e7490,#12a3b8);color:#fff;border-radius:22px;padding:18px 20px;margin:0 0 16px}',
    '#msq .msq_top h3{margin:0 0 6px;font-size:26px;line-height:1.5;color:#fff}',
    '#msq .msq_top p{margin:0;font-size:16px;line-height:1.9;color:#e6fbff}',
-   '#msq .msq_bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;margin:0 0 14px}',
-   '#msq .msq_f{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}',
-   '#msq .msq_f button{font:inherit;font-size:17px;padding:9px 14px;border-radius:14px;border:1.5px solid #0e7490;background:#fff;color:#0d4f5c;cursor:pointer}',
-   '#msq .msq_f button.on{background:#0e7490;color:#fff;font-weight:700}',
    '#msq .msq_mode{display:flex;gap:10px;margin:0 0 12px;flex-wrap:wrap}',
    '#msq .msq_mode button{font:inherit;font-size:19px;font-weight:800;padding:12px 20px;border-radius:16px;border:2px solid #0e7490;background:#fff;color:#0d4f5c;cursor:pointer}',
    '#msq .msq_mode button.on{background:#0e7490;color:#fff}',
-   '#msq .msq_score{font-size:17px;font-weight:800;color:#0d4f5c;background:#e7f7fb;border:1.5px solid #bfe6ef;border-radius:14px;padding:9px 14px}',
-   '#msq .msq_g{font-size:21px;font-weight:800;color:#0e7490;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid #cfe9f0}',
+   '#msq .msq_search{display:flex;gap:8px;align-items:center;margin:0 0 12px}',
+   '#msq .msq_search input{flex:1;font:inherit;font-size:18px;padding:12px 16px;border-radius:14px;border:1.5px solid #bfe6ef;background:#fff;color:#0b3f4a}',
+   '#msq .msq_count{font-size:16px;font-weight:700;color:#0d4f5c;background:#e7f7fb;border:1.5px solid #bfe6ef;border-radius:14px;padding:8px 12px;display:inline-block;margin:0 0 12px}',
+   '#msq .msq_f{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:0 0 14px}',
+   '#msq .msq_f button{font:inherit;font-size:17px;padding:9px 14px;border-radius:14px;border:1.5px solid #0e7490;background:#fff;color:#0d4f5c;cursor:pointer}',
+   '#msq .msq_f button.on{background:#0e7490;color:#fff;font-weight:700}',
    '#msq .msq_i{background:#fff;border:1px solid #d6ecf3;border-radius:18px;padding:16px 18px;margin:0 0 14px;box-shadow:0 3px 10px rgba(13,79,92,.06)}',
    '#msq .msq_q{font-size:21px;line-height:1.9;color:#0b3f4a;font-weight:700;text-align:right}',
    '#msq .msq_b{font:inherit;font-size:19px;margin-top:12px;padding:12px 22px;border-radius:14px;border:0;background:#0e7490;color:#fff;font-weight:700;cursor:pointer}',
@@ -383,168 +351,158 @@
    '#msq .msq_a b{color:#0e7490}',
    '#msq .msq_s{font-size:16px;line-height:1.85;color:#4a6b74;margin-top:10px;padding-top:8px;border-top:1px dashed #d6ecf3}',
    '#msq .msq_s a{color:#0e7490;font-weight:700}',
+   '#msq .msq_more{display:block;width:100%;font:inherit;font-size:19px;font-weight:800;padding:14px;border-radius:16px;border:2px solid #0e7490;background:#fff;color:#0d4f5c;cursor:pointer;margin:6px 0 4px}',
    '#msq .msq_mk{display:none;gap:8px;margin-top:10px}',
    '#msq .msq_mk.on{display:flex}',
    '#msq .msq_mk button{font:inherit;font-size:17px;padding:10px 16px;border-radius:12px;border:1.5px solid #0e7490;background:#fff;color:#0d4f5c;cursor:pointer}',
    '#msq .msq_mk button.yes{background:#0e7490;color:#fff}',
-   '#msq.en .msq_g{text-align:left !important}',
-   '#msq.en .msq_bar,#msq.en .msq_f{justify-content:flex-start}',
-   '#msq.en .msq_top{text-align:left}',
-   '@media(max-width:600px){#msq .msq_q,#msq .msq_a{font-size:20px}#msq .msq_b{width:100%%}#msq .msq_top h3{font-size:23px}}'
+   '#msq .msq_g{font-size:21px;font-weight:800;color:#0e7490;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #cfe9f0}',
+   'html[lang="en"] #msq{direction:ltr;text-align:left}',
+   'html[lang="en"] #msq .msq_q,html[lang="en"] #msq .msq_a{text-align:left !important}',
+   'html[lang="en"] #msq .msq_f{justify-content:flex-start}',
+   '@media(max-width:600px){#msq .msq_q,#msq .msq_a{font-size:20px}#msq .msq_b{width:100%}#msq .msq_top h3{font-size:23px}}'
   ].join('');
-  document.head.appendChild(st);
+  document.head.appendChild(st2);
  }
+
+ function cats(){
+  var seen={},out=[];
+  DATA.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;out.push(d.t)}});
+  out.sort(function(a,b){var ia=CAT_ORDER.indexOf(a),ib=CAT_ORDER.indexOf(b);if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib});
+  return out;
+ }
+ function catName(c){return en()?(CAT_EN[c]||c):c}
+ function filtered(){
+  var q=state.q.trim().toLowerCase();
+  return DATA.filter(function(d){
+   if(state.cat!=='all'&&d.t!==state.cat)return false;
+   if(!q)return true;
+   return (d.q+' '+d.a+' '+(d.qe||'')+' '+(d.ae||'')).toLowerCase().indexOf(q)>-1;
+  });
+ }
+
+ function load(){
+  if(loadState!=='loading')return;
+  loadState='loading';
+  fetch(SRC,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+   DATA=Array.isArray(j)?j:(j.items||[]);
+   loadState='ready'; render();
+  }).catch(function(){loadState='error';render()});
+ }
+
  function render(){
   var box=document.getElementById('msq_in'); if(!box)return;
-  var E=en(); box.innerHTML=''; box.setAttribute('data-l',E?'en':'ar'); box.className=E?'en':''; var _sec=document.getElementById('msq'); if(_sec)_sec.className=E?'en':'';
+  var E=en();
+  var keepFocus=false;try{keepFocus=!!(document.activeElement&&document.activeElement.tagName==='INPUT'&&document.activeElement.closest&&document.activeElement.closest('#msq_in'))}catch(e){}
+  var sec=document.getElementById('msq'); if(sec)sec.className=E?'en':'';
+  box.innerHTML=''; box.setAttribute('data-l',E?'en':'ar'); box.className=E?'en':'';
   var top=el('div','msq_top');
-  top.appendChild(el('h3',null,E?(NAME_EN+': questions with sources'):(NAME_AR+': سؤال وجواب موثّق')));
-  top.appendChild(el('p',null,E?
-   'Every question here is checked against the Quran or an authentic hadith, and its source is written under the answer. Answer it yourself first, then reveal the answer and mark yourself honestly.':
-   'كل سؤال هنا متحقَّق منه من القرآن أو من حديث ثابت، ومصدره مكتوب تحت الإجابة. أجب في نفسك أولاً، ثم اكشف الإجابة وقيّم نفسك بصدق.'));
+  top.appendChild(el('h3',null,T(NAME_AR+': سؤال وجواب موثّق',NAME_EN+': questions with sources')));
+  top.appendChild(el('p',null,T('كل سؤال هنا متحقَّق منه من القرآن أو من حديث ثابت، ومصدره مكتوب تحت الإجابة. أجب في نفسك أولاً، ثم اكشف الإجابة وقيّم نفسك بصدق.',
+   'Every question here is checked against the Quran or an authentic hadith, and its source is written under the answer. Answer it yourself first, then reveal the answer.')));
   box.appendChild(top);
+  if(loadState==='loading'){box.appendChild(el('p','msq_count',T('جارٍ التحميل…','Loading…')));return}
+  if(loadState==='error'){box.appendChild(el('p','msq_count',T('تعذّر تحميل الأسئلة. حدّث الصفحة.','Could not load the questions. Please reload.')));return}
+
   var modebar=el('div','msq_mode');
-  var bBank=el('button',null,E?'Question bank':'بنك الأسئلة'), bTest=el('button',null,E?'Test yourself':'اختبر نفسك');
-  bBank.type='button'; bTest.type='button';
-  modebar.appendChild(bBank); modebar.appendChild(bTest); box.appendChild(modebar);
-  var score=el('div','msq_score','');
-  var got=0, seen=0;
-  function sc(){score.textContent=(E?('Score: '+got+' of '+seen):('نتيجتك: '+got+' من '+seen))}
-  sc(); box.appendChild(score);
-  var bar=el('div','msq_bar'); box.appendChild(bar);
-  var f=el('div','msq_f'); bar.appendChild(f);
-  var cur='all';
-  function paint(){
-   var old=box.querySelectorAll('.msq_g,.msq_i');[].forEach.call(old,function(x){x.parentNode.removeChild(x)});
-   ORDER.forEach(function(t){
-    if(cur!=='all'&&cur!==t)return;
-    var rows=DATA.filter(function(d){return d.t===t}); if(!rows.length)return;
-    box.appendChild(el('div','msq_g',E?(TPE[t]||t):t));
-    rows.forEach(function(d){
-     var it=el('div','msq_i');
-     var qd=el('div','msq_q',(E?d.qe:d.q).replace(/\s+/g,' ').trim()); qd.style.setProperty('text-align',E?'left':'right','important'); it.appendChild(qd);
-     var b=el('button','msq_b',E?'Show the answer':'اعرف الإجابة'); b.type='button';
-     var a=el('div','msq_a'); a.style.setProperty('text-align',E?'left':'right','important');
-     a.appendChild(el('b',null,E?'Answer: ':'الإجابة: '));
-     a.appendChild(document.createTextNode(E?d.ae:d.a));
-     var s=el('div','msq_s');
-     s.appendChild(document.createTextNode((E?'Source: ':'المصدر: ')+(E?d.se:d.s)+' — '));
-     var lk=el('a',null,E?'open':'افتح ↗'); lk.href=d.u; lk.target='_blank'; lk.rel='noopener';
-     s.appendChild(lk); a.appendChild(s);
-     var mk=el('div','msq_mk');
-     var y=el('button','yes',E?'I got it right':'أجبت صح'), n=el('button',null,E?'I missed it':'أجبت خطأ');
-     y.type='button'; n.type='button';
-     y.addEventListener('click',function(){got++;seen++;sc();mk.classList.remove('on');it.setAttribute('data-mark','1')});
-     n.addEventListener('click',function(){seen++;sc();mk.classList.remove('on');it.setAttribute('data-mark','0')});
-     mk.appendChild(y); mk.appendChild(n); a.appendChild(mk);
-     b.addEventListener('click',function(){
-      var on=a.classList.toggle('on');
-      b.textContent=on?(E?'Hide the answer':'إخفاء الإجابة'):(E?'Show the answer':'اعرف الإجابة');
-      if(on&&!it.getAttribute('data-mark'))mk.classList.add('on');
-     });
-     it.appendChild(b); it.appendChild(a); box.appendChild(it);
-    });
-   });
-  }
-  function renderTest(){
-   var pool=DATA.slice(0); for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=pool[i];pool[i]=pool[j];pool[j]=tmp}
-   var qs=pool.slice(0,Math.min(10,pool.length)), idx=0, right=0;
-   var wrap=el('div','msq_test'); box.appendChild(wrap);
-   function step(){
-    wrap.innerHTML='';
-    if(idx>=qs.length){
-     var done=el('div','msq_top'); done.appendChild(el('h3',null,E?'Your score':'نتيجتك'));
-     var msg=(E?('You answered '+right+' of '+qs.length+' correctly.'):('أجبت '+right+' من '+qs.length+' إجابة صحيحة.'));
-     done.appendChild(el('p',null,msg));
-     wrap.appendChild(done);
-     var ag=el('button','msq_b',E?'Try again':'أعد المحاولة'); ag.type='button';
-     ag.addEventListener('click',function(){var w=wrap;renderTest();w.parentNode&&w.parentNode.removeChild(w)});
-     wrap.appendChild(ag); return;
-    }
-    var d=qs[idx];
-    wrap.appendChild(el('div','msq_g',(E?'Question ':'السؤال ')+(idx+1)+(E?' of ':' من ')+qs.length));
-    var it=el('div','msq_i');
-    var qd=el('div','msq_q',(E?d.qe:d.q).replace(/\s+/g,' ').trim()); qd.style.setProperty('text-align',E?'left':'right','important'); it.appendChild(qd);
-    var b=el('button','msq_b',E?'Show the answer':'اعرف الإجابة'); b.type='button';
-    var a=el('div','msq_a'); a.style.setProperty('text-align',E?'left':'right','important');
-    a.appendChild(el('b',null,E?'Answer: ':'الإجابة: ')); a.appendChild(document.createTextNode(E?d.ae:d.a));
-    var s2=el('div','msq_s'); s2.appendChild(document.createTextNode((E?'Source: ':'المصدر: ')+(E?d.se:d.s)+' — '));
-    var lk=el('a',null,E?'open':'افتح ↗'); lk.href=d.u; lk.target='_blank'; lk.rel='noopener'; s2.appendChild(lk); a.appendChild(s2);
-    var mk=el('div','msq_mk');
-    var y=el('button','yes',E?'I got it right':'أجبت صح'), nn=el('button',null,E?'I missed it':'أجبت خطأ');
-    y.type='button'; nn.type='button';
-    y.addEventListener('click',function(){right++;idx++;step()});
-    nn.addEventListener('click',function(){idx++;step()});
-    mk.appendChild(y); mk.appendChild(nn); a.appendChild(mk);
-    b.addEventListener('click',function(){a.classList.add('on');b.style.display='none';mk.classList.add('on')});
-    it.appendChild(b); it.appendChild(a); wrap.appendChild(it);
-   }
-   step();
-  }
-  [['all',E?'All topics':'كل الموضوعات']].concat(ORDER.map(function(t){return [t,E?(TPE[t]||t):t]})).forEach(function(p){
-   var b=el('button',p[0]==='all'?'on':null,p[1]); b.type='button';
-   b.addEventListener('click',function(){cur=p[0];[].forEach.call(f.children,function(x){x.classList.remove('on')});b.classList.add('on');paint()});
+  var bBank=el('button',null,T('بنك الأسئلة','Question bank')), bTest=el('button',null,T('اختبر نفسك','Test yourself'));
+  bBank.type='button';bTest.type='button';
+  bBank.classList.toggle('on',state.mode==='bank'); bTest.classList.toggle('on',state.mode==='test');
+  modebar.appendChild(bBank);modebar.appendChild(bTest);box.appendChild(modebar);
+  bBank.addEventListener('click',function(){if(state.mode!=='bank'){state.mode='bank';render()}});
+  bTest.addEventListener('click',function(){if(state.mode!=='test'){state.mode='test';render()}});
+
+  if(state.mode==='test'){renderTest(box);return}
+
+  var srch=el('div','msq_search');
+  var inp=document.createElement('input'); inp.type='search'; inp.value=state.q;
+  inp.placeholder=T('ابحث في الأسئلة والأجوبة…','Search the questions…');
+  inp.setAttribute('aria-label',T('بحث في الأسئلة','Search the questions'));
+  var tmo=null;
+  inp.addEventListener('input',function(){clearTimeout(tmo);tmo=setTimeout(function(){state.q=inp.value;state.shown=PAGE;render()},220)});
+  srch.appendChild(inp);box.appendChild(srch);
+  if(keepFocus){try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}}
+
+  var f=el('div','msq_f');
+  var allBtn=el('button',state.cat==='all'?'on':null,T('كل الموضوعات','All topics'));
+  allBtn.type='button';
+  allBtn.addEventListener('click',function(){state.cat='all';state.shown=PAGE;render()});
+  f.appendChild(allBtn);
+  cats().forEach(function(c){
+   var b=el('button',state.cat===c?'on':null,catName(c)); b.type='button';
+   b.addEventListener('click',function(){state.cat=c;state.shown=PAGE;render()});
    f.appendChild(b);
   });
-  paint();
-  function setMode(m){
-   var isT=(m==='test');
-   bBank.classList.toggle('on',!isT); bTest.classList.toggle('on',isT);
-   bar.style.display=isT?'none':'flex';
-   score.style.display=isT?'':'none';
-   var old=box.querySelectorAll('.msq_g,.msq_i,.msq_test');[].forEach.call(old,function(x){x.parentNode.removeChild(x)});
-   if(isT){renderTest()}else{paint()}
-  }
-  bBank.addEventListener('click',function(){setMode('bank')});
-  bTest.addEventListener('click',function(){setMode('test')});
-  bBank.classList.add('on'); score.style.display='none';
- }
- function preview(){try{return /(\?|&)msq=preview/.test(location.search)||window.__msqOn===1}catch(e){return false}}
- function overlay(){
-  if(document.getElementById('msq_ov'))return;
-  var ov=document.createElement('div');ov.id='msq_ov';
-  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#cdeff7,#a5dfec 55%,#7fd1e2);overflow:auto;padding:12px;-webkit-overflow-scrolling:touch';
-  var inner=document.createElement('div');inner.style.cssText='max-width:1000px;margin:0 auto;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 6px 18px rgba(13,79,92,.12)';
-  var host=document.createElement('div');host.id='masabqat_host';
-  inner.appendChild(host);ov.appendChild(inner);document.body.appendChild(ov);
-  var x=document.createElement('button');x.type='button';x.textContent='×';
-  x.style.cssText='position:fixed;top:10px;left:10px;z-index:100000;width:44px;height:44px;border-radius:50%;border:0;background:#0e7490;color:#fff;font-size:24px;font-weight:700';
-  x.addEventListener('click',function(){ov.parentNode.removeChild(ov)});document.body.appendChild(x);
- }
- var MSQ_ICON='<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4z"/></svg>';
- function navAdd(){
-  try{
-   var d=document.getElementById('dnav'); if(!d)return;
-   var b=d.querySelector('button[data-id="msq"]');
-   if(!b){
-    b=document.createElement('button'); b.setAttribute('data-id','msq'); b.setAttribute('onclick',"show('msq')");
-    var q=d.querySelector('button[data-id="quiz"]');
-    if(q&&q.parentNode)q.parentNode.insertBefore(b,q.nextSibling); else d.appendChild(b);
-   }
-   b.innerHTML=MSQ_ICON+' '+(en()?NAME_EN:NAME_AR);
-  }catch(e){}
- }
- function homeAdd(){
-  try{
-   var chips=document.getElementById('mxchips');
-   if(chips){
-    var c=chips.querySelector('[data-sec="msq"]');
-    if(!c){c=document.createElement('button');c.type='button';c.setAttribute('data-sec','msq');chips.appendChild(c)}
-    c.textContent=(en()?NAME_EN:NAME_AR);
-   }
-   var row=document.querySelector('.shelf-row');
-   if(row){
-    var card=document.getElementById('msq_home');
-    if(!card){card=document.createElement('div');card.className='card';card.id='msq_home';row.appendChild(card)}
-    card.innerHTML='<h2>'+MSQ_ICON+' '+(en()?NAME_EN:NAME_AR)+'</h2><p class="src" style="text-align:right;font-size:16px;line-height:1.7">'+
-     (en()?'Questions checked against the Quran and authentic hadith, with the source written under every answer.':'أسئلة متحقَّق منها من القرآن والحديث الثابت، والمصدر مكتوب تحت كل إجابة.')+
-     '</p><button class="b bprimary" onclick="show(\'msq\')">'+(en()?'Open the questions':'افتح الأسئلة')+'</button>';
-   }
-  }catch(e){}
- }
- var _msqLang=null;
+  box.appendChild(f);
 
- function build(){
+  var list=filtered();
+  box.appendChild(el('div','msq_count',T('عرض '+Math.min(state.shown,list.length)+' من '+list.length+' سؤالاً','Showing '+Math.min(state.shown,list.length)+' of '+list.length)));
+  list.slice(0,state.shown).forEach(function(d){box.appendChild(item(d))});
+  if(list.length>state.shown){
+   var more=el('button','msq_more',T('المزيد ('+(list.length-state.shown)+')','Show more ('+(list.length-state.shown)+')'));
+   more.type='button';
+   more.addEventListener('click',function(){state.shown+=PAGE;render()});
+   box.appendChild(more);
+  }
+  if(!list.length)box.appendChild(el('p','msq_count',T('لا يوجد سؤال مطابق.','No matching question.')));
+ }
+
+ function item(d){
+  var E=en();
+  var it=el('div','msq_i');
+  it.appendChild(el('div','msq_q',(E?(d.qe||d.q):d.q)));
+  var b=el('button','msq_b',T('اعرف الإجابة','Show the answer')); b.type='button';
+  var a=el('div','msq_a');
+  a.appendChild(el('b',null,T('الإجابة: ','Answer: '))); a.appendChild(document.createTextNode(E?(d.ae||d.a):d.a));
+  var s2=el('div','msq_s');
+  s2.appendChild(document.createTextNode(T('المصدر: ','Source: ')+(E?(d.se||d.s):d.s)+' — '));
+  var lk=el('a',null,T('افتح','Open')); lk.href=d.u; lk.target='_blank'; lk.rel='noopener';
+  s2.appendChild(lk); a.appendChild(s2);
+  b.addEventListener('click',function(){a.classList.add('on');b.style.display='none'});
+  it.appendChild(b); it.appendChild(a);
+  return it;
+ }
+
+ function renderTest(box){
+  var pool=filtered().slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
+  var qs=pool.slice(0,TESTN);
+  var idx=0,right=0;
+  var wrap=el('div','msq_test');
+  box.appendChild(el('div','msq_count',T('اختبار من '+qs.length+' أسئلة عشوائية','A quiz of '+qs.length+' random questions')));
+  box.appendChild(wrap);
+  function step(){
+   wrap.innerHTML='';
+   if(idx>=qs.length){
+    wrap.appendChild(el('div','msq_g',T('نتيجتك: '+right+' من '+qs.length,'Your score: '+right+' of '+qs.length)));
+    var ag=el('button','msq_b',T('أعد المحاولة','Try again')); ag.type='button';
+    ag.addEventListener('click',function(){render()});
+    wrap.appendChild(ag); return;
+   }
+   var d=qs[idx];
+   wrap.appendChild(el('div','msq_g',T('السؤال '+(idx+1)+' من '+qs.length,'Question '+(idx+1)+' of '+qs.length)));
+   var it=el('div','msq_i');
+   it.appendChild(el('div','msq_q',(en()?(d.qe||d.q):d.q)));
+   var b=el('button','msq_b',T('اعرف الإجابة','Show the answer')); b.type='button';
+   var a=el('div','msq_a');
+   a.appendChild(el('b',null,T('الإجابة: ','Answer: '))); a.appendChild(document.createTextNode(en()?(d.ae||d.a):d.a));
+   var s2=el('div','msq_s');
+   s2.appendChild(document.createTextNode(T('المصدر: ','Source: ')+(en()?(d.se||d.s):d.s)+' — '));
+   var lk=el('a',null,T('افتح','Open')); lk.href=d.u; lk.target='_blank'; lk.rel='noopener';
+   s2.appendChild(lk); a.appendChild(s2);
+   var mk=el('div','msq_mk');
+   var y=el('button','yes',T('أجبت صح','I got it right')), nn=el('button',null,T('أجبت خطأ','I missed it'));
+   y.type='button';nn.type='button';
+   y.addEventListener('click',function(){right++;idx++;step()});
+   nn.addEventListener('click',function(){idx++;step()});
+   mk.appendChild(y);mk.appendChild(nn);a.appendChild(mk);
+   b.addEventListener('click',function(){a.classList.add('on');b.style.display='none';mk.classList.add('on')});
+   it.appendChild(b);it.appendChild(a);wrap.appendChild(it);
+  }
+  step();
+ }
+
+ function mount(){
   try{
    if(document.getElementById('msq_in'))return;
    var sec=document.getElementById('msq');
@@ -557,16 +515,58 @@
     card.appendChild(inn); sec.appendChild(card);
     anchor.parentNode.insertBefore(sec, anchor.nextSibling);
    }
-   css(); render(); navAdd(); homeAdd(); _msqLang=en();
-   if(!window.__msqHash){window.__msqHash=1;try{window.addEventListener('hashchange',function(){if(location.hash==='#msq'){try{show('msq')}catch(e){}}})}catch(e){}}
-   if(location.hash==='#msq')setTimeout(function(){try{show('msq')}catch(e){}},400);
+   css(); load();
   }catch(e){}
  }
- function boot(){build();setTimeout(build,1200);setTimeout(build,3000)}
+ function navAdd(){
+  try{
+   var d=document.getElementById('dnav'); if(!d)return;
+   var b=d.querySelector('button[data-id="msq"]');
+   if(!b){
+    b=document.createElement('button'); b.setAttribute('data-id','msq'); b.setAttribute('onclick',"show('msq')");
+    var q=d.querySelector('button[data-id="quiz"]');
+    if(q&&q.parentNode)q.parentNode.insertBefore(b,q.nextSibling); else d.appendChild(b);
+   }
+   b.innerHTML=ICON+' '+T(NAME_AR,NAME_EN);
+  }catch(e){}
+ }
+ function homeAdd(){
+  try{
+   var chips=document.getElementById('mxchips');
+   if(chips){
+    var c=chips.querySelector('[data-sec="msq"]');
+    if(!c){c=document.createElement('button');c.type='button';c.setAttribute('data-sec','msq');chips.appendChild(c)}
+    c.textContent=T(NAME_AR,NAME_EN);
+   }
+   var row=document.querySelector('.shelf-row');
+   if(row){
+    var card=document.getElementById('msq_home');
+    if(!card){card=document.createElement('div');card.className='card';card.id='msq_home';row.appendChild(card)}
+    card.innerHTML='<h2>'+ICON+' '+T(NAME_AR,NAME_EN)+'</h2><p class="src" style="text-align:right;font-size:16px;line-height:1.7">'+
+     T('أسئلة متحقَّق منها من القرآن والحديث الثابت، والمصدر مكتوب تحت كل إجابة.','Questions checked against the Quran and authentic hadith, with the source under every answer.')+
+     '</p><button class="b bprimary" onclick="show(\'msq\')">'+T('افتح الأسئلة','Open the questions')+'</button>';
+   }
+  }catch(e){}
+ }
+ function openIfAsked(){
+  try{
+   if(location.hash!=='#msq')return;
+   [250,700,1400,2400,3600].forEach(function(t){setTimeout(function(){
+    try{var sec=document.getElementById('msq');if(sec&&!sec.classList.contains('on'))show('msq')}catch(e){}
+   },t)});
+  }catch(e){}
+ }
+ function boot(){
+  mount(); navAdd(); homeAdd(); openIfAsked();
+  setTimeout(function(){mount();navAdd();homeAdd()},1200);
+  setTimeout(function(){mount();navAdd();homeAdd()},3000);
+ }
+ var _lang=null;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+ try{window.addEventListener('hashchange',function(){if(location.hash==='#msq'){try{show('msq')}catch(e){}}})}catch(e){}
  setInterval(function(){try{
-   if(!document.getElementById('msq_in')){build();return}
-   var l=document.getElementById('msq_in').getAttribute('data-l'); if(l!==(en()?'en':'ar'))render(); var _nb=document.querySelector('#dnav button[data-id="msq"]'); if(en()!==_msqLang||!_nb){_msqLang=en();navAdd();if(!_nb)homeAdd()}
+  if(!document.getElementById('msq_in')){mount()}
+  if(!document.querySelector('#dnav button[data-id="msq"]')){navAdd();homeAdd()}
+  if(en()!==_lang){_lang=en();navAdd();homeAdd();if(document.getElementById('msq_in'))render()}
  }catch(e){}},1500);
 })();
-
