@@ -567,6 +567,7 @@
  setInterval(function(){try{
   if(!document.getElementById('msq_in')){mount()}
   if(!document.querySelector('#dnav button[data-id="msq"]')){navAdd();homeAdd()}
-  if(en()!==_lang){_lang=en();navAdd();homeAdd();if(document.getElementById('msq_in'))render()}
+  var want=en()?'en':'ar', inn=document.getElementById('msq_in');
+  if(inn&&inn.getAttribute('data-l')!==want){_lang=en();navAdd();homeAdd();render()}
  }catch(e){}},1500);
 })();
