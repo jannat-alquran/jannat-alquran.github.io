@@ -3561,9 +3561,9 @@ function tri(){return '<svg class="jqtri" viewBox="0 0 24 24" aria-hidden="true"
 function make(kind){var s=document.createElement('span');s.className='jqx';s.innerHTML=(kind==='t')?tri():arw();return s}
 function fix(n){
   var v=n.nodeValue;if(!v)return;
-  var m=v.match(/^(.*?)([\u2190\u2192\u25C0\u25B6])(.*)$/);
+  var m=v.match(/^(.*?)([\u2190\u2192\u25C0\u25B6\u25B2\u25BC])(.*)$/);
   if(!m)return;
-  var ch=m[2],kind=(ch==='\u25B6'||ch==='\u25C0')?'t':'a';
+  var ch=m[2],kind=(ch==='\u25B6'||ch==='\u25C0'||ch==='\u25B2'||ch==='\u25BC')?'t':'a';
   var frag=document.createDocumentFragment();
   if(m[1])frag.appendChild(document.createTextNode(m[1]));
   frag.appendChild(make(kind));
@@ -3573,7 +3573,7 @@ function fix(n){
 function scan(root){
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),list=[],x;
   while((x=w.nextNode())){
-    if(!x.nodeValue||!/[\u2190\u2192\u25C0\u25B6]/.test(x.nodeValue))continue;
+    if(!x.nodeValue||!/[\u2190\u2192\u25C0\u25B6\u25B2\u25BC]/.test(x.nodeValue))continue;
     var p=x.parentNode;
     if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName))continue;
     if(p.closest&&p.closest('svg,script,style,[data-noi18n]'))continue;
@@ -3586,7 +3586,7 @@ function go(){
   new MutationObserver(function(ms){
     for(var i=0;i<ms.length;i++){var m=ms[i];
       if(m.type==='childList'&&m.addedNodes){for(var j=0;j<m.addedNodes.length;j++){var nd=m.addedNodes[j];
-        if(nd.nodeType===3){if(/[\u2190\u2192\u25C0\u25B6]/.test(nd.nodeValue||''))fix(nd)}
+        if(nd.nodeType===3){if(/[\u2190\u2192\u25C0\u25B6\u25B2\u25BC]/.test(nd.nodeValue||''))fix(nd)}
         else if(nd.nodeType===1)scan(nd)}}}
   }).observe(document.body,{childList:true,subtree:true});
 }
