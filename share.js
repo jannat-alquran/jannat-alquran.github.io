@@ -298,3 +298,6 @@ var n=0;(function t(){n++;if(!document.getElementById('si_links')&&n<25){addLink
 
 /* Jannat: turquoise page identity */
 (function(){try{var s=document.createElement('style');s.id='jq_turq2';s.textContent="html body{background:linear-gradient(160deg,#cdeff7 0%,#a5dfec 55%,#7fd1e2 100%) fixed!important;background-attachment:fixed!important}header,#phd{background:rgba(255,255,255,.86)!important;box-shadow:0 2px 12px rgba(13,95,112,.22)!important;border-bottom:1px solid rgba(14,116,144,.20)!important}.card{background:#fffdf8!important}.ded,footer{color:#0a3f4b!important}";document.head.appendChild(s)}catch(e){}})();
+
+/* Jannat: turquoise header */
+(function(){try{var s=document.createElement('style');s.id='jq_turq3';s.textContent="header,#phd{background:linear-gradient(160deg,#0d6f85,#1293ad 70%,#17a5bd)!important;border-bottom:1px solid rgba(255,255,255,.25)!important;box-shadow:0 2px 12px rgba(8,60,72,.30)!important}header *,header svg,#phd *,#phd svg{color:#ffffff!important;fill:currentColor!important}header button,#phd button{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.45)!important}header a.brand,#phd .brand{color:#fff!important}header .jq-lang{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important}";document.head.appendChild(s)}catch(e){}})();
