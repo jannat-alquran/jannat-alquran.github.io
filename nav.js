@@ -250,3 +250,13 @@
  }
  setTimeout(fix,1200);setInterval(fix,800);
 })();
+
+/* ===== v267: إزالة تكرار اسم الطبعة (كان يظهر مرة كسطر تحت العنوان ومرة كتبويب) ===== */
+(function(){
+ if(window.__jqTafSub)return; window.__jqTafSub=1;
+ function add(){try{var st=document.createElement('style');
+  st.textContent='#jqtaf .jqsub{display:none!important}';
+  document.head.appendChild(st);}catch(e){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+ setTimeout(add,1500);
+})();
