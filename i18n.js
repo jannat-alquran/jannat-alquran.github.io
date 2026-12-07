@@ -190,7 +190,7 @@ function style(){
   'body.dark .jq-lang,html[data-theme="dark"] .jq-lang{background:#122a33;color:#8fd8c0;border-color:#2c5a4d}'+
   'header{flex-wrap:wrap}header>.nav{flex:1 1 100%;min-width:0;max-width:100%}'+
   'header>.nav a{max-width:100%}'+
-  '.nav{min-width:0}';
+  '.nav{min-width:0}html[lang="en"] .nav,html[lang="en"] header>.nav{flex-wrap:wrap!important}';
   document.head.appendChild(s);
 }
 function btn(){
