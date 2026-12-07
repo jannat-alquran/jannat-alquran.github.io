@@ -179,6 +179,7 @@ function translateNode(t){
   if(L==="en"&&/\u2190$/.test(v))v=v.slice(0,-1)+"\u2192";
   var lead=raw.match(/^\s*/)[0],trail=raw.match(/\s*$/)[0];
   t.nodeValue=lead+v+trail;
+  try{if(L==="en"){var pe=t.parentElement;if(pe&&!/[\u0600-\u06FF]/.test(pe.textContent||"")){pe.setAttribute("dir","ltr");if(!pe.style.textAlign)pe.style.textAlign="left"}}}catch(e){}
 }
 function run(){
   var root=document.body;if(!root)return;
