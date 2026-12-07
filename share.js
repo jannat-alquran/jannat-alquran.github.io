@@ -304,3 +304,6 @@ var n=0;(function t(){n++;if(!document.getElementById('si_links')&&n<25){addLink
 
 /* Jannat: header contrast fixes */
 (function(){try{var s=document.createElement('style');s.id='jq_turq4';s.textContent="header select,#phd select{background:#ffffff!important;color:#0e7490!important;border:1px solid rgba(14,116,144,.35)!important}header select option{background:#fff!important;color:#0e7490!important}header .jq-lang{background:#ffffff!important;color:#0e7490!important;border-color:rgba(14,116,144,.45)!important}header .jq-lang svg{color:#0e7490!important}.shelf-h a{color:#0a3f4b!important}.hlabel{color:#0a3f4b!important}";document.head.appendChild(s)}catch(e){}})();
+
+/* Jannat: lang button contrast */
+(function(){try{var s=document.createElement('style');s.id='jq_turq5';s.textContent="header .jq-lang,header .jq-lang *,header .jq-lang svg{color:#0e7490!important;fill:none!important;stroke:currentColor!important}header .jq-lang span{color:#0e7490!important}";document.head.appendChild(s)}catch(e){}})();
