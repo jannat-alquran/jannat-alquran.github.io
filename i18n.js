@@ -18,7 +18,7 @@ var D={
 "كل البرامج ←":"All apps ←",
 "← رجوع":"← Back",
 "العربية":"العربية",
-"شارك":"Share","اللغة":"Language","أ-":"A-","أ+":"A+","نسخ":"Copy","تم النسخ":"Copied","إلغاء":"Cancel","موافق":"OK","التالي":"Next","السابق":"Previous",
+"شارك":"Share","تصغير الخط":"Decrease text size","تكبير الخط":"Increase text size","أعلى الصفحة":"Back to top","أسفل الصفحة":"Go to bottom","رجوع":"Back","تقدم":"Forward","اللغة":"Language","أ-":"A-","أ+":"A+","نسخ":"Copy","تم النسخ":"Copied","إلغاء":"Cancel","موافق":"OK","التالي":"Next","السابق":"Previous",
 "ابحث في الموقع…":"Search the site…","ابحث في الموقع...":"Search the site...","ابحث في آيات القرآن (كلمة أو أكثر)...":"Search the Quran verses (one or more words)...","ابحث عن سورة...":"Search for a surah...","المدينة (بالإنجليزية)":"City (in English)","الدولة (بالإنجليزية)":"Country (in English)","رقم الحديث":"Hadith number","ابحث باسم الكتاب أو المؤلف...":"Search by book or author...","كلمة البحث...":"Search word...","مثال: 3000":"e.g. 3000","مثال: 40":"e.g. 40","الصق نص النسخة هنا":"Paste the copy text here","أضف للمفضلة":"Add to favourites","تبديل المظهر الواضح أو الفاتح":"Toggle the light or clear theme","تنزيل نص هذه الصفحة":"Download this page's text","القائمة":"Menu","مشاركة الموقع":"Share the site","اختيار لغة الموقع":"Choose the site language","بحث في الموقع":"Search the site","الصفحة السابقة":"Previous page","الصفحة التالية":"Next page","الصفحة":"Page","الجزء":"Part","الآية":"Verse","السابقة":"Previous","التالية":"Next",
 /* ---- section / page titles ---- */
 "القرآن الكريم كامل بالرسم العثماني":"The Full Quran in Uthmani Script",
