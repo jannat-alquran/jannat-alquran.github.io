@@ -258,8 +258,8 @@ function buildFS(){
  if(!bar||document.getElementById('si_fs'))return;
  var g=document.createElement('div');g.id='si_fs';
  g.style.cssText='display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #bcd9ea;border-radius:999px;padding:3px;margin-inline-start:8px';
- g.innerHTML='<button type="button" id="si_fsm" aria-label="تصغير الخط" title="تصغير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0e7490;font:inherit;font-size:19px;font-weight:800;line-height:1;cursor:pointer">أ\u2212</button>'
-  +'<button type="button" id="si_fsp" aria-label="تكبير الخط" title="تكبير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0e7490;font:inherit;font-size:21px;font-weight:800;line-height:1;cursor:pointer">أ+</button>';
+ g.innerHTML='<button type="button" id="si_fsm" aria-label="تصغير الخط" title="تصغير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0e7490;font:inherit;font-size:19px;font-weight:800;line-height:1;cursor:pointer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 8.5 5 14 19"/><path d="M5.2 14.5h6.6"/><path d="M18 15h5"/></svg></button>'
+  +'<button type="button" id="si_fsp" aria-label="تكبير الخط" title="تكبير الخط" style="width:44px;height:44px;border:0;border-radius:50%;background:#eef7fd;color:#0e7490;font:inherit;font-size:21px;font-weight:800;line-height:1;cursor:pointer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 8.5 5 14 19"/><path d="M5.2 14.5h6.6"/><path d="M18 15h5"/><path d="M20.5 12.5v5"/></svg></button>';
  bar.appendChild(g);
  document.getElementById('si_fsm').onclick=function(){applyZ(z-0.1,true)};
  document.getElementById('si_fsp').onclick=function(){applyZ(z+0.1,true)};
