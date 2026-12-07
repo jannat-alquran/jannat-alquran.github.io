@@ -280,3 +280,29 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
  setTimeout(fix,1200);setInterval(fix,900);
 })();
+
+/* ===== v269: اسم السورة في عنوان المصحف بالإنجليزية في وضع EN ===== */
+(function(){
+ if(window.__jqSnameEn)return; window.__jqSnameEn=1;
+ function en(){try{return window.jqLang==='en'||/^en/i.test(document.documentElement.lang||'')}catch(e){return false}}
+ function idxName(n){
+  try{
+   var b=document.querySelector('#surahs button[onclick="openS('+n+')"]');
+   if(b){var t=(b.childNodes[0]&&b.childNodes[0].nodeValue||'').trim();var m=/^\s*\d+\s*[.\u0660-\u0669]*\s*(.+)$/.exec(t);if(m&&m[1])return m[1].trim()}
+  }catch(e){}
+  try{if(typeof S!=='undefined'&&S[n-1]&&S[n-1].englishName)return S[n-1].englishName}catch(e){}
+  return '';
+ }
+ function fix(){
+  try{
+   var n=(typeof cur!=='undefined'&&cur)?cur:null;if(!n)return;
+   var el=document.getElementById('sname');if(!el)return;
+   var want='';
+   if(en()){var nm=idxName(n);want=nm?('Surah '+nm):''}
+   else{try{if(typeof S!=='undefined'&&S[n-1]&&S[n-1].name)want=S[n-1].name}catch(e){}}
+   if(want&&(el.textContent||'').trim()!==want)el.textContent=want;
+  }catch(e){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+ setTimeout(fix,1500);setInterval(fix,900);
+})();
