@@ -1,0 +1,229 @@
+/* Jannat Al-Quran - bilingual UI (Arabic / English). Link stays the same. */
+(function(){
+var D={
+/* ---- brand & shared chrome ---- */
+"جنة القرءان":"Jannat Al-Quran",
+"جنة القرءان، موقع إسلامي مجاني بلا إعلانات ·":"Jannat Al-Quran, a free Islamic site with no ads ·",
+"الصفحة الرئيسية":"Home",
+"المحتوى":"What's included",
+"ابدأ الآن":"Start now",
+"إغلاق":"Close",
+"مشاركة":"Share",
+"نسخ الرابط":"Copy link",
+"بحث":"Search",
+"بحث في القرآن":"Search the Quran",
+"عرض الكل ←":"See all ←",
+"كل الأقسام ←":"All sections ←",
+"كل المواقع ←":"All sites ←",
+"كل البرامج ←":"All apps ←",
+"← رجوع":"← Back",
+"العربية":"العربية",
+"شارك":"Share","اللغة":"Language","أ-":"A-","أ+":"A+","نسخ":"Copy","تم النسخ":"Copied","إلغاء":"Cancel","موافق":"OK","التالي":"Next","السابق":"Previous",
+/* ---- section / page titles ---- */
+"القرآن الكريم كامل بالرسم العثماني":"The Full Quran in Uthmani Script",
+"تفسير القرآن الكريم":"Quran Tafsir",
+"أذكار الصباح والمساء":"Morning and Evening Adhkar",
+"أذكار الصباح والمساء وحصن المسلم كامل":"Morning and Evening Adhkar (full Hisn al-Muslim)",
+"الحديث الشريف":"Hadith",
+"إذاعة القرآن الكريم مباشر":"Live Quran Radio",
+"مواقيت الصلاة واتجاه القبلة":"Prayer Times and Qibla",
+"السبحة الإلكترونية":"Digital Tasbeeh",
+"الرقية الشرعية من الكتاب والسنة":"Ruqya from the Quran and Sunnah",
+"ركن الأطفال لتعليم القرآن":"Kids' Quran Corner",
+"مكتبات إسلامية مجانية":"Free Islamic Libraries",
+"تطبيقات سامي":"Sami's Apps",
+"حقوق الملكية":"Copyright",
+"الرئيسية":"Home","القرآن":"Quran","الصلاة":"Prayer","الراديو":"Radio","الأطفال":"Kids","الأسماء":"Names","الأدعية":"Duas",
+"المصحف":"Mushaf","التفسير":"Tafsir","الأذكار":"Adhkar","الحديث":"Hadith",
+"أسماء الله الحسنى":"The 99 Names of Allah",
+"الأربعون النووية":"Al-Arba'un al-Nawawiyya",
+"مواقع مفيدة":"Useful sites",
+"مواقع موثوقة":"Trusted sites",
+"موسوعة الشيوخ":"Scholars Encyclopedia",
+"افتح موسوعة الشيوخ ←":"Open the Scholars Encyclopedia ←",
+"انشر تؤجر":"Share and be rewarded",
+"شارك عبر واتساب":"Share on WhatsApp",
+"علاماتي":"My bookmarks",
+"آية تستوقف قلبك":"A verse that stops your heart",
+"آية أخرى":"Another verse",
+"ابدأ القراءة":"Start reading",
+"ابدأ من هنا":"Start here",
+"يومك مع القرآن":"Your day with the Quran",
+"وردك اليوم":"Today's portion",
+"جرعة اليوم":"Today's dose",
+"رسالة اليوم":"Today's message",
+"سنة اليوم":"Sunnah of the day",
+"تعلّم وتعرّف":"Learn and explore",
+"تحميل التطبيق":"Download the app",
+"تحميل التطبيق (APK)":"Download the app (APK)",
+"فتح":"Open","حفظ":"Save","حفظ الصورة":"Save image","اعرض":"Show","حوّل":"Convert",
+"حفظ الآية كصورة":"Save the verse as an image",
+"نسخ الآية":"Copy the verse",
+"صورة الآية للمشاركة":"Verse image for sharing",
+"عرض التفسير كاملاً":"Show the full tafsir",
+"السورة السابقة":"Previous surah","السورة التالية":"Next surah",
+"قراءة بالصفحات":"Page-by-page reading",
+"أتممت الصفحة والتالية":"I finished this page, next",
+"أتممت قراءة هذه السورة":"I finished this surah",
+"حفظ علامة هنا":"Save a bookmark here",
+"إيقاف":"Stop","تشغيل":"Play","▶ تشغيل":"▶ Play","▶ استماع":"▶ Listen","▶ استماع للآية":"▶ Listen to the verse",
+"إيقاف الصوت":"Mute","إيقاف المؤقت":"Stop the timer",
+"بدون ترجمة":"No translation",
+"موقعي":"My location","عرض المواقيت":"Show prayer times","اتجاه القبلة":"Qibla direction",
+"الصيام التطوعي":"Voluntary fasting","البث الصوتي المباشر":"Live audio stream",
+"غرفة التركيز":"Focus room","قوائم صوتية حسب حالك":"Audio playlists for your mood",
+"مطر":"Rain","أمواج":"Waves","نسيم":"Breeze",
+"١٠ دقائق":"10 minutes","٢٥ دقيقة":"25 minutes","٤٥ دقيقة":"45 minutes",
+"الأحاديث القدسية":"Hadith Qudsi","صحيح البخاري (بالرقم)":"Sahih al-Bukhari (by number)",
+"حديث عشوائي":"Random hadith","وردك اليومي":"Your daily portion",
+"بطاقات الصور":"Image cards","آية":"Verse","حديث":"Hadith","السورة":"Surah","رقم الآية":"Verse number",
+"مع التفسير الميسر":"With the Muyassar tafsir","اعرض الآية":"Show the verse",
+"حالة واتساب (طولية)":"WhatsApp status (portrait)","مربعة":"Square",
+"أدعية مبوّبة":"Duas by topic","وصايا نبوية مختصرة":"Short prophetic counsels",
+"لطائف لغوية":"Language gems","تدبر آية":"Reflect on a verse","أدعية الأنبياء":"Duas of the prophets",
+"محطات السيرة":"Milestones of the Prophet's life","ورد":"Portion","فهرس السور":"Surah index",
+"افتح معراج":"Open Mi'raj","افتح موسوعة الشطرنج":"Open the Chess Encyclopedia","افتح مدار":"Open Madar",
+"رتّل":"Rattil","إذاعة القرآن من القاهرة":"Quran radio from Cairo",
+"فتح القائمة كاملة على يوتيوب ↗":"Open the full playlist on YouTube ↗",
+/* ---- inner page leads & bullets ---- */
+"يجمع قسم الأذكار في «جنة القرءان» أذكار الصباح والمساء من مصادر موثوقة، معروضة كما وردت دون تعديل، بخط عربي واضح وكبير يناسب القراءة اليومية.":"The Adhkar section gathers the morning and evening remembrances from trusted sources, reproduced exactly as narrated, in a large clear Arabic typeface suited to daily reading.",
+"أذكار الصباح والمساء كاملة":"The complete morning and evening adhkar",
+"نصوص منقولة من مصادر موثوقة دون تعديل":"Texts taken from trusted sources with no changes",
+"عدّاد لكل ذكر":"A counter for every dhikr",
+"سبحة إلكترونية مدمجة":"A built-in digital tasbeeh",
+"وضع ليلي للقراءة قبل النوم":"Night mode for reading before sleep",
+"افتح الأذكار ←":"Open the Adhkar ←",
+"يعرض قسم الحديث في «جنة القرءان» أحاديث نبوية شريفة من مصادرها المعتمدة، منقولة كما وردت دون أي تغيير، بخط واضح مريح للقراءة.":"The Hadith section presents prophetic hadiths from their authoritative sources, reproduced exactly as narrated, in a clear typeface that is easy to read.",
+"أحاديث من مصادر معتمدة":"Hadiths from authoritative sources",
+"نصوص منقولة دون تعديل":"Texts reproduced without changes",
+"خط عربي كبير واضح":"A large, clear Arabic typeface",
+"مجاني وبدون إعلانات":"Free and ad-free",
+"افتح الحديث ←":"Open the Hadith ←",
+"قسم التفسير في «جنة القرءان» يعرض تفسير الآيات من مصادر موثوقة ومعتمدة، منقولة كما هي دون أي تعديل، لتفهم معاني القرآن الكريم أثناء القراءة.":"The Tafsir section shows the explanation of the verses from trusted, authoritative sources, reproduced exactly as they are, so you can understand the meanings of the Quran as you read.",
+"تفاسير معتمدة منقولة دون تعديل":"Authoritative tafsirs reproduced without changes",
+"يعرض بجانب النص العثماني مباشرة":"Shown right beside the Uthmani text",
+"ترجمة معاني القرآن بعدة لغات":"Quran meaning translations in several languages",
+"مجاني بالكامل وبدون إعلانات":"Completely free and ad-free",
+"افتح التفسير ←":"Open the Tafsir ←",
+"يقدم موقع «جنة القرءان» المصحف الشريف كاملًا (١١٤ سورة) بالرسم العثماني والتشكيل الكامل، ويُجلب النص لحظيًا من مصدر موثوق، فيقرأه الزائر كما في المصحف المطبوع دون أي تغيير.":"Jannat Al-Quran presents the complete Quran (114 surahs) in the Uthmani script with full vowel marks. The text is fetched live from a trusted source, so you read it exactly as in the printed mushaf, with no changes.",
+"١١٤ سورة بالرسم العثماني والتشكيل الكامل":"114 surahs in the Uthmani script with full vowel marks",
+"استماع للتلاوة بأصوات نخبة من القراء":"Listen to recitation by leading reciters",
+"تفسير وترجمة معاني بعدة لغات":"Tafsir and meaning translation in several languages",
+"وضع ليلي وخطوط كبيرة مريحة":"Night mode and large, comfortable type",
+"يعمل من المتصفح وبدون تسجيل":"Works in the browser with no sign-up",
+"افتح المصحف ←":"Open the Quran ←",
+"يضم قسم الراديو في «جنة القرءان» بثًا مباشرًا لإذاعات القرآن الكريم وتلاوات مستمرة على مدار الساعة، بضغطة واحدة ومن أي جهاز.":"The Radio section carries a live stream of Quran radio and continuous recitation around the clock, in one tap from any device.",
+"بث مباشر على مدار الساعة":"Live around the clock",
+"تلاوات بأصوات قراء متعددين":"Recitations by several reciters",
+"خوادم بديلة تلقائية عند الانقطاع":"Automatic backup servers if the stream drops",
+"افتح الراديو ←":"Open the Radio ←",
+"يحسب قسم المواقيت في «جنة القرءان» أوقات الصلاة لأي مدينة في العالم عبر واجهة Aladhan المجانية، مع اختيار طريقة الحساب المعتمدة في بلدك.":"The Prayer Times section calculates prayer times for any city in the world through the free Aladhan service, with the calculation method used in your country.",
+"مواقيت دقيقة لأي مدينة في العالم":"Accurate times for any city in the world",
+"اختيار طريقة الحساب المعتمدة في بلدك":"Choose the calculation method used in your country",
+"اتجاه القبلة بالبوصلة":"Qibla direction by compass",
+"التاريخ الهجري يوميًا":"The Hijri date every day",
+"افتح المواقيت ←":"Open Prayer Times ←",
+"يجمع قسم الرقية في «جنة القرءان» آيات الرقية الشرعية من القرآن الكريم: الفاتحة، آية الكرسي، خواتيم البقرة، وسور الإخلاص والفلق والناس وغيرها، بالرسم العثماني والتشكيل الكامل من المصحف العثماني.":"The Ruqya section gathers the verses of legal ruqya from the Quran: al-Fatiha, Ayat al-Kursi, the end of al-Baqarah, and Surat al-Ikhlas, al-Falaq and al-Nas, in the Uthmani script with full vowel marks from the Uthmani mushaf.",
+"آيات الرقية من 16 موضعًا من القرآن بالرسم العثماني":"Ruqya verses from 16 places in the Quran, in the Uthmani script",
+"أدعية الرقية موثقة بالمصدر والدرجة والسند":"Ruqya supplications documented with source, grade and chain",
+"الاستماع بصوت الشيخ مشاري العفاسي":"Listen in the voice of Sheikh Mishary al-Afasy",
+"تنبيه بالأحكام الشرعية للرقية":"Notes on the legal rulings of ruqya",
+"افتح الرقية الشرعية ←":"Open the Ruqya ←",
+"يساعدك قسم السبحة في «جنة القرءان» على الذكر في أي وقت: سبحان الله، الحمد لله، الله أكبر، لا إله إلا الله، أستغفر الله، والصلاة على النبي ﷺ.":"The Tasbeeh section helps you remember Allah at any time: Subhan Allah, Alhamdulillah, Allahu Akbar, La ilaha illa Allah, Astaghfirullah, and blessings on the Prophet ﷺ.",
+"ست صيغ ذكر جاهزة بضغطة واحدة":"Six ready dhikr phrases in one tap",
+"عداد كبير مريح للنظر":"A large counter that is easy on the eyes",
+"حفظ العدد على جهازك تلقائيًا":"Your count is saved on your device automatically",
+"زر تصفير لبدء ورد جديد":"A reset button to start a new portion",
+"افتح السبحة ←":"Open the Tasbeeh ←",
+"في «ركن براعم الإيمان» يتعلم الصغار القرآن بصوت «المصحف المعلم» للشيخ محمد صديق المنشاوي رحمه الله: يضغط الطفل السورة فيسمعها ويقرأ نصها المعروض بخط كبير واضح.":"In the Little Believers Corner children learn the Quran with the \"Mu'allim Mushaf\" recording of Sheikh Muhammad Siddiq al-Minshawi, may Allah have mercy on him: the child taps a surah, hears it, and follows its text in a large clear typeface.",
+"المصحف المعلم بصوت الشيخ المنشاوي":"The Mu'allim Mushaf in Sheikh al-Minshawi's voice",
+"نص السورة معروض بخط كبير للمتابعة":"The surah text shown in large type to follow along",
+"سهولة الاختيار بضغطة واحدة":"Easy to pick with one tap",
+"آمن: بلا إعلانات ولا متتبعات":"Safe: no ads and no trackers",
+"افتح ركن الأطفال ←":"Open the Kids' Corner ←",
+"يرشدك قسم المكتبات في «جنة القرءان» إلى موسوعات الفقه والسنة والكتب الإسلامية العامة المجانية القانونية، مع روابطها الرسمية وبيان ترخيص كل مصدر.":"The Libraries section points you to free, legally available encyclopedias of fiqh, sunnah and general Islamic books, with their official links and a statement of each source's licence.",
+"موسوعات فقهية وحديثية معتمدة":"Authoritative fiqh and hadith encyclopedias",
+"مصادر مجانية وقانونية بالكامل":"Sources that are fully free and legal",
+"بيان ترخيص كل مصدر":"The licence stated for every source",
+"روابط رسمية مباشرة":"Direct official links",
+"افتح المكتبات ←":"Open the Libraries ←",
+"صفحة تجمع التطبيقات والمواقع التي صنعها سامي صالح، صاحب موقع «جنة القرءان». كل رابط يفتح موقع التطبيق أو ملف تحميله مباشرة.":"A page gathering the apps and sites built by Sami Saleh, the owner of Jannat Al-Quran. Each link opens the app's site or its download file directly.",
+"معراج: مكتبة عربية مجانية للقراءة والتحميل: كتب التراث والأدب والفكر، حقوقها منتهية أو متاحة مجانًا برابط رسمي.":"Mi'raj: a free Arabic library to read and download, with heritage, literature and thought books whose rights have expired or that are offered free with an official link.",
+"مداد سامي: تطبيق أندرويد لقراءة الكتب والروايات المجانية القانونية. النسخة المرفوعة 1.16.":"Midad Sami: an Android app for reading free, legal books and novels. Uploaded version 1.16.",
+"موسوعة الشطرنج: شطرنج بالعربي: العب وحل الألغاز وتعلّم القواعد والأخطاء الشائعة، وهي مناسبة للمبتدئين.":"Chess Encyclopedia: chess in Arabic. Play, solve puzzles, and learn the rules and common mistakes. Suitable for beginners.",
+"مدار: مباريات اليوم بتوقيت القاهرة، والنتائج والترتيب، ومتابعة الأهلي والزمالك.":"Madar: today's matches in Cairo time, results and standings, following Al-Ahly and Zamalek.",
+"افتح تطبيقات سامي ←":"Open Sami's Apps ←"
+};
+var ATTRS={"placeholder":1,"aria-label":1,"title":1,"alt":1};
+function norm(s){return (s||"").replace(/\s+/g," ").trim()}
+function lang(){
+  try{var l=localStorage.getItem("jq_lang");
+    if(!l){var p=new URLSearchParams(location.search),q=p.get("lang");if(q)l=q}
+    return l==="en"?"en":"ar"}catch(e){return "ar"}
+}
+var L=lang();
+function translateNode(t){
+  var raw=t.nodeValue;if(!raw)return;
+  var k=norm(raw);if(!k)return;
+  var v=D[k];if(!v)return;
+  if(L==="en"&&/\u2190$/.test(v))v=v.slice(0,-1)+"\u2192";
+  var lead=raw.match(/^\s*/)[0],trail=raw.match(/\s*$/)[0];
+  t.nodeValue=lead+v+trail;
+}
+function run(){
+  var root=document.body;if(!root)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,list=[];
+  while((n=w.nextNode())){if(n.nodeValue&&/[\u0600-\u06FF]/.test(n.nodeValue)&&!/(^|\/)(script|style)$/i.test(n.parentNode.nodeName)&&!(n.parentNode.closest&&n.parentNode.closest("script,style,[data-noi18n]")))list.push(n)}
+  for(var i=0;i<list.length;i++)translateNode(list[i]);
+  var els=root.querySelectorAll("[placeholder],[aria-label],[title],[alt]");
+  for(var j=0;j<els.length;j++){var e=els[j];
+    for(var a in ATTRS){var val=e.getAttribute(a);if(!val)continue;var kk=norm(val);if(D[kk])e.setAttribute(a,D[kk])}
+  }
+}
+function style(){
+  var s=document.createElement("style");
+  s.textContent='html[lang="en"]{direction:ltr}html[lang="en"] body{text-align:left}'+
+  'html[lang="en"] .nav{justify-content:flex-start}'+
+  '.jq-lang{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:8px 12px;margin:6px 8px;border:2px solid #cfe3da;border-radius:12px;background:#fff;color:#0f5c4a;font:inherit;font-size:16px;font-weight:700;cursor:pointer;line-height:1}'+
+  '.jq-lang svg{width:20px;height:20px;flex:none}'+
+  'body.dark .jq-lang,html[data-theme="dark"] .jq-lang{background:#122a33;color:#8fd8c0;border-color:#2c5a4d}'+
+  'header{flex-wrap:wrap}';
+  document.head.appendChild(s);
+}
+function btn(){
+  if(document.querySelector(".jq-lang"))return;
+  var b=document.createElement("button");
+  b.className="jq-lang";b.type="button";
+  b.setAttribute("aria-label",L==="en"?"التبديل إلى العربية":"Switch to English");
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span>'+(L==="en"?"العربية":"EN")+'</span>';
+  b.addEventListener("click",function(){
+    try{localStorage.setItem("jq_lang",L==="en"?"ar":"en")}catch(e){}
+    var u=location.href.replace(/([?&])lang=(en|ar)&?/,"$1").replace(/[?&]$/,"");
+    location.href=u;
+  });
+  var h=document.querySelector("header")||document.querySelector(".wrap")||document.body;
+  h.appendChild(b);
+}
+function start(){
+  document.documentElement.lang=L;
+  document.documentElement.dir=L==="en"?"ltr":"rtl";
+  style();
+  if(L==="en"){
+    run();
+    var t=norm(document.title),tt=D[t];
+    if(tt)document.title=tt;
+    new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){var m=muts[i];
+        if(m.type==="childList"&&m.addedNodes&&m.addedNodes.length){
+          for(var j=0;j<m.addedNodes.length;j++){var nd=m.addedNodes[j];
+            if(nd.nodeType===3)translateNode(nd);
+            else if(nd.nodeType===1){var ww=document.createTreeWalker(nd,NodeFilter.SHOW_TEXT,null,false),x;while((x=ww.nextNode()))translateNode(x)}}}
+      }
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  btn();
+  window.jqLang=L;
+  window.jqSetLang=function(l){try{localStorage.setItem("jq_lang",l)}catch(e){};location.reload()};
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
