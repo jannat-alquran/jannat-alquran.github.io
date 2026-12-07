@@ -19,7 +19,7 @@ var D={
 "← رجوع":"← Back",
 "العربية":"العربية",
 "شارك":"Share","تصغير الخط":"Decrease text size","تكبير الخط":"Increase text size","أعلى الصفحة":"Back to top","أسفل الصفحة":"Go to bottom","رجوع":"Back","تقدم":"Forward","اللغة":"Language","أ-":"A-","أ+":"A+","نسخ":"Copy","تم النسخ":"Copied","إلغاء":"Cancel","موافق":"OK","التالي":"Next","السابق":"Previous",
-"ابحث في الموقع…":"Search the site…","ابحث في الموقع...":"Search the site...","ابحث في آيات القرآن (كلمة أو أكثر)...":"Search the Quran verses (one or more words)...","ابحث عن سورة...":"Search for a surah...","المدينة (بالإنجليزية)":"City (in English)","الدولة (بالإنجليزية)":"Country (in English)","رقم الحديث":"Hadith number","ابحث باسم الكتاب أو المؤلف...":"Search by book or author...","كلمة البحث...":"Search word...","مثال: 3000":"e.g. 3000","مثال: 40":"e.g. 40","الصق نص النسخة هنا":"Paste the copy text here","أضف للمفضلة":"Add to favourites","تبديل المظهر الواضح أو الفاتح":"Toggle the light or clear theme","تنزيل نص هذه الصفحة":"Download this page's text","القائمة":"Menu","مشاركة الموقع":"Share the site","اختيار لغة الموقع":"Choose the site language","بحث في الموقع":"Search the site","الصفحة السابقة":"Previous page","الصفحة التالية":"Next page","الصفحة":"Page","الجزء":"Part","الآية":"Verse","السابقة":"Previous","التالية":"Next",
+"ابحث في الموقع…":"Search the site…","ابحث في الموقع...":"Search the site...","ابحث في آيات القرآن (كلمة أو أكثر)...":"Search the Quran verses (one or more words)...","ابحث عن سورة...":"Search for a surah...","المدينة (بالإنجليزية)":"City (in English)","الدولة (بالإنجليزية)":"Country (in English)","رقم الحديث":"Hadith number","ابحث باسم الكتاب أو المؤلف...":"Search by book or author...","كلمة البحث...":"Search word...","مثال: 3000":"e.g. 3000","مثال: 40":"e.g. 40","الصق نص النسخة هنا":"Paste the copy text here","أضف للمفضلة":"Add to favourites","تبديل المظهر الواضح أو الفاتح":"Toggle the light or clear theme","الوضع الليلي":"Night mode","تنزيل نص هذه الصفحة":"Download this page's text","القائمة":"Menu","مشاركة الموقع":"Share the site","اختيار لغة الموقع":"Choose the site language","بحث في الموقع":"Search the site","الصفحة السابقة":"Previous page","الصفحة التالية":"Next page","الصفحة":"Page","الجزء":"Part","الآية":"Verse","السابقة":"Previous","التالية":"Next",
 /* ---- section / page titles ---- */
 "القرآن الكريم كامل بالرسم العثماني":"The Full Quran in Uthmani Script",
 "تفسير القرآن الكريم":"Quran Tafsir",
@@ -197,7 +197,7 @@ function btn(){
   if(document.querySelector(".jq-lang"))return;
   var b=document.createElement("button");
   b.className="jq-lang";b.type="button";
-  b.setAttribute("aria-label",L==="en"?"التبديل إلى العربية":"Switch to English");
+  b.setAttribute("aria-label",L==="en"?"Switch to Arabic":"التبديل إلى الإنجليزية");
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span>'+(L==="en"?"AR":"EN")+'</span>';
   b.addEventListener("click",function(){
     try{localStorage.setItem("jq_lang",L==="en"?"ar":"en")}catch(e){}
@@ -217,12 +217,13 @@ function start(){
     if(tt)document.title=tt;
     new MutationObserver(function(muts){
       for(var i=0;i<muts.length;i++){var m=muts[i];
+        if(m.type==="attributes"){var ael=m.target,an=m.attributeName,av=ael.getAttribute(an),ak=norm(av);if(ak&&D[ak]&&D[ak]!==av)ael.setAttribute(an,D[ak]);continue;}
         if(m.type==="childList"&&m.addedNodes&&m.addedNodes.length){
           for(var j=0;j<m.addedNodes.length;j++){var nd=m.addedNodes[j];
             if(nd.nodeType===3)translateNode(nd);
             else if(nd.nodeType===1){var ww=document.createTreeWalker(nd,NodeFilter.SHOW_TEXT,null,false),x;while((x=ww.nextNode()))translateNode(x)}}}
       }
-    }).observe(document.body,{childList:true,subtree:true});
+    }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-label","title","placeholder","alt"]});
   }
   btn();
   window.jqLang=L;
