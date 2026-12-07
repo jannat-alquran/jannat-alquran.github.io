@@ -708,5 +708,85 @@
 "s": "صحيح البخاري ٥١٨٥، ٥١٨٦",
 "se": "Sahih al-Bukhari 5185, 5186",
 "u": "https://sunnah.com/bukhari:5186"
+},
+{
+"t": "الصلاة",
+"q": "ما أفضل الصلاة بعد الصلوات المفروضة؟",
+"a": "صلاة الليل؛ قال النبي صلى الله عليه وسلم: «أَفْضَلُ الصِّيَامِ بَعْدَ رَمَضَانَ شَهْرُ اللَّهِ الْمُحَرَّمُ، وَأَفْضَلُ الصَّلَاةِ بَعْدَ الْفَرِيضَةِ صَلَاةُ اللَّيْلِ».",
+"qe": "Which prayer is best after the obligatory prayers?",
+"ae": "The night prayer. The Prophet said: \"The best fast after Ramadan is the month of Allah, al-Muharram, and the best prayer after the obligatory one is the night prayer.\"",
+"s": "صحيح مسلم ١١٦٣",
+"se": "Sahih Muslim 1163",
+"u": "https://sunnah.com/muslim:1163"
+},
+{
+"t": "الصلاة",
+"q": "كم تفضل صلاة الجماعة صلاة الفرد؟",
+"a": "بسبع وعشرين درجة؛ قال النبي صلى الله عليه وسلم: «صَلَاةُ الْجَمَاعَةِ تَفْضُلُ صَلَاةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً».",
+"qe": "By how much does praying in congregation exceed praying alone?",
+"ae": "By twenty-seven degrees. The Prophet said: \"The prayer in congregation is twenty-seven times superior to the prayer offered by a person alone.\"",
+"s": "صحيح البخاري ٦٤٥",
+"se": "Sahih al-Bukhari 645",
+"u": "https://sunnah.com/bukhari:645"
+},
+{
+"t": "الصلاة",
+"q": "كم صلاة مفروضة على المسلم في اليوم والليلة؟",
+"a": "خمس صلوات؛ قال النبي صلى الله عليه وسلم للبدوي الذي سأله عن شرائع الإسلام: «وَزَعَمَ رَسُولُكَ أَنَّ عَلَيْنَا خَمْسَ صَلَوَاتٍ فِي يَوْمِنَا وَلَيْلَتِنَا» قال: «صَدَقَ».",
+"qe": "How many prayers are obligatory on a Muslim each day and night?",
+"ae": "Five. The Prophet confirmed to the bedouin who asked about the pillars of Islam that five prayers were made obligatory in the day and the night.",
+"s": "صحيح مسلم ١٢",
+"se": "Sahih Muslim 12",
+"u": "https://sunnah.com/muslim:12"
+},
+{
+"t": "الأيمان والنذور",
+"q": "ما حكم الحلف بغير الله؟",
+"a": "منهي عنه؛ قال النبي صلى الله عليه وسلم: «مَنْ حَلَفَ بِغَيْرِ اللَّهِ فَقَدْ كَفَرَ أَوْ أَشْرَكَ»، وفسّره بعض أهل العلم على التغليظ والتحذير الشديد، لا على الخروج من الملة.",
+"qe": "What is the ruling on swearing by something other than Allah?",
+"ae": "It is forbidden. The Prophet said: \"Whoever swears by other than Allah has committed disbelief or shirk\" - and scholars explained this as a severe warning, not as leaving the faith.",
+"s": "سنن الترمذي ١٥٣٥ (صححه الألباني)",
+"se": "Jami' at-Tirmidhi 1535 (graded authentic)",
+"u": "https://sunnah.com/tirmidhi:1535"
+},
+{
+"t": "الأيمان والنذور",
+"q": "ما حكم النذر في الطاعة والمعصية؟",
+"a": "قال النبي صلى الله عليه وسلم: «مَنْ نَذَرَ أَنْ يُطِيعَ اللَّهَ فَلْيُطِعْهُ، وَمَنْ نَذَرَ أَنْ يَعْصِيَهُ فَلَا يَعْصِهِ».",
+"qe": "What is the ruling on a vow to obey or to disobey Allah?",
+"ae": "The Prophet said: \"Whoever vows to obey Allah should obey Him, and whoever vows to disobey Him should not disobey Him.\"",
+"s": "صحيح البخاري ٦٦٩٦",
+"se": "Sahih al-Bukhari 6696",
+"u": "https://sunnah.com/bukhari:6696"
+},
+{
+"t": "القرآن والتفسير",
+"q": "ما السورة التي تعدل ثلث القرآن؟",
+"a": "سورة الإخلاص؛ قال النبي صلى الله عليه وسلم: «وَالَّذِي نَفْسِي بِيَدِهِ إِنَّهَا لَتَعْدِلُ ثُلُثَ الْقُرْآنِ».",
+"qe": "Which surah equals one third of the Quran?",
+"ae": "Surat al-Ikhlas. The Prophet said: \"By Him in whose hand is my soul, it is equal to one third of the Quran.\"",
+"s": "صحيح البخاري ٥٠١٣",
+"se": "Sahih al-Bukhari 5013",
+"u": "https://sunnah.com/bukhari:5013"
+},
+{
+"t": "القرآن والتفسير",
+"q": "ما أعظم سورة في القرآن؟",
+"a": "سورة الفاتحة؛ قال النبي صلى الله عليه وسلم: «{الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ} هِيَ السَّبْعُ الْمَثَانِي وَالْقُرْآنُ الْعَظِيمُ الَّذِي أُوتِيتُهُ».",
+"qe": "Which is the greatest surah of the Quran?",
+"ae": "Surat al-Fatihah. The Prophet said of \"Praise be to Allah, the Lord of the worlds\": \"It is the seven oft-repeated verses and the great Quran given to me.\"",
+"s": "صحيح البخاري ٤٤٧٤",
+"se": "Sahih al-Bukhari 4474",
+"u": "https://sunnah.com/bukhari:4474"
+},
+{
+"t": "الأسرة",
+"q": "ما جزاء صلة الرحم في الدنيا؟",
+"a": "قال النبي صلى الله عليه وسلم: «مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ، وَيُنْسَأَ لَهُ فِي أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ».",
+"qe": "What is the worldly reward for keeping ties of kinship?",
+"ae": "The Prophet said: \"Whoever loves that his provision be expanded and his life prolonged should keep good relations with his kin.\"",
+"s": "صحيح البخاري ٥٩٨٦",
+"se": "Sahih al-Bukhari 5986",
+"u": "https://sunnah.com/bukhari:5986"
 }
 ]
