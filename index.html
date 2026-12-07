@@ -403,7 +403,7 @@ button{font-family:inherit}
 </div></div>
 </section>
 
-<section id="quran"><div class="card" id="mine"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v18l-7-4.5L5 22V4a2 2 0 0 1 2-2z"/></svg> علاماتي</h2><div id="wird"></div><div id="lastb"></div><div id="bms"></div>
+<section id="quran"><div class="card" id="openc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 5.5h5a3.5 3.5 0 0 1 3.5 3.5V20a3 3 0 0 0-3-3H2.5zM21.5 5.5h-5A3.5 3.5 0 0 0 13 9V20a3 3 0 0 1 3-3h5.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg> <span>افتح المصحف</span></h2><p class="src" id="opencs" style="text-align:right;font-size:17px;line-height:1.9">لم تحدد موضعًا بعد. سيبدأ من سورة الفاتحة.</p><div style="text-align:center"><button class="b" type="button" onclick="openQuran()" style="font-size:20px;padding:14px 28px">افتح المصحف</button></div></div><div class="card" id="mine"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v18l-7-4.5L5 22V4a2 2 0 0 1 2-2z"/></svg> علاماتي</h2><div id="wird"></div><div id="lastb"></div><div id="bms"></div>
  <input id="vq" placeholder="ابحث في آيات القرآن (كلمة أو أكثر)..." style="width:100%;color:#17303a;cursor:text;margin-top:8px" onkeydown="if(event.key==='Enter')vsearch()"><button class="b" onclick="vsearch()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm6.3 12.3l1.4-1.4 4.3 4.3-1.4 1.4z"/></svg> بحث</button><div id="vres"></div></div>
  <div class="card" id="pgc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5zM8 12h8v1.6H8zM8 16h8v1.6H8z"/></svg> قراءة بالصفحات</h2>
 <div class="tfnav"><button class="b" onclick="pgGo(1)" aria-label="الصفحة السابقة">›</button><select id="pgn" onchange="pgLoad()" aria-label="الصفحة"></select><button class="b" onclick="pgGo(-1)" aria-label="الصفحة التالية">‹</button></div>
@@ -413,7 +413,7 @@ button{font-family:inherit}
  <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 5.5h5a3.5 3.5 0 0 1 3.5 3.5V20a3 3 0 0 0-3-3H2.5zM21.5 5.5h-5A3.5 3.5 0 0 0 13 9V20a3 3 0 0 1 3-3h5.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg> <span data-i="quranT">القرآن الكريم</span></h2>
  <input id="q" placeholder="ابحث عن سورة..." data-ip="searchS" style="width:100%;color:#17303a;cursor:text">
  <div class="grid" id="surahs"></div></div>
- <div class="card" id="reader" style="display:none"><h2 id="sname"></h2><div style="text-align:center"><button class="b" onclick="markSur()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 13.5l-4-4 1.6-1.6 2.4 2.4 5.9-5.9 1.6 1.6z"/></svg> أتممت قراءة هذه السورة</button></div>
+ <div class="card" id="reader" style="display:none"><h2 id="sname"></h2><div style="text-align:center;margin:6px 0"><button class="b" type="button" onclick="jqIdx()" style="font-size:17px">فهرس السور</button><button class="b" type="button" onclick="jqPage()" style="font-size:17px">رقم الصفحة</button></div><div style="text-align:center"><button class="b" onclick="markSur()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 13.5l-4-4 1.6-1.6 2.4 2.4 5.9-5.9 1.6 1.6z"/></svg> أتممت قراءة هذه السورة</button></div>
  <div>القارئ: <select id="rec"></select> <button class="b" onclick="playSurah()"><span data-i="listen">▶ استماع</span></button></div>
  <audio id="qa" controls preload="none"></audio><div class="src" style="font-size:15px;line-height:1.8">المصدر: mp3quran.net، ويصرّح الموقع بأن مواده متاحة للجميع. روابط استماع فقط ولا نستضيف أي ملف.</div>
  <div class="src">اضغط على أي آية لتسمعها وتقرأ تفسيرها الميسر في مكانها</div>
@@ -3516,7 +3516,7 @@ var tries=0;
   if(chips)chips.addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     var sec=b.getAttribute('data-sec');
-    if(sec&&typeof show==='function'){show(sec);try{hideSplash()}catch(x){}}
+    if(sec==='quran'&&typeof openQuran==='function'){openQuran()}else if(sec&&typeof show==='function'){show(sec);try{hideSplash()}catch(x){}}
     [].forEach.call(chips.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});
   });
   var q=document.getElementById('mxq');
@@ -3676,6 +3676,40 @@ function goN(){
   });
 }
 setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000);
-})();</script><script>try{fetch("/versions.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(v){var e=document.querySelectorAll("[data-ver]");for(var i=0;i<e.length;i++){var k=e[i].getAttribute("data-ver");if(v[k])e[i].textContent=v[k]}}).catch(function(){})}catch(e){}</script></body></html>
+})();</script><script>try{fetch("/versions.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(v){var e=document.querySelectorAll("[data-ver]");for(var i=0;i<e.length;i++){var k=e[i].getAttribute("data-ver");if(v[k])e[i].textContent=v[k]}}).catch(function(){})}catch(e){}</script><script>
+(function(){
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ function last(){try{return JSON.parse(localStorage.getItem('jq_last')||'null')}catch(e){return null}}
+ function save(o){try{localStorage.setItem('jq_last',JSON.stringify(o))}catch(e){}}
+ function nmz(n){try{var x=S.find(function(s){return s.number==n});return x?x.name.replace('سُورَةُ ',''):('سورة '+n)}catch(e){return 'سورة '+n}}
+ function dig(n){try{return (window.jqLang==='en')?String(n):(window.mbAr?mbAr(n):String(n))}catch(e){return String(n)}}
+ window.jqOpenLabel=function(){
+  var el=document.getElementById('opencs');if(!el)return;
+  var l=last();
+  if(!l||!l.s){el.textContent='لم تحدد موضعًا بعد. سيبدأ من سورة الفاتحة.';return}
+  el.textContent='آخر موضع: '+nmz(l.s)+' · آية '+dig(l.a||1);
+  try{fetch('https://api.alquran.cloud/v1/ayah/'+l.s+':'+(l.a||1)).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.data&&d.data.page){el.textContent='آخر موضع: '+nmz(l.s)+' · آية '+dig(l.a||1)+' · صفحة '+dig(d.data.page)}
+  }).catch(function(){})}catch(e){}
+ };
+ window.jqGoAyah=function(a){var vs=document.querySelectorAll('#text .v');var el=vs[a-1];if(!el)return;try{el.scrollIntoView({block:'center'})}catch(e){}try{el.classList.add('sel')}catch(e){}};
+ window.jqIdx=function(){var g=document.getElementById('surahs');var c=g&&g.closest('.card');if(c)try{c.scrollIntoView({block:'start'})}catch(e){}};
+ window.jqPage=function(){var p=document.getElementById('pgc');if(p)try{p.scrollIntoView({block:'start'})}catch(e){}};
+ window.openQuran=function(){
+  try{hideSplash()}catch(e){}
+  try{show('quran')}catch(e){}
+  var ch=document.getElementById('mxchips');
+  if(ch)[].forEach.call(ch.querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute('data-sec')==='quran')});
+  var l=last(),s=(l&&l.s)?l.s:1,a=(l&&l.a)?l.a:1;
+  try{openS(s).then(function(){save({s:s,a:a});if(a>1)setTimeout(function(){jqGoAyah(a)},600);jqOpenLabel()})}catch(e){}
+ };
+ ready(function(){
+  var g=document.getElementById('surahs');var c=g&&g.closest('.card');if(c)c.id='idxcard';
+  var _p=window.pick;if(typeof _p==='function')window.pick=function(a,el){save({s:cur,a:a});return _p.apply(this,arguments)};
+  var _o=window.openS;if(typeof _o==='function')window.openS=function(n){save({s:n,a:1});return _o.apply(this,arguments)};
+  jqOpenLabel();
+ });
+})();
+</script></body></html>
 
 
