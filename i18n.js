@@ -179,6 +179,7 @@ m=k.match(/^(.+?) \(([\u0660-\u0669\d]+)\)$/);if(m&&D[m[1]])return en(D[m[1]]+' 
 m=k.match(/^(.+?): ([\u0660-\u0669\d]+)$/);if(m){var qs=sq(m[1]);if(qs)return en(qs+': '+m[2]);var sn=m[1].replace(/[\u064B-\u0652\u0670]/g,'');if(D[sn])return en(D[sn]+': '+m[2])}
 m=k.match(/^سورة\s+(.+?)\s*-\s*آية\s*([\u0660-\u0669\d]+)$/);if(m){var qq=sq(m[1]);if(qq)return en(qq+': '+m[2])}
 m=k.match(/^سورة\s+(.+?)\s*·\s*الآيات من\s*(.+?)\s*إلى\s*(.+)$/);if(m){var q3=sq(m[1]);if(q3)return en(q3+', verses '+m[2]+' to '+m[3])}
+m=k.match(/^صفحة ([\u0660-\u0669\d]+) · جزء ([\u0660-\u0669\d]+) · ([\u0660-\u0669\d]+) آية$/);if(m)return 'Page '+m[1]+' · Part '+m[2]+' · '+m[3]+' verses';
 m=k.match(/^آخر موضع: (.+?) · آية ([\u0660-\u0669\d]+) · صفحة ([\u0660-\u0669\d]+)$/);if(m){var q4=sq(m[1])||m[1];return 'Last position: '+q4+' · verse '+m[2]+' · page '+m[3]}
 m=k.match(/^آخر موضع: (.+?) · آية ([\u0660-\u0669\d]+)$/);if(m){var q5=sq(m[1])||m[1];return 'Last position: '+q5+' · verse '+m[2]}
 return null}
