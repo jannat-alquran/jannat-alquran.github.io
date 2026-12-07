@@ -788,5 +788,65 @@
 "s": "صحيح البخاري ٥٩٨٦",
 "se": "Sahih al-Bukhari 5986",
 "u": "https://sunnah.com/bukhari:5986"
+},
+{
+"t": "الطهارة",
+"q": "كم مرة يُغسل الإناء إذا شرب منه الكلب؟",
+"a": "سبع مرات؛ قال النبي صلى الله عليه وسلم: «إِذَا شَرِبَ الْكَلْبُ فِي إِنَاءِ أَحَدِكُمْ فَلْيَغْسِلْهُ سَبْعًا».",
+"qe": "How many times is a vessel washed if a dog drinks from it?",
+"ae": "Seven times. The Prophet said: \"If a dog drinks from the utensil of any one of you, wash it seven times.\"",
+"s": "صحيح البخاري ١٧٢",
+"se": "Sahih al-Bukhari 172",
+"u": "https://sunnah.com/bukhari:172"
+},
+{
+"t": "الزكاة",
+"q": "ما نصاب زكاة الغنم؟",
+"a": "أربعون شاة، وفيها شاة واحدة؛ جاء في كتاب الصدقة الذي كتبه أبو بكر رضي الله عنه: «فِي صَدَقَةِ الْغَنَمِ فِي سَائِمَتِهَا إِذَا كَانَتْ أَرْبَعِينَ إِلَى عِشْرِينَ وَمِائَةٍ شَاةٌ».",
+"qe": "What is the minimum number of sheep on which zakat is due?",
+"ae": "Forty sheep, and the zakat is one sheep. The written instruction of Abu Bakr states: for grazing sheep, when they number from forty up to one hundred and twenty, one sheep is due.",
+"s": "صحيح البخاري ١٤٥٤",
+"se": "Sahih al-Bukhari 1454",
+"u": "https://sunnah.com/bukhari:1454"
+},
+{
+"t": "المعاملات",
+"q": "ما أنواع البيع التي نهى عنها النبي صلى الله عليه وسلم؟",
+"a": "نهى عن بيع الحصاة وبيع الغرر؛ أي البيع الذي فيه جهالة ومخاطرة.",
+"qe": "Which kinds of sale did the Prophet forbid?",
+"ae": "He forbade the sale determined by throwing pebbles and any sale involving uncertainty (gharar).",
+"s": "صحيح مسلم ١٥١٣",
+"se": "Sahih Muslim 1513",
+"u": "https://sunnah.com/muslim:1513"
+},
+{
+"t": "الصحابة",
+"q": "من الذي قال له النبي صلى الله عليه وسلم: «فَهَلْ أَنْتُمْ تَارِكُو لِي صَاحِبِي»؟",
+"a": "أبو بكر الصديق رضي الله عنه، حين واجه الناس في شأنه بعد خلافه مع عمر رضي الله عنه.",
+"qe": "About whom did the Prophet say: \"Will you then leave my companion to me?\"",
+"ae": "Abu Bakr, when he defended him before the people after his disagreement with Umar.",
+"s": "صحيح البخاري ٣٦٦١",
+"se": "Sahih al-Bukhari 3661",
+"u": "https://sunnah.com/bukhari:3661"
+},
+{
+"t": "الدعاء والذكر",
+"q": "ما أفضل الذكر وأفضل الدعاء؟",
+"a": "قال النبي صلى الله عليه وسلم: «أَفْضَلُ الذِّكْرِ لَا إِلَهَ إِلَّا اللَّهُ، وَأَفْضَلُ الدُّعَاءِ الْحَمْدُ لِلَّهِ».",
+"qe": "What is the best remembrance and the best supplication?",
+"ae": "The Prophet said: \"The best remembrance is 'there is no god but Allah', and the best supplication is 'all praise is due to Allah'.\"",
+"s": "سنن الترمذي ٣٣٨٣ (حسن)",
+"se": "Jami' at-Tirmidhi 3383 (graded hasan)",
+"u": "https://sunnah.com/tirmidhi:3383"
+},
+{
+"t": "الصوم",
+"q": "على من يجب صوم رمضان؟",
+"a": "على كل مسلم شهد الشهر وكان قادرًا؛ قال تعالى: «فَمَن شَهِدَ مِنكُمُ الشَّهْرَ فَلْيَصُمْهُ»، ورخّص للمريض والمسافر في القضاء.",
+"qe": "Who is obliged to fast Ramadan?",
+"ae": "Every Muslim who witnesses the month and is able to fast: \"So whoever of you witnesses the month, let him fast it.\" The sick and the traveller are permitted to make up the days later.",
+"s": "سورة البقرة، الآية ١٨٥",
+"se": "Surah al-Baqarah, verse 185",
+"u": "https://quran.com/2/185"
 }
 ]
