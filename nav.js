@@ -307,7 +307,7 @@
  setTimeout(fix,1500);setInterval(fix,900);
 })();
 
-/* ===== v276: قسم «أسئلة وأجوبة» — بنك أسئلة موثّق، يتوسّع على دفعات =====
+/* ===== v277: قسم «أسئلة وأجوبة» — بنك أسئلة موثّق، يتوسّع على دفعات =====
    البيانات في qa.json بجوار الصفحة. كل عنصر: {t: الموضوع, q/a: السؤال والجواب بالعربية,
    qe/ae: بالإنجليزية, s/se: سطر المصدر, u: رابط المصدر الذي يُفتح}.
    قواعد الإدخال: لا سؤال بلا مصدر (آية بسورتها ورقمها، أو حديث بكتابه ورقمه ودرجته،
@@ -327,6 +327,7 @@
   if(txt!=null){var s=String(txt);e.textContent=(/^(button|b|a|h3)$/i.test(tag)&&s.length<=42)?s+'\u200B':s}
   return e}
  function T(ar,enTxt){return en()?enTxt:ar}
+ function num(n){try{return (en()||typeof window.mbAr!=='function')?String(n):window.mbAr(n)}catch(e){return String(n)}}
 
  function css(){
   if(document.getElementById('msq_css'))return;
@@ -438,10 +439,10 @@
   box.appendChild(f);
 
   var list=filtered();
-  box.appendChild(el('div','msq_count',T('عرض '+Math.min(state.shown,list.length)+' من '+list.length+' سؤالاً','Showing '+Math.min(state.shown,list.length)+' of '+list.length)));
+  box.appendChild(el('div','msq_count',T('عرض '+num(Math.min(state.shown,list.length))+' من '+num(list.length)+' سؤالاً','Showing '+Math.min(state.shown,list.length)+' of '+list.length)));
   list.slice(0,state.shown).forEach(function(d){box.appendChild(item(d))});
   if(list.length>state.shown){
-   var more=el('button','msq_more',T('المزيد ('+(list.length-state.shown)+')','Show more ('+(list.length-state.shown)+')'));
+   var more=el('button','msq_more',T('المزيد ('+num(list.length-state.shown)+')','Show more ('+(list.length-state.shown)+')'));
    more.type='button';
    more.addEventListener('click',function(){state.shown+=PAGE;render()});
    box.appendChild(more);
@@ -471,18 +472,18 @@
   var qs=pool.slice(0,TESTN);
   var idx=0,right=0;
   var wrap=el('div','msq_test');
-  box.appendChild(el('div','msq_count',T('اختبار من '+qs.length+' أسئلة عشوائية','A quiz of '+qs.length+' random questions')));
+  box.appendChild(el('div','msq_count',T('اختبار من '+num(qs.length)+' أسئلة عشوائية','A quiz of '+qs.length+' random questions')));
   box.appendChild(wrap);
   function step(){
    wrap.innerHTML='';
    if(idx>=qs.length){
-    wrap.appendChild(el('div','msq_g',T('نتيجتك: '+right+' من '+qs.length,'Your score: '+right+' of '+qs.length)));
+    wrap.appendChild(el('div','msq_g',T('نتيجتك: '+num(right)+' من '+num(qs.length),'Your score: '+right+' of '+qs.length)));
     var ag=el('button','msq_b',T('أعد المحاولة','Try again')); ag.type='button';
     ag.addEventListener('click',function(){render()});
     wrap.appendChild(ag); return;
    }
    var d=qs[idx];
-   wrap.appendChild(el('div','msq_g',T('السؤال '+(idx+1)+' من '+qs.length,'Question '+(idx+1)+' of '+qs.length)));
+   wrap.appendChild(el('div','msq_g',T('السؤال '+num(idx+1)+' من '+num(qs.length),'Question '+(idx+1)+' of '+qs.length)));
    var it=el('div','msq_i');
    it.appendChild(el('div','msq_q',(en()?(d.qe||d.q):d.q)));
    var b=el('button','msq_b',T('اعرف الإجابة','Show the answer')); b.type='button';
