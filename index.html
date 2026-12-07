@@ -1101,7 +1101,7 @@ function renderAK(){const box=$('ak');if(!box)return;
 function akG(g){const b=$('akb');if(!b)return;
  let h='<h3 style="color:#0e7490;margin:12px 0 6px;font-size:21px">'+akEsc(ADK[g][0])+'</h3><div class="grid">';
  ADK[g][1].forEach(function(c,ci){h+='<button class="b" style="font-size:17px" onclick="akC('+g+','+ci+')">'+akEsc(c[0])+' ('+c[1].length+')</button>'});
- b.innerHTML=h+'</div><div id="akc"></div>';window.scrollTo(0,0);try{akC(g,0)}catch(e){}}
+ b.innerHTML='<div id="akc"></div>'+h+'</div>';window.scrollTo(0,0);try{akC(g,0)}catch(e){}}
 function akC(g,ci){const b=$('akc')||$('akb');if(!b)return;const cat=ADK[g][1][ci],items=cat[1];
  let pr=akLoad(g,ci);if(pr.length!==items.length)pr=items.map(function(x){return Math.max(1,x[1]||1)});
  function save(){try{localStorage.setItem('akp:'+g+':'+ci,JSON.stringify(pr))}catch(e){}}
