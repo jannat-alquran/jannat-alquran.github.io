@@ -618,5 +618,95 @@
 "s": "سورة آل عمران، الآية ٩٧",
 "se": "Surah Al Imran, verse 97",
 "u": "https://quran.com/3/97"
+},
+{
+"t": "الملائكة",
+"q": "هل يُعلم عدد الملائكة؟",
+"a": "لا يعلم عددهم إلا الله؛ قال تعالى: «وَمَا يَعْلَمُ جُنُودَ رَبِّكَ إِلَّا هُوَ».",
+"qe": "Does anyone know how many angels there are?",
+"ae": "No one knows their number but Allah: \"And none knows the soldiers of your Lord except Him.\"",
+"s": "سورة المدثر، الآية ٣١",
+"se": "Surah al-Muddaththir, verse 31",
+"u": "https://quran.com/74/31"
+},
+{
+"t": "الملائكة",
+"q": "من الملك الموكل بالوحي إلى الأنبياء؟",
+"a": "جبريل عليه السلام؛ قال تعالى: «قُلْ مَن كَانَ عَدُوًّا لِّجِبْرِيلَ فَإِنَّهُ نَزَّلَهُ عَلَىٰ قَلْبِكَ بِإِذْنِ اللَّهِ».",
+"qe": "Which angel is entrusted with the revelation to the prophets?",
+"ae": "Jibril (Gabriel): \"Say: whoever is an enemy to Jibril - it is he who brought it down upon your heart by permission of Allah.\"",
+"s": "سورة البقرة، الآية ٩٧",
+"se": "Surah al-Baqarah, verse 97",
+"u": "https://quran.com/2/97"
+},
+{
+"t": "الكعبة والحرم",
+"q": "من رفع قواعد الكعبة؟",
+"a": "إبراهيم وابنه إسماعيل عليهما السلام؛ قال تعالى: «وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ».",
+"qe": "Who raised the foundations of the Kaaba?",
+"ae": "Ibrahim and his son Ismail: \"And when Ibrahim raised the foundations of the House, and Ismail with him.\"",
+"s": "سورة البقرة، الآية ١٢٧",
+"se": "Surah al-Baqarah, verse 127",
+"u": "https://quran.com/2/127"
+},
+{
+"t": "الكعبة والحرم",
+"q": "ما أول بيت وُضع للناس؟",
+"a": "الكعبة في مكة؛ قال تعالى: «إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكًا».",
+"qe": "What was the first house established for mankind?",
+"ae": "The Kaaba in Makkah: \"Indeed, the first House established for mankind was that at Bakkah, blessed.\"",
+"s": "سورة آل عمران، الآية ٩٦",
+"se": "Surah Al Imran, verse 96",
+"u": "https://quran.com/3/96"
+},
+{
+"t": "العبادات",
+"q": "ما أول ما يُحاسب عليه العبد يوم القيامة؟",
+"a": "صلاته؛ قال النبي صلى الله عليه وسلم: «إِنَّ أَوَّلَ مَا يُحَاسَبُ بِهِ الْعَبْدُ يَوْمَ الْقِيَامَةِ مِنْ عَمَلِهِ صَلَاتُهُ، فَإِنْ صَلُحَتْ فَقَدْ أَفْلَحَ وَأَنْجَحَ».",
+"qe": "What is the first thing a servant is questioned about on the Day of Resurrection?",
+"ae": "His prayer. The Prophet said: \"The first thing the servant will be called to account for on the Day of Resurrection is his prayer; if it is sound, he has succeeded and prospered.\"",
+"s": "سنن الترمذي ٤١٣ (صححه الألباني)",
+"se": "Jami' at-Tirmidhi 413 (graded authentic)",
+"u": "https://sunnah.com/tirmidhi:413"
+},
+{
+"t": "العبادات",
+"q": "بم يبني المسلم بيتًا في الجنة؟",
+"a": "ببناء المسجد؛ قال النبي صلى الله عليه وسلم: «مَنْ بَنَى مَسْجِدًا يَبْتَغِي بِهِ وَجْهَ اللَّهِ، بَنَى اللَّهُ لَهُ مِثْلَهُ فِي الْجَنَّةِ».",
+"qe": "What does a Muslim build to have a house in Paradise?",
+"ae": "A mosque. The Prophet said: \"Whoever builds a mosque seeking the pleasure of Allah, Allah will build for him the like of it in Paradise.\"",
+"s": "صحيح البخاري ٤٥٠",
+"se": "Sahih al-Bukhari 450",
+"u": "https://sunnah.com/bukhari:450"
+},
+{
+"t": "الطهارة",
+"q": "بماذا يتطهر من لم يجد الماء؟",
+"a": "بالتيمم بالصعيد الطيب؛ قال تعالى: «فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا فَامْسَحُوا بِوُجُوهِكُمْ وَأَيْدِيكُم مِّنْهُ».",
+"qe": "How does one purify himself when no water is available?",
+"ae": "By tayammum with clean earth: \"...and you find no water, then seek clean earth and wipe over your faces and hands with it.\"",
+"s": "سورة المائدة، الآية ٦",
+"se": "Surah al-Ma'idah, verse 6",
+"u": "https://quran.com/5/6"
+},
+{
+"t": "الأخلاق",
+"q": "ماذا أوصى النبي صلى الله عليه وسلم في حق الجار؟",
+"a": "«مَا زَالَ يُوصِينِي جِبْرِيلُ بِالْجَارِ حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ».",
+"qe": "What did the Prophet say about the rights of a neighbour?",
+"ae": "\"Jibril kept advising me about the neighbour until I thought he would make him an heir.\"",
+"s": "صحيح البخاري ٦٠١٤",
+"se": "Sahih al-Bukhari 6014",
+"u": "https://sunnah.com/bukhari:6014"
+},
+{
+"t": "الأسرة",
+"q": "بماذا أوصى النبي صلى الله عليه وسلم في النساء؟",
+"a": "«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلَا يُؤْذِ جَارَهُ، وَاسْتَوْصُوا بِالنِّسَاءِ خَيْرًا».",
+"qe": "What did the Prophet advise about women?",
+"ae": "\"Whoever believes in Allah and the Last Day should not harm his neighbour; and I advise you to treat women well.\"",
+"s": "صحيح البخاري ٥١٨٥، ٥١٨٦",
+"se": "Sahih al-Bukhari 5185, 5186",
+"u": "https://sunnah.com/bukhari:5186"
 }
 ]
