@@ -407,11 +407,11 @@
   var bBank=el('button',null,E?'Question bank':'بنك الأسئلة'), bTest=el('button',null,E?'Test yourself':'اختبر نفسك');
   bBank.type='button'; bTest.type='button';
   modebar.appendChild(bBank); modebar.appendChild(bTest); box.appendChild(modebar);
-  var bar=el('div','msq_bar'); box.appendChild(bar);
   var score=el('div','msq_score','');
   var got=0, seen=0;
   function sc(){score.textContent=(E?('Score: '+got+' of '+seen):('نتيجتك: '+got+' من '+seen))}
-  sc(); bar.appendChild(score);
+  sc(); box.appendChild(score);
+  var bar=el('div','msq_bar'); box.appendChild(bar);
   var f=el('div','msq_f'); bar.appendChild(f);
   var cur='all';
   function paint(){
@@ -491,12 +491,13 @@
    var isT=(m==='test');
    bBank.classList.toggle('on',!isT); bTest.classList.toggle('on',isT);
    bar.style.display=isT?'none':'flex';
+   score.style.display=isT?'':'none';
    var old=box.querySelectorAll('.msq_g,.msq_i,.msq_test');[].forEach.call(old,function(x){x.parentNode.removeChild(x)});
    if(isT){renderTest()}else{paint()}
   }
   bBank.addEventListener('click',function(){setMode('bank')});
   bTest.addEventListener('click',function(){setMode('test')});
-  bBank.classList.add('on');
+  bBank.classList.add('on'); score.style.display='none';
  }
  function preview(){try{return /(\?|&)msq=preview/.test(location.search)||window.__msqOn===1}catch(e){return false}}
  function overlay(){
