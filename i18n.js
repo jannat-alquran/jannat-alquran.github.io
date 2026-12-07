@@ -221,14 +221,14 @@ function btn(){
   var h=document.querySelector("header")||document.querySelector(".wrap")||document.body;
   h.appendChild(b);
 }
-function digits(){if(L!=='en')return;var ids=['zakat','irth','ptimes','cg_z1','cg_z2'],i;for(i=0;i<ids.length;i++){var rt=document.getElementById(ids[i]);if(!rt)continue;var w=document.createTreeWalker(rt,NodeFilter.SHOW_TEXT,null,false),n;while((n=w.nextNode())){var v=n.nodeValue;if(v&&/[\u0660-\u0669]/.test(v))n.nodeValue=v.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-1632)})}}}
-function watchDigits(){var ids=['zakat','irth','ptimes','cg_z1','cg_z2'];for(var i=0;i<ids.length;i++){var rt=document.getElementById(ids[i]);if(rt&&!rt.getAttribute('data-jqd')){rt.setAttribute('data-jqd','1');new MutationObserver(digits).observe(rt,{childList:true,subtree:true,characterData:true})}}}
+function digits(){if(L!=='en')return;var ids=['zakat','irth','ptimes','cg_z1','cg_z2'],i;for(i=0;i<ids.length;i++){var rt=document.getElementById(ids[i]);if(!rt)continue;var w=document.createTreeWalker(rt,NodeFilter.SHOW_TEXT,null,false),n;while((n=w.nextNode())){var v=n.nodeValue;if(v&&/[\u0660-\u0669]/.test(v)&&!/[\u0621-\u064A]/.test(v))n.nodeValue=v.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-1632)})}}}
+function watchDigits(){var ids=['zakat','irth','ptimes','cg_z1','cg_z2'];for(var i=0;i<ids.length;i++){var rt=document.getElementById(ids[i]);if(rt&&!rt.getAttribute('data-jqd')){rt.setAttribute('data-jqd','1');new MutationObserver(function(){setTimeout(digits,0)}).observe(rt,{childList:true,subtree:true,characterData:true})}}}
 function start(){
   document.documentElement.lang=L;
   document.documentElement.dir=L==="en"?"ltr":"rtl";
   style();
   if(L==="en"){
-    run();digits();watchDigits();
+    run();digits();watchDigits();setTimeout(digits,1500);setTimeout(digits,3000);
     var t=norm(document.title),tt=D[t];
     if(tt)document.title=tt;
     new MutationObserver(function(muts){
