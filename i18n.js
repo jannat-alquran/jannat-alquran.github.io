@@ -187,7 +187,9 @@ function style(){
   '.jq-lang{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:8px 12px;margin:6px 8px;border:2px solid #cfe3da;border-radius:12px;background:#fff;color:#0f5c4a;font:inherit;font-size:16px;font-weight:700;cursor:pointer;line-height:1}'+
   '.jq-lang svg{width:20px;height:20px;flex:none}'+
   'body.dark .jq-lang,html[data-theme="dark"] .jq-lang{background:#122a33;color:#8fd8c0;border-color:#2c5a4d}'+
-  'header{flex-wrap:wrap}';
+  'header{flex-wrap:wrap}header>.nav{flex:1 1 100%;min-width:0;max-width:100%}'+
+  'header>.nav a{max-width:100%}'+
+  '.nav{min-width:0}';
   document.head.appendChild(s);
 }
 function btn(){
