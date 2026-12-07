@@ -395,8 +395,8 @@
   document.head.appendChild(st);
  }
  function render(){
-  var box=document.getElementById('msq'); if(!box)return;
-  var E=en(); box.innerHTML=''; box.setAttribute('data-l',E?'en':'ar'); box.className=E?'en':'';
+  var box=document.getElementById('msq_in'); if(!box)return;
+  var E=en(); box.innerHTML=''; box.setAttribute('data-l',E?'en':'ar'); box.className=E?'en':''; var _sec=document.getElementById('msq'); if(_sec)_sec.className=E?'en':'';
   var top=el('div','msq_top');
   top.appendChild(el('h3',null,E?(NAME_EN+': questions with sources'):(NAME_AR+': سؤال وجواب موثّق')));
   top.appendChild(el('p',null,E?
@@ -511,22 +511,60 @@
   x.style.cssText='position:fixed;top:10px;left:10px;z-index:100000;width:44px;height:44px;border-radius:50%;border:0;background:#0e7490;color:#fff;font-size:24px;font-weight:700';
   x.addEventListener('click',function(){ov.parentNode.removeChild(ov)});document.body.appendChild(x);
  }
+ var MSQ_ICON='<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4z"/></svg>';
+ function navAdd(){
+  try{
+   var d=document.getElementById('dnav'); if(!d)return;
+   var b=d.querySelector('button[data-id="msq"]');
+   if(!b){
+    b=document.createElement('button'); b.setAttribute('data-id','msq'); b.setAttribute('onclick',"show('msq')");
+    var q=d.querySelector('button[data-id="quiz"]');
+    if(q&&q.parentNode)q.parentNode.insertBefore(b,q.nextSibling); else d.appendChild(b);
+   }
+   b.innerHTML=MSQ_ICON+' '+(en()?NAME_EN:NAME_AR);
+  }catch(e){}
+ }
+ function homeAdd(){
+  try{
+   var chips=document.getElementById('mxchips');
+   if(chips){
+    var c=chips.querySelector('[data-sec="msq"]');
+    if(!c){c=document.createElement('button');c.type='button';c.setAttribute('data-sec','msq');chips.appendChild(c)}
+    c.textContent=(en()?NAME_EN:NAME_AR);
+   }
+   var row=document.querySelector('.shelf-row');
+   if(row){
+    var card=document.getElementById('msq_home');
+    if(!card){card=document.createElement('div');card.className='card';card.id='msq_home';row.appendChild(card)}
+    card.innerHTML='<h2>'+MSQ_ICON+' '+(en()?NAME_EN:NAME_AR)+'</h2><p class="src" style="text-align:right;font-size:16px;line-height:1.7">'+
+     (en()?'Questions checked against the Quran and authentic hadith, with the source written under every answer.':'أسئلة متحقَّق منها من القرآن والحديث الثابت، والمصدر مكتوب تحت كل إجابة.')+
+     '</p><button class="b bprimary" onclick="show(\'msq\')">'+(en()?'Open the questions':'افتح الأسئلة')+'</button>';
+   }
+  }catch(e){}
+ }
+ var _msqLang=null;
+
  function build(){
   try{
-   if(document.getElementById('msq'))return;
-   if(preview()&&!document.getElementById('masabqat_host'))overlay();
-   var host=document.getElementById('masabqat_host');
-   if(!host)return;
-   var sec=document.createElement('div'); sec.id='msq';
-   host.appendChild(sec);
-   css(); render();
+   if(document.getElementById('msq_in'))return;
+   var sec=document.getElementById('msq');
+   if(!sec){
+    var anchor=document.querySelector('section#quiz')||document.querySelector('section');
+    if(!anchor||!anchor.parentNode)return;
+    sec=document.createElement('section'); sec.id='msq';
+    var card=document.createElement('div'); card.className='card';
+    var inn=document.createElement('div'); inn.id='msq_in';
+    card.appendChild(inn); sec.appendChild(card);
+    anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+   }
+   css(); render(); navAdd(); homeAdd(); _msqLang=en();
   }catch(e){}
  }
  function boot(){build();setTimeout(build,1200);setTimeout(build,3000)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
  setInterval(function(){try{
-   if(!document.getElementById('msq')){build();return}
-   var l=document.getElementById('msq').getAttribute('data-l'); if(l!==(en()?'en':'ar'))render();
+   if(!document.getElementById('msq_in')){build();return}
+   var l=document.getElementById('msq_in').getAttribute('data-l'); if(l!==(en()?'en':'ar'))render(); if(en()!==_msqLang){_msqLang=en();navAdd();homeAdd()}
  }catch(e){}},1500);
 })();
 
