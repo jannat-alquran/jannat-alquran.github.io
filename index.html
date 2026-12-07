@@ -3976,6 +3976,29 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  };
  try{load()}catch(e){}
 })();
+</script><script>
+(function(){
+ if(window.__v251)return;window.__v251=1;
+ var of=window.fetch;
+ window.fetch=function(u){var url=(typeof u==='string')?u:((u&&u.url)||'');
+  if(url.indexOf('api.alquran.cloud')>-1&&url.indexOf('editions')>-1){
+   return Promise.resolve(new Response('{"code":200,"status":"OK","data":[]}',{status:200,headers:{'Content-Type':'application/json'}}));
+  }
+  return of.apply(this,arguments);
+ };
+ function hide(){
+  try{
+   [].forEach.call(document.querySelectorAll('[data-sec="tafsir"]'),function(x){x.style.display='none'});
+   var s=document.getElementById('tafsir');if(s)s.style.display='none';
+   [].forEach.call(document.querySelectorAll('button,a'),function(b){
+    var x=(b.textContent||'').trim();
+    if(x==='التفسير'||x==='Tafsir'||/^openTaf/.test(b.getAttribute('onclick')||''))b.style.display='none';
+   });
+  }catch(e){}
+ }
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ ready(function(){hide();setInterval(hide,1200);});
+})();
 </script></body></html>
 
 
