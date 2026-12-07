@@ -289,3 +289,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var n=0;(function t(){n++;if(!document.getElementById('si_links')&&n<25){addLinks();setTimeout(t,300)}})();
 }catch(e){}
 })();
+
+/* Jannat: load shared UI scripts on every page (i18n + fixed nav buttons) */
+(function(){try{if(window.__jqLoader)return;window.__jqLoader=1;var a=['i18n.js','nav.js'];for(var i=0;i<a.length;i++){if(document.querySelector('script[src="'+a[i]+'"]'))continue;var s=document.createElement('script');s.src=a[i];s.defer=1;document.head.appendChild(s)}}catch(e){}})();
