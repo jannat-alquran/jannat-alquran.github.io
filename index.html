@@ -3621,9 +3621,11 @@ function go(){
   new MutationObserver(function(){fix(d)}).observe(d,{childList:true,subtree:true,characterData:true});
 }
 setTimeout(go,900);
-})();</script><script>/* v202: bookmarks card follows the page language too */
+})();</script><script>/* v204: bookmarks card + English surah names in EN mode */
 (function(){
 function en(){try{return window.jqLang==="en"||document.documentElement.lang==="en"}catch(e){return false}}
+var SM={"الفاتحه":"Al-Faatiha","البقره":"Al-Baqara","العمران":"Aal-i-Imraan","النساء":"An-Nisaa","المائده":"Al-Maaida","الانعام":"Al-An'aam","الاعراف":"Al-A'raaf","الانفال":"Al-Anfaal","التوبه":"At-Tawba","يونس":"Yunus","هود":"Hud","يوسف":"Yusuf","الرعد":"Ar-Ra'd","ابراهيم":"Ibrahim","الحجر":"Al-Hijr","النحل":"An-Nahl","الاسراء":"Al-Israa","الكهف":"Al-Kahf","مريم":"Maryam","طه":"Taa-Haa","الانبياء":"Al-Anbiyaa","الحج":"Al-Hajj","المؤمنون":"Al-Muminoon","النور":"An-Noor","الفرقان":"Al-Furqaan","الشعراء":"Ash-Shu'araa","النمل":"An-Naml","القصص":"Al-Qasas","العنكبوت":"Al-Ankaboot","الروم":"Ar-Room","لقمان":"Luqman","السجده":"As-Sajda","الاحزاب":"Al-Ahzaab","سبا":"Saba","فاطر":"Faatir","يس":"Yaseen","الصافات":"As-Saaffaat","ص":"Saad","الزمر":"Az-Zumar","غافر":"Ghafir","فصلت":"Fussilat","الشوري":"Ash-Shura","الزخرف":"Az-Zukhruf","الدخان":"Ad-Dukhaan","الجاثيه":"Al-Jaathiya","الاحقاف":"Al-Ahqaf","محمد":"Muhammad","الفتح":"Al-Fath","الحجرات":"Al-Hujuraat","ق":"Qaaf","الذاريات":"Adh-Dhaariyat","الطور":"At-Tur","النجم":"An-Najm","القمر":"Al-Qamar","الرحمن":"Ar-Rahmaan","الواقعه":"Al-Waaqia","الحديد":"Al-Hadid","المجادله":"Al-Mujaadila","الحشر":"Al-Hashr","الممتحنه":"Al-Mumtahana","الصف":"As-Saff","الجمعه":"Al-Jumu'a","المنافقون":"Al-Munaafiqoon","التغابن":"At-Taghaabun","الطلاق":"At-Talaaq","التحريم":"At-Tahrim","الملك":"Al-Mulk","القلم":"Al-Qalam","الحاقه":"Al-Haaqqa","المعارج":"Al-Ma'aarij","نوح":"Nooh","الجن":"Al-Jinn","المزمل":"Al-Muzzammil","المدثر":"Al-Muddaththir","القيامه":"Al-Qiyaama","الانسان":"Al-Insaan","المرسلات":"Al-Mursalaat","النبا":"An-Naba","النازعات":"An-Naazi'aat","عبس":"Abasa","التكوير":"At-Takwir","الانفطار":"Al-Infitaar","المطففين":"Al-Mutaffifin","الانشقاق":"Al-Inshiqaaq","البروج":"Al-Burooj","الطارق":"At-Taariq","الاعلي":"Al-A'laa","الغاشيه":"Al-Ghaashiya","الفجر":"Al-Fajr","البلد":"Al-Balad","الشمس":"Ash-Shams","الليل":"Al-Lail","الضحي":"Ad-Dhuhaa","الشرح":"Ash-Sharh","التين":"At-Tin","العلق":"Al-Alaq","القدر":"Al-Qadr","البينه":"Al-Bayyina","الزلزله":"Az-Zalzala","العاديات":"Al-Aadiyaat","القارعه":"Al-Qaari'a","التكاثر":"At-Takaathur","العصر":"Al-Asr","الهمزه":"Al-Humaza","الفيل":"Al-Fil","قريش":"Quraish","الماعون":"Al-Maa'un","الكوثر":"Al-Kawthar","الكافرون":"Al-Kaafiroon","النصر":"An-Nasr","المسد":"Al-Masad","الاخلاص":"Al-Ikhlaas","الفلق":"Al-Falaq","الناس":"An-Naas"};
+function normAr(s){s=s.replace(/[\u064B-\u0655\u0670\u06D6-\u06ED\u0640]/g,"").replace(/سورة/g,"");s=s.replace(/[\u0671\u0623\u0625\u0622]/g,"\u0627").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064A");return s.replace(/\s+/g,"").trim()}
 var R=[["أكمل من حيث توقفت","Continue where you stopped"],
 ["باقي آية واحدة على وردك","One verse left in your portion"],
 ["ما شاء الله، أتممت وردك اليوم","Well done, you finished today's portion"],
@@ -3637,7 +3639,7 @@ var R=[["أكمل من حيث توقفت","Continue where you stopped"],
 [" آية على وردك"," verses left in your portion"],
 ["ختمتك:","Your khatmah:"],
 [" آية ("," verses ("],
-[" آية "," verse "],
+[" آية "," , verse "],
 [" من "," of "],
 [" آية"," verses"],
 ["٪","%"],
@@ -3646,6 +3648,8 @@ function fix(el){
   if(!en()||!el)return;
   var h=el.innerHTML,o=h,i;
   for(i=0;i<R.length;i++)h=h.split(R[i][0]).join(R[i][1]);
+  h=h.replace(/>Verse</g,">verses<");h=h.replace(/\s+,/g,",");
+  h=h.replace(/[\u0600-\u06FF][\u0600-\u06FF\s\u064B-\u0655\u0670\u06D6-\u06ED]*/g,function(mm){var k=normAr(mm);return SM[k]||mm});
   h=h.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-1632)}).replace(/\u066B/g,".");
   if(h!==o){el.innerHTML=h;el.setAttribute("dir","ltr");el.style.textAlign="left"}
 }
