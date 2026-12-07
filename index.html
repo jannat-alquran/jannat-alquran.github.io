@@ -1096,7 +1096,7 @@ function akEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function akLoad(g,c){try{const a=JSON.parse(localStorage.getItem('akp:'+g+':'+c)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function renderAK(){const box=$('ak');if(!box)return;
  if(typeof ADK==='undefined'){if(!window._akL){window._akL=1;box.textContent='جارٍ تحميل الأذكار...';var _s=document.createElement('script');_s.src='adhkar.js';_s.onload=function(){renderAK()};_s.onerror=function(){window._akL=0;box.textContent='تعذر تحميل بيانات الأذكار'};document.head.appendChild(_s)}return}
- box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+ADK.map(function(g,i){return '<button class="b" style="font-size:17px" onclick="akG('+i+')">'+akEsc(g[0])+'</button>'}).join('')+'</div><div id="akb"></div>';
+ box.innerHTML='<div style="display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:8px 0;padding-bottom:4px;-webkit-overflow-scrolling:touch">'+ADK.map(function(g,i){return '<button class="b" style="font-size:17px;white-space:nowrap;flex:none" onclick="akG('+i+')">'+akEsc(g[0])+'</button>'}).join('')+'</div><div id="akb"></div>';
  akG(0)}
 function akG(g){const b=$('akb');if(!b)return;
  let h='<h3 style="color:#0e7490;margin:12px 0 6px;font-size:21px">'+akEsc(ADK[g][0])+'</h3><div class="grid">';
