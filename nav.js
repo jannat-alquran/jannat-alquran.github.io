@@ -33,3 +33,6 @@
  window.addEventListener('popstate',sync);
  sync();
 })();
+
+/* إخفاء اللغات التي ليس لها نصوص فعلية في الموقع */
+(function(){var KEEP=['ar','en','fr','ur','id','tr'];var s=document.getElementById('lang');if(!s)return;[].slice.call(s.options).forEach(function(o){if(KEEP.indexOf(o.value)===-1)o.remove()});try{var l=localStorage.getItem('lg');if(l&&KEEP.indexOf(l)===-1){localStorage.setItem('lg','en');s.value='en'}}catch(e){}})();
