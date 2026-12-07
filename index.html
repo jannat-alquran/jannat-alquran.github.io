@@ -3704,7 +3704,7 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
   try{show('quran')}catch(e){}
   var ch=document.getElementById('mxchips');
   if(ch)[].forEach.call(ch.querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute('data-sec')==='quran')});
-  try{openS(s).then(function(){save({s:s,a:a,n:nm});if(a>1)setTimeout(function(){jqGoAyah(a)},600);jqOpenLabel()})}catch(e){}
+  try{openS(s).then(function(){save({s:s,a:a,n:nmz(s)});if(a>1)setTimeout(function(){jqGoAyah(a)},600);jqOpenLabel()})}catch(e){}
  };
  ready(function(){
   var g=document.getElementById('surahs');var c=g&&g.closest('.card');if(c)c.id='idxcard';
