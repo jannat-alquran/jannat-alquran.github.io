@@ -3791,6 +3791,27 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
   };
  });
 })();
+</script><script>
+(function(){
+ if(window.__v237)return;window.__v237=1;
+ function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
+ ready(function(){
+  function nameOf(s){
+   try{var g=document.getElementById('surahs');if(g&&g.children[s-1]){var tx=(g.children[s-1].textContent||'').replace(/^[\s\d\u0660-\u0669.]+/,'').split(/صفحة|Page/)[0].trim();if(tx)return tx}}catch(e){}
+   try{var n=nmz(s);if(n)return n}catch(e){}
+   return '';
+  }
+  function fix(n){
+   var b=document.getElementById('jqres');if(!b){if(n<6)setTimeout(function(){fix(n+1)},350);return}
+   var s=1;try{var l=last();if(l&&l.s)s=l.s}catch(e){}
+   var nm=nameOf(s);
+   if(!nm&&n<6){setTimeout(function(){fix(n+1)},350);return}
+   var en=(document.documentElement.lang||'').indexOf('en')===0;
+   b.innerHTML=(en?'Continue from Surah ':'أكمل القراءة من سورة ')+'<b>'+(nm||s)+'</b>';
+  }
+  fix(0);
+ });
+})();
 </script></body></html>
 
 
