@@ -19,6 +19,7 @@ var D={
 "← رجوع":"← Back",
 "العربية":"العربية",
 "شارك":"Share","اللغة":"Language","أ-":"A-","أ+":"A+","نسخ":"Copy","تم النسخ":"Copied","إلغاء":"Cancel","موافق":"OK","التالي":"Next","السابق":"Previous",
+"ابحث في الموقع…":"Search the site…","ابحث في الموقع...":"Search the site...","ابحث في آيات القرآن (كلمة أو أكثر)...":"Search the Quran verses (one or more words)...","ابحث عن سورة...":"Search for a surah...","المدينة (بالإنجليزية)":"City (in English)","الدولة (بالإنجليزية)":"Country (in English)","رقم الحديث":"Hadith number","ابحث باسم الكتاب أو المؤلف...":"Search by book or author...","كلمة البحث...":"Search word...","مثال: 3000":"e.g. 3000","مثال: 40":"e.g. 40","الصق نص النسخة هنا":"Paste the copy text here","أضف للمفضلة":"Add to favourites","تبديل المظهر الواضح أو الفاتح":"Toggle the light or clear theme","تنزيل نص هذه الصفحة":"Download this page's text","القائمة":"Menu","مشاركة الموقع":"Share the site","اختيار لغة الموقع":"Choose the site language","بحث في الموقع":"Search the site","الصفحة السابقة":"Previous page","الصفحة التالية":"Next page","الصفحة":"Page","الجزء":"Part","الآية":"Verse","السابقة":"Previous","التالية":"Next",
 /* ---- section / page titles ---- */
 "القرآن الكريم كامل بالرسم العثماني":"The Full Quran in Uthmani Script",
 "تفسير القرآن الكريم":"Quran Tafsir",
@@ -197,7 +198,7 @@ function btn(){
   var b=document.createElement("button");
   b.className="jq-lang";b.type="button";
   b.setAttribute("aria-label",L==="en"?"التبديل إلى العربية":"Switch to English");
-  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span>'+(L==="en"?"العربية":"EN")+'</span>';
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span>'+(L==="en"?"AR":"EN")+'</span>';
   b.addEventListener("click",function(){
     try{localStorage.setItem("jq_lang",L==="en"?"ar":"en")}catch(e){}
     var u=location.href.replace(/([?&])lang=(en|ar)&?/,"$1").replace(/[?&]$/,"");
