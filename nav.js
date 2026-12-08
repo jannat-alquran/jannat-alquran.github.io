@@ -1793,18 +1793,28 @@ window.__secDefV328 = 1;
       return el.getBoundingClientRect().width > 0;
     } catch (e) { return false; }
   }
+  function fixedish(el) {
+    var p = el, i = 0;
+    while (p && i++ < 10) {
+      try { if (getComputedStyle(p).position === 'fixed') return true; } catch (e) {}
+      p = p.parentElement;
+    }
+    return false;
+  }
   function overlaps() {
     var st = getStack(); if (!st) return false;
     var r = st.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false;
-    var nodes = document.querySelectorAll('button,a,input,select,textarea');
+    var nodes = document.querySelectorAll('button,input,select,textarea');
     for (var i = 0; i < nodes.length; i++) {
       var e = nodes[i];
       if (st.contains(e)) continue;
       var b = e.getBoundingClientRect();
       if (b.width < 6 || b.height < 6) continue;
-      if (b.bottom < r.top + 2 || b.top > r.bottom - 2) continue;
-      if (b.right < r.left + 2 || b.left > r.right - 2) continue;
+      var ow = Math.min(b.right, r.right) - Math.max(b.left, r.left);
+      var oh = Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top);
+      if (ow < 14 || oh < 14) continue;
       if (!shown(e)) continue;
+      if (fixedish(e)) continue;
       return true;
     }
     return false;
@@ -1846,4 +1856,4 @@ window.__secDefV328 = 1;
   setInterval(kick, 1200);
   setTimeout(kick, 600);
 })();
-window.__secDefV329 = 1;
+window.__secDefV330 = 1;
