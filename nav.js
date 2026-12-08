@@ -1857,3 +1857,139 @@ window.__secDefV328 = 1;
   setTimeout(kick, 600);
 })();
 window.__secDefV331 = 1;
+
+/* kids learning module v1 */
+(function(){
+  if (window.__jqKids1) return; window.__jqKids1 = 1;
+  var D = {"112":{"name":"سُورَةُ الإِخۡلَاصِ","ayahs":[{"n":6222,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ"},{"n":6223,"i":2,"t":"ٱللَّهُ ٱلصَّمَدُ"},{"n":6224,"i":3,"t":"لَمْ يَلِدْ وَلَمْ يُولَدْ"},{"n":6225,"i":4,"t":"وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"}]},"113":{"name":"سُورَةُ الفَلَقِ","ayahs":[{"n":6226,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ"},{"n":6227,"i":2,"t":"مِن شَرِّ مَا خَلَقَ"},{"n":6228,"i":3,"t":"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ"},{"n":6229,"i":4,"t":"وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ"},{"n":6230,"i":5,"t":"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"}]},"114":{"name":"سُورَةُ النَّاسِ","ayahs":[{"n":6231,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ"},{"n":6232,"i":2,"t":"مَلِكِ ٱلنَّاسِ"},{"n":6233,"i":3,"t":"إِلَٰهِ ٱلنَّاسِ"},{"n":6234,"i":4,"t":"مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ"},{"n":6235,"i":5,"t":"ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ"},{"n":6236,"i":6,"t":"مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"}]},"108":{"name":"سُورَةُ الكَوۡثَرِ","ayahs":[{"n":6205,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ"},{"n":6206,"i":2,"t":"فَصَلِّ لِرَبِّكَ وَٱنْحَرْ"},{"n":6207,"i":3,"t":"إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"}]},"110":{"name":"سُورَةُ النَّصۡرِ","ayahs":[{"n":6214,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ"},{"n":6215,"i":2,"t":"وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا"},{"n":6216,"i":3,"t":"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا"}]},"109":{"name":"سُورَةُ الكَافِرُونَ","ayahs":[{"n":6208,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ"},{"n":6209,"i":2,"t":"لَآ أَعْبُدُ مَا تَعْبُدُونَ"},{"n":6210,"i":3,"t":"وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ"},{"n":6211,"i":4,"t":"وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ"},{"n":6212,"i":5,"t":"وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ"},{"n":6213,"i":6,"t":"لَكُمْ دِينُكُمْ وَلِىَ دِينِ"}]},"103":{"name":"سُورَةُ العَصۡرِ","ayahs":[{"n":6177,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَصْرِ"},{"n":6178,"i":2,"t":"إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ"},{"n":6179,"i":3,"t":"إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ"}]},"105":{"name":"سُورَةُ الفِيلِ","ayahs":[{"n":6189,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ"},{"n":6190,"i":2,"t":"أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ"},{"n":6191,"i":3,"t":"وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ"},{"n":6192,"i":4,"t":"تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ"},{"n":6193,"i":5,"t":"فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ"}]},"106":{"name":"سُورَةُ قُرَيۡشٍ","ayahs":[{"n":6194,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ لِإِيلَٰفِ قُرَيْشٍ"},{"n":6195,"i":2,"t":"إِۦلَٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ"},{"n":6196,"i":3,"t":"فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ"},{"n":6197,"i":4,"t":"ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ"}]},"102":{"name":"سُورَةُ التَّكَاثُرِ","ayahs":[{"n":6169,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلْهَىٰكُمُ ٱلتَّكَاثُرُ"},{"n":6170,"i":2,"t":"حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ"},{"n":6171,"i":3,"t":"كَلَّا سَوْفَ تَعْلَمُونَ"},{"n":6172,"i":4,"t":"ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ"},{"n":6173,"i":5,"t":"كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ"},{"n":6174,"i":6,"t":"لَتَرَوُنَّ ٱلْجَحِيمَ"},{"n":6175,"i":7,"t":"ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ"},{"n":6176,"i":8,"t":"ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ"}]},"111":{"name":"سُورَةُ المَسَدِ","ayahs":[{"n":6217,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ"},{"n":6218,"i":2,"t":"مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ"},{"n":6219,"i":3,"t":"سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ"},{"n":6220,"i":4,"t":"وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ"},{"n":6221,"i":5,"t":"فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ"}]},"101":{"name":"سُورَةُ القَارِعَةِ","ayahs":[{"n":6158,"i":1,"t":"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْقَارِعَةُ"},{"n":6159,"i":2,"t":"مَا ٱلْقَارِعَةُ"},{"n":6160,"i":3,"t":"وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ"},{"n":6161,"i":4,"t":"يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ"},{"n":6162,"i":5,"t":"وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ"},{"n":6163,"i":6,"t":"فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ"},{"n":6164,"i":7,"t":"فَهُوَ فِى عِيشَةٍۢ رَّاضِيَةٍۢ"},{"n":6165,"i":8,"t":"وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ"},{"n":6166,"i":9,"t":"فَأُمُّهُۥ هَاوِيَةٌۭ"},{"n":6167,"i":10,"t":"وَمَآ أَدْرَىٰكَ مَا هِيَهْ"},{"n":6168,"i":11,"t":"نَارٌ حَامِيَةٌۢ"}]}};
+  var ORDER = [114,113,112,108,110,109,103,105,106,102,111,101];
+  var NAMES = {114:['الناس','An-Nas'],113:['الفلق','Al-Falaq'],112:['الإخلاص','Al-Ikhlas'],108:['الكوثر','Al-Kawthar'],110:['النصر','An-Nasr'],109:['الكافرون','Al-Kafirun'],103:['العصر','Al-Asr'],105:['الفيل','Al-Fil'],106:['قريش','Quraysh'],102:['التكاثر','At-Takathur'],111:['المسد','Al-Masad'],101:['القارعة','Al-Qari`ah']};
+  function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||document.documentElement.lang||'');return /^en/i.test(String(g))}catch(e){return false}}
+  function T(a,b){return en()?b:a}
+  var REC = 'https://cdn.islamic.network/quran/audio/128/ar.minshawi/';
+  var KEY = 'jq_kids1';
+  var st = {s:114, i:0, done:{}};
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      if(o && D[o.s] && D[o.s].ayahs){
+        st.s = parseInt(o.s,10);
+        st.i = Math.max(0, Math.min(parseInt(o.i,10)||0, D[st.s].ayahs.length-1));
+        st.done = (o.done && typeof o.done === 'object') ? o.done : {};
+      }
+    }
+  }catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+
+  var css = [
+    '#jq_kids{background:#fffef7;border:1px solid #bfe6ef;border-radius:18px;padding:16px 14px;margin:0 0 16px;box-shadow:0 2px 10px rgba(0,60,80,.06)}',
+    '#jq_kids h3{margin:0 0 6px;font-size:22px;color:#0b5563;display:flex;align-items:center;gap:8px;flex-wrap:wrap}',
+    '#jq_kids .jqk_sub{margin:0 0 12px;font-size:16px;color:#28535e;line-height:1.7}',
+    '#jq_kids .jqk_badge{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;background:#0b8fa3;color:#fff;border-radius:999px;padding:4px 12px;font-size:16px;font-weight:700}',
+    '#jq_kids .jqk_badge svg{width:18px;height:18px;fill:#ffd257}',
+    '#jq_kids .jqk_chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}',
+    '#jq_kids .jqk_chip{flex:0 0 auto;min-height:46px;padding:8px 16px;border-radius:14px;border:2px solid #9fd6e2;background:#f2fbfd;color:#0b5563;font:inherit;font-size:17px;font-weight:700;cursor:pointer}',
+    '#jq_kids .jqk_chip.on{background:#0b8fa3;border-color:#0b8fa3;color:#fff}',
+    '#jq_kids .jqk_chip .jqk_dn{color:#ffd257;margin-inline-start:4px}',
+    '#jq_kids .jqk_box{background:#fff;border:1px solid #d7ecef;border-radius:16px;padding:14px 12px;margin:6px 0 12px}',
+    '#jq_kids .jqk_meta{margin:0 0 8px;font-size:16px;color:#4a7681;text-align:center}',
+    '#jq_kids .jqk_ayah{font-family:Amiri,"Times New Roman",serif;font-size:27px;line-height:2.1;color:#0d2b33;text-align:center;direction:rtl;margin:0;min-height:2.1em}',
+    '#jq_kids .jqk_ctrl{display:flex;gap:8px;flex-wrap:wrap}',
+    '#jq_kids .jqk_b{flex:1 1 120px;min-height:52px;border-radius:14px;border:2px solid #0b8fa3;background:#0b8fa3;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}',
+    '#jq_kids .jqk_b.ghost{background:#fff;color:#0b5563}',
+    '#jq_kids .jqk_b:active{transform:translateY(1px)}',
+    '#jq_kids .jqk_msg{margin:10px 0 0;font-size:17px;font-weight:700;color:#0a6b4f;background:#e8f8ef;border:1px solid #b7e6cc;border-radius:12px;padding:8px 12px;display:none}',
+    '#jq_kids .jqk_msg.on{display:block}',
+    '#jq_kids .jqk_stars{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 0}',
+    '#jq_kids .jqk_stars svg{width:20px;height:20px;fill:#dbe7ea}',
+    '#jq_kids .jqk_stars svg.on{fill:#ffc93c}',
+    '#jq_kids .jqk_src{margin:8px 0 0;font-size:15px;color:#4a7681}',
+    'html[lang="en"] #jq_kids .jqk_ayah{text-align:right;font-size:25px}'
+  ].join('\n');
+  var sty = document.createElement('style'); sty.textContent = css; document.head.appendChild(sty);
+
+  var host = document.getElementById('kids');
+  if (!host) return;
+  var card = el('div'); card.id = 'jq_kids';
+  var h = el('h3');
+  h.appendChild(el('span', null, T('تعلّم بالتقطيع','Learn ayah by ayah')));
+  var badge = el('span','jqk_badge'); badge.innerHTML = STAR + '<span class="jqk_bn">0</span>';
+  h.appendChild(badge);
+  card.appendChild(h);
+  card.appendChild(el('p','jqk_sub', T('اختر سورة صغيرة، واستمعها آية آية بصوت الشيخ المنشاوي، ثم اجمع نجمة عند كل سورة تُتمّها.','Pick a short surah, listen to it ayah by ayah in Al-Minshawi\u2019s voice, and earn a star each time you finish one.')));
+
+  var chips = el('div','jqk_chips');
+  var box = el('div','jqk_box');
+  var meta = el('p','jqk_meta');
+  var ayah = el('p','jqk_ayah');
+  box.appendChild(meta); box.appendChild(ayah);
+  var ctrl = el('div','jqk_ctrl');
+  var bPlay = el('button','jqk_b', T('استمع','Listen')); bPlay.type='button';
+  var bNext = el('button','jqk_b ghost', T('الآية التالية','Next ayah')); bNext.type='button';
+  var bDone = el('button','jqk_b ghost', T('أتممت السورة','I finished it')); bDone.type='button';
+  ctrl.appendChild(bPlay); ctrl.appendChild(bNext); ctrl.appendChild(bDone);
+  var msg = el('p','jqk_msg');
+  var stars = el('div','jqk_stars');
+  var src = el('p','jqk_src', T('التلاوة: الشيخ محمد صديق المنشاوي (مرتل) — نصوص الآيات من مصحف المدينة عبر api.alquran.cloud.','Recitation: Mohamed Siddiq El-Minshawi (murattal) \u2014 ayah text from api.alquran.cloud.'));
+  card.appendChild(chips); card.appendChild(box); card.appendChild(ctrl); card.appendChild(msg); card.appendChild(stars); card.appendChild(src);
+  host.insertBefore(card, host.firstChild);
+
+  var au = null, playing = false;
+  function paintBtn(){ bPlay.textContent = playing ? T('إيقاف','Stop') : T('استمع','Listen'); }
+  function stopAudio(){ if(au){ try{au.pause(); au.currentTime=0}catch(e){} } playing=false; paintBtn(); }
+  function ensureAu(){ if(!au){ au = new Audio(); au.preload='none'; au.addEventListener('ended', onEnded); } return au; }
+  function onEnded(){
+    if(!playing) return;
+    var list = D[st.s].ayahs;
+    if(st.i + 1 < list.length){ playAyah(st.i+1); }
+    else { playing=false; paintBtn(); finish(true); }
+  }
+  function playAyah(i){
+    st.i = i; save(); paint();
+    var a = ensureAu();
+    try { a.src = REC + D[st.s].ayahs[i].n + '.mp3'; a.play(); playing = true; paintBtn(); }
+    catch(e){ playing = false; paintBtn(); }
+  }
+  function finish(byAudio){
+    st.done[st.s] = 1; save(); paint();
+    var nm = NAMES[st.s] ? NAMES[st.s][en()?1:0] : '';
+    msg.textContent = T('أحسنت! أتممت سورة ' + nm + ' ونلت نجمة.','Well done! You finished Surah ' + nm + ' and earned a star.');
+    msg.classList.add('on');
+    if(ORDER.every(function(k){return st.done[k]})) msg.textContent = T('ما شاء الله! أكملت كل السور الصغيرة.','MashaAllah! You finished every short surah.');
+  }
+  function paint(){
+    var list = D[st.s].ayahs;
+    if(st.i >= list.length) st.i = list.length - 1;
+    var nmAr = NAMES[st.s][0], nmEn = NAMES[st.s][1];
+    meta.textContent = T('سورة ' + nmAr + ' — الآية ' + (st.i+1) + ' من ' + list.length, 'Surah ' + nmEn + ' \u2014 ayah ' + (st.i+1) + ' of ' + list.length);
+    ayah.textContent = list[st.i].t;
+    [].slice.call(chips.children).forEach(function(c){ c.classList.toggle('on', +c.getAttribute('data-s') === st.s); });
+    var n = 0;
+    [].slice.call(stars.children).forEach(function(sv,k){ var on=!!st.done[ORDER[k]]; if(on)n++; sv.classList.toggle('on', on); });
+    badge.querySelector('.jqk_bn').textContent = n + ' / ' + ORDER.length;
+  }
+  ORDER.forEach(function(s){
+    var b = el('button','jqk_chip'); b.type='button'; b.setAttribute('data-s', String(s));
+    b.appendChild(document.createTextNode(NAMES[s][en()?1:0]));
+    if(st.done[s]){ var d=el('span','jqk_dn','\u2605'); b.appendChild(d); }
+    b.addEventListener('click', function(){ stopAudio(); st.s = s; st.i = 0; save(); msg.classList.remove('on'); paint(); });
+    chips.appendChild(b);
+  });
+  ORDER.forEach(function(){ var w=document.createElement('span'); w.innerHTML=STAR; stars.appendChild(w.firstChild); });
+  bPlay.addEventListener('click', function(){
+    msg.classList.remove('on');
+    if(playing){ stopAudio(); } else { playAyah(st.i); }
+  });
+  bNext.addEventListener('click', function(){
+    stopAudio(); msg.classList.remove('on');
+    var list = D[st.s].ayahs;
+    if(st.i + 1 < list.length){ st.i++; save(); paint(); } else { finish(false); }
+  });
+  bDone.addEventListener('click', function(){ stopAudio(); finish(false); });
+  paint();
+})();
+
+window.__secDefV332 = 1;
