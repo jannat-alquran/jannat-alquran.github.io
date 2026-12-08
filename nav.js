@@ -1375,18 +1375,40 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
     var s = document.createElement('style');
     s.id = CSS_ID;
-    s.textContent = '#tafsir.on{display:block !important}' + '@media(max-width:480px){.bk{flex-wrap:wrap !important;justify-content:center !important;overflow-x:visible !important;gap:4px !important;row-gap:4px !important;margin-left:-8px !important;margin-right:-8px !important;padding:4px 0 !important}.bk>button,.bk>a{font-size:15px !important;padding:3px 6px !important;min-height:44px !important;min-width:44px !important;height:44px !important;gap:4px !important;line-height:1.1 !important}.bk>button svg,.bk>a svg{width:15px !important;height:15px !important}#ak{overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0))}#ak>*{scroll-snap-align:start}#hadith .card,#tafsir .card{margin-left:-14px !important;margin-right:-14px !important;padding:10px !important}#hadith .dhikr{font-size:19px !important;line-height:1.95 !important;padding:6px 6px !important;border-right-width:3px !important}#hadith select,#tafsir select{max-width:44% !important;height:34px !important;font-size:13px !important;padding:2px 5px !important}#hadith .b,#tafsir .b{height:34px !important;min-height:0 !important;padding:5px 10px !important;font-size:13.5px !important;line-height:1 !important}#hadith #hnw,#tafsir #tnw{font-size:12px !important}#tchips{display:flex !important;flex-wrap:wrap !important;gap:5px !important}#tchips>*{font-size:11.5px !important;padding:3px 7px !important}}';
+    s.textContent = '#tafsir.on{display:block !important}' + '@media(max-width:480px){.bk{flex-wrap:wrap !important;justify-content:center !important;overflow-x:visible !important;gap:4px !important;row-gap:4px !important;margin-left:-8px !important;margin-right:-8px !important;padding:4px 0 !important}.bk>button,.bk>a{font-size:15px !important;padding:3px 6px !important;min-height:44px !important;min-width:44px !important;height:44px !important;gap:4px !important;line-height:1.1 !important}.bk>button svg,.bk>a svg{width:15px !important;height:15px !important}#ak{overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0))}#ak>*{scroll-snap-align:start}#hadith .card,#tafsir .card{margin-left:-14px !important;margin-right:-14px !important;padding:10px !important}#hadith .dhikr{font-size:19px !important;line-height:1.95 !important;padding:6px 6px !important;border-right-width:3px !important}#hadith select,#tafsir select{max-width:44% !important;height:34px !important;font-size:13px !important;padding:2px 5px !important}#hadith .b,#tafsir .b{height:34px !important;min-height:0 !important;padding:5px 10px !important;font-size:13.5px !important;line-height:1 !important}#hadith #hnw,#tafsir #tnw{font-size:12px !important}#tchips{display:flex !important;flex-wrap:wrap !important;gap:5px !important}#tchips>*{font-size:11.5px !important;padding:3px 7px !important}#jq_msqf{display:none}.msq_top h3{font-size:19px !important;line-height:1.45 !important;margin:0 !important}.msq_top p{display:none !important}.msq_top{padding:6px 0 !important;margin:0 0 6px !important}.msq_mode{display:flex !important;gap:6px !important}.msq_mode>button{flex:1 1 0 !important;min-height:44px !important;height:44px !important;font-size:15px !important;padding:4px 6px !important;margin:0 !important}.msq_search input{min-height:44px !important;height:44px !important;font-size:15px !important}.msq_f{display:none !important}.msq_f.jq_open{display:flex !important;flex-wrap:wrap !important;gap:5px !important}.msq_f>button{min-height:44px !important;height:44px !important;font-size:13px !important;padding:2px 9px !important}#jq_msqf{display:block !important;width:100% !important;min-height:44px !important;height:44px !important;margin:6px 0 !important;font-size:15px !important}}';
     document.head.appendChild(s);
   }
   var done = {};
   function once(k, f) { if (done[k]) return; done[k] = 1; try { f(); } catch (e) {} }
   function after(id) {
+    if (id === 'msq') once('msq', function () {
+      setTimeout(function () {
+        try {
+          var f = document.querySelector('#msq .msq_f');
+          if (f && !document.getElementById('jq_msqf')) {
+            var b = document.createElement('button');
+            b.id = 'jq_msqf'; b.type = 'button'; b.setAttribute('aria-expanded','false');
+            var L0 = String(window.LG || document.documentElement.lang || 'ar').toLowerCase();
+            b.textContent = L0.indexOf('en') === 0 ? 'Topics' : 'الموضوعات';
+            b.onclick = function () { var on = f.classList.toggle('jq_open'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+            f.parentNode.insertBefore(b, f);
+          }
+          var q = document.querySelector('#msq .msq_i');
+          if (q) {
+            var bq = q.querySelector('.msq_b'), aq = q.querySelector('.msq_a');
+            if (bq && (!aq || aq.getBoundingClientRect().height < 5)) { try { bq.click(); } catch (e) {} }
+            var jump = function () { var yy = q.getBoundingClientRect().top + window.scrollY - 10; window.scrollTo(0, yy); };
+            jump(); setTimeout(jump, 450);
+          }
+        } catch (e) {}
+      }, 500);
+    });
     if (id === 'tafsir') once('tafsir', function () {
       setTimeout(function () {
         try {
