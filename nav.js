@@ -1709,13 +1709,8 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     var stack = document.querySelector('.nav4h');
     if (!card || !stack || io) return;
     try {
-      io = new IntersectionObserver(function (es) {
-        for (var k = 0; k < es.length; k++) {
-          var on = es[k].isIntersecting && es[k].intersectionRatio > 0.12;
-          stack.style.transition = 'opacity .18s ease';
-          stack.style.opacity = on ? '0' : '';
-          stack.style.pointerEvents = on ? 'none' : '';
-        }
+      io = new IntersectionObserver(function () {
+        if (typeof window.__nav4hGuard === 'function') window.__nav4hGuard();
       }, { threshold: [0, 0.12, 0.5] });
       io.observe(card);
     } catch (e) { io = null; }
@@ -1781,3 +1776,74 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 
 window.__secDefV328 = 1;
+
+/* ===== v329: شريط التنقل الدائري يختفي كل ما يغطي أي زر أو محتوى، ويختفي كله داخل «أسئلة وأجوبة» ===== */
+(function () {
+  if (window.__nav4hGuardOn) return; window.__nav4hGuardOn = 1;
+  var stack = null, tsbOn = false, qaOn = false, last = null, tm = null;
+  function getStack() {
+    if (!stack || !document.body.contains(stack)) stack = document.querySelector('.nav4h');
+    return stack;
+  }
+  function shown(el) {
+    try {
+      if (!el) return false;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      return el.getBoundingClientRect().width > 0;
+    } catch (e) { return false; }
+  }
+  function overlaps() {
+    var st = getStack(); if (!st) return false;
+    var r = st.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false;
+    var nodes = document.querySelectorAll('button,a,input,select,textarea');
+    for (var i = 0; i < nodes.length; i++) {
+      var e = nodes[i];
+      if (st.contains(e)) continue;
+      var b = e.getBoundingClientRect();
+      if (b.width < 6 || b.height < 6) continue;
+      if (b.bottom < r.top + 2 || b.top > r.bottom - 2) continue;
+      if (b.right < r.left + 2 || b.left > r.right - 2) continue;
+      if (!shown(e)) continue;
+      return true;
+    }
+    return false;
+  }
+  function apply() {
+    var st = getStack(); if (!st) return;
+    var hide = tsbOn || qaOn || overlaps();
+    if (hide === last) return;
+    last = hide;
+    st.style.transition = 'opacity .18s ease';
+    st.style.opacity = hide ? '0' : '';
+    st.style.pointerEvents = hide ? 'none' : '';
+  }
+  var ioAttached = false;
+  function ensureIO() {
+    if (ioAttached || !('IntersectionObserver' in window)) return;
+    var card = document.getElementById('jq_tsb');
+    if (!card) return;
+    ioAttached = true;
+    try {
+      new IntersectionObserver(function (es) {
+        for (var k = 0; k < es.length; k++) tsbOn = es[k].isIntersecting && es[k].intersectionRatio > 0.12;
+        kick();
+      }, { threshold: [0, 0.12, 0.5] }).observe(card);
+    } catch (e) { ioAttached = false; }
+  }
+  function tick() {
+    tm = null;
+    try { qaOn = shown(document.getElementById('msq')); } catch (e) {}
+    ensureIO();
+    apply();
+  }
+  function kick() { if (tm) return; tm = setTimeout(tick, 140); }
+  window.__nav4hGuard = kick;
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  document.addEventListener('click', kick, true);
+  document.addEventListener('input', kick, true);
+  setInterval(kick, 1200);
+  setTimeout(kick, 600);
+})();
+window.__secDefV329 = 1;
