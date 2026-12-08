@@ -1370,7 +1370,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef27 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef28 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1511,4 +1511,88 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 (function () {
   function kill() { try { window.mbAr = function (n) { return String(n); }; } catch (e) {} }
   kill(); setTimeout(kill, 0); setTimeout(kill, 600); setTimeout(kill, 2000); setInterval(kill, 3000);
+})();
+
+
+/* ===== v320: «ماذا أقول في صلاتي» — أذكار الصلاة بترتيبها داخل قسم الصلاة ===== */
+(function () {
+  if (window.__jqSalat) return; window.__jqSalat = 1;
+  var ORDER = [
+    ['دعاء الاستفتاح', 'Opening supplication'],
+    ['دعاء الركوع', 'Bowing'],
+    ['دعاء الرفع من الركوع', 'Rising from bowing'],
+    ['دعاء السجود', 'Prostration'],
+    ['دعاء الجلسة بين السجدتين', 'Sitting between prostrations'],
+    ['التشهد', 'The tashahhud'],
+    ['الصلاة على النبي بعد التشهد', 'Blessing on the Prophet after the tashahhud'],
+    ['الدعاء بعد التشهد الأخير قبل السلام', 'Supplication before the closing salam'],
+    ['الأذكار بعد السلام من الصلاة', 'Remembrance after the prayer']
+  ];
+  function isEN() { try { return typeof LG !== 'undefined' && LG !== 'ar'; } catch (e) { return false; } }
+  function T(ar, en) { return isEN() ? en : ar; }
+  function style() {
+    if (document.getElementById('jq_salat_css')) return;
+    var st = document.createElement('style'); st.id = 'jq_salat_css';
+    st.textContent = '#jq_salat .jq_sb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;margin:8px 0 0;padding:10px 14px;border-radius:14px;border:1.5px solid #bfe6ef;background:#f2fbfd;color:#0b3f4a;font:inherit;font-size:19px;font-weight:800;cursor:pointer;text-align:right}'
+      + '#jq_salat .jq_sb[aria-expanded="true"]{background:#e0f5fa;border-color:#0e7490}'
+      + '#jq_salat .jq_sb svg{width:22px;height:22px;flex:0 0 auto;transition:transform .18s}'
+      + '#jq_salat .jq_sb[aria-expanded="true"] svg{transform:rotate(180deg)}'
+      + '#jq_salat .jq_sbx{display:none;padding:2px 2px 8px}'
+      + '#jq_salat .jq_sbx.on{display:block}'
+      + '#jq_salat .jq_st{font-size:20px;line-height:2.05;color:#0b3f4a;margin:10px 0 0;padding:10px 12px;background:#fff;border-right:4px solid #0e7490;border-radius:10px}'
+      + '#jq_salat .jq_sr{font-size:15px;line-height:1.85;color:#4a6b74;margin:6px 2px 0}'
+      + '#jq_salat .jq_sn{font-size:16px;color:#0e7490;font-weight:800}'
+      + '@media(max-width:480px){#jq_salat .jq_sb{font-size:17px;min-height:52px;padding:8px 10px}#jq_salat .jq_st{font-size:19px;line-height:2}}';
+    document.head.appendChild(st);
+  }
+  function build() {
+    var sec = document.getElementById('prayer');
+    if (!sec || document.getElementById('jq_salat')) return;
+    var grp = null;
+    try {
+      if (typeof ADK !== 'undefined' && ADK) {
+        for (var i = 0; i < ADK.length; i++) { if (ADK[i][0] === 'أذكار الصلاة') grp = ADK[i]; }
+      }
+    } catch (e) { return; }
+    if (!grp) return;
+    style();
+    var card = document.createElement('div'); card.className = 'card'; card.id = 'jq_salat';
+    var h = document.createElement('h2');
+    h.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c3 2.5 5 5 5 8v9h-3v-4a2 2 0 1 0-4 0v4H7v-9c0-3 2-5.5 5-8zM3.5 6h2v14h-2zM18.5 6h2v14h-2zM2 20h20v2H2z"/></svg> <span>' + T('ماذا أقول في صلاتي', 'What to say in my prayer') + '</span>';
+    card.appendChild(h);
+    var note = document.createElement('div'); note.className = 'note';
+    note.textContent = T('الأذكار بترتيب الصلاة، ولا يظهر هنا إلا ما ورد بسنده.', 'In prayer order; only supplications with a cited source are shown.');
+    card.appendChild(note);
+    var made = 0;
+    ORDER.forEach(function (pair) {
+      var sub = null;
+      for (var i = 0; i < grp[1].length; i++) { if (grp[1][i][0] === pair[0]) sub = grp[1][i]; }
+      if (!sub) return;
+      var items = (sub[1] || []).filter(function (it) { return it && it[0] && it[2]; });
+      if (!items.length) return;
+      made++;
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'jq_sb';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<span>' + T(pair[0], pair[1]) + ' <span class="jq_sn">(' + String(items.length) + ')</span></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 16l-6-6h12z"/></svg>';
+      var box = document.createElement('div'); box.className = 'jq_sbx';
+      items.forEach(function (it) {
+        var t = document.createElement('div'); t.className = 'jq_st'; t.textContent = it[0];
+        box.appendChild(t);
+        var r = document.createElement('div'); r.className = 'jq_sr';
+        var rep = (it[1] > 1) ? T('يُقال ' + String(it[1]) + ' مرات', 'Repeat ' + String(it[1]) + ' times') + ' — ' : '';
+        r.textContent = rep + T('المصدر: ', 'Source: ') + it[2];
+        box.appendChild(r);
+      });
+      btn.addEventListener('click', function () {
+        var on = box.classList.toggle('on');
+        btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      card.appendChild(btn); card.appendChild(box);
+    });
+    if (!made) return;
+    var fast = document.getElementById('fastc');
+    if (fast && fast.parentNode) fast.parentNode.insertBefore(card, fast); else sec.appendChild(card);
+  }
+  function boot() { build(); setTimeout(build, 1200); setTimeout(build, 3000); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
