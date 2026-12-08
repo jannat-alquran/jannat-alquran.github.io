@@ -941,7 +941,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     navBtn('khatma', 'quran', I_KH + ' ' + T(NAME_KH_AR, NAME_KH_EN));
     chip('age', T(NAME_AGE_AR, NAME_AGE_EN));
     chip('khatma', T(NAME_KH_AR, NAME_KH_EN));
-    renderAge(); renderKhatma();
+    renderAge(); renderKhatma(); openIfAsked();
   }
   function openIfAsked() {
     try {
@@ -980,4 +980,247 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
  function css(){try{if(document.getElementById('hdrfix_css'))return;var s=document.createElement('style');s.id='hdrfix_css';s.textContent=CSS;(document.head||document.documentElement).appendChild(s);}catch(e){}}
  if(document.body)css();else document.addEventListener('DOMContentLoaded',css);
  setInterval(function(){try{if(!document.getElementById('hdrfix_css'))css();}catch(e){}},2000);
+})();
+/* ===== v287: «شاركنا رأيك» — نموذج اقتراحات وآراء (FormSubmit, بلا حساب ولا سيرفر) ===== */
+(function () {
+  var TO = 'samisaleh875@gmail.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+  function isEN() {
+    try {
+      var g = (typeof LG !== 'undefined' && LG) ? LG : null;
+      if (g) return /^en/i.test(String(g));
+    } catch (e) {}
+    try {
+      var l = (document.documentElement.lang || '').toLowerCase();
+      if (l) return l.indexOf('en') === 0;
+      return window.jqLang === 'en';
+    } catch (e) { return false; }
+  }
+  function T(ar, en) { return isEN() ? en : ar; }
+
+  var CSS_ID = 'rayk_css';
+  function css() {
+    if (document.getElementById(CSS_ID)) return;
+    var s = document.createElement('style');
+    s.id = CSS_ID;
+    s.textContent = [
+      '#rayk_in{font-size:18px;line-height:1.9;color:#0b3f4a}',
+      '#rayk_in h2{display:flex;align-items:center;gap:10px;justify-content:flex-start}',
+      '.rayk_lbl{display:block;font-size:18px;font-weight:800;margin:16px 0 8px;color:#0b3f4a}',
+      '.rayk_opt{font-size:15px;font-weight:600;color:#4a6b74}',
+      '.rayk_in,.rayk_ta{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:19px !important;font-weight:600;padding:12px 14px;border-radius:14px;border:2px solid #0e7490 !important;background:#fff !important;color:#0b3f4a !important;min-height:54px}',
+      '.rayk_ta{min-height:150px;line-height:1.8;resize:vertical}',
+      '.rayk_btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;margin-top:18px;font:inherit;font-size:20px;font-weight:800;padding:14px 18px;min-height:58px;border:0;border-radius:14px;background:#0d9488;color:#fff;box-shadow:0 3px 0 #0a5c47;cursor:pointer}',
+      '.rayk_btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0a5c47}',
+      '.rayk_btn[disabled]{opacity:.6;box-shadow:none}',
+      '.rayk_btn2{background:#fff;color:#0d4f5c;border:2px solid #0e7490;box-shadow:0 3px 0 #cfe3e8}',
+      '.rayk_ok{margin-top:16px;background:#eefaf3;border:2px solid #b7e4c9;border-radius:16px;padding:14px 16px;font-size:19px;font-weight:800;color:#0f5132}',
+      '.rayk_err{margin-top:16px;background:#fff3f3;border:2px solid #f0c9c9;border-radius:16px;padding:14px 16px;font-size:18px;font-weight:700;color:#8a2b2b}',
+      '.rayk_note{font-size:16px;line-height:1.8;color:#456;margin-top:12px}',
+      '.rayk_mail{display:inline-block;margin-top:10px;font-size:17px;font-weight:800;color:#0d5c66}',
+      '.rayk_hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;overflow:hidden}',
+      '@media (min-width:700px){#rayk_in .rayk_lbl,#rayk_in input,#rayk_in select,#rayk_in textarea{max-width:760px;margin-left:auto !important;margin-right:auto !important;display:block}',
+      '@media (min-width:700px){#rayk_in .rayk_btn{max-width:760px;margin-left:auto !important;margin-right:auto !important}',
+      'body.dark #rayk_in{color:#e6f4f7}',
+      'body.dark .rayk_lbl{color:#e6f4f7}',
+      'body.dark .rayk_in,body.dark .rayk_ta{background:#12303f !important;color:#e6f4f7 !important;border-color:#2f7d68 !important}',
+      'body.dark .rayk_ok{background:#123a2b;border-color:#2f7d68;color:#c8f0da}',
+      'body.dark .rayk_note{color:#b9d3da}',
+      'body.dark .rayk_btn2{background:#12303f;color:#8fe3c9;border-color:#2f7d68}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  var I_ICON = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2zm2 4v2h12V7zm0 4v2h8v-2z"/></svg>';
+  var NAME_AR = 'شاركنا رأيك', NAME_EN = 'Your feedback';
+
+  function types() {
+    return [
+      ['اقتراح', 'Suggestion'],
+      ['شكوى', 'Complaint'],
+      ['إشعار بخطأ', 'Report a mistake'],
+      ['كلمة شكر', 'Thank you']
+    ];
+  }
+
+  function mount() {
+    if (document.getElementById('rayk')) return;
+    var anchor = document.getElementById('msq') || document.querySelector('section');
+    if (!anchor || !anchor.parentNode) return;
+    var sec = document.createElement('section'); sec.id = 'rayk';
+    var card = document.createElement('div'); card.className = 'card';
+    var inn = document.createElement('div'); inn.id = 'rayk_in';
+    card.appendChild(inn); sec.appendChild(card);
+    anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+  }
+  function navAdd() {
+    var d = document.getElementById('dnav'); if (!d) return;
+    var b = d.querySelector('button[data-id="rayk"]');
+    if (!b) {
+      b = document.createElement('button');
+      b.setAttribute('data-id', 'rayk');
+      b.setAttribute('onclick', "show('rayk')");
+      var q = d.querySelector('button[data-id="msq"]');
+      if (q && q.parentNode) q.parentNode.insertBefore(b, q.nextSibling); else d.appendChild(b);
+    }
+    b.innerHTML = I_ICON + ' ' + T(NAME_AR, NAME_EN) + '\u200B';
+  }
+  function chip() {
+    var chips = document.getElementById('mxchips'); if (!chips) return;
+    var c = chips.querySelector('[data-sec="rayk"]');
+    if (!c) { c = document.createElement('button'); c.type = 'button'; c.setAttribute('data-sec', 'rayk'); chips.appendChild(c); }
+    c.textContent = T(NAME_AR, NAME_EN) + '\u200B';
+  }
+
+  function rate() {
+    try {
+      var o = JSON.parse(localStorage.getItem('jq_rayk') || '{}') || {};
+      var now = Date.now();
+      var day = new Date().toDateString();
+      if (o.day !== day) { o = { day: day, n: 0, last: 0 }; }
+      return o;
+    } catch (e) { return { day: new Date().toDateString(), n: 0, last: 0 }; }
+  }
+  function rateSave(o) { try { localStorage.setItem('jq_rayk', JSON.stringify(o)); } catch (e) {} }
+
+  function mailtoHref(name, type, msg, contact) {
+    var body = T('النوع: ', 'Type: ') + type + '\n' +
+      T('الاسم: ', 'Name: ') + (name || T('بدون اسم', 'Anonymous')) + '\n' +
+      T('وسيلة التواصل: ', 'Contact: ') + (contact || T('غير مذكورة', 'not given')) + '\n\n' + msg;
+    return 'mailto:' + TO + '?subject=' + encodeURIComponent(T('رأي من موقع جنة القرءان', 'Feedback from Jannat Al-Quran')) + '&body=' + encodeURIComponent(body);
+  }
+
+  function render() {
+    var inn = document.getElementById('rayk_in'); if (!inn) return;
+    inn.setAttribute('data-l', isEN() ? 'en' : 'ar');
+    var opts = types().map(function (p) { return '<option value="' + T(p[0], p[1]) + '">' + T(p[0], p[1]) + '</option>'; }).join('');
+    inn.innerHTML =
+      '<h2>' + I_ICON + ' ' + T(NAME_AR, NAME_EN) + '\u200B</h2>' +
+      '<div class="rayk_note" style="margin-top:0">' +
+      T('عندك اقتراح أو لقيت خطأ أو كلمة تشجّع؟ اكتبها هنا، وبتوصل لإدارة الموقع على طول.',
+        'Have a suggestion, found a mistake, or want to say a kind word? Write it here and it reaches the site team directly.') + '\u200B</div>' +
+      '<label class="rayk_lbl" for="rayk_n">' + T('الاسم', 'Name') + ' <span class="rayk_opt">' + T('(اختياري)', '(optional)') + '</span></label>' +
+      '<input class="rayk_in" id="rayk_n" type="text" maxlength="60" autocomplete="off">' +
+      '<label class="rayk_lbl" for="rayk_t">' + T('نوع المداخلة', 'Type') + '</label>' +
+      '<select class="rayk_in" id="rayk_t">' + opts + '</select>' +
+      '<label class="rayk_lbl" for="rayk_m">' + T('اكتب مداخلتك', 'Your message') + '</label>' +
+      '<textarea class="rayk_ta" id="rayk_m" maxlength="2000" placeholder="' + T('اكتب هنا…', 'Write here…') + '"></textarea>' +
+      '<label class="rayk_lbl" for="rayk_c">' + T('وسيلة تواصل', 'Contact') + ' <span class="rayk_opt">' + T('(اختياري — بريد أو واتساب)', '(optional — email or WhatsApp)') + '</span></label>' +
+      '<input class="rayk_in" id="rayk_c" type="text" maxlength="80" autocomplete="off">' +
+      '<div class="rayk_hp"><label for="rayk_hp">Website</label><input id="rayk_hp" type="text" tabindex="-1" autocomplete="off"></div>' +
+      '<button class="rayk_btn" id="rayk_send" type="button">' + T('أرسل المداخلة', 'Send') + '\u200B</button>' +
+      '<div id="rayk_out"></div>' +
+      '<div class="rayk_note">' + T('لو الإرسال فشل لأي سبب، اضغط هنا وابعت المداخلة على بريد الموقع مباشرة: ',
+        'If sending fails for any reason, tap here to send it straight to the site email: ') +
+      '<a class="rayk_mail" id="rayk_mail" href="mailto:' + TO + '">' + TO + '</a></div>';
+    var send = document.getElementById('rayk_send');
+    if (send) send.onclick = submit;
+  }
+
+  function out(html) { var o = document.getElementById('rayk_out'); if (o) o.innerHTML = html; }
+
+  function submit() {
+    var n = (document.getElementById('rayk_n') || {}).value || '';
+    var t = (document.getElementById('rayk_t') || {}).value || '';
+    var m = (document.getElementById('rayk_m') || {}).value || '';
+    var c = (document.getElementById('rayk_c') || {}).value || '';
+    var hp = (document.getElementById('rayk_hp') || {}).value || '';
+    m = m.trim(); n = n.trim(); c = c.trim();
+    if (hp) return; /* bot */
+    if (m.length < 5) {
+      out('<div class="rayk_err">' + T('اكتب مداخلتك الأول (٥ حروف على الأقل).', 'Write your message first (at least 5 characters).') + '\u200B</div>');
+      return;
+    }
+    var r = rate();
+    var now = Date.now();
+    if (r.last && now - r.last < 60000) {
+      out('<div class="rayk_err">' + T('استنى شوية قبل ما تبعت مداخلة تانية.', 'Please wait a moment before sending again.') + '\u200B</div>');
+      return;
+    }
+    if (r.n >= 3) {
+      out('<div class="rayk_err">' + T('وصلت الحد اليومي. جرّب تاني بكرة أو ابعت على البريد اللي تحت.', 'Daily limit reached. Try again tomorrow or use the email below.') + '\u200B</div>');
+      return;
+    }
+    var ml = document.getElementById('rayk_mail');
+    if (ml) ml.setAttribute('href', mailtoHref(n, t, m, c));
+
+    var btn = document.getElementById('rayk_send');
+    if (btn) { btn.disabled = true; btn.textContent = T('جارٍ الإرسال…', 'Sending…'); }
+    out('');
+
+    var payload = {
+      _subject: T('رأي من موقع جنة القرءان', 'Feedback from Jannat Al-Quran') + ' — ' + t,
+      _template: 'table',
+      _captcha: 'false',
+      'النوع': t,
+      'الاسم': n || T('بدون اسم', 'Anonymous'),
+      'المداخلة': m,
+      'وسيلة التواصل': c || T('غير مذكورة', 'not given')
+    };
+    var done = function (ok) {
+      if (btn) { btn.disabled = false; btn.textContent = T('أرسل المداخلة', 'Send') + '\u200B'; }
+      if (ok) {
+        var rr = rate(); rr.n = (rr.n || 0) + 1; rr.last = Date.now(); rateSave(rr);
+        out('<div class="rayk_ok">' + T('وصلتنا مداخلتك، جزاك الله خيراً. هنقراها بعناية.', 'We got your message, thank you. We will read it carefully.') + '\u200B</div>');
+        var mEl = document.getElementById('rayk_m'); if (mEl) mEl.value = '';
+        var nEl = document.getElementById('rayk_n'); if (nEl) nEl.value = '';
+        var cEl = document.getElementById('rayk_c'); if (cEl) cEl.value = '';
+      } else {
+        out('<div class="rayk_err">' + T('الإرسال ما تمّش. استخدم بريد الموقع اللي تحت وابعت المداخلة زي ما هي.', 'Sending did not go through. Use the site email below and send it as is.') + '\u200B</div>');
+      }
+    };
+    try {
+      if (!window.fetch) { done(false); return; }
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) { done(!!res && res.ok); }).catch(function () { done(false); });
+    } catch (e) { done(false); }
+  }
+
+  function boot() {
+    css(); mount(); navAdd(); chip(); render();
+    try {
+      if (location.hash === '#rayk') {
+        [250, 700, 1400, 2400, 3600].forEach(function (t) {
+          setTimeout(function () { try { var s = document.getElementById('rayk'); if (s && !s.classList.contains('on')) show('rayk'); } catch (e) {} }, t);
+        });
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  try { window.addEventListener('hashchange', function () { try { if (location.hash === '#rayk') show('rayk'); } catch (e) {} }); } catch (e) {}
+  setInterval(function () {
+    try {
+      if (!document.getElementById('rayk_in')) boot();
+      else if (!document.querySelector('#dnav button[data-id="rayk"]')) { navAdd(); chip(); }
+      var inn = document.getElementById('rayk_in');
+      var want = isEN() ? 'en' : 'ar';
+      if (inn && inn.getAttribute('data-l') !== want) { navAdd(); chip(); render(); }
+    } catch (e) {}
+  }, 1500);
+})();
+
+/* ===== v288: كل روابطي — كبسولة بيضاء دائرية بأيقونة سلسلة رمادية (شكل موحّد لكل المواقع) ===== */
+(function () {
+  var ID = 'jq_linkcap_css';
+  var CSS = [
+    '#si_links{width:56px !important;height:56px !important;background:#fff !important;border:1px solid #e2e9ec !important;',
+    'box-shadow:0 2px 10px rgba(13,79,92,.14) !important;color:#98a3a9 !important;opacity:1 !important;transition:transform .12s ease}',
+    '#si_links svg{width:26px !important;height:26px !important;stroke:#98a3a9 !important}',
+    '#si_links:active{transform:scale(.95)}',
+    '@media (max-width:480px){#si_links{width:52px !important;height:52px !important}#si_links svg{width:24px !important;height:24px !important}}',
+    'body.dark #si_links{background:#f2f6f8 !important;border-color:#d7e3e7 !important}'
+  ].join('');
+  function run() {
+    try {
+      if (document.getElementById(ID)) return;
+      var s = document.createElement('style');
+      s.id = ID; s.textContent = CSS;
+      (document.head || document.documentElement).appendChild(s);
+    } catch (e) {}
+  }
+  if (document.body) run(); else document.addEventListener('DOMContentLoaded', run);
+  setInterval(run, 2500);
 })();
