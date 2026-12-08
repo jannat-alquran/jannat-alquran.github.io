@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1387,6 +1387,29 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   var done = {};
   function once(k, f) { if (done[k]) return; done[k] = 1; try { f(); } catch (e) {} }
   function after(id) {
+    if (id === 'tafsir') once('tafsir', function () {
+      setTimeout(function () {
+        try {
+          var su = document.getElementById('tsur'), ay = document.getElementById('tay');
+          if (!su || !ay) return;
+          var fill = function () { try { su.value = 2; if (typeof tafSur === 'function') tafSur(); ay.value = 153; if (typeof tafLoad === 'function') tafLoad(); } catch (e) {} };
+          if (!su.options.length && typeof initT === 'function') { var p = initT(); if (p && p.then) p.then(function () { setTimeout(fill, 250); }); else setTimeout(fill, 900); }
+          else fill();
+          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo(0, y); } }, 2400);
+        } catch (e) {}
+      }, 600);
+    });
+    if (id === 'hadith') once('hadith', function () {
+      setTimeout(function () {
+        try {
+          var c = document.getElementById('hc'); if (!c) return;
+          var go = function () { try { if (typeof showH === 'function') showH(0); } catch (e) {} };
+          if (!window.HN && typeof hsel === 'function') { var p = hsel(); if (p && p.then) p.then(function () { setTimeout(go, 400); }); else setTimeout(go, 1400); }
+          else go();
+          setTimeout(function () { var b = document.getElementById('hb'); if (b) { var y = b.getBoundingClientRect().top + window.scrollY - 120; window.scrollTo(0, y); } }, 1800);
+        } catch (e) {}
+      }, 600);
+    });
     if (id === 'adhkar') once('adhkar', function () {
       try {
         if (typeof akG === 'function') akG(0);
