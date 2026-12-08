@@ -1031,9 +1031,9 @@
  },
  {
   "t": "الصلاة",
-  "q": "ما الذي رخّصه الله للمسافر في الصلاة؟",
+  "q": "ماذا قال الله في قصر الصلاة عند الضرب في الأرض وخوف الفتنة؟",
   "a": "قال الله تعالى: «وَإِذَا ضَرَبْتُمْ فِى ٱلْأَرْضِ فَلَيْسَ عَلَيْكُمْ جُنَاحٌ أَن تَقْصُرُوا۟ مِنَ ٱلصَّلَوٰةِ إِنْ خِفْتُمْ أَن يَفْتِنَكُمُ ٱلَّذِينَ كَفَرُوٓا۟ ۚ إِنَّ ٱلْكَٰفِرِينَ كَانُوا۟ لَكُمْ عَدُوًّۭا مُّبِينًۭا» فإذا ضربتم في الأرض فلا جناح عليكم أن تقصروا من الصلاة إن خفتم أن يفتنكم الذين كفروا.",
-  "qe": "What concession did Allah give the traveller in prayer?",
+  "qe": "What did Allah say about shortening the prayer when travelling and fearing harm?",
   "ae": "Allah says: \"And when you travel throughout the land, there is no blame upon you for shortening the prayer, [especially] if you fear that those who disbelieve may disrupt [or attack] you. Indeed, the disbelievers are ever to you a clear enemy.\" When travelling in the land there is no blame in shortening the prayer if you fear harm from those who disbelieve.",
   "s": "سورة النساء، الآية 101",
   "se": "Surah An-Nisa, ayah 101 (Sahih International)",
@@ -1068,5 +1068,125 @@
   "s": "سورة النساء، الآية 142",
   "se": "Surah An-Nisa, ayah 142 (Sahih International)",
   "u": "https://quran.com/4/142"
+ },
+ {
+  "t": "الطهارة",
+  "q": "ماذا قال الله في الصلاة في حال السكر والجنابة، وبماذا يتطهر من لم يجد ماء؟",
+  "a": "قال الله تعالى: «يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَقْرَبُوا۟ ٱلصَّلَوٰةَ وَأَنتُمْ سُكَٰرَىٰ حَتَّىٰ تَعْلَمُوا۟ مَا تَقُولُونَ وَلَا جُنُبًا إِلَّا عَابِرِى سَبِيلٍ حَتَّىٰ تَغْتَسِلُوا۟ ۚ وَإِن كُنتُم مَّرْضَىٰٓ أَوْ عَلَىٰ سَفَرٍ أَوْ جَآءَ أَحَدٌۭ مِّنكُم مِّنَ ٱلْغَآئِطِ أَوْ لَٰمَسْتُمُ ٱلنِّسَآءَ فَلَمْ تَجِدُوا۟ مَآءًۭ فَتَيَمَّمُوا۟ صَعِيدًۭا طَيِّبًۭا فَٱمْسَحُوا۟ بِوُجُوهِكُمْ وَأَيْدِيكُمْ ۗ إِنَّ ٱللَّهَ كَانَ عَفُوًّا غَفُورًا» فيها النهي عن الصلاة حال السكر حتى يعلم المصلي ما يقول، وعن الصلاة جنبًا إلا عابري سبيل، والرخصة في التيمم بالصعيد الطيب عند فقد الماء أو المرض.",
+  "qe": "What did Allah say about prayer when intoxicated or in a state of janabah, and how does one purify without water?",
+  "ae": "Allah says: \"O you who have believed, do not approach prayer while you are intoxicated until you know what you are saying or in a state of janabah, except those passing through [a place of prayer], until you have washed [your whole body]. And if you are ill or on a journey or one of you comes from the place of relieving himself or you have contacted women and find no water, then seek clean earth and wipe over your faces and your hands [with it]. Indeed, Allah is ever Pardoning and Forgiving.\" The verse forbids praying while intoxicated until one knows what he says, and while junub except when passing through, and permits tayammum with clean earth when water is unavailable or one is ill.",
+  "s": "سورة النساء، الآية 43",
+  "se": "Surah An-Nisa, ayah 43 (Sahih International)",
+  "u": "https://quran.com/4/43"
+ },
+ {
+  "t": "الطهارة",
+  "q": "بماذا وصف الله المحيض، وبماذا أمر في شأن الحائض؟",
+  "a": "قال الله تعالى: «وَيَسْـَٔلُونَكَ عَنِ ٱلْمَحِيضِ ۖ قُلْ هُوَ أَذًۭى فَٱعْتَزِلُوا۟ ٱلنِّسَآءَ فِى ٱلْمَحِيضِ ۖ وَلَا تَقْرَبُوهُنَّ حَتَّىٰ يَطْهُرْنَ ۖ فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ ٱللَّهُ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلتَّوَّٰبِينَ وَيُحِبُّ ٱلْمُتَطَهِّرِينَ» وصفه بأنه أذى، وأمر باعتزال النساء في المحيض حتى يطهرن، وأخبر أنه يحب التوابين ويحب المتطهرين.",
+  "qe": "How did Allah describe menstruation, and what did He command regarding a menstruating woman?",
+  "ae": "Allah says: \"And they ask you about menstruation. Say, \"It is harm, so keep away from wives during menstruation. And do not approach them until they are pure. And when they have purified themselves, then come to them from where Allah has ordained for you. Indeed, Allah loves those who are constantly repentant and loves those who purify themselves.\"\" He described it as harm, commanded keeping away from women during menstruation until they are purified, and told us He loves those who repent and those who purify themselves.",
+  "s": "سورة البقرة، الآية 222",
+  "se": "Surah Al-Baqarah, ayah 222 (Sahih International)",
+  "u": "https://quran.com/2/222"
+ },
+ {
+  "t": "الطهارة",
+  "q": "بماذا وصف الله رجال المسجد الذي أُسس على التقوى؟",
+  "a": "قال الله تعالى: «لَا تَقُمْ فِيهِ أَبَدًۭا ۚ لَّمَسْجِدٌ أُسِّسَ عَلَى ٱلتَّقْوَىٰ مِنْ أَوَّلِ يَوْمٍ أَحَقُّ أَن تَقُومَ فِيهِ ۚ فِيهِ رِجَالٌۭ يُحِبُّونَ أَن يَتَطَهَّرُوا۟ ۚ وَٱللَّهُ يُحِبُّ ٱلْمُطَّهِّرِينَ» أنهم رجال يحبون أن يتطهروا، وأن الله يحب المتطهرين.",
+  "qe": "How did Allah describe the men of the mosque founded on piety?",
+  "ae": "Allah says: \"Do not stand [for prayer] within it - ever. A mosque founded on righteousness from the first day is more worthy for you to stand in. Within it are men who love to purify themselves; and Allah loves those who purify themselves.\" They are men who love to purify themselves, and Allah loves those who purify themselves.",
+  "s": "سورة التوبة، الآية 108",
+  "se": "Surah At-Tawbah, ayah 108 (Sahih International)",
+  "u": "https://quran.com/9/108"
+ },
+ {
+  "t": "الطهارة",
+  "q": "ما الذي أمر الله به في الثياب؟",
+  "a": "قال الله تعالى: «وَثِيَابَكَ فَطَهِّرْ» أمر بتطهير الثياب.",
+  "qe": "What did Allah command concerning garments?",
+  "ae": "Allah says: \"And your clothing purify\" He commanded purifying one's garments.",
+  "s": "سورة المدثر، الآية 4",
+  "se": "Surah Al-Muddaththir, ayah 4 (Sahih International)",
+  "u": "https://quran.com/74/4"
+ },
+ {
+  "t": "الطهارة",
+  "q": "ماذا ذكر الله من أثر الماء الذي أنزله على المؤمنين؟",
+  "a": "قال الله تعالى: «إِذْ يُغَشِّيكُمُ ٱلنُّعَاسَ أَمَنَةًۭ مِّنْهُ وَيُنَزِّلُ عَلَيْكُم مِّنَ ٱلسَّمَآءِ مَآءًۭ لِّيُطَهِّرَكُم بِهِۦ وَيُذْهِبَ عَنكُمْ رِجْزَ ٱلشَّيْطَٰنِ وَلِيَرْبِطَ عَلَىٰ قُلُوبِكُمْ وَيُثَبِّتَ بِهِ ٱلْأَقْدَامَ» ليطهرهم به، ويذهب عنهم رجز الشيطان، ويربط على قلوبهم، ويثبت به الأقدام.",
+  "qe": "What did Allah mention of the effect of the water He sent down upon the believers?",
+  "ae": "Allah says: \"[Remember] when He overwhelmed you with drowsiness [giving] security from Him and sent down upon you from the sky, rain by which to purify you and remove from you the evil [suggestions] of Satan and to make steadfast your hearts and plant firmly thereby your feet.\" To purify them with it, remove the defilement of Satan from them, strengthen their hearts and steady their feet.",
+  "s": "سورة الأنفال، الآية 11",
+  "se": "Surah Al-Anfal, ayah 11 (Sahih International)",
+  "u": "https://quran.com/8/11"
+ },
+ {
+  "t": "الصوم",
+  "q": "ماذا بيّن الله في صيام أيام معدودات لمن كان مريضًا أو على سفر، ولمن يطيق؟",
+  "a": "قال الله تعالى: «أَيَّامًۭا مَّعْدُودَٰتٍۢ ۚ فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍۢ فَعِدَّةٌۭ مِّنْ أَيَّامٍ أُخَرَ ۚ وَعَلَى ٱلَّذِينَ يُطِيقُونَهُۥ فِدْيَةٌۭ طَعَامُ مِسْكِينٍۢ ۖ فَمَن تَطَوَّعَ خَيْرًۭا فَهُوَ خَيْرٌۭ لَّهُۥ ۚ وَأَن تَصُومُوا۟ خَيْرٌۭ لَّكُمْ ۖ إِن كُنتُمْ تَعْلَمُونَ» فعلى المريض والمسافر عدة من أيام أخر، وعلى الذين يطيقونه فدية طعام مسكين، ومن تطوع خيرًا فهو خير له، وأن تصوموا خير لكم.",
+  "qe": "What did Allah make clear about fasting the numbered days for the sick, the traveller, and those able to fast?",
+  "ae": "Allah says: \"[Fasting for] a limited number of days. So whoever among you is ill or on a journey [during them] - then an equal number of days [are to be made up]. And upon those who are able [to fast, but with hardship] - a ransom [as substitute] of feeding a poor person [each day]. And whoever volunteers excess - it is better for him. But to fast is best for you, if you only knew.\" The sick and the traveller make up an equal number of other days; those able to fast may give a ransom of feeding a poor person; whoever volunteers good, it is better for him, and that you fast is better for you.",
+  "s": "سورة البقرة، الآية 184",
+  "se": "Surah Al-Baqarah, ayah 184 (Sahih International)",
+  "u": "https://quran.com/2/184"
+ },
+ {
+  "t": "الصوم",
+  "q": "ما الذي أحله الله في ليلة الصيام، وإلى أي وقت يجوز الأكل والشرب؟",
+  "a": "قال الله تعالى: «أُحِلَّ لَكُمْ لَيْلَةَ ٱلصِّيَامِ ٱلرَّفَثُ إِلَىٰ نِسَآئِكُمْ ۚ هُنَّ لِبَاسٌۭ لَّكُمْ وَأَنتُمْ لِبَاسٌۭ لَّهُنَّ ۗ عَلِمَ ٱللَّهُ أَنَّكُمْ كُنتُمْ تَخْتَانُونَ أَنفُسَكُمْ فَتَابَ عَلَيْكُمْ وَعَفَا عَنكُمْ ۖ فَٱلْـَٰٔنَ بَٰشِرُوهُنَّ وَٱبْتَغُوا۟ مَا كَتَبَ ٱللَّهُ لَكُمْ ۚ وَكُلُوا۟ وَٱشْرَبُوا۟ حَتَّىٰ يَتَبَيَّنَ لَكُمُ ٱلْخَيْطُ ٱلْأَبْيَضُ مِنَ ٱلْخَيْطِ ٱلْأَسْوَدِ مِنَ ٱلْفَجْرِ ۖ ثُمَّ أَتِمُّوا۟ ٱلصِّيَامَ إِلَى ٱلَّيْلِ ۚ وَلَا تُبَٰشِرُوهُنَّ وَأَنتُمْ عَٰكِفُونَ فِى ٱلْمَسَٰجِدِ ۗ تِلْكَ حُدُودُ ٱللَّهِ فَلَا تَقْرَبُوهَا ۗ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ ءَايَٰتِهِۦ لِلنَّاسِ لَعَلَّهُمْ يَتَّقُونَ» أحل الرفث إلى النساء ليلة الصيام، وأمر بالأكل والشرب حتى يتبين الخيط الأبيض من الخيط الأسود من الفجر، ثم إتمام الصيام إلى الليل.",
+  "qe": "What did Allah make lawful on the night of fasting, and until when may one eat and drink?",
+  "ae": "Allah says: \"It has been made permissible for you the night preceding fasting to go to your wives [for sexual relations]. They are clothing for you and you are clothing for them. Allah knows that you used to deceive yourselves, so He accepted your repentance and forgave you. So now, have relations with them and seek that which Allah has decreed for you. And eat and drink until the white thread of dawn becomes distinct to you from the black thread [of night]. Then complete the fast until the sunset. And do not have relations with them as long as you are staying for worship in the mosques. These are the limits [set by] Allah, so do not approach them. Thus does Allah make clear His ordinances to the people that they may become righteous.\" He made lawful intimacy with one's wives on the night of the fast, and permitted eating and drinking until the white thread is distinct from the black thread at dawn, then completing the fast until night.",
+  "s": "سورة البقرة، الآية 187",
+  "se": "Surah Al-Baqarah, ayah 187 (Sahih International)",
+  "u": "https://quran.com/2/187"
+ },
+ {
+  "t": "الصوم",
+  "q": "كيف ذكر الله قربه من عباده وإجابته لدعائهم؟",
+  "a": "قال الله تعالى: «وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ ٱلدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا۟ لِى وَلْيُؤْمِنُوا۟ بِى لَعَلَّهُمْ يَرْشُدُونَ» أنه قريب، يجيب دعوة الداع إذا دعان، وأمر بالاستجابة له والإيمان به.",
+  "qe": "How did Allah describe His nearness to His servants and His answering of their supplication?",
+  "ae": "Allah says: \"And when My servants ask you, [O Muhammad], concerning Me - indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. So let them respond to Me [by obedience] and believe in Me that they may be [rightly] guided.\" He is near, He answers the call of the caller when he calls, and He commanded responding to Him and believing in Him.",
+  "s": "سورة البقرة، الآية 186",
+  "se": "Surah Al-Baqarah, ayah 186 (Sahih International)",
+  "u": "https://quran.com/2/186"
+ },
+ {
+  "t": "الزكاة",
+  "q": "ماذا أُمر النبي صلى الله عليه وسلم أن يأخذ من أموالهم، وبماذا دعا لهم؟",
+  "a": "قال الله تعالى: «خُذْ مِنْ أَمْوَٰلِهِمْ صَدَقَةًۭ تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا وَصَلِّ عَلَيْهِمْ ۖ إِنَّ صَلَوٰتَكَ سَكَنٌۭ لَّهُمْ ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ» أُمر بأخذ صدقة من أموالهم تطهرهم وتزكيهم بها، وأُمر بالصلاة عليهم، وأن صلاته سكن لهم.",
+  "qe": "What was the Prophet, peace be upon him, commanded to take from their wealth, and what was he told to do for them?",
+  "ae": "Allah says: \"Take, [O, Muhammad], from their wealth a charity by which you purify them and cause them increase, and invoke [Allah 's blessings] upon them. Indeed, your invocations are reassurance for them. And Allah is Hearing and Knowing.\" He was commanded to take charity from their wealth to purify and sanctify them by it, and to invoke blessing upon them, for his supplication is a comfort to them.",
+  "s": "سورة التوبة، الآية 103",
+  "se": "Surah At-Tawbah, ayah 103 (Sahih International)",
+  "u": "https://quran.com/9/103"
+ },
+ {
+  "t": "الزكاة",
+  "q": "ماذا وصف الله به أموال المتقين؟",
+  "a": "قال الله تعالى: «وَفِىٓ أَمْوَٰلِهِمْ حَقٌّۭ لِّلسَّآئِلِ وَٱلْمَحْرُومِ» أن في أموالهم حقًا للسائل والمحروم.",
+  "qe": "How did Allah describe the wealth of the righteous?",
+  "ae": "Allah says: \"And from their properties was [given] the right of the [needy] petitioner and the deprived.\" In their wealth there is a right for the beggar and the deprived.",
+  "s": "سورة الذاريات، الآية 19",
+  "se": "Surah Adh-Dhariyat, ayah 19 (Sahih International)",
+  "u": "https://quran.com/51/19"
+ },
+ {
+  "t": "الزكاة",
+  "q": "من أي مال أمر الله المؤمنين بالنفقة؟",
+  "a": "قال الله تعالى: «يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَنفِقُوا۟ مِن طَيِّبَٰتِ مَا كَسَبْتُمْ وَمِمَّآ أَخْرَجْنَا لَكُم مِّنَ ٱلْأَرْضِ ۖ وَلَا تَيَمَّمُوا۟ ٱلْخَبِيثَ مِنْهُ تُنفِقُونَ وَلَسْتُم بِـَٔاخِذِيهِ إِلَّآ أَن تُغْمِضُوا۟ فِيهِ ۚ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ غَنِىٌّ حَمِيدٌ» من طيبات ما كسبوا ومما أخرج الله لهم من الأرض، ونهى عن قصد الخبيث للإنفاق منه.",
+  "qe": "From what wealth did Allah command the believers to spend?",
+  "ae": "Allah says: \"O you who have believed, spend from the good things which you have earned and from that which We have produced for you from the earth. And do not aim toward the defective therefrom, spending [from that] while you would not take it [yourself] except with closed eyes. And know that Allah is Free of need and Praiseworthy.\" From the good things they have earned and from what Allah has brought forth from the earth, and He forbade aiming at the bad to spend from it.",
+  "s": "سورة البقرة، الآية 267",
+  "se": "Surah Al-Baqarah, ayah 267 (Sahih International)",
+  "u": "https://quran.com/2/267"
+ },
+ {
+  "t": "الزكاة",
+  "q": "بماذا شبّه الله من ينفق أمواله في سبيله؟",
+  "a": "قال الله تعالى: «مَّثَلُ ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُمْ فِى سَبِيلِ ٱللَّهِ كَمَثَلِ حَبَّةٍ أَنۢبَتَتْ سَبْعَ سَنَابِلَ فِى كُلِّ سُنۢبُلَةٍۢ مِّا۟ئَةُ حَبَّةٍۢ ۗ وَٱللَّهُ يُضَٰعِفُ لِمَن يَشَآءُ ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ» كمثل حبة أنبتت سبع سنابل، في كل سنبلة مائة حبة، والله يضاعف لمن يشاء.",
+  "qe": "To what did Allah liken one who spends his wealth in His cause?",
+  "ae": "Allah says: \"The example of those who spend their wealth in the way of Allah is like a seed [of grain] which grows seven spikes; in each spike is a hundred grains. And Allah multiplies [His reward] for whom He wills. And Allah is all-Encompassing and Knowing.\" To a grain that grew seven ears, in every ear a hundred grains, and Allah multiplies for whom He wills.",
+  "s": "سورة البقرة، الآية 261",
+  "se": "Surah Al-Baqarah, ayah 261 (Sahih International)",
+  "u": "https://quran.com/2/261"
  }
 ]
