@@ -41,7 +41,7 @@
 (function(){
  if(window.__jqTafMod)return; window.__jqTafMod=1;
  function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
- function en(){try{return (window.jqLang||document.documentElement.lang)==='en'}catch(e){return false}}
+function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||document.documentElement.lang||'');return /^en/i.test(String(g))}catch(e){return false}}
  var L={ar:{t:'التفسير',m:'الميسر',s:'السعدي',more:'اقرأ المزيد',less:'اقصر',close:'إغلاق',
    att:'المصدر: مركز تفسير للدراسات القرآنية (<a href="https://tafsir.net" target="_blank" rel="noopener">tafsir.net</a>) — النص منقول كما هو دون تعديل. الرخصة: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>',
    hint:'اضغط على أي آية لتقرأ تفسيرها',ay:'الآية'},
@@ -223,7 +223,7 @@
 /* ===== v266: عنوان كارت التفسير بالإنجليزية في وضع EN (اسم السورة كما في الفهرس) ===== */
 (function(){
  if(window.__jqTafEnTitle)return; window.__jqTafEnTitle=1;
- function en(){try{return window.jqLang==='en'||/^en/i.test(document.documentElement.lang||'')}catch(e){return false}}
+function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||document.documentElement.lang||'');return /^en/i.test(String(g))}catch(e){return false}}
  function idxName(n){
   try{
    var b=document.querySelector('#surahs button[onclick="openS('+n+')"]');
@@ -267,7 +267,7 @@
  if(window.__jqNoteEn)return; window.__jqNoteEn=1;
  var AR='النص برواية حفص (alquran.cloud) والتفاسير منها أيضاً. راجع المصحف وكتب التفسير عند الحاجة.';
  var EN='Quran text in the Hafs narration (alquran.cloud); the tafsirs come from the same source. Check the mushaf and printed tafsirs when needed.';
- function en(){try{return window.jqLang==='en'||/^en/i.test(document.documentElement.lang||'')}catch(e){return false}}
+function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||document.documentElement.lang||'');return /^en/i.test(String(g))}catch(e){return false}}
  function fix(){
   try{
    var want=en()?EN:AR;
@@ -284,7 +284,7 @@
 /* ===== v269: اسم السورة في عنوان المصحف بالإنجليزية في وضع EN ===== */
 (function(){
  if(window.__jqSnameEn)return; window.__jqSnameEn=1;
- function en(){try{return window.jqLang==='en'||/^en/i.test(document.documentElement.lang||'')}catch(e){return false}}
+function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||document.documentElement.lang||'');return /^en/i.test(String(g))}catch(e){return false}}
  function idxName(n){
   try{
    var b=document.querySelector('#surahs button[onclick="openS('+n+')"]');
@@ -322,7 +322,7 @@
  var CAT_EN={'العقيدة':'Creed','الطهارة':'Purification','الصلاة':'Prayer','الزكاة':'Zakat','الصوم':'Fasting','الحج':'Hajj','الأيمان والنذور':'Oaths and vows','الأسرة':'Family','المعاملات':'Dealings','الأخلاق':'Manners','القرآن والتفسير':'Quran and tafsir','الحديث':'Hadith','السيرة':'Seerah','الدعاء والذكر':'Supplication and dhikr','الأنبياء':'Prophets','الصحابة':'The Companions','الملائكة':'The Angels','يوم القيامة':'The Day of Resurrection','العبادات':'Worship','الكعبة والحرم':'The Kaaba and the Sanctuary'};
  var ICON='<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4-4 1.4-1.4 2.6 2.6 5.4-5.4 1.4 1.4z"/></svg>';
 
- function en(){try{var l=(document.documentElement.lang||'').toLowerCase();if(l)return l.indexOf('en')===0;return window.jqLang==='en'}catch(e){return false}}
+function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||document.documentElement.lang||'');return /^en/i.test(String(g))}catch(e){return false}}
  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;
   if(txt!=null){var s=String(txt);e.textContent=(/^(button|b|a|h3)$/i.test(tag)&&s.length<=42)?s+'\u200B':s}
   return e}
@@ -578,9 +578,7 @@
 /* ===== v279: بحث سريع في أقسام الموقع + سطر «إعداد: سامي صالح» ===== */
 (function () {
   var Q = '';
-  function isEN() {
-    try { var l = (document.documentElement.lang || '').toLowerCase(); if (l) return l.indexOf('en') === 0; return window.jqLang === 'en'; } catch (e) { return false; }
-  }
+  function isEN(){try{var g=(typeof LG!=='undefined'&&LG)?LG:null;if(g)return /^en/i.test(String(g));}catch(e){}try{var l=(document.documentElement.lang||'').toLowerCase();if(l)return l.indexOf('en')===0;return window.jqLang==='en'}catch(e){return false}}
   function T(ar, en) { return isEN() ? en : ar; }
 
   /* every section is searchable by its Arabic AND English name, whatever
