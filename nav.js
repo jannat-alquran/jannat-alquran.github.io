@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1409,6 +1409,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
         } catch (e) {}
       }, 0);
     });
+    if (id === 'rayk') once('rayk', function () { try { window.__jqRaykNote && window.__jqRaykNote(); } catch (e) {} });
     if (id === 'tafsir') once('tafsir', function () {
       setTimeout(function () {
         try {
@@ -1450,4 +1451,28 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   }
   function boot() { css(); if (!wrap()) setTimeout(wrap, 800); setInterval(css, 3000); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* ===== v308: سطر توضيحي جنب زر إرسال «شاركنا رأيك» ===== */
+(function () {
+  if (window.__raykSvc) return; window.__raykSvc = 1;
+  function go() {
+    try {
+      var b = document.getElementById('rayk_send');
+      if (!b || document.getElementById('jq_rayk_svc')) return;
+      var st = document.getElementById('jq_rayk_svc_css');
+      if (!st) {
+        st = document.createElement('style'); st.id = 'jq_rayk_svc_css';
+        st.textContent = '#jq_rayk_svc{font-size:15px !important;line-height:1.75 !important;color:#4a6b74 !important;margin:12px auto 0 !important;padding:0 2px !important;max-width:920px !important}';
+        document.head.appendChild(st);
+      }
+      var d = document.createElement('div');
+      d.id = 'jq_rayk_svc'; d.className = 'rayk_note';
+      d.textContent = 'الاسم ووسيلة التواصل اختياريان، والمداخلة بتوصل لصاحب الموقع عن طريق خدمة نموذج خارجية.';
+      b.parentNode.insertBefore(d, b);
+    } catch (e) {}
+  }
+  window.__jqRaykNote = go;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  setTimeout(go, 1500);
 })();
