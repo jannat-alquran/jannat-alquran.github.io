@@ -678,6 +678,8 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     }
     d.innerHTML = T('\u00a9 \u0662\u0660\u0662\u0666 \u0633\u0627\u0645\u064a \u0635\u0627\u0644\u062d \u2014 \u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629.', '\u00a9 2026 Sami Saleh \u2014 All rights reserved.');
     /* no personal credit line anywhere else on the site */
+    var vs = document.getElementById('vstamp');
+    if (vs && vs.parentNode) vs.parentNode.removeChild(vs);
     var old = document.getElementById('snf_about');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     try {
