@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef25 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef26 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1453,7 +1453,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     if (typeof orig !== 'function' || orig.__secDef2Wrap) return false;
     var w = function (id) {
       if (id === 'tafsir') { try { var dh = document.documentElement; dh.style.scrollBehavior = 'auto'; setTimeout(function () { dh.style.scrollBehavior = ''; }, 1200); } catch (e) {} }
-      var r = orig.apply(this, arguments); setTimeout(function () { after(id); }, 700); return r; };
+      var r = orig.apply(this, arguments); setTimeout(function () { after(id); }, id === 'tafsir' ? 0 : 700); return r; };
     w.__secDef2Wrap = 1; window.show = w; return true;
   }
   function boot() { css(); if (!wrap()) setTimeout(wrap, 800); setInterval(css, 3000); }
