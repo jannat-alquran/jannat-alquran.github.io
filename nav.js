@@ -1315,3 +1315,17 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   function boot() { build(); setInterval(build, 1500); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+/* ===== v291: توازن شرائح الرئيسية على الشاشات الكبيرة — سطرين مرتبين بدل سطر فيه شريحة لوحدها ===== */
+(function () {
+  if (window.__chipsBal) return; window.__chipsBal = 1;
+  var ID = 'jq_chips_bal_css';
+  function css() {
+    if (document.getElementById(ID)) return;
+    var s = document.createElement('style');
+    s.id = ID;
+    s.textContent = '@media(min-width:1000px){#mxchips{max-width:820px !important;margin-left:auto !important;margin-right:auto !important;justify-content:center !important}}';
+    document.head.appendChild(s);
+  }
+  function boot() { css(); setInterval(css, 2500); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
