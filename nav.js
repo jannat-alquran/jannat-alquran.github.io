@@ -1706,7 +1706,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   var io = null;
   function watchStack() {
     var card = document.getElementById('jq_tsb');
-    var stack = document.querySelector('.nav4h');
+    var stack = document.querySelector('.nav4') || document.querySelector('.nav4h');
     if (!card || !stack || io) return;
     try {
       io = new IntersectionObserver(function () {
@@ -1782,7 +1782,7 @@ window.__secDefV328 = 1;
   if (window.__nav4hGuardOn) return; window.__nav4hGuardOn = 1;
   var stack = null, tsbOn = false, qaOn = false, last = null, tm = null;
   function getStack() {
-    if (!stack || !document.body.contains(stack)) stack = document.querySelector('.nav4h');
+    if (!stack || !document.body.contains(stack)) stack = document.querySelector('.nav4') || document.querySelector('.nav4h');
     return stack;
   }
   function shown(el) {
@@ -1856,4 +1856,4 @@ window.__secDefV328 = 1;
   setInterval(kick, 1200);
   setTimeout(kick, 600);
 })();
-window.__secDefV330 = 1;
+window.__secDefV331 = 1;
