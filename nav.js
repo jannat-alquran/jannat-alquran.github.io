@@ -1703,6 +1703,23 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
       + '@media(max-width:480px){#jq_tsb .tsb_d{font-size:22px;line-height:1.9}#jq_tsb .tsb_n{font-size:40px}#jq_tsb .tsb_b{min-height:80px;font-size:26px}}';
     document.head.appendChild(st);
   }
+  var io = null;
+  function watchStack() {
+    var card = document.getElementById('jq_tsb');
+    var stack = document.querySelector('.nav4h');
+    if (!card || !stack || io) return;
+    try {
+      io = new IntersectionObserver(function (es) {
+        for (var k = 0; k < es.length; k++) {
+          var on = es[k].isIntersecting && es[k].intersectionRatio > 0.12;
+          stack.style.transition = 'opacity .18s ease';
+          stack.style.opacity = on ? '0' : '';
+          stack.style.pointerEvents = on ? 'none' : '';
+        }
+      }, { threshold: [0, 0.12, 0.5] });
+      io.observe(card);
+    } catch (e) { io = null; }
+  }
   function mount() {
     var sec = document.getElementById('adhkar');
     if (!sec || document.getElementById('jq_tsb')) return;
@@ -1733,6 +1750,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     });
     card.querySelector('.tsb_reset').addEventListener('click', function () { save({ i: 0, n: 0 }); render(); });
     render();
+    watchStack();
   }
   function render() {
     var card = document.getElementById('jq_tsb');
@@ -1758,6 +1776,6 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     var src = card.querySelector('.tsb_src');
     src.innerHTML = T('المصدر: صحيح مسلم 597', 'Source: Sahih Muslim 597') + ' — <a href="' + SRC + '" target="_blank" rel="noopener">' + T('افتح', 'Open') + '</a>';
   }
-  function boot() { setInterval(function () { mount(); var c = document.getElementById('jq_tsb'); if (c) { var want = isEN() ? 'en' : 'ar'; if (c.getAttribute('data-l') !== want) render(); } }, 1200); }
+  function boot() { setInterval(function () { mount(); watchStack(); var c = document.getElementById('jq_tsb'); if (c) { var want = isEN() ? 'en' : 'ar'; if (c.getAttribute('data-l') !== want) render(); } }, 1200); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
