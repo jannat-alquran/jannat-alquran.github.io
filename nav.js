@@ -1375,13 +1375,13 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
     var s = document.createElement('style');
     s.id = CSS_ID;
-    s.textContent = '@media(max-width:480px){.bk{flex-wrap:wrap !important;justify-content:center !important;overflow-x:visible !important;row-gap:6px !important}#ak{overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0))}#ak>*{scroll-snap-align:start}}';
+    s.textContent = '#tafsir.on{display:block !important}' + '@media(max-width:480px){.bk{flex-wrap:wrap !important;justify-content:center !important;overflow-x:visible !important;row-gap:6px !important}#ak{overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0))}#ak>*{scroll-snap-align:start}#hadith .card,#tafsir .card{margin-left:-14px !important;margin-right:-14px !important;padding:10px !important}#hadith .dhikr{font-size:19px !important;line-height:1.95 !important;padding:6px 6px !important;border-right-width:3px !important}#hadith select,#tafsir select{max-width:44% !important;height:34px !important;font-size:13px !important;padding:2px 5px !important}#hadith .b,#tafsir .b{height:34px !important;min-height:0 !important;padding:5px 10px !important;font-size:13.5px !important;line-height:1 !important}#hadith #hnw,#tafsir #tnw{font-size:12px !important}#tchips{display:flex !important;flex-wrap:wrap !important;gap:5px !important}#tchips>*{font-size:11.5px !important;padding:3px 7px !important}}';
     document.head.appendChild(s);
   }
   var done = {};
@@ -1395,7 +1395,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           var fill = function () { try { su.value = 2; if (typeof tafSur === 'function') tafSur(); ay.value = 153; if (typeof tafLoad === 'function') tafLoad(); } catch (e) {} };
           if (!su.options.length && typeof initT === 'function') { var p = initT(); if (p && p.then) p.then(function () { setTimeout(fill, 250); }); else setTimeout(fill, 900); }
           else fill();
-          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo(0, y); } }, 2400);
+          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo(0, y); } }, 1200); setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo(0, y); } }, 2800);
         } catch (e) {}
       }, 600);
     });
