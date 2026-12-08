@@ -90,7 +90,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   var x=t();var sn=sname();hd.textContent=(sn?sn+' — ':'')+x.ay+' '+num(curA);sub.textContent=x[ed];more.textContent=expanded?x.less:x.more;close.textContent=x.close;att.innerHTML=x.att;hint.textContent=x.hint;
   [].forEach.call(tb.querySelectorAll('button'),function(b){var k=b.getAttribute('data-e');b.textContent=x[k];b.setAttribute('aria-pressed',k===ed?'true':'false')});
  }
- function num(n){try{return (en()?String(n):(window.mbAr?mbAr(n):String(n)))}catch(e){return String(n)}}
+ function num(n){try{return String(n)}catch(e){return String(n)}}
  function paint(){
   label();
   var d=cache[curS];var s=d?(d[String(curA)]||''):null;
@@ -327,7 +327,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   if(txt!=null){var s=String(txt);e.textContent=(/^(button|b|a|h3)$/i.test(tag)&&s.length<=42)?s+'\u200B':s}
   return e}
  function T(ar,enTxt){return en()?enTxt:ar}
- function num(n){try{return (en()||typeof window.mbAr!=='function')?String(n):window.mbAr(n)}catch(e){return String(n)}}
+ function num(n){try{return String(n)}catch(e){return String(n)}}
 
  function css(){
   if(document.getElementById('msq_css'))return;
@@ -713,12 +713,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     } catch (e) { return false; }
   }
   function T(ar, en) { return isEN() ? en : ar; }
-  var AR_D = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-  function num(v) {
-    var s = String(v);
-    if (isEN()) return s;
-    return s.replace(/[0-9]/g, function (c) { return AR_D[+c]; });
-  }
+  function num(v) { return String(v); }
   /* counting: Arabic 1 / 2 / 3-10 / 11+ , English singular / plural */
   function U(n, a1, a2, afew, amany, e1, emany) {
     if (isEN()) return num(n) + ' ' + (n === 1 ? e1 : emany);
@@ -1375,7 +1370,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef26 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef27 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1510,4 +1505,10 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   }
   function schedule() { setTimeout(warm, 1200); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
+})();
+
+/* ===== v319: أرقام لاتينية في كل عدادات الموقع (قرار سامي) ===== */
+(function () {
+  function kill() { try { window.mbAr = function (n) { return String(n); }; } catch (e) {} }
+  kill(); setTimeout(kill, 0); setTimeout(kill, 600); setTimeout(kill, 2000); setInterval(kill, 3000);
 })();
