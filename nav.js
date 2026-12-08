@@ -1370,7 +1370,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef31 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef32 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1644,8 +1644,8 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     a.href = URL_APP;
     box.querySelector('.ap-n').textContent = T('تطبيق القرآن الكريم', 'The Quran App');
     var d = box.querySelector('.ap-d');
-    d.textContent = T('المصحف كامل مع التفسير والأذكار ومواقيت الصلاة والقبلة في تطبيق واحد، يفتح على الموبايل والكمبيوتر.',
-      'The full mushaf with tafsir, adhkar, prayer times and qibla in one app, on phone and computer.');
+    d.textContent = T('تطبيق واحد يجمع المصحف مع التفسير والأذكار ومواقيت الصلاة واتجاه القبلة. يفتح مباشرة من المتصفح على الموبايل والكمبيوتر بدون تثبيت.',
+      'One app that brings together the mushaf with tafsir, adhkar, prayer times and qibla. It opens straight in the browser on phone and computer, with nothing to install.');
     d.style.fontSize = '18px'; d.style.lineHeight = '1.9';
     a.textContent = T('افتح تطبيق القرآن الكريم', 'Open the Quran app');
     if (first && first.parentNode) first.parentNode.insertBefore(box, first);
