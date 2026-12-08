@@ -1381,8 +1381,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     if (document.getElementById(CSS_ID)) return;
     var s = document.createElement('style');
     s.id = CSS_ID;
-    s.textContent = '#tafsir.on{display:block !important}'
-      + '@media(max-width:480px){.bk{flex-wrap:wrap !important;justify-content:center !important;overflow-x:visible !important;row-gap:6px !important}#ak{overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0))}#ak>*{scroll-snap-align:start}}';
+    s.textContent = '@media(max-width:480px){.bk{flex-wrap:wrap !important;justify-content:center !important;overflow-x:visible !important;row-gap:6px !important}#ak{overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0))}#ak>*{scroll-snap-align:start}}';
     document.head.appendChild(s);
   }
   var done = {};
