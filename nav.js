@@ -1657,3 +1657,107 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   function boot() { build(); loop(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* ===== v325: عدّاد التسبيح بعد الصلاة — 33/33/33 ثم تمام المائة (مسلم 597) ===== */
+(function () {
+  if (window.__jqTsb) return; window.__jqTsb = 1;
+  var KEY = 'jq_tsb', SRC = 'https://sunnah.com/muslim:597';
+  var STEPS = [
+    { ar: 'سُبْحَانَ اللَّهِ', en: 'Subhan Allah (Glory be to Allah)', n: 33 },
+    { ar: 'الْحَمْدُ لِلَّهِ', en: 'Alhamdulillah (All praise is for Allah)', n: 33 },
+    { ar: 'اللَّهُ أَكْبَرُ', en: 'Allahu Akbar (Allah is the Greatest)', n: 33 },
+    { ar: 'لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ', en: 'La ilaha illa Allah, alone, with no partner; His is the dominion and His is the praise, and He is able to do all things', n: 1 }
+  ];
+  function isEN() { try { return typeof LG !== 'undefined' && LG !== 'ar'; } catch (e) { return false; } }
+  function T(a, e) { return isEN() ? e : a; }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || '{}');
+      var i = Math.max(0, Math.min(STEPS.length - 1, parseInt(s.i, 10) || 0));
+      var n = Math.max(0, parseInt(s.n, 10) || 0);
+      if (n > STEPS[i].n) n = STEPS[i].n;
+      return { i: i, n: n };
+    } catch (e) { return { i: 0, n: 0 }; }
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function style() {
+    if (document.getElementById('jq_tsb_css')) return;
+    var st = document.createElement('style'); st.id = 'jq_tsb_css';
+    st.textContent =
+      '#jq_tsb .tsb_h{font-size:22px;font-weight:800;color:#0b3f4a;margin:0 0 4px}'
+      + '#jq_tsb .tsb_sub{font-size:16px;color:#0e5b6b;margin:0 0 12px}'
+      + '#jq_tsb .tsb_d{font-size:26px;line-height:1.95;color:#0b3f4a;font-weight:700;text-align:center;margin:14px 0 6px;padding:14px 10px;background:#f2fbfd;border:1.5px solid #bfe6ef;border-radius:16px}'
+      + '#jq_tsb .tsb_n{font-size:46px;font-weight:800;color:#0e7490;text-align:center;line-height:1.2;margin:6px 0 2px}'
+      + '#jq_tsb .tsb_n small{font-size:22px;color:#0e5b6b;font-weight:700}'
+      + '#jq_tsb .tsb_bar{height:14px;border-radius:8px;background:#dff2f7;overflow:hidden;margin:10px 0 14px}'
+      + '#jq_tsb .tsb_bar>i{display:block;height:100%;background:linear-gradient(90deg,#0e7490,#22b8cf);width:0;transition:width .18s}'
+      + '#jq_tsb .tsb_b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:84px;border:0;border-radius:20px;background:linear-gradient(180deg,#0e7490,#0b5f75);color:#fff;font:inherit;font-size:28px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(11,63,74,.18)}'
+      + '#jq_tsb .tsb_b:active{transform:translateY(1px)}'
+      + '#jq_tsb .tsb_b svg{width:34px;height:34px;flex:0 0 auto}'
+      + '#jq_tsb .tsb_b.ok{background:linear-gradient(180deg,#15803d,#166534)}'
+      + '#jq_tsb .tsb_row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}'
+      + '#jq_tsb .tsb_s2{flex:1 1 auto;min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid #bfe6ef;background:#fff;color:#0b3f4a;font:inherit;font-size:17px;font-weight:700;cursor:pointer}'
+      + '#jq_tsb .tsb_src{font-size:15px;color:#0e5b6b;margin:14px 0 0}'
+      + '#jq_tsb .tsb_src a{color:#0e7490;font-weight:800;text-decoration:none;border-bottom:1px solid #9adbe8}'
+      + '#jq_tsb .tsb_done{font-size:20px;font-weight:800;color:#15803d;text-align:center;margin:8px 0 0}'
+      + '@media(max-width:480px){#jq_tsb .tsb_d{font-size:22px;line-height:1.9}#jq_tsb .tsb_n{font-size:40px}#jq_tsb .tsb_b{min-height:80px;font-size:26px}}';
+    document.head.appendChild(st);
+  }
+  function mount() {
+    var sec = document.getElementById('adhkar');
+    if (!sec || document.getElementById('jq_tsb')) return;
+    try {
+      if (getComputedStyle(sec).display === 'none') return;
+    } catch (e) {}
+    style();
+    var card = document.createElement('div');
+    card.className = 'card'; card.id = 'jq_tsb'; card.setAttribute('data-l', '');
+    var first = sec.querySelector('.card');
+    if (first && first.parentNode === sec) sec.insertBefore(card, first);
+    else sec.appendChild(card);
+    card.innerHTML = '<div class="tsb_h"></div><div class="tsb_sub"></div>'
+      + '<div class="tsb_d"></div>'
+      + '<div class="tsb_n"></div>'
+      + '<div class="tsb_bar"><i></i></div>'
+      + '<button class="tsb_b" type="button" aria-label="+"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span></span></button>'
+      + '<div class="tsb_row"><button class="tsb_s2 tsb_reset" type="button"></button></div>'
+      + '<p class="tsb_src"></p>';
+    card.querySelector('.tsb_b').addEventListener('click', function () {
+      var s = load();
+      var st = STEPS[s.i];
+      if (s.n < st.n) s.n++;
+      save(s); render();
+      if (s.n >= st.n && s.i < STEPS.length - 1) {
+        setTimeout(function () { var q = load(); if (q.n >= STEPS[q.i].n && q.i < STEPS.length - 1) { q.i++; q.n = 0; save(q); render(); } }, 700);
+      }
+    });
+    card.querySelector('.tsb_reset').addEventListener('click', function () { save({ i: 0, n: 0 }); render(); });
+    render();
+  }
+  function render() {
+    var card = document.getElementById('jq_tsb');
+    if (!card) return;
+    var s = load(), st = STEPS[s.i], en = isEN();
+    card.setAttribute('data-l', en ? 'en' : 'ar');
+    card.querySelector('.tsb_h').textContent = T('عدّاد التسبيح', 'Tasbih counter');
+    card.querySelector('.tsb_sub').textContent = T('بعد كل صلاة: 33 و33 و33 ثم تمام المائة', 'After each prayer: 33, 33, 33, then the hundredth');
+    card.querySelector('.tsb_d').textContent = en ? st.en : st.ar;
+    card.querySelector('.tsb_n').innerHTML = s.n + ' <small>/ ' + st.n + '</small>';
+    card.querySelector('.tsb_bar>i').style.width = Math.round(100 * s.n / st.n) + '%';
+    var b = card.querySelector('.tsb_b');
+    var done = (s.i === STEPS.length - 1 && s.n >= st.n);
+    b.classList.toggle('ok', s.n >= st.n);
+    b.querySelector('span').textContent = done ? T('أتممت المائة', 'Completed') : (s.n >= st.n ? T('التالي', 'Next') : T('سبّح', 'Count'));
+    var extra = card.querySelector('.tsb_done');
+    if (done && !extra) {
+      extra = document.createElement('div'); extra.className = 'tsb_done';
+      extra.textContent = T('أتممت المائة، تقبل الله منك.', 'You completed the hundred. May Allah accept it.');
+      card.querySelector('.tsb_src').insertAdjacentElement('beforebegin', extra);
+    } else if (!done && extra) { extra.remove(); }
+    card.querySelector('.tsb_reset').textContent = T('ابدأ من جديد', 'Start over');
+    var src = card.querySelector('.tsb_src');
+    src.innerHTML = T('المصدر: صحيح مسلم 597', 'Source: Sahih Muslim 597') + ' — <a href="' + SRC + '" target="_blank" rel="noopener">' + T('افتح', 'Open') + '</a>';
+  }
+  function boot() { setInterval(function () { mount(); var c = document.getElementById('jq_tsb'); if (c) { var want = isEN() ? 'en' : 'ar'; if (c.getAttribute('data-l') !== want) render(); } }, 1200); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
