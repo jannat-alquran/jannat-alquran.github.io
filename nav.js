@@ -1329,3 +1329,47 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   function boot() { css(); setInterval(css, 2500); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+/* ===== v292: الأقسام تفتح على محتواها — المصحف يفتح على آخر موضع، ومواقيت الصلاة تظهر فورًا ===== */
+(function () {
+  if (window.__secDef) return; window.__secDef = 1;
+  var done = {};
+  function once(k, f) { if (done[k]) return; done[k] = 1; try { f(); } catch (e) {} }
+  function after(id) {
+    if (id === 'prayer') once('prayer', function () {
+      var p = document.getElementById('prayer'); if (!p) return;
+      var pt = p.querySelector('#ptimes'), h2 = p.querySelector('h2');
+      if (pt && h2 && pt.previousElementSibling !== h2) h2.insertAdjacentElement('afterend', pt);
+      var c = p.querySelector('#pc'), k = p.querySelector('#pk');
+      if (c && !c.value) { c.value = 'Cairo'; c.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (k && !k.value) { k.value = 'Egypt'; k.dispatchEvent(new Event('input', { bubbles: true })); }
+      var btn = [].slice.call(p.querySelectorAll('button')).filter(function (b) { return /عرض المواقيت/.test(b.textContent || ''); })[0];
+      if (btn) btn.click();
+    });
+    if (id === 'quran') once('quran', function () {
+      try {
+        var o = document.getElementById('openc');
+        var m = o ? /\u0633\u0648\u0631\u0629\s*(\d+)/.exec(o.innerText || '') : null;
+        var n = m ? parseInt(m[1], 10) : 1;
+        if (typeof openS === 'function') openS(n || 1);
+        setTimeout(function () {
+          var t = document.getElementById('text');
+          if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 12; window.scrollTo(0, y); }
+        }, 1100);
+      } catch (e) {}
+    });
+  }
+  function wrap() {
+    var orig = window.show;
+    if (typeof orig !== 'function' || orig.__secDefWrap) return false;
+    var w = function (id) {
+      var r = orig.apply(this, arguments);
+      setTimeout(function () { after(id); }, 700);
+      return r;
+    };
+    w.__secDefWrap = 1;
+    window.show = w;
+    return true;
+  }
+  function boot() { if (!wrap()) setTimeout(wrap, 800); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
