@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1407,7 +1407,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
             jump(); setTimeout(jump, 450);
           }
         } catch (e) {}
-      }, 500);
+      }, 0);
     });
     if (id === 'tafsir') once('tafsir', function () {
       setTimeout(function () {
@@ -1417,7 +1417,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           var fill = function () { try { su.value = 2; if (typeof tafSur === 'function') tafSur(); ay.value = 153; if (typeof tafLoad === 'function') tafLoad(); } catch (e) {} };
           if (!su.options.length && typeof initT === 'function') { var p = initT(); if (p && p.then) p.then(function () { setTimeout(fill, 250); }); else setTimeout(fill, 900); }
           else fill();
-          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } }, 1200); setTimeout(function () { var t = document.getElementById('tayt'); if (t) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } }, 2800);
+          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } }, 0); setTimeout(function () { var t = document.getElementById('tayt'); if (t) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } }, 400);
         } catch (e) {}
       }, 600);
     });
@@ -1428,9 +1428,9 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           var go = function () { try { if (typeof showH === 'function') showH(0); } catch (e) {} };
           if (!window.HN && typeof hsel === 'function') { var p = hsel(); if (p && p.then) p.then(function () { setTimeout(go, 400); }); else setTimeout(go, 1400); }
           else go();
-          setTimeout(function () { var b = document.getElementById('hb'); if (b) { try { b.scrollIntoView({block:'start'}); } catch (e) {} } }, 1800);
+          setTimeout(function () { var b = document.getElementById('hb'); if (b) { try { b.scrollIntoView({block:'start'}); } catch (e) {} } }, 300);
         } catch (e) {}
-      }, 600);
+      }, 0);
     });
     if (id === 'adhkar') once('adhkar', function () {
       try {
@@ -1438,7 +1438,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
         setTimeout(function () {
           var b = document.getElementById('akb');
           if (b) { try { b.scrollIntoView({block:'start'}); } catch (e) {} }
-        }, 900);
+        }, 0);
       } catch (e) {}
     });
   }
