@@ -1370,7 +1370,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef28 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef29 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1514,7 +1514,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 
 
-/* ===== v320: «ماذا أقول في صلاتي» — أذكار الصلاة بترتيبها داخل قسم الصلاة ===== */
+/* ===== v321: «ماذا أقول في صلاتي» — أذكار الصلاة بترتيبها داخل قسم الصلاة ===== */
 (function () {
   if (window.__jqSalat) return; window.__jqSalat = 1;
   var ORDER = [
@@ -1530,6 +1530,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   ];
   function isEN() { try { return typeof LG !== 'undefined' && LG !== 'ar'; } catch (e) { return false; } }
   function T(ar, en) { return isEN() ? en : ar; }
+  function adkReady() { try { return (typeof ADK !== 'undefined' && !!ADK); } catch (e) { return false; } }
   function style() {
     if (document.getElementById('jq_salat_css')) return;
     var st = document.createElement('style'); st.id = 'jq_salat_css';
@@ -1545,14 +1546,22 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
       + '@media(max-width:480px){#jq_salat .jq_sb{font-size:17px;min-height:52px;padding:8px 10px}#jq_salat .jq_st{font-size:19px;line-height:2}}';
     document.head.appendChild(st);
   }
+  function loadAdk(cb) {
+    if (adkReady()) { cb(); return; }
+    if (window._akL || window.__jqAdkInj) { setTimeout(function () { loadAdk(cb); }, 400); return; }
+    window.__jqAdkInj = 1; window._akL = 1;
+    var s = document.createElement('script');
+    s.src = 'adhkar.js';
+    s.onload = function () { window._akL = 0; cb(); };
+    s.onerror = function () { window._akL = 0; window.__jqAdkInj = 0; };
+    document.head.appendChild(s);
+  }
   function build() {
     var sec = document.getElementById('prayer');
     if (!sec || document.getElementById('jq_salat')) return;
     var grp = null;
     try {
-      if (typeof ADK !== 'undefined' && ADK) {
-        for (var i = 0; i < ADK.length; i++) { if (ADK[i][0] === 'أذكار الصلاة') grp = ADK[i]; }
-      }
+      for (var i = 0; i < ADK.length; i++) { if (ADK[i][0] === 'أذكار الصلاة') grp = ADK[i]; }
     } catch (e) { return; }
     if (!grp) return;
     style();
@@ -1593,6 +1602,22 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     var fast = document.getElementById('fastc');
     if (fast && fast.parentNode) fast.parentNode.insertBefore(card, fast); else sec.appendChild(card);
   }
-  function boot() { build(); setTimeout(build, 1200); setTimeout(build, 3000); }
+  function tick() {
+    if (document.getElementById('jq_salat')) { return true; }
+    var sec = document.getElementById('prayer');
+    if (!sec) return false;
+    var visible = (sec.offsetParent !== null) || (window.getComputedStyle(sec).display !== 'none');
+    if (!visible) return false;
+    if (adkReady()) { build(); return true; }
+    loadAdk(build);
+    return false;
+  }
+  var tries = 0;
+  function loop() {
+    if (tick()) return;
+    tries++;
+    if (tries < 400) setTimeout(loop, 1000);
+  }
+  function boot() { tick(); loop(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
