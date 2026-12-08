@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef4 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1387,6 +1387,18 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   var done = {};
   function once(k, f) { if (done[k]) return; done[k] = 1; try { f(); } catch (e) {} }
   function after(id) {
+    if (id === 'tafsir') once('tafsir', function () {
+      setTimeout(function () {
+        try {
+          if (window.__tafAuto) return; window.__tafAuto = 1;
+          if (typeof openTaf === 'function') openTaf(2, 153);
+          setTimeout(function () {
+            var t = document.getElementById('tayt');
+            if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo(0, y); }
+          }, 2200);
+        } catch (e) {}
+      }, 700);
+    });
     if (id === 'adhkar') once('adhkar', function () {
       try {
         if (typeof akG === 'function') akG(0);
