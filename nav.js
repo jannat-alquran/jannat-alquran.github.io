@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1419,6 +1419,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           setTimeout(function () { try { window.scrollTo = realTo; } catch (e) {} window.__jqNoTop = 0; }, 2600);
         }
       } catch (e) {}
+      var tsc = function () { var t = document.getElementById('tayt'); if (!t) return; var r = t.getBoundingClientRect(); if (Math.abs(r.top - 12) > 60) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } };var tstable = 0, tticks = 0, ttimer = null;var tstop = function () { if (ttimer) { clearInterval(ttimer); ttimer = null; } };var ttick = function () { tticks++; var t = document.getElementById('tayt');if (t) { var rr = t.getBoundingClientRect(); if (Math.abs(rr.top - 12) > 60) { tstable = 0; tsc(); } else { tstable++; } }if (tstable >= 3 || tticks > 25) tstop(); };setTimeout(tsc, 0); ttimer = setInterval(ttick, 100);window.addEventListener('wheel', tstop, {passive:true, once:true});window.addEventListener('touchmove', tstop, {passive:true, once:true});window.addEventListener('keydown', tstop, {once:true});
       try { var tnow = document.getElementById('tayt'); if (tnow) tnow.scrollIntoView({block:'start'}); } catch (e) {}
       setTimeout(function () {
         try {
@@ -1427,7 +1428,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           var fill = function () { try { su.value = 2; if (typeof tafSur === 'function') tafSur(); ay.value = 153; if (typeof tafLoad === 'function') tafLoad(); } catch (e) {} };
           if (!su.options.length && typeof initT === 'function') { var p = initT(); if (p && p.then) p.then(function () { setTimeout(fill, 250); }); else setTimeout(fill, 900); }
           else fill();
-          var tsc = function () { var t = document.getElementById('tayt'); if (!t) return; var r = t.getBoundingClientRect(); if (Math.abs(r.top - 12) > 60) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } };var tstable = 0, tticks = 0, ttimer = null;var tstop = function () { if (ttimer) { clearInterval(ttimer); ttimer = null; } };var ttick = function () { tticks++; var t = document.getElementById('tayt');if (t) { var rr = t.getBoundingClientRect(); if (Math.abs(rr.top - 12) > 60) { tstable = 0; tsc(); } else { tstable++; } }if (tstable >= 3 || tticks > 25) tstop(); };setTimeout(tsc, 0); ttimer = setInterval(ttick, 100);window.addEventListener('wheel', tstop, {passive:true, once:true});window.addEventListener('touchmove', tstop, {passive:true, once:true});window.addEventListener('keydown', tstop, {once:true});
+
         } catch (e) {}
       }, 600);
     });
