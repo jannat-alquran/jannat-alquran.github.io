@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1395,7 +1395,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           var fill = function () { try { su.value = 2; if (typeof tafSur === 'function') tafSur(); ay.value = 153; if (typeof tafLoad === 'function') tafLoad(); } catch (e) {} };
           if (!su.options.length && typeof initT === 'function') { var p = initT(); if (p && p.then) p.then(function () { setTimeout(fill, 250); }); else setTimeout(fill, 900); }
           else fill();
-          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo(0, y); } }, 1200); setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo(0, y); } }, 2800);
+          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo(0, y); } }, 1200); setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo(0, y); } }, 2800);
         } catch (e) {}
       }, 600);
     });
