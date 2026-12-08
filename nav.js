@@ -682,3 +682,273 @@
   if (document.body) tick(); else document.addEventListener('DOMContentLoaded', tick);
   setInterval(tick, 1200);
 })();
+/* ===== v280: حاسبة العمر + متابعة ختمة القرآن (تعمل بالكامل في الجهاز، بلا شبكة) ===== */
+(function () {
+  function isEN() {
+    try {
+      var l = (document.documentElement.lang || '').toLowerCase();
+      if (l) return l.indexOf('en') === 0;
+      return window.jqLang === 'en';
+    } catch (e) { return false; }
+  }
+  function T(ar, en) { return isEN() ? en : ar; }
+  var AR_D = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function num(v) {
+    var s = String(v);
+    if (isEN()) return s;
+    return s.replace(/[0-9]/g, function (c) { return AR_D[+c]; });
+  }
+  /* counting: Arabic 1 / 2 / 3-10 / 11+ , English singular / plural */
+  function U(n, a1, a2, afew, amany, e1, emany) {
+    if (isEN()) return num(n) + ' ' + (n === 1 ? e1 : emany);
+    if (n === 1) return a1;
+    if (n === 2) return a2;
+    if (n >= 3 && n <= 10) return num(n) + ' ' + afew;
+    return num(n) + ' ' + amany;
+  }
+  function sep() { return isEN() ? ', ' : ' و'; }
+  function and() { return isEN() ? ' and ' : ' و'; }
+  function years(n) { return U(n, 'سنة واحدة', 'سنتان', 'سنوات', 'سنة', 'year', 'years'); }
+  function months(n) { return U(n, 'شهر واحد', 'شهران', 'أشهر', 'شهراً', 'month', 'months'); }
+  function days(n) { return U(n, 'يوم واحد', 'يومان', 'أيام', 'يوماً', 'day', 'days'); }
+  function juzCount(n) { return U(n, 'جزء واحد', 'جزءان', 'أجزاء', 'جزءاً', 'part', 'parts'); }
+
+  function loc() { return isEN() ? 'en-GB' : 'ar-EG'; }
+  function mid(d) { var x = new Date(d.getTime()); x.setHours(12, 0, 0, 0); return x; }
+  function today() { return mid(new Date()); }
+  function fmtG(d) {
+    try { return new Intl.DateTimeFormat(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d); }
+    catch (e) { return d.toLocaleDateString(); }
+  }
+  function fmtGshort(d) {
+    try { return new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'long', year: 'numeric' }).format(d); }
+    catch (e) { return d.toLocaleDateString(); }
+  }
+  function fmtH(d) {
+    var s = '';
+    try {
+      s = new Intl.DateTimeFormat(isEN() ? 'en-GB-u-ca-islamic-umalqura' : 'ar-EG-u-ca-islamic-umalqura',
+        { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    } catch (e) { s = ''; }
+    if (!s) {
+      try {
+        var h = window.hjParts && window.hjParts(d);
+        if (h) s = num(h.day) + ' ' + (window.hjMonthName ? window.hjMonthName(h.month) : '') + ' ' + num(h.year);
+      } catch (e) { s = ''; }
+    }
+    if (!s) return '';
+    s = s.replace(/\s*(هـ|AH|AH\.)\s*$/i, '').replace(/\s+/g, ' ').trim();
+    return s + (isEN() ? ' AH' : 'هـ');
+  }
+  function hijriParts(d) {
+    try { var h = window.hjParts && window.hjParts(d); if (h && h.year) return h; } catch (e) {}
+    try {
+      var f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d);
+      var o = {};
+      f.forEach(function (p) { if (p.type === 'day' || p.type === 'month' || p.type === 'year') o[p.type] = +p.value; });
+      if (o.year) return { year: o.year, month: o.month, day: o.day };
+    } catch (e) {}
+    return null;
+  }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return mid(x); }
+
+  var CSS_ID = 'tv280_css';
+  function css() {
+    if (document.getElementById(CSS_ID)) return;
+    var s = document.createElement('style');
+    s.id = CSS_ID;
+    s.textContent = [
+      '#age_in,#khatma_in{font-size:18px;line-height:1.9;color:#0b3f4a}',
+      '.tv_lbl{display:block;font-size:18px;font-weight:800;margin:14px 0 8px;color:#0b3f4a}',
+      '.tv_in{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:19px !important;font-weight:700;padding:12px 14px;border-radius:14px;border:2px solid #0e7490 !important;background:#fff !important;color:#0b3f4a !important;min-height:54px}',
+      '.tv_btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;margin-top:14px;font:inherit;font-size:20px;font-weight:800;padding:14px 18px;min-height:58px;border:0;border-radius:14px;background:#0d9488;color:#fff;box-shadow:0 3px 0 #0a5c47;cursor:pointer}',
+      '.tv_btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0a5c47}',
+      '.tv_btn2{background:#fff;color:#0d4f5c;border:2px solid #0e7490;box-shadow:0 3px 0 #cfe3e8}',
+      '.tv_res{margin-top:16px;background:#f2fbfd;border:2px solid #bfe6ee;border-radius:16px;padding:14px 16px}',
+      '.tv_big{font-size:24px;font-weight:800;color:#0d4f5c;line-height:1.6}',
+      '.tv_row{font-size:18px;line-height:1.9;margin-top:10px;color:#0b3f4a}',
+      '.tv_row b{color:#0d4f5c}',
+      '.tv_note{font-size:16px;line-height:1.8;color:#456;margin-top:12px}',
+      '.tv_bar{height:20px;border-radius:12px;background:#dceef3;overflow:hidden;margin-top:12px;border:1px solid #bfe6ee}',
+      '.tv_bar i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#0e7490);width:0}',
+      '.tv_err{font-size:18px;font-weight:700;color:#8a2b2b;background:#fff3f3;border:1.5px solid #f0c9c9;border-radius:12px;padding:12px 14px;margin-top:14px}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  function mkSection(id, afterId) {
+    if (document.getElementById(id)) return document.getElementById(id);
+    var anchor = document.getElementById(afterId) || document.querySelector('section');
+    if (!anchor || !anchor.parentNode) return null;
+    var sec = document.createElement('section'); sec.id = id;
+    var card = document.createElement('div'); card.className = 'card';
+    var inn = document.createElement('div'); inn.id = id + '_in';
+    card.appendChild(inn); sec.appendChild(card);
+    anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+    return sec;
+  }
+  function navBtn(id, after, label) {
+    var d = document.getElementById('dnav'); if (!d) return;
+    var b = d.querySelector('button[data-id="' + id + '"]');
+    if (!b) {
+      b = document.createElement('button');
+      b.setAttribute('data-id', id);
+      b.setAttribute('onclick', "show('" + id + "')");
+      var q = d.querySelector('button[data-id="' + after + '"]');
+      if (q && q.parentNode) q.parentNode.insertBefore(b, q.nextSibling); else d.appendChild(b);
+    }
+    b.innerHTML = label + '\u200B';
+  }
+  function chip(id, label) {
+    var chips = document.getElementById('mxchips'); if (!chips) return;
+    var c = chips.querySelector('[data-sec="' + id + '"]');
+    if (!c) { c = document.createElement('button'); c.type = 'button'; c.setAttribute('data-sec', id); chips.appendChild(c); }
+    c.textContent = label + '\u200B';
+  }
+
+  var I_AGE = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2zM11 6.5h2v5.3l3.9 2.3-1 1.7-4.9-2.9z"/></svg>';
+  var I_KH = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h13a3 3 0 0 1 3 3v15H6a2 2 0 0 1-2-2zm2 2v11h12V6a1 1 0 0 0-1-1zm2 2h8v1.6H8zm0 3.4h8V12H8zm0 3.4h5v1.6H8z"/></svg>';
+  var NAME_AGE_AR = 'حاسبة العمر', NAME_AGE_EN = 'Age calculator';
+  var NAME_KH_AR = 'ختمة القرآن', NAME_KH_EN = 'Quran khatma';
+
+  /* ---------- age ---------- */
+  var A_DONE = false;
+  function renderAge() {
+    var inn = document.getElementById('age_in'); if (!inn) return;
+    inn.setAttribute('data-l', isEN() ? 'en' : 'ar');
+    inn.innerHTML =
+      '<h2>' + I_AGE + ' ' + T(NAME_AGE_AR, NAME_AGE_EN) + '\u200B</h2>' +
+      '<div class="tv_note" style="margin-top:0">' + T('اكتب تاريخ ميلادك، وتعرف عمرك بالسنين والأشهر والأيام، وبالهجري أيضاً.', 'Enter your date of birth to see your age in years, months and days, and in Hijri too.') + '\u200B</div>' +
+      '<label class="tv_lbl" for="age_d">' + T('تاريخ الميلاد (ميلادي)', 'Date of birth (Gregorian)') + '\u200B</label>' +
+      '<input class="tv_in" type="date" id="age_d" inputmode="numeric" max="' + iso(today()) + '" min="1900-01-01">' +
+      '<button class="tv_btn" id="age_go" type="button">' + T('احسب العمر', 'Calculate my age') + '\u200B</button>' +
+      '<div id="age_out"></div>' +
+      '<div class="tv_note">' + T('الحساب يتم في جهازك فقط، ولا يُرسل تاريخ ميلادك إلى أي مكان.', 'The calculation runs on your device only; your date of birth is never sent anywhere.') + '\u200B</div>';
+    var d = document.getElementById('age_d');
+    var go = document.getElementById('age_go');
+    if (go) go.onclick = function () { calcAge(); };
+    if (d) d.onchange = function () { calcAge(); };
+    A_DONE = true;
+  }
+  function calcAge() {
+    var d = document.getElementById('age_d'), out = document.getElementById('age_out');
+    if (!d || !out) return;
+    var v = d.value;
+    if (!v) { out.innerHTML = '<div class="tv_err">' + T('اختر تاريخ الميلاد أولاً.', 'Choose your date of birth first.') + '\u200B</div>'; return; }
+    var p = v.split('-');
+    var b = new Date(+p[0], +p[1] - 1, +p[2]); b = mid(b);
+    var t = today();
+    if (isNaN(b.getTime()) || b > t) { out.innerHTML = '<div class="tv_err">' + T('التاريخ غير صحيح، اختر تاريخاً في الماضي.', 'That date is not valid. Pick a date in the past.') + '\u200B</div>'; return; }
+    var y = t.getFullYear() - b.getFullYear();
+    var m = t.getMonth() - b.getMonth();
+    var dd = t.getDate() - b.getDate();
+    if (dd < 0) { m--; dd += new Date(t.getFullYear(), t.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    var total = Math.round((t - b) / 86400000);
+    var nb = mid(new Date(t.getFullYear(), b.getMonth(), b.getDate()));
+    if (nb <= t) nb = mid(new Date(t.getFullYear() + 1, b.getMonth(), b.getDate()));
+    var left = Math.round((nb - t) / 86400000);
+
+    var hb = hijriParts(b), ht = hijriParts(t), hAge = '';
+    if (hb && ht) {
+      var hy = ht.year - hb.year, hm = ht.month - hb.month, hd = ht.day - hb.day;
+      if (hd < 0) { hm--; hd += 30; }
+      if (hm < 0) { hy--; hm += 12; }
+      hAge = years(hy) + sep() + months(hm) + and() + days(hd);
+    }
+    var html = '<div class="tv_res">' +
+      '<div class="tv_big">' + T('عمرك: ', 'Your age: ') + '<bdi>' + years(y) + sep() + months(m) + and() + days(dd) + '</bdi></div>' +
+      (hAge ? '<div class="tv_row">' + T('بالهجري: ', 'In Hijri: ') + '<bdi>' + hAge + '</bdi></div>' : '') +
+      '<div class="tv_row">' + T('إجمالي الأيام: ', 'Total days: ') + '<bdi><b>' + num(total) + '</b></bdi></div>' +
+      '<div class="tv_row">' + T('وُلدت يوم ', 'You were born on ') + '<bdi><b>' + fmtG(b) + '</bdi></b></div>' +
+      (fmtH(b) ? '<div class="tv_row">' + T('ميلادك بالهجري: ', 'Your birth date in Hijri: ') + '<bdi>' + fmtH(b) + '</bdi></div>' : '') +
+      '<div class="tv_row">' + (left === 0 ? T('عيد ميلادك اليوم، كل سنة وأنت بخير.', 'Your birthday is today.') : T('عيد ميلادك القادم بعد ', 'Your next birthday is in ') + '<bdi><b>' + days(left) + '</b></bdi> ' + T('يوافق ' + fmtGshort(nb), 'on ' + fmtGshort(nb))) + '</div>' +
+      '</div>';
+    out.innerHTML = html;
+  }
+
+  /* ---------- khatma ---------- */
+  var KH_KEY = 'jq_khatma';
+  function khLoad() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KH_KEY) || '{}');
+      if (!s || typeof s !== 'object') s = {};
+      s.juz = Math.max(0, Math.min(30, parseInt(s.juz, 10) || 0));
+      return s;
+    } catch (e) { return { juz: 0 }; }
+  }
+  function khSave(s) { try { localStorage.setItem(KH_KEY, JSON.stringify(s)); } catch (e) {} }
+  function renderKhatma() {
+    var inn = document.getElementById('khatma_in'); if (!inn) return;
+    inn.setAttribute('data-l', isEN() ? 'en' : 'ar');
+    var s = khLoad();
+    var pct = Math.round(s.juz / 30 * 100);
+    var rest = 30 - s.juz;
+    var fin = rest > 0 ? addDays(today(), rest) : today();
+    var t = today();
+    inn.innerHTML =
+      '<h2>' + I_KH + ' ' + T(NAME_KH_AR, NAME_KH_EN) + '\u200B</h2>' +
+      '<div class="tv_note" style="margin-top:0">' + T('سجّل كل جزء تختمه، والموقع يحسب لك الباقي وموعد الختمة المتوقع. المحفوظ في جهازك فقط.', 'Record each part you finish; the site counts what is left and your expected finish date. Saved on your device only.') + '\u200B</div>' +
+      '<div class="tv_res">' +
+      '<div class="tv_big"><bdi>' + T('أتممت ' + num(s.juz) + ' من ' + num(30) + ' جزءاً', 'Finished ' + num(s.juz) + ' of ' + num(30) + ' parts') + '</bdi></div>' +
+      '<div class="tv_bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="tv_row">' + (s.juz >= 30
+        ? T('تمت الختمة، تقبل الله منك.', 'You have completed the whole Quran. May Allah accept it.')
+        : T('الباقي ', 'Left: ') + '<bdi><b>' + juzCount(rest) + '</bdi></b> ' + T('— نسبة الإنجاز ', '— ') + '<bdi><b>' + num(pct) + T('%', '%') + '</bdi></b>' + T('', '')) + '</div>' +
+      (s.juz < 30 ? '<div class="tv_row">' + T('لو قرأت جزءاً كل يوم، تختم في <bdi><b>' + fmtGshort(fin) + '</b></bdi>', 'At one part a day you would finish on <bdi><b>' + fmtGshort(fin) + '</b></bdi>') + '</div>' : '') +
+      '<div class="tv_row">' + T('تاريخ اليوم: ', 'Today: ') + '<bdi>' + fmtGshort(t) + '</bdi>' + (fmtH(t) ? T(' — ', ' — ') + '<bdi>' + fmtH(t) + '</bdi>' : '') + '</div>' +
+      '</div>' +
+      '<button class="tv_btn" id="kh_add" type="button">' + T('أتممت جزءاً اليوم', 'I finished a part today') + '\u200B</button>' +
+      '<button class="tv_btn tv_btn2" id="kh_sub" type="button">' + T('تراجع عن جزء', 'Undo one part') + '\u200B</button>' +
+      (s.juz > 0 ? '<button class="tv_btn tv_btn2" id="kh_rst" type="button">' + T('ابدأ ختمة جديدة', 'Start a new khatma') + '\u200B</button>' : '');
+    var add = document.getElementById('kh_add'), sub = document.getElementById('kh_sub'), rst = document.getElementById('kh_rst');
+    if (add) add.onclick = function () { var x = khLoad(); if (x.juz < 30) { x.juz++; x.last = iso(today()); khSave(x); } renderKhatma(); };
+    if (sub) sub.onclick = function () { var x = khLoad(); if (x.juz > 0) { x.juz--; khSave(x); } renderKhatma(); };
+    if (rst) rst.onclick = function () {
+      var q = T('تبدأ ختمة جديدة من الصفر؟', 'Start a new khatma from zero?');
+      if (window.confirm && !confirm(q)) return;
+      khSave({ juz: 0 }); renderKhatma();
+    };
+  }
+
+  function boot() {
+    css();
+    mkSection('age', 'hijri');
+    mkSection('khatma', 'quran');
+    navBtn('age', 'hijri', I_AGE + ' ' + T(NAME_AGE_AR, NAME_AGE_EN));
+    navBtn('khatma', 'quran', I_KH + ' ' + T(NAME_KH_AR, NAME_KH_EN));
+    chip('age', T(NAME_AGE_AR, NAME_AGE_EN));
+    chip('khatma', T(NAME_KH_AR, NAME_KH_EN));
+    renderAge(); renderKhatma();
+  }
+  function openIfAsked() {
+    try {
+      var h = location.hash;
+      if (h !== '#age' && h !== '#khatma') return;
+      var id = h.slice(1);
+      [250, 700, 1400, 2400, 3600].forEach(function (t) {
+        setTimeout(function () {
+          try { var sec = document.getElementById(id); if (sec && !sec.classList.contains('on')) show(id); } catch (e) {}
+        }, t);
+      });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  try { window.addEventListener('hashchange', openIfAsked); } catch (e) {}
+  setInterval(function () {
+    try {
+      if (!document.getElementById('age_in') || !document.getElementById('khatma_in')) boot();
+      else if (!document.querySelector('#dnav button[data-id="age"]') || !document.querySelector('#dnav button[data-id="khatma"]')) boot();
+      var want = isEN() ? 'en' : 'ar';
+      var a = document.getElementById('age_in'), k = document.getElementById('khatma_in');
+      if ((a && a.getAttribute('data-l') !== want) || (k && k.getAttribute('data-l') !== want)) {
+        navBtn('age', 'hijri', I_AGE + ' ' + T(NAME_AGE_AR, NAME_AGE_EN));
+        navBtn('khatma', 'quran', I_KH + ' ' + T(NAME_KH_AR, NAME_KH_EN));
+        chip('age', T(NAME_AGE_AR, NAME_AGE_EN));
+        chip('khatma', T(NAME_KH_AR, NAME_KH_EN));
+        renderAge(); renderKhatma();
+      }
+    } catch (e) {}
+  }, 1500);
+})();
