@@ -574,3 +574,101 @@
   if(inn&&inn.getAttribute('data-l')!==want){_lang=en();navAdd();homeAdd();render()}
  }catch(e){}},1500);
 })();
+
+/* ===== v278: بحث سريع في أقسام الموقع + سطر «إعداد: سامي صالح» ===== */
+(function () {
+  var Q = '';
+  function isEN() {
+    try { var l = (document.documentElement.lang || '').toLowerCase(); if (l) return l.indexOf('en') === 0; return window.jqLang === 'en'; } catch (e) { return false; }
+  }
+  function T(ar, en) { return isEN() ? en : ar; }
+
+  function css() {
+    if (document.getElementById('snf_css')) return;
+    var s = document.createElement('style');
+    s.id = 'snf_css';
+    s.textContent = [
+      '#dnav .snf_wrap{position:sticky;top:0;z-index:3;background:inherit;padding:8px 6px 6px;margin:0 0 6px;border-bottom:1px solid rgba(14,116,144,.25)}',
+      '#dnav .snf_in{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:19px;font-weight:700;padding:12px 14px;border-radius:14px;border:2px solid #0e7490;background:#fff;color:#0b3f4a}',
+      '#dnav .snf_in::placeholder{color:#5b7d86;font-weight:600}',
+      '#dnav .snf_n{display:block;font-size:15px;font-weight:700;color:#0d4f5c;margin:6px 2px 0;min-height:18px}',
+      '#dnav .snf_none{font-size:17px;font-weight:700;color:#8a2b2b;background:#fff3f3;border:1.5px solid #f0c9c9;border-radius:12px;padding:10px 12px;margin:8px 2px}',
+      '#snf_credit{text-align:center;font-size:16px;font-weight:700;color:#0d4f5c;padding:10px 12px 16px;direction:rtl}',
+      '#snf_credit span{opacity:.85;font-weight:600}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  function buttons() {
+    var d = document.getElementById('dnav');
+    if (!d) return [];
+    return [].slice.call(d.querySelectorAll('button[data-id]'));
+  }
+
+  function apply() {
+    var d = document.getElementById('dnav');
+    if (!d) return;
+    var q = Q.trim();
+    var btns = buttons(), shown = 0;
+    btns.forEach(function (b) {
+      var t = (b.textContent || '').trim();
+      var ok = !q || t.indexOf(q) !== -1;
+      b.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    var groups = [].slice.call(d.querySelectorAll('.navg'));
+    groups.forEach(function (g) {
+      var any = false, n = g.nextElementSibling;
+      while (n && !n.classList.contains('navg')) {
+        if (n.tagName === 'BUTTON' && n.style.display !== 'none') { any = true; break; }
+        n = n.nextElementSibling;
+      }
+      g.style.display = any ? '' : 'none';
+    });
+    var cnt = document.getElementById('snf_n');
+    if (cnt) cnt.textContent = q ? T(shown + ' قسم مطابق', shown + ' matching sections') : '';
+    var none = document.getElementById('snf_none');
+    if (none) none.style.display = (q && !shown) ? 'block' : 'none';
+  }
+
+  function inject() {
+    var d = document.getElementById('dnav');
+    if (!d) return;
+    if (!d.querySelector('.snf_wrap')) {
+      var w = document.createElement('div');
+      w.className = 'snf_wrap';
+      var inp = document.createElement('input');
+      inp.className = 'snf_in';
+      inp.type = 'search';
+      inp.id = 'snf_in';
+      inp.value = Q;
+      inp.setAttribute('placeholder', T('ابحث عن قسم في الموقع…', 'Find a section…'));
+      inp.setAttribute('aria-label', T('بحث في أقسام الموقع', 'Search the site sections'));
+      inp.addEventListener('input', function () { Q = inp.value; apply(); });
+      var n = document.createElement('span');
+      n.className = 'snf_n';
+      n.id = 'snf_n';
+      var none = document.createElement('div');
+      none.className = 'snf_none';
+      none.id = 'snf_none';
+      none.style.display = 'none';
+      none.textContent = T('لا يوجد قسم بهذا الاسم. جرّب كلمة أقصر.', 'No section by that name. Try a shorter word.');
+      w.appendChild(inp); w.appendChild(n); w.appendChild(none);
+      d.insertBefore(w, d.firstChild);
+    }
+    apply();
+  }
+
+  function credit() {
+    var f = document.getElementById('foot');
+    if (!f || document.getElementById('snf_credit')) return;
+    var d = document.createElement('div');
+    d.id = 'snf_credit';
+    d.innerHTML = '<span>' + T('إعداد', 'Prepared by') + ':</span> سامي صالح';
+    f.parentNode.insertBefore(d, f.nextSibling);
+  }
+
+  function tick() { try { css(); inject(); credit(); } catch (e) {} }
+  if (document.body) tick(); else document.addEventListener('DOMContentLoaded', tick);
+  setInterval(tick, 1200);
+})();
