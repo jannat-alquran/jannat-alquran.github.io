@@ -1742,7 +1742,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     card.querySelector('.tsb_h').textContent = T('عدّاد التسبيح', 'Tasbih counter');
     card.querySelector('.tsb_sub').textContent = T('بعد كل صلاة: 33 و33 و33 ثم تمام المائة', 'After each prayer: 33, 33, 33, then the hundredth');
     card.querySelector('.tsb_d').textContent = en ? st.en : st.ar;
-    card.querySelector('.tsb_n').innerHTML = s.n + ' <small>/ ' + st.n + '</small>';
+    card.querySelector('.tsb_n').innerHTML = s.n + ' <small>' + (en ? '/ ' : 'من ') + st.n + '</small>';
     card.querySelector('.tsb_bar>i').style.width = Math.round(100 * s.n / st.n) + '%';
     var b = card.querySelector('.tsb_b');
     var done = (s.i === STEPS.length - 1 && s.n >= st.n);
