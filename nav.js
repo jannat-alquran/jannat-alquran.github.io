@@ -1370,7 +1370,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef30 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef31 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1622,5 +1622,38 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     if (tries < 400) setTimeout(loop, 1000);
   }
   function boot() { tick(); loop(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* ===== v323: كارت «تطبيق القرآن الكريم» في قسم تطبيقات سامي ===== */
+(function () {
+  if (window.__jqQApp) return; window.__jqQApp = 1;
+  var URL_APP = 'https://raspy-flower-e4bf.samisaleh875.workers.dev/';
+  function isEN() { try { return typeof LG !== 'undefined' && LG !== 'ar'; } catch (e) { return false; } }
+  function T(ar, en) { return isEN() ? en : ar; }
+  function build() {
+    if (document.getElementById('jq_qapp')) return true;
+    var sec = document.getElementById('apps');
+    if (!sec) return false;
+    var card = sec.querySelector('.card') || sec;
+    var first = card.querySelector('.ap-card');
+    var box = document.createElement('div');
+    box.id = 'jq_qapp'; box.className = 'ap-card';
+    box.innerHTML = '<div class="ap-h"><span class="ap-ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M3 4.5c2.9 0 5.4.6 7.5 2v13c-2.1-1.4-4.6-2-7.5-2V4.5zm18 0c-2.9 0-5.4.6-7.5 2v13c2.1-1.4 4.6-2 7.5-2V4.5z"/></svg></span><span class="ap-n"></span></div><p class="ap-d"></p><a class="b ap-b" target="_blank" rel="noopener"></a>';
+    var a = box.querySelector('a');
+    a.href = URL_APP;
+    box.querySelector('.ap-n').textContent = T('تطبيق القرآن الكريم', 'The Quran App');
+    var d = box.querySelector('.ap-d');
+    d.textContent = T('المصحف كامل مع التفسير والأذكار ومواقيت الصلاة والقبلة في تطبيق واحد، يفتح على الموبايل والكمبيوتر.',
+      'The full mushaf with tafsir, adhkar, prayer times and qibla in one app, on phone and computer.');
+    d.style.fontSize = '18px'; d.style.lineHeight = '1.9';
+    a.textContent = T('افتح تطبيق القرآن الكريم', 'Open the Quran app');
+    if (first && first.parentNode) first.parentNode.insertBefore(box, first);
+    else { var note = card.querySelector('.ap-n2'); if (note) card.insertBefore(box, note); else card.appendChild(box); }
+    return true;
+  }
+  var tries = 0;
+  function loop() { if (build()) return; if (++tries < 60) setTimeout(loop, 500); }
+  function boot() { build(); loop(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
