@@ -575,7 +575,7 @@
  }catch(e){}},1500);
 })();
 
-/* ===== v278: بحث سريع في أقسام الموقع + سطر «إعداد: سامي صالح» ===== */
+/* ===== v279: بحث سريع في أقسام الموقع + سطر «إعداد: سامي صالح» ===== */
 (function () {
   var Q = '';
   function isEN() {
@@ -583,13 +583,28 @@
   }
   function T(ar, en) { return isEN() ? en : ar; }
 
+  /* every section is searchable by its Arabic AND English name, whatever
+     language the menu itself happens to be drawn in */
+  var NAMES = {};
+  function indexNames() {
+    try {
+      var tabs = window.tabs || [];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        if (!t || !t[0]) continue;
+        var s = [t[0], t[1], t[2], t[3]].filter(function (x) { return typeof x === 'string'; }).join(' ');
+        NAMES[t[0]] = s;
+      }
+    } catch (e) {}
+  }
+
   function css() {
     if (document.getElementById('snf_css')) return;
     var s = document.createElement('style');
     s.id = 'snf_css';
     s.textContent = [
-      '#dnav .snf_wrap{position:sticky;top:0;z-index:3;background:inherit;padding:8px 6px 6px;margin:0 0 6px;border-bottom:1px solid rgba(14,116,144,.25)}',
-      '#dnav .snf_in{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:19px;font-weight:700;padding:12px 14px;border-radius:14px;border:2px solid #0e7490;background:#fff;color:#0b3f4a}',
+      '#dnav .snf_wrap{padding:8px 6px 6px;margin:0 0 8px;border-bottom:1px solid rgba(14,116,144,.25)}',
+      '#dnav .snf_in{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:19px !important;font-weight:700;padding:12px 14px;border-radius:14px;border:2px solid #0e7490 !important;background:#fff !important;color:#0b3f4a !important;min-height:52px}',
       '#dnav .snf_in::placeholder{color:#5b7d86;font-weight:600}',
       '#dnav .snf_n{display:block;font-size:15px;font-weight:700;color:#0d4f5c;margin:6px 2px 0;min-height:18px}',
       '#dnav .snf_none{font-size:17px;font-weight:700;color:#8a2b2b;background:#fff3f3;border:1.5px solid #f0c9c9;border-radius:12px;padding:10px 12px;margin:8px 2px}',
@@ -599,25 +614,20 @@
     document.head.appendChild(s);
   }
 
-  function buttons() {
-    var d = document.getElementById('dnav');
-    if (!d) return [];
-    return [].slice.call(d.querySelectorAll('button[data-id]'));
-  }
-
   function apply() {
     var d = document.getElementById('dnav');
     if (!d) return;
     var q = Q.trim();
-    var btns = buttons(), shown = 0;
+    var btns = [].slice.call(d.querySelectorAll('button[data-id]'));
+    var shown = 0;
     btns.forEach(function (b) {
-      var t = (b.textContent || '').trim();
-      var ok = !q || t.indexOf(q) !== -1;
+      var id = b.getAttribute('data-id') || '';
+      var hay = ((b.textContent || '') + ' ' + (NAMES[id] || '')).replace(/\u200B/g, '');
+      var ok = !q || hay.indexOf(q) !== -1;
       b.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
-    var groups = [].slice.call(d.querySelectorAll('.navg'));
-    groups.forEach(function (g) {
+    [].slice.call(d.querySelectorAll('.navg')).forEach(function (g) {
       var any = false, n = g.nextElementSibling;
       while (n && !n.classList.contains('navg')) {
         if (n.tagName === 'BUTTON' && n.style.display !== 'none') { any = true; break; }
@@ -668,7 +678,7 @@
     f.parentNode.insertBefore(d, f.nextSibling);
   }
 
-  function tick() { try { css(); inject(); credit(); } catch (e) {} }
+  function tick() { try { css(); indexNames(); inject(); credit(); } catch (e) {} }
   if (document.body) tick(); else document.addEventListener('DOMContentLoaded', tick);
   setInterval(tick, 1200);
 })();
