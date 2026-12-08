@@ -397,7 +397,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   var box=document.getElementById('msq_in'); if(!box)return;
   var E=en();
   var keepFocus=false;try{keepFocus=!!(document.activeElement&&document.activeElement.tagName==='INPUT'&&document.activeElement.closest&&document.activeElement.closest('#msq_in'))}catch(e){}
-  var sec=document.getElementById('msq'); if(sec)sec.className=E?'en':'';
+  var sec=document.getElementById('msq'); if(sec)sec.classList.toggle('en',E);
   box.innerHTML=''; box.setAttribute('data-l',E?'en':'ar'); box.className=E?'en':'';
   var top=el('div','msq_top');
   top.appendChild(el('h3',null,T(NAME_AR+': سؤال وجواب موثّق',NAME_EN+': questions with sources')));
@@ -1779,3 +1779,5 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   function boot() { setInterval(function () { mount(); watchStack(); var c = document.getElementById('jq_tsb'); if (c) { var want = isEN() ? 'en' : 'ar'; if (c.getAttribute('data-l') !== want) render(); } }, 1200); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+window.__secDefV328 = 1;
