@@ -1224,3 +1224,43 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   if (document.body) run(); else document.addEventListener('DOMContentLoaded', run);
   setInterval(run, 2500);
 })();
+/* ===== v289: ترتيب الفوتر — الكبسولة، ثم سطر الحقوق، ثم عدّادات الزوار/التحميلات + أرقام لاتينية ===== */
+(function () {
+  if (window.__footOrder) return; window.__footOrder = 1;
+  var ARD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function lat(s) {
+    return String(s).replace(/[\u0660-\u0669]/g, function (c) { return String(ARD.indexOf(c)); });
+  }
+  function norm(el) {
+    if (!el) return;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (/[\u0660-\u0669]/.test(n.nodeValue)) n.nodeValue = lat(n.nodeValue);
+    }
+  }
+  function order() {
+    var f = document.getElementById('foot');
+    var bar = document.getElementById('si_fbar');
+    var cap = document.getElementById('si_links');
+    var credit = document.getElementById('snf_credit');
+    if (cap && f) {
+      var wrap = cap.parentElement;
+      if (wrap && wrap.parentElement === f && f.children[1] !== wrap) f.insertBefore(wrap, bar || null);
+    }
+    if (bar && credit && credit.parentElement && bar.parentElement === f) {
+      credit.parentElement.insertBefore(bar, credit.nextSibling);
+    }
+    norm(bar); norm(document.getElementById('vc'));
+  }
+  function boot() {
+    order();
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(function () { order(); });
+    ['si_fbar', 'vc'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e) mo.observe(e, { childList: true, subtree: true, characterData: true });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  setInterval(order, 2500);
+})();
