@@ -676,19 +676,23 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
       d.id = 'snf_credit';
       f.parentNode.insertBefore(d, f.nextSibling);
     }
-    d.innerHTML = T('\u00a9 \u0662\u0660\u0662\u0666 \u0633\u0627\u0645\u064a \u0635\u0627\u0644\u062d \u2014 \u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629', '\u00a9 2026 Sami Saleh \u2014 All rights reserved');
-    /* the personal credit line lives only on the sources-and-rights page */
-    var rt = document.getElementById('rights');
-    if (rt) {
-      var ab = document.getElementById('snf_about');
-      if (!ab) {
-        ab = document.createElement('div');
-        ab.id = 'snf_about';
-        ab.setAttribute('style', 'margin-top:14px;padding-top:12px;border-top:1px solid #cfe3e8;font-size:17px;font-weight:700;color:#0d4f5c;text-align:center');
-        rt.appendChild(ab);
+    d.innerHTML = T('\u00a9 \u0662\u0660\u0662\u0666 \u0633\u0627\u0645\u064a \u0635\u0627\u0644\u062d \u2014 \u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629.', '\u00a9 2026 Sami Saleh \u2014 All rights reserved.');
+    /* no personal credit line anywhere else on the site */
+    var old = document.getElementById('snf_about');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    try {
+      var ps = document.querySelectorAll('p,div,span');
+      for (var i = 0; i < ps.length; i++) {
+        var el = ps[i];
+        if (el.children.length) continue;
+        var t = el.textContent || '';
+        if (t.indexOf('\u0635\u0646\u0639\u0647\u0627 \u0633\u0627\u0645\u064a \u0635\u0627\u0644\u062d') !== -1) {
+          el.textContent = t.replace('\u0635\u0646\u0639\u0647\u0627 \u0633\u0627\u0645\u064a \u0635\u0627\u0644\u062d', '\u0645\u0641\u064a\u062f\u0629');
+        } else if (/made by sami saleh/i.test(t)) {
+          el.textContent = t.replace(/made by sami saleh/i, 'useful');
+        }
       }
-      ab.textContent = T('\u0625\u0639\u062f\u0627\u062f: \u0633\u0627\u0645\u064a \u0635\u0627\u0644\u062d', 'Prepared by: Sami Saleh');
-    }
+    } catch (e) {}
   }
 
   function tick() { try { css(); indexNames(); inject(); credit(); } catch (e) {} }
