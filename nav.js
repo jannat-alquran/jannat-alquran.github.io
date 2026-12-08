@@ -1264,3 +1264,54 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   setInterval(order, 2500);
 })();
+/* ===== v290: كبسولة عريضة «كل روابطي» — أيقونة سلسلة رمادية + الكلمة، خلفية بيضا وحواف دائرية كاملة ===== */
+(function () {
+  if (window.__linkCap2) return; window.__linkCap2 = 1;
+  var CSS_ID = 'jq_linkcap_css2';
+  var L = { ar: '\u0643\u0644 \u0631\u0648\u0627\u0628\u0637\u064a', en: 'All my links' };
+  function isEN() {
+    try { var g = (typeof LG !== 'undefined' && LG) ? LG : null; if (g) return /^en/i.test(String(g)); } catch (e) {}
+    try {
+      var l = (document.documentElement.lang || '').toLowerCase();
+      if (l) return l.indexOf('en') === 0;
+      return window.jqLang === 'en';
+    } catch (e) { return false; }
+  }
+  function css() {
+    if (document.getElementById(CSS_ID)) return;
+    var s = document.createElement('style');
+    s.id = CSS_ID;
+    s.textContent = [
+      '#si_links{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:9px !important;',
+      'width:auto !important;height:38px !important;min-height:38px !important;padding:0 16px !important;border-radius:999px !important;',
+      'background:#fff !important;border:1px solid #e2e9ec !important;box-shadow:0 1px 3px #00000014 !important;',
+      'color:#12303a !important;font-size:16px !important;font-weight:800 !important;line-height:1 !important;',
+      'text-decoration:none !important;white-space:nowrap !important;opacity:1 !important;margin:8px auto 6px !important;vertical-align:middle !important}',
+      '#si_links svg{width:20px !important;height:20px !important;stroke:#98a3a9 !important;flex:0 0 auto !important}',
+      '#si_links .si_cap_lbl{display:inline-block !important;font-size:16px !important;font-weight:800 !important;color:#12303a !important;white-space:nowrap !important}',
+      '#si_links:active{transform:scale(.97)}',
+      'body.dark #si_links{background:#f2f6f8 !important;border-color:#d7e3e7 !important}',
+      'body.dark #si_links .si_cap_lbl{color:#12303a !important}',
+      '@media(max-width:480px){#si_links{width:auto !important;height:38px !important;min-height:38px !important;padding:0 14px !important;font-size:16px !important}',
+      '#si_links svg{width:19px !important;height:19px !important}#si_links .si_cap_lbl{font-size:16px !important}}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+  function build() {
+    var a = document.getElementById('si_links');
+    if (!a) return;
+    css();
+    var label = isEN() ? L.en : L.ar;
+    try {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+      a.setAttribute('title', label);
+      a.setAttribute('aria-label', label);
+    } catch (e) {}
+    var sp = a.querySelector('.si_cap_lbl');
+    if (!sp) { sp = document.createElement('span'); sp.className = 'si_cap_lbl'; a.appendChild(sp); }
+    if (sp.textContent !== label) sp.textContent = label;
+  }
+  function boot() { build(); setInterval(build, 1500); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
