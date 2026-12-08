@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1411,6 +1411,14 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     });
     if (id === 'rayk') once('rayk', function () { try { window.__jqRaykNote && window.__jqRaykNote(); } catch (e) {} });
     if (id === 'tafsir') once('tafsir', function () {
+      try {
+        if (!window.__jqNoTop) {
+          var realTo = window.scrollTo.bind(window);
+          window.__jqNoTop = 1;
+          window.scrollTo = function (a, b) { var y = (a && typeof a === 'object') ? a.top : b; if (typeof y === 'number' && Math.abs(y) < 8) return; return realTo(a, b); };
+          setTimeout(function () { try { window.scrollTo = realTo; } catch (e) {} window.__jqNoTop = 0; }, 2600);
+        }
+      } catch (e) {}
       try { var tnow = document.getElementById('tayt'); if (tnow) tnow.scrollIntoView({block:'start'}); } catch (e) {}
       setTimeout(function () {
         try {
