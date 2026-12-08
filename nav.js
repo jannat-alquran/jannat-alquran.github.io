@@ -1353,7 +1353,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
         if (typeof openS === 'function') openS(n || 1);
         setTimeout(function () {
           var t = document.getElementById('text');
-          if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 12; window.scrollTo(0, y); }
+          if (t) { try { t.scrollIntoView({block:'start'}); } catch (e) {} }
         }, 1100);
       } catch (e) {}
     });
@@ -1375,13 +1375,13 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
     var s = document.createElement('style');
     s.id = CSS_ID;
-    s.textContent = '#tafsir.on{display:block !important}' + '@media(max-width:480px){.bk{flex-wrap:wrap !important;justify-content:center !important;overflow-x:visible !important;gap:4px !important;row-gap:4px !important;margin-left:-8px !important;margin-right:-8px !important;padding:4px 0 !important}.bk>button,.bk>a{font-size:15px !important;padding:3px 6px !important;min-height:44px !important;min-width:44px !important;height:44px !important;gap:4px !important;line-height:1.1 !important}.bk>button svg,.bk>a svg{width:15px !important;height:15px !important}#ak{overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0))}#ak>*{scroll-snap-align:start}#hadith .card,#tafsir .card{margin-left:-14px !important;margin-right:-14px !important;padding:10px !important}#hadith .dhikr{font-size:19px !important;line-height:1.95 !important;padding:6px 6px !important;border-right-width:3px !important}#hadith select,#tafsir select{max-width:44% !important;height:34px !important;font-size:13px !important;padding:2px 5px !important}#hadith .b,#tafsir .b{height:34px !important;min-height:0 !important;padding:5px 10px !important;font-size:13.5px !important;line-height:1 !important}#hadith #hnw,#tafsir #tnw{font-size:12px !important}#tchips{display:flex !important;flex-wrap:wrap !important;gap:5px !important}#tchips>*{font-size:11.5px !important;padding:3px 7px !important}#jq_msqf{display:none}.msq_top h3{font-size:19px !important;line-height:1.45 !important;margin:0 !important}.msq_top p{display:none !important}.msq_top{padding:6px 0 !important;margin:0 0 6px !important}.msq_mode{display:flex !important;gap:6px !important}.msq_mode>button{flex:1 1 0 !important;min-height:44px !important;height:44px !important;font-size:15px !important;padding:4px 6px !important;margin:0 !important}.msq_search input{min-height:44px !important;height:44px !important;font-size:15px !important}.msq_f{display:none !important}.msq_f.jq_open{display:flex !important;flex-wrap:wrap !important;gap:5px !important}.msq_f>button{min-height:44px !important;height:44px !important;font-size:13px !important;padding:2px 9px !important}#jq_msqf{display:block !important;width:100% !important;min-height:44px !important;height:44px !important;margin:6px 0 !important;font-size:15px !important}}';
+    s.textContent = '#tafsir.on{display:block !important}' + '@media(max-width:480px){.bk{flex-wrap:wrap !important;justify-content:center !important;overflow-x:visible !important;gap:4px !important;row-gap:4px !important;margin-left:-8px !important;margin-right:-8px !important;padding:4px 0 !important}.bk>button,.bk>a{font-size:15px !important;padding:3px 6px !important;min-height:44px !important;min-width:44px !important;height:44px !important;gap:4px !important;line-height:1.1 !important}.bk>button svg,.bk>a svg{width:15px !important;height:15px !important}#ak{overflow-x:auto !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 70%,rgba(0,0,0,0))}#ak>*{scroll-snap-align:start}#hadith .card,#tafsir .card{margin-left:-14px !important;margin-right:-14px !important;padding:10px !important}#hadith .dhikr{font-size:19px !important;line-height:1.95 !important;padding:6px 6px !important;border-right-width:3px !important}#hadith select,#tafsir select{max-width:44% !important;height:34px !important;font-size:13px !important;padding:2px 5px !important}#hadith .b,#tafsir .b{height:34px !important;min-height:0 !important;padding:5px 10px !important;font-size:13.5px !important;line-height:1 !important}#hadith #hnw,#tafsir #tnw{font-size:12px !important}#tchips{display:flex !important;flex-wrap:wrap !important;gap:5px !important}#tchips>*{font-size:11.5px !important;padding:3px 7px !important}#hb{scroll-margin-top:120px}#akb,#tayt,#openc{scroll-margin-top:12px}.msq_i{scroll-margin-top:10px}#jq_msqf{display:none}.msq_top h3{font-size:19px !important;line-height:1.45 !important;margin:0 !important}.msq_top p{display:none !important}.msq_top{padding:6px 0 !important;margin:0 0 6px !important}.msq_mode{display:flex !important;gap:6px !important}.msq_mode>button{flex:1 1 0 !important;min-height:44px !important;height:44px !important;font-size:15px !important;padding:4px 6px !important;margin:0 !important}.msq_search input{min-height:44px !important;height:44px !important;font-size:15px !important}.msq_f{display:none !important}.msq_f.jq_open{display:flex !important;flex-wrap:wrap !important;gap:5px !important}.msq_f>button{min-height:44px !important;height:44px !important;font-size:13px !important;padding:2px 9px !important}#jq_msqf{display:block !important;width:100% !important;min-height:44px !important;height:44px !important;margin:6px 0 !important;font-size:15px !important}}';
     document.head.appendChild(s);
   }
   var done = {};
@@ -1403,7 +1403,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           if (q) {
             var bq = q.querySelector('.msq_b'), aq = q.querySelector('.msq_a');
             if (bq && (!aq || aq.getBoundingClientRect().height < 5)) { try { bq.click(); } catch (e) {} }
-            var jump = function () { var yy = q.getBoundingClientRect().top + window.scrollY - 10; window.scrollTo(0, yy); };
+            var jump = function () { try { q.scrollIntoView({block:'start'}); } catch (e) {} };
             jump(); setTimeout(jump, 450);
           }
         } catch (e) {}
@@ -1417,7 +1417,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           var fill = function () { try { su.value = 2; if (typeof tafSur === 'function') tafSur(); ay.value = 153; if (typeof tafLoad === 'function') tafLoad(); } catch (e) {} };
           if (!su.options.length && typeof initT === 'function') { var p = initT(); if (p && p.then) p.then(function () { setTimeout(fill, 250); }); else setTimeout(fill, 900); }
           else fill();
-          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo(0, y); } }, 1200); setTimeout(function () { var t = document.getElementById('tayt'); if (t) { var y = t.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo(0, y); } }, 2800);
+          setTimeout(function () { var t = document.getElementById('tayt'); if (t) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } }, 1200); setTimeout(function () { var t = document.getElementById('tayt'); if (t) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } }, 2800);
         } catch (e) {}
       }, 600);
     });
@@ -1428,7 +1428,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
           var go = function () { try { if (typeof showH === 'function') showH(0); } catch (e) {} };
           if (!window.HN && typeof hsel === 'function') { var p = hsel(); if (p && p.then) p.then(function () { setTimeout(go, 400); }); else setTimeout(go, 1400); }
           else go();
-          setTimeout(function () { var b = document.getElementById('hb'); if (b) { var y = b.getBoundingClientRect().top + window.scrollY - 120; window.scrollTo(0, y); } }, 1800);
+          setTimeout(function () { var b = document.getElementById('hb'); if (b) { try { b.scrollIntoView({block:'start'}); } catch (e) {} } }, 1800);
         } catch (e) {}
       }, 600);
     });
@@ -1437,7 +1437,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
         if (typeof akG === 'function') akG(0);
         setTimeout(function () {
           var b = document.getElementById('akb');
-          if (b) { var y = b.getBoundingClientRect().top + window.scrollY - 10; window.scrollTo(0, y); }
+          if (b) { try { b.scrollIntoView({block:'start'}); } catch (e) {} }
         }, 900);
       } catch (e) {}
     });
