@@ -1375,7 +1375,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 })();
 /* ===== v293: شريط الأزرار العلوي ينزل سطر تاني على الموبايل بدل ما يتقص + الأذكار تفتح على أول باب ===== */
 (function () {
-  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1;
+  if (window.__secDef2) return; window.__secDef2 = 1; window.__secDef3 = 1; window.__secDef5 = 1; window.__secDef6 = 1; window.__secDef7 = 1; window.__secDef8 = 1; window.__secDef9 = 1; window.__secDef10 = 1; window.__secDef11 = 1; window.__secDef12 = 1; window.__secDef13 = 1; window.__secDef14 = 1; window.__secDef15 = 1; window.__secDef16 = 1; window.__secDef17 = 1; window.__secDef18 = 1; window.__secDef19 = 1; window.__secDef20 = 1; window.__secDef21 = 1; window.__secDef22 = 1; window.__secDef24 = 1;
   var CSS_ID = 'jq_bk_wrap_css';
   function css() {
     if (document.getElementById(CSS_ID)) return;
@@ -1411,16 +1411,17 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     });
     if (id === 'rayk') once('rayk', function () { try { window.__jqRaykNote && window.__jqRaykNote(); } catch (e) {} });
     if (id === 'tafsir') once('tafsir', function () {
+      window.__jqTafOpened = 1;
       try {
       } catch (e) {}
-      var tsc = function () { var t = document.getElementById('tayt'); if (!t) return; var r = t.getBoundingClientRect(); if (Math.abs(r.top - 12) > 60) { try { t.scrollIntoView({block:'start'}); } catch (e) {} } };var tstable = 0, tticks = 0, ttimer = null;var tstop = function () { if (ttimer) { clearInterval(ttimer); ttimer = null; } };var ttick = function () { tticks++; var t = document.getElementById('tayt');if (t) { var rr = t.getBoundingClientRect(); if (Math.abs(rr.top - 12) > 60) { tstable = 0; tsc(); } else { tstable++; } }if (tstable >= 3 || tticks > 25) tstop(); };setTimeout(tsc, 0); ttimer = setInterval(ttick, 100);window.addEventListener('wheel', tstop, {passive:true, once:true});window.addEventListener('touchmove', tstop, {passive:true, once:true});window.addEventListener('keydown', tstop, {once:true});
-      try { var tnow = document.getElementById('tayt'); if (tnow) tnow.scrollIntoView({block:'start'}); } catch (e) {}
+      var tsc = function () { var t = document.getElementById('tayt'); if (!t) return; var r = t.getBoundingClientRect(); if (Math.abs(r.top - 12) > 4) { var y = Math.round(window.scrollY + r.top - 12); if (y < 0) y = 0; try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } } };var tstable = 0, tticks = 0, ttimer = null;var tstop = function () { if (ttimer) { clearInterval(ttimer); ttimer = null; } };var ttick = function () { tticks++; var t = document.getElementById('tayt');if (t) { var rr = t.getBoundingClientRect(); if (Math.abs(rr.top - 12) > 4) { tstable = 0; tsc(); } else { tstable++; } }if (tstable >= 2 || tticks > 40) tstop(); };setTimeout(tsc, 0); ttimer = setInterval(ttick, 50);window.addEventListener('wheel', tstop, {passive:true, once:true});window.addEventListener('touchmove', tstop, {passive:true, once:true});window.addEventListener('keydown', tstop, {once:true});
+      tsc();
       setTimeout(function () {
         try {
           var su = document.getElementById('tsur'), ay = document.getElementById('tay');
           if (!su || !ay) return;
           var fill = function () { try { su.value = 2; if (typeof tafSur === 'function') tafSur(); ay.value = 153; if (typeof tafLoad === 'function') tafLoad(); } catch (e) {} };
-          if (!su.options.length && typeof initT === 'function') { var p = initT(); if (p && p.then) p.then(function () { setTimeout(fill, 250); }); else setTimeout(fill, 900); }
+          if (window.__jqTafWarm && +su.value === 2 && +ay.value === 153) { /* already built in the background */ } else if (!su.options.length && typeof initT === 'function') { var p = initT(); if (p && p.then) p.then(function () { setTimeout(fill, 250); }); else setTimeout(fill, 900); }
           else fill();
 
         } catch (e) {}
@@ -1479,4 +1480,32 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   window.__jqRaykNote = go;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   setTimeout(go, 1500);
+})();
+
+/* ===== v316: بناء قسم التفسير في الخلفية بعد فتح الموقع ===== */
+(function () {
+  if (window.__jqTafWarmInit) return; window.__jqTafWarmInit = 1;
+  var started = false;
+  function warm() {
+    if (started || window.__jqTafOpened) return; started = true;
+    try {
+      var su = document.getElementById('tsur'), ay = document.getElementById('tay');
+      if (!su || !ay) return;
+      var run = function () {
+        try {
+          su.value = 2;
+          if (typeof tafSur === 'function') tafSur();
+          ay.value = 153;
+          if (typeof tafLoad === 'function') tafLoad();
+          window.__jqTafWarm = 1;
+        } catch (e) {}
+      };
+      if (!su.options.length && typeof initT === 'function') {
+        var p = initT();
+        if (p && p.then) p.then(function () { setTimeout(run, 120); }); else setTimeout(run, 600);
+      } else run();
+    } catch (e) {}
+  }
+  function schedule() { setTimeout(warm, 1200); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
 })();
