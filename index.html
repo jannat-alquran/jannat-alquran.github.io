@@ -1,18 +1,26 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><script>(function(){try{var p=new URLSearchParams(location.search);if(p.get('owner')==='1'){try{localStorage.setItem('vc_owner','1')}catch(e){}p.delete('owner');var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}})();</script><script>try{if(localStorage.getItem("th")=="d"){var s=document.createElement("style");s.textContent="html{background:#0b1d27}";document.head.appendChild(s)}}catch(e){}</script><script>
+<html lang="ar" dir="rtl"><head><script>(function(){try{localStorage.removeItem('vc_owner')}catch(e){}try{var p=new URLSearchParams(location.search);if(p.has('owner')){p.delete('owner');var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}})();</script><script>try{if(localStorage.getItem("th")=="d"){var s=document.createElement("style");s.textContent="html{background:#0b1d27}";document.head.appendChild(s)}}catch(e){}</script><script>
+/* v179: one network layer - bundled local data first, then network, then the offline cache as a fallback */
 (function(){
-var P='jqc:',IX='jqc_ix',MAX=2500000,of=window.fetch;if(!of)return;
+var P='jqc:',IX='jqc_ix',MAX=2500000;
+var NATIVE=window.fetch;if(!NATIVE)return;
+window.__jqNativeFetch=NATIVE;
+var HOSTS=/^https:\/\/(api\.alquran\.cloud|cdn\.jsdelivr\.net|api\.aladhan\.com|geocoding-api\.open-meteo\.com|www\.mp3quran\.net|quranenc\.com)\//;
 function ix(){try{return JSON.parse(localStorage.getItem(IX)||'{}')}catch(e){return{}}}
 function tot(m){var t=0;for(var k in m)t+=m[k].n;return t}
 function put(u,txt){try{if(txt.length>300000)return;var m=ix();m[u]={t:Date.now(),n:txt.length};
  var ks=Object.keys(m).sort(function(a,b){return m[a].t-m[b].t});
  while(tot(m)>MAX&&ks.length){var k=ks.shift();if(k==u)continue;delete m[k];localStorage.removeItem(P+k)}
  localStorage.setItem(P+u,txt);localStorage.setItem(IX,JSON.stringify(m))}catch(e){try{var m2=ix(),k2=Object.keys(m2).sort(function(a,b){return m2[a].t-m2[b].t});for(var i=0;i<20&&i<k2.length;i++){localStorage.removeItem(P+k2[i]);delete m2[k2[i]]}localStorage.setItem(IX,JSON.stringify(m2))}catch(e2){}}}
-window.fetch=function(inp,opt){var u=typeof inp==='string'?inp:(inp&&inp.url)||'',get=!opt||!opt.method||/get/i.test(opt.method);
- var ok=get&&/^https:\/\/(api\.alquran\.cloud|cdn\.jsdelivr\.net|api\.aladhan\.com|geocoding-api\.open-meteo\.com|www\.mp3quran\.net|quranenc\.com)\//.test(u);
- if(!ok)return of.apply(this,arguments);
- return of.apply(this,arguments).then(function(r){if(r&&r.ok){r.clone().text().then(function(t){put(u,t)}).catch(function(){})}return r}).catch(function(e){
-  var c=null;try{c=localStorage.getItem(P+u)}catch(x){}
+function cached(u){try{return localStorage.getItem(P+u)}catch(e){return null}}
+window.fetch=function(inp,opt){
+ var u=typeof inp==='string'?inp:(inp&&inp.url)||'';
+ if(window.__jqLocalServe){try{var loc=window.__jqLocalServe(u);if(loc)return loc}catch(e){}}
+ var p=NATIVE.apply(window,arguments);
+ var get=!opt||!opt.method||/get/i.test(opt.method);
+ if(!(get&&HOSTS.test(u)))return p;
+ return p.then(function(r){if(r&&r.ok){r.clone().text().then(function(t){put(u,t)}).catch(function(){})}return r}).catch(function(e){
+  var c=cached(u);
   if(c!=null)return new Response(c,{status:200,headers:{'Content-Type':'application/json','X-From-Cache':'1'}});throw e})};
 })();
 </script><meta charset="utf-8">
@@ -1312,9 +1320,9 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v178';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
-(function(){function chk(){fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD){var k='rl'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
- (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}}).catch(function(){})}
+var BUILD='v179';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+(function(){function chk(){fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){var v=d&&(d.build||d.version);if(!v||v===BUILD)return;var k='rl'+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
+ (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
 </script>
 <script>
@@ -3404,7 +3412,7 @@ for(var g=0;g<GRP.length;g++){if(GRP[g][1].indexOf('sites')>=0){if(GRP[g][1].ind
 buildNav()}catch(e){}})();(function(){try{var h=(location.hash||"").slice(1);if(h==="apps")setTimeout(function(){inited[h]=0;show(h,1)},400)}catch(e){}})();</script>
 <style>.vcp{display:inline-block;background:#fff;border:1px solid #9cc7dc;color:#17303a;border-radius:999px;padding:6px 18px;font-size:18px;line-height:1.8;box-shadow:0 1px 6px #0e749014}.vcp .ic{width:22px;height:22px;vertical-align:-4px;color:#0d9488}body.dark .vcp{background:#0e2a38;color:#e6f1f5;border-color:#4a7d94}body.dark .vcp .ic{color:#7fdfe0}</style><script>(function(){try{var L={ar:'عدد الزائرين',en:'Visitors',fr:'Visiteurs',ur:'زائرین',id:'Pengunjung',tr:'Ziyaretçi',es:'Visitas',hi:'आगंतुक',bn:'দর্শক',pt:'Visitas',ru:'Посетители',ja:'訪問者',zh:'访客',de:'Besucher',sw:'Wageni',fa:'بازدیدکنندگان'};
 var K='https://jannat-counter.samisaleh875.workers.dev/';var first=false;try{first=!sessionStorage.getItem('vc1');sessionStorage.setItem('vc1','1')}catch(e){first=true}
-try{if(localStorage.getItem('vc_owner')==='1')first=false}catch(e){}
+
 var c=new AbortController();var to=setTimeout(function(){c.abort()},8000);
 fetch(K+(first?'hit':'stats'),{signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){clearTimeout(to);var v=+(d.views!==undefined?d.views:d.value);if(!(v>=0))return;var lg=(typeof LG!=='undefined'&&LG)||'ar';var s=String(v);if(lg==='ar'||lg==='ur'||lg==='fa'){s=s.replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})}else{try{s=v.toLocaleString(lg)}catch(e){}}
 document.getElementById('vcl').textContent=L[lg]||L.ar;document.getElementById('vcn').innerHTML='<bdi>'+s+'</bdi>';document.getElementById('vc').hidden=false}).catch(function(){})}catch(e){}})();</script><style>*,*::before,*::after{cursor:default!important}a,a *,button,button *,[role=button],[role=button] *,summary,label[for],select,.clickable,.b,[onclick],input[type=button],input[type=submit],input[type=range],input[type=checkbox],input[type=radio],input[type=file]{cursor:pointer!important}</style><script>window.SAMI_INSTALL={name:'جنة القرءان',apk:'https://github.com/jannat-alquran/jannat-alquran.github.io/releases/latest',web:'./',manifest:'manifest.webmanifest',sw:'sw.js'};</script><script src="install-app.js" defer></script><script>
@@ -3908,40 +3916,6 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
 })();
 </script><script>
 (function(){
- if(window.__v244)return;window.__v244=1;
- function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
- function hide(){
-  var rd=document.getElementById('reader');if(!rd)return;
-  [].forEach.call(rd.children,function(c){
-   var x=(c.textContent||'');
-   if(c.id==='qa'||/القارئ|Reciter/.test(x)||/المصدر|mp3quran|Source/i.test(x)){
-    c.style.display='none';
-    if(c.id==='qa'){try{c.pause();c.removeAttribute('src')}catch(e){}}
-   }
-  });
-  [].forEach.call(rd.querySelectorAll('button'),function(b){
-   if(/آية بآية|Verse by verse/.test((b.textContent||'').trim()))b.style.display='none';
-  });
- }
- ready(function(){hide();setInterval(hide,900);});
-})();
-</script><script>
-(function(){
- if(window.__v245)return;window.__v245=1;
- function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
- function hideHint(){
-  var rd=document.getElementById('reader');if(!rd)return;
-  [].forEach.call(rd.querySelectorAll('*'),function(c){
-   if(c.children.length)return;
-   var x=(c.textContent||'').trim();
-   if(!x)return;
-   if(/لتسمعها|to listen to it|listen to it/i.test(x)){var p=c.closest('div,p');(p||c).style.display='none';}
-  });
- }
- ready(function(){hideHint();setInterval(hideHint,900);});
-})();
-</script><script>
-(function(){
  if(window.__v250)return;window.__v250=1;
  var TX=null,DT=null,SURA=[],PG=[],JZ=[],LOAD=null,AC=0;
  window.__acCalls=0;
@@ -3960,48 +3934,26 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  function juzJson(n){var st=JZ[n-1].start,en=(n<JZ.length)?JZ[n].start:6236,ay=[];for(var g=st;g<en;g++){var f=fromG(g);ay.push(ayahObj(f.sn,f.an))}return{code:200,status:'OK',data:{number:n,ayahs:ay}}}
  function metaJson(){function ref(g){var f=fromG(g);return{surah:f.sn,ayah:f.an}}return{code:200,status:'OK',data:{surahs:{count:114,references:SURA.map(function(s){return{number:s.index,surah:s.index,ayah:1,name:sName(s.index),englishName:s.ename,numberOfAyahs:s.ayas,revelationType:s.type}})},pages:{count:604,references:PG.map(function(p){return ref(p.start)})},juzs:{count:30,references:JZ.map(function(j){return ref(j.start)})},hizbQuarters:{count:240,references:[]},sajdas:{count:15,references:[]}}}}
  function ayahJson(u){var m=u.match(/\/v1\/ayah\/(\d+)(?::(\d+))?\/quran-uthmani/);if(!m)return null;var sn,an;if(m[2]){sn=+m[1];an=+m[2]}else{var f=fromG(+m[1]-1);sn=f.sn;an=f.an}var o=ayahObj(sn,an);return{code:200,status:'OK',data:o}}
- var of=window.fetch;
- window.fetch=function(u,o){var ARG=arguments;
-  var url=(typeof u==='string')?u:((u&&u.url)||'');
-  if(url.indexOf('api.alquran.cloud/v1/')<0)return of.apply(this,arguments);
-  return load().then(function(){
-   try{
-    var m;
-    if((m=url.match(/\/v1\/surah\/(\d+)\/quran-uthmani/)))return resp(surahJson(+m[1]));
-    if(/\/v1\/surah(\?|$)/.test(url))return resp(listJson());
-    if((m=url.match(/\/v1\/page\/(\d+)\/quran-uthmani/)))return resp(pageJson(+m[1]));
-    if((m=url.match(/\/v1\/juz\/(\d+)\/quran-uthmani/)))return resp(juzJson(+m[1]));
-    if(/\/v1\/meta/.test(url))return resp(metaJson());
-    var aj=ayahJson(url);if(aj)return resp(aj);
-   }catch(e){}
-   window.__acCalls++;
-   return of.apply(window,ARG);
-  });
+ window.__jqLocalServe=function(url){
+  try{
+   if(url.indexOf('api.alquran.cloud/v1/')<0)return null;
+   var m,kind=null,arg=0;
+   if((m=url.match(/\/v1\/surah\/(\d+)\/quran-uthmani/))){kind='surah';arg=+m[1]}
+   else if(/\/v1\/surah(\?|$)/.test(url)){kind='list'}
+   else if((m=url.match(/\/v1\/page\/(\d+)\/quran-uthmani/))){kind='page';arg=+m[1]}
+   else if((m=url.match(/\/v1\/juz\/(\d+)\/quran-uthmani/))){kind='juz';arg=+m[1]}
+   else if(/\/v1\/meta/.test(url)){kind='meta'}
+   else{var aj=ayahJson(url);if(aj)return Promise.resolve(resp(aj));return null}
+   return load().then(function(){
+    if(kind==='surah')return resp(surahJson(arg));
+    if(kind==='list')return resp(listJson());
+    if(kind==='page')return resp(pageJson(arg));
+    if(kind==='juz')return resp(juzJson(arg));
+    return resp(metaJson());
+   }).catch(function(){window.__acCalls++;return window.__jqNativeFetch(url)});
+  }catch(e){return null}
  };
  try{load()}catch(e){}
-})();
-</script><script>
-(function(){
- if(window.__v251)return;window.__v251=1;
- var of=window.fetch;
- window.fetch=function(u){var url=(typeof u==='string')?u:((u&&u.url)||'');
-  if(url.indexOf('api.alquran.cloud')>-1&&url.indexOf('editions')>-1){
-   return Promise.resolve(new Response('{"code":200,"status":"OK","data":[]}',{status:200,headers:{'Content-Type':'application/json'}}));
-  }
-  return of.apply(this,arguments);
- };
- function hide(){
-  try{
-   [].forEach.call(document.querySelectorAll('[data-sec="tafsir"]'),function(x){x.style.display='none'});
-   var s=document.getElementById('tafsir');if(s)s.style.display='none';
-   [].forEach.call(document.querySelectorAll('button,a'),function(b){
-    var x=(b.textContent||'').trim();
-    if(x==='التفسير'||x==='Tafsir'||/^openTaf/.test(b.getAttribute('onclick')||''))b.style.display='none';
-   });
-  }catch(e){}
- }
- function ready(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()}
- ready(function(){hide();setInterval(hide,1200);});
 })();
 </script></body></html>
 
