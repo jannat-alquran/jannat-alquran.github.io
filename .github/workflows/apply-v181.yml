@@ -1,0 +1,33 @@
+name: apply-v181
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-v181.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apply-v181
+  cancel-in-progress: true
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download and verify index.html
+        run: |
+          curl -sSfL -o index.html "https://jnq-stage.pages.dev/"
+          echo "7a85a6bde6456fd6210866e9fe48193bf3b37c100542ceac8fca289aa5beb532  index.html" | sha256sum -c -
+          printf '{"build":"v181","updated":"2026-12-09"}\n' > version.json
+          wc -c index.html
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html version.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "v181: fix duplicate id as_m, safahat link, suwaidan programs link, drop redundant timer scripts"
+            git push
+          fi
