@@ -1320,7 +1320,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v179';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v180';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){var v=d&&(d.build||d.version);if(!v||v===BUILD)return;var k='rl'+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
@@ -3147,7 +3147,7 @@ function asInit(){var b=document.getElementById('as_b');if(!b||b.getAttribute('d
  ASDL.forEach(function(d){h+='<span style="font-size:21px;line-height:1.6;padding:8px 12px;border:1px solid #9cc7dc;border-radius:10px;color:#0e7490;background:#f6fbf9">'+d+'</span>'});
  h+='</div><div style="text-align:center"><button type="button" class="b" onclick="asCopy()">نسخ الأسماء التسعة والتسعين</button></div><div id="as_m" class="src" style="font-size:16px;color:#0e7490;min-height:1.4em;text-align:center"></div>';
  b.innerHTML=h}
-function asCopy(){var t=ASDL.join('، ')+'\n\n'+'سنن الترمذي ٣٥٠٧ (ضعّفه الألباني)\nجنة القرءان';var done=function(){var m=document.getElementById('as_m');if(m){m.textContent='تم النسخ';setTimeout(function(){m.textContent=''},2000)}};
+function asCopy(){var t=ASDL.join('، ')+'\n\n'+'سنن الترمذي ٣٥٠٧ (ضعّفه الألباني)\nجنة القرءان';var done=function(){var m=document.querySelector('#asmaa #as_m');if(m){m.textContent='تم النسخ';setTimeout(function(){m.textContent=''},2000)}};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){duCopy2(t,done)})}else duCopy2(t,done)}
 (function(){try{
  ['ar','en','fr','ur','id','tr','es','hi','bn','pt','ru','ja','zh','de','sw','fa'].forEach(function(l){if(!I[l])I[l]={};I[l].nav_asmaa='فضل الأسماء الحسنى'});
