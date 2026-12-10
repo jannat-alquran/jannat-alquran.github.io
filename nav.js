@@ -35,7 +35,7 @@
 })();
 
 /* إخفاء اللغات التي ليس لها نصوص فعلية في الموقع */
-(function(){function ready(){var g=document.getElementById('jqlangG'),out=[];if(g){for(var i=0;i<g.children.length;i++){var d=g.children[i].getAttribute('data-l');if(d)out.push(d)}}return out}function run(){var s=document.getElementById('lang');if(!s)return;var KEEP=ready();if(KEEP.length<2)return;[].slice.call(s.options).forEach(function(o){if(KEEP.indexOf(o.value)===-1)o.remove()});try{var l=localStorage.getItem('lg');if(l&&KEEP.indexOf(l)!==-1){s.value=l}else if(l&&KEEP.indexOf(l)===-1){localStorage.setItem('lg','en');s.value='en'}}catch(e){}}if(!ready().length){document.addEventListener('DOMContentLoaded',run);setTimeout(run,900)}run()})();
+(function(){function ready(){var g=document.getElementById('jqlangG'),out=[];if(g){for(var i=0;i<g.children.length;i++){var d=g.children[i].getAttribute('data-l');if(d)out.push(d)}}return out}function run(){var s=document.getElementById('lang');if(!s)return;var KEEP=ready();if(KEEP.length<2)return;[].slice.call(s.options).forEach(function(o){if(KEEP.indexOf(o.value)===-1)o.remove()});try{var l=localStorage.getItem('lg');if(l&&KEEP.indexOf(l)!==-1){s.value=l}else if(l&&KEEP.indexOf(l)===-1){localStorage.setItem('lg','en');s.value='en'}}catch(e){}}if(!ready().length){document.addEventListener('DOMContentLoaded',run);setTimeout(run,900)}run();try{var st=document.createElement('style');st.id='jqlgW';st.textContent='#lang{width:auto!important;min-width:96px!important;max-width:none!important;padding:4px 10px!important}';document.head.appendChild(st)}catch(e){}})();
 
 /* ===== التفسير: الميسر والسعدي — بيانات مركز تفسير للدراسات القرآنية (CC BY 4.0) ===== */
 (function(){
