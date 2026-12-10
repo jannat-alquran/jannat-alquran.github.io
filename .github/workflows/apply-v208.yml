@@ -1,0 +1,76 @@
+name: apply-v208
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: hook offline.js + audio cache + cache bump
+        run: |
+          python3 - <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """apply-v208 — جنة القرءان production:
+            1. index.html: تحميل offline.js (وضع بدون نت)
+            2. sw.js: تقديم الـmp3 من الكاش، وعدم مسح كاش الصوت مع تغيير النسخة، ورفع نسخة الكاش v354
+            3. لا يمس أي محتوى ولا الاسم ولا الحقوق
+          """
+          import hashlib, os
+
+          PRE = {
+           'index.html': '83814b1ccd5206887757daac1d56a83e9b098f5fbf76f652112f274fb6496c68',
+           'sw.js':      '6dcf37c00d2363196c70efe6ee7288358e3a8c1695f1f18bc47b3688cae99aad',
+          }
+          POST = {
+           'index.html': 'c178374ffc58d6395956b4bc952bce787503cc5e5d9d6b13674f374b90c69594',
+           'sw.js':      '177097d36b5435fb0082b61f7f799414f00d1594513c387e407db02df9a0dc24',
+          }
+          TAG = '<script src="offline.js" defer></script>'
+          OLD_ACT = "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.indexOf(V)!==0).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});"
+          NEW_ACT = "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.indexOf(V)!==0&&x.indexOf('jq-audio')!==0).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});"
+          OLD_MP3 = " if(/\\.mp3$|stream|radio/i.test(u.pathname+u.hostname))return;"
+          NEW_MP3 = (" if(/\\.mp3$/i.test(u.pathname)){e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r)));return}\n"
+                     " if(/stream|radio/i.test(u.pathname+u.hostname))return;")
+
+          def sha(s):
+              return hashlib.sha256(s.encode('utf-8')).hexdigest()
+
+          assert os.path.exists('offline.js'), 'offline.js must be committed first'
+          assert os.path.getsize('offline.js') > 7000, 'offline.js looks truncated'
+          o = open('offline.js', encoding='utf-8').read()
+          assert 'وضع بدون نت' in o, 'offline.js: title missing'
+          assert 'jq-audio-v1' in o, 'offline.js: cache name missing'
+          assert 'sizes.json' in o, 'offline.js: sizes manifest missing'
+
+          h = open('index.html', encoding='utf-8').read()
+          assert sha(h) == PRE['index.html'], 'index: sha before mismatch'
+          assert 'offline.js' not in h, 'index: already patched'
+          assert h.count('</body>') == 1, 'index: body close count'
+          h = h.replace('</body>', TAG + '</body>')
+          assert sha(h) == POST['index.html'], 'index: sha after mismatch'
+          open('index.html', 'w', encoding='utf-8').write(h)
+          print('  index.html:', len(h.encode()), 'bytes')
+
+          s = open('sw.js', encoding='utf-8').read()
+          assert sha(s) == PRE['sw.js'], 'sw: sha before mismatch'
+          assert s.count(OLD_ACT) == 1, 'sw: activate line count'
+          s = s.replace(OLD_ACT, NEW_ACT)
+          assert s.count(OLD_MP3) == 1, 'sw: mp3 line count'
+          s = s.replace(OLD_MP3, NEW_MP3)
+          s = s.replace("const V='jannat-v353'", "const V='jannat-v354'")
+          assert "const V='jannat-v354'" in s, 'sw: version not replaced'
+          assert sha(s) == POST['sw.js'], 'sw: sha after mismatch'
+          open('sw.js', 'w', encoding='utf-8').write(s)
+          print('  sw.js:', len(s.encode()), 'bytes')
+
+          print('ALL OK')
+          PYEOF
+          git config user.name "jannat-bot"
+          git config user.email "jannat-bot@users.noreply.github.com"
+          git add index.html sw.js
+          git commit -m "v208: وضع بدون نت (تنزيل بالحجم قبل البدء) ونسخة كاش v354"
+          git push
