@@ -157,7 +157,7 @@ jobs:
 
           SRC = os.environ.get('JQ_SRC', '/tmp/wf/live_v193b.html')
           DST = os.environ.get('JQ_DST', '/tmp/jnq/v194/out/index.html')
-          TR = json.load(io.open('/tmp/wf/map_tr.json', encoding='utf-8')) if os.path.exists('/tmp/wf/map_tr.json') else None
+          TR = None
 
           s = io.open(SRC, encoding='utf-8').read()
           orig = s
@@ -173,8 +173,8 @@ jobs:
           # ---------- HMAP ----------
           hmap, a0, a1 = obj_span('HMAP', s)
           assert set(hmap) == {'en', 'id', 'ur'}, list(hmap)
-          tr = json.load(io.open('/tmp/wf/map_tr.json', encoding='utf-8'))
-          fr = json.load(io.open('/tmp/wf/map_fr.json', encoding='utf-8'))
+          tr = json.load(io.open(os.environ.get('JQ_MAP_TR', '/tmp/map_tr.json'), encoding='utf-8'))
+          fr = json.load(io.open(os.environ.get('JQ_MAP_FR', '/tmp/map_fr.json'), encoding='utf-8'))
           en = hmap['en']
           assert set(tr) == set(en), 'tr keys'
           assert set(fr) == set(en), 'fr keys'
