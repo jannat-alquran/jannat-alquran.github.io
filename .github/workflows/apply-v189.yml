@@ -1,0 +1,213 @@
+name: apply-v189
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-v189.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build v189 (private counters + keyed stats page)
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          IN = {'index.html': '59d63a9aa56497274c3c99e6a6b3c03fcf6cb51ffd2372edb62b77a5c6bda13c', 'share.js': '68c44dc669a9e9bb8f1d88127a2440a4cbe2caa8f5b4239d05f63bbe095739bd', 'version.json': 'e3372844a7db3a5ac3ae8c64d3659e8c00ac14e1cd0e5cabf20f563ede90d7ed'}
+          for f, h in IN.items():
+              got = sha(f)
+              assert got == h, 'base ' + f + ' ' + got
+          print('BASE OK')
+          PY
+          cat > /tmp/gen189.py <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """v189: counters become private (Sami only) + a keyed stats page.
+
+          - index.html : the visitor-count script no longer reads or shows a number; it only
+                         sends one silent hit per session, and only from the public site.
+          - share.js   : the visitor/download pills are gone from the footer.
+          - stats.html : new private page. Needs ?t=<key>; without it, nothing is fetched.
+          - version.json: v189
+          """
+          import hashlib
+          import os
+          import sys
+
+          ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+
+
+          def p(name):
+              return os.path.join(ROOT, name)
+
+
+          def sha(name):
+              return hashlib.sha256(open(p(name), 'rb').read()).hexdigest()
+
+
+          def rep(s, old, new, label):
+              n = s.count(old)
+              assert n == 1, '%s: expected 1 match, found %d' % (label, n)
+              return s.replace(old, new)
+
+
+          HIT_ONLY = (
+              "<script>(function(){try{if(sessionStorage.getItem('vc1'))return;"
+              "sessionStorage.setItem('vc1','1');var c=new AbortController();"
+              "var to=setTimeout(function(){c.abort()},8000);"
+              "fetch('https://jannat-counter.samisaleh875.workers.dev/hit',{method:'POST',signal:c.signal})"
+              ".then(function(){clearTimeout(to)}).catch(function(){clearTimeout(to)})}catch(e){}})();</script>"
+          )
+
+
+          def patch_index():
+              s = open(p('index.html'), encoding='utf-8').read()
+              marker = "var K='https://jannat-counter.samisaleh875.workers.dev/';"
+              i = s.find(marker)
+              assert i > 0, 'counter script not found'
+              start = s.rfind('<script>', 0, i)
+              end = s.find('</script>', i) + len('</script>')
+              assert start > 0 and end > start
+              block = s[start:end]
+              assert 'jannat-counter' in block and block.count('fetch(') >= 1, 'unexpected block'
+              s = s[:start] + HIT_ONLY + s[end:]
+              open(p('index.html'), 'w', encoding='utf-8').write(s)
+
+
+          def patch_share():
+              s = open(p('share.js'), encoding='utf-8').read()
+              a = s.find('var vp=pill(),dp=pill();')
+              assert a > 0, 'pills not found'
+              tail = "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();"
+              b = s.find(tail, a)
+              assert b > a, 'build() tail not found'
+              removed = s[a:b]
+              assert 'si_vc' in removed and 'jannat-counter' in removed and 'api.github.com' in removed, 'unexpected region'
+              keep = "hd.parentNode.insertBefore(bar,hd.nextSibling);\n}\n"
+              s = s[:a] + keep + s[b:]
+              open(p('share.js'), 'w', encoding='utf-8').write(s)
+
+
+          STATS = '''<!DOCTYPE html>
+          <html lang="ar" dir="rtl"><head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="robots" content="noindex,nofollow,noarchive">
+          <meta name="referrer" content="no-referrer">
+          <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://api.github.com; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+          <title>إحصاءات جنة القرءان — خاصة</title>
+          <style>
+          *{box-sizing:border-box}
+          [hidden]{display:none!important}
+          body{margin:0;background:#eaf7fb;color:#0d4f5c;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl}
+          .wrap{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+          h1{font-size:31px;margin:6px 0 6px;text-align:center}
+          .sub{text-align:center;font-size:18px;opacity:.7;margin-bottom:24px}
+          .grid{display:grid;grid-template-columns:1fr;gap:16px}
+          @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+          .card{background:#fff;border:2px solid #bfe6ef;border-radius:18px;padding:24px 20px;text-align:center}
+          .card.wide{grid-column:1/-1}
+          .lbl{font-size:24px;font-weight:700;opacity:.85}
+          .num{font-size:68px;font-weight:800;line-height:1.15;letter-spacing:-1px;direction:ltr;margin-top:6px}
+          @media(max-width:430px){.num{font-size:54px}h1{font-size:26px}}
+          h2{font-size:24px;margin:34px 0 12px}
+          ul{list-style:none;padding:0;margin:0}
+          li{background:#fff;border:1px solid #cfe8ef;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:19px;word-break:break-all}
+          li b{font-size:27px;direction:ltr;flex:0 0 auto}
+          .note{font-size:17px;line-height:1.95;opacity:.72;margin-top:24px}
+          .lock{text-align:center;font-size:23px;padding:70px 10px}
+          footer{text-align:center;font-size:15px;opacity:.55;margin-top:32px}
+          </style>
+          </head><body>
+          <div class="wrap">
+          <div id="lock" class="lock">هذه الصفحة خاصة.</div>
+          <div id="app" hidden>
+          <h1>إحصاءات جنة القرءان</h1>
+          <div class="sub" id="upd"></div>
+          <div class="grid">
+          <div class="card"><div class="lbl">زوار اليوم</div><div class="num" id="today">&mdash;</div></div>
+          <div class="card"><div class="lbl">إجمالي الزوار</div><div class="num" id="total">&mdash;</div></div>
+          <div class="card wide"><div class="lbl">التحميلات</div><div class="num" id="dl">&mdash;</div></div>
+          </div>
+          <h2>تحميلات كل ملف</h2>
+          <ul id="files"><li>…</li></ul>
+          <p class="note">الزائر يُحسب مرة واحدة في اليوم: بصمة مشفّرة تُبنى من الشبكة والمتصفح ولا يُخزَّن منها عنوان IP. الروبوتات وأدوات الفحص لا تُحسب، وفتح هذه الصفحة نفسها لا يُحسب.</p>
+          <footer>جنة القرءان — صفحة خاصة بسامي صالح</footer>
+          </div>
+          </div>
+          <script>
+          (function(){
+          var q=new URLSearchParams(location.search);
+          var key=q.get('t')||q.get('k')||'';
+          if(!key||key.length<20)return;
+          document.getElementById('lock').hidden=true;
+          document.getElementById('app').hidden=false;
+          function fmt(n){try{return Number(n).toLocaleString('en-US')}catch(e){return String(n)}}
+          function set(id,v){var e=document.getElementById(id);if(e)e.textContent=fmt(v)}
+          function stamp(){try{return new Date().toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}}
+          document.getElementById('upd').textContent='آخر تحديث: '+stamp();
+          fetch('https://jannat-counter.samisaleh875.workers.dev/stats?t='+encodeURIComponent(key),{cache:'no-store'})
+           .then(function(r){if(!r.ok)throw 0;return r.json()})
+           .then(function(d){set('today',d.today||0);set('total',(d.views!==undefined?d.views:d.total)||0)})
+           .catch(function(){document.getElementById('upd').textContent='تعذّر قراءة العدّاد.'});
+          fetch('https://api.github.com/repos/jannat-alquran/jannat-alquran.github.io/releases?per_page=100',{cache:'no-store'})
+           .then(function(r){return r.json()})
+           .then(function(ls){
+             var items=[],tot=0;
+             (ls||[]).forEach(function(rel){(rel.assets||[]).forEach(function(a){
+               if(!/\\.(apk|zip|aab)$/i.test(a.name||''))return;
+               var c=+a.download_count||0;tot+=c;items.push({n:a.name,c:c});
+             })});
+             set('dl',tot);
+             var ul=document.getElementById('files');ul.innerHTML='';
+             if(!items.length){ul.innerHTML='<li>لا ملفات بعد</li>';return}
+             items.sort(function(a,b){return b.c-a.c});
+             items.forEach(function(it){
+               var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');
+               s.textContent=it.n;b.textContent=fmt(it.c);li.appendChild(s);li.appendChild(b);ul.appendChild(li);
+             });
+           })
+           .catch(function(){document.getElementById('files').innerHTML='<li>تعذّر قراءة التحميلات</li>'});
+          })();
+          </script>
+          </body></html>
+          '''
+
+
+          def write_stats():
+              open(p('stats.html'), 'w', encoding='utf-8').write(STATS)
+
+
+          def main():
+              patch_index()
+              patch_share()
+              write_stats()
+              open(p('version.json'), 'w', encoding='utf-8').write('{"build":"v189","updated":"2026-12-10"}')
+              for f in ('index.html', 'share.js', 'stats.html', 'version.json'):
+                  print(f, sha(f))
+
+
+          if __name__ == '__main__':
+              main()
+PYEOF
+          python3 /tmp/gen189.py .
+          python3 - <<'PY'
+          import hashlib
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          OUT = {'index.html': 'c9acecf0911bbc1c04a443afbb4ebc5d9a96ea5a81a73a8906dd469d2c780eb0', 'share.js': '04778600438eacd1e798c39154a1e4d6c40ee710cfe1d796c7a0899692bf3454', 'stats.html': 'ccca4eae9baadac36b464d267a0d678a83eda8c9e62a530fa9ec206c9751bae2', 'version.json': '800ce1da678c6a1c6c067d96963ba111b65b91a902b706193b1d50d60914fcb7'}
+          for f, h in OUT.items():
+              got = sha(f)
+              assert got == h, 'out ' + f + ' ' + got
+          print('OUTPUT OK')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'jannat-bot'
+          git config user.email 'jannat-bot@users.noreply.github.com'
+          git add -A
+          git commit -m 'v189: counters private (Sami only), keyed stats page, no numbers on the public site'
+          git push
