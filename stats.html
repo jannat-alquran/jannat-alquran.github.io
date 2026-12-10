@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://jannat-counter.samisaleh875.workers.dev https://api.github.com; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>إحصاءات جنة القرءان — خاصة</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#eaf7fb;color:#0d4f5c;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:31px;margin:6px 0 6px;text-align:center}
+.sub{text-align:center;font-size:18px;opacity:.7;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:2px solid #bfe6ef;border-radius:18px;padding:24px 20px;text-align:center}
+.card.wide{grid-column:1/-1}
+.lbl{font-size:24px;font-weight:700;opacity:.85}
+.num{font-size:68px;font-weight:800;line-height:1.15;letter-spacing:-1px;direction:ltr;margin-top:6px}
+@media(max-width:430px){.num{font-size:54px}h1{font-size:26px}}
+h2{font-size:24px;margin:34px 0 12px}
+ul{list-style:none;padding:0;margin:0}
+li{background:#fff;border:1px solid #cfe8ef;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:19px;word-break:break-all}
+li b{font-size:27px;direction:ltr;flex:0 0 auto}
+.note{font-size:17px;line-height:1.95;opacity:.72;margin-top:24px}
+.lock{text-align:center;font-size:23px;padding:70px 10px}
+footer{text-align:center;font-size:15px;opacity:.55;margin-top:32px}
+</style>
+</head><body>
+<div class="wrap">
+<div id="lock" class="lock">هذه الصفحة خاصة.</div>
+<div id="app" hidden>
+<h1>إحصاءات جنة القرءان</h1>
+<div class="sub" id="upd"></div>
+<div class="grid">
+<div class="card"><div class="lbl">زوار اليوم</div><div class="num" id="today">&mdash;</div></div>
+<div class="card"><div class="lbl">إجمالي الزوار</div><div class="num" id="total">&mdash;</div></div>
+<div class="card wide"><div class="lbl">التحميلات</div><div class="num" id="dl">&mdash;</div></div>
+</div>
+<h2>تحميلات كل ملف</h2>
+<ul id="files"><li>…</li></ul>
+<p class="note">الزائر يُحسب مرة واحدة في اليوم: بصمة مشفّرة تُبنى من الشبكة والمتصفح ولا يُخزَّن منها عنوان IP. الروبوتات وأدوات الفحص لا تُحسب، وفتح هذه الصفحة نفسها لا يُحسب.</p>
+<footer>جنة القرءان — صفحة خاصة بسامي صالح</footer>
+</div>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+var key=q.get('t')||q.get('k')||'';
+if(!key||key.length<20)return;
+document.getElementById('lock').hidden=true;
+document.getElementById('app').hidden=false;
+function fmt(n){try{return Number(n).toLocaleString('en-US')}catch(e){return String(n)}}
+function set(id,v){var e=document.getElementById(id);if(e)e.textContent=fmt(v)}
+function stamp(){try{return new Date().toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}}
+document.getElementById('upd').textContent='آخر تحديث: '+stamp();
+fetch('https://jannat-counter.samisaleh875.workers.dev/stats?t='+encodeURIComponent(key),{cache:'no-store'})
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(d){set('today',d.today||0);set('total',(d.views!==undefined?d.views:d.total)||0)})
+ .catch(function(){document.getElementById('upd').textContent='تعذّر قراءة العدّاد.'});
+fetch('https://api.github.com/repos/jannat-alquran/jannat-alquran.github.io/releases?per_page=100',{cache:'no-store'})
+ .then(function(r){return r.json()})
+ .then(function(ls){
+   var items=[],tot=0;
+   (ls||[]).forEach(function(rel){(rel.assets||[]).forEach(function(a){
+     if(!/\.(apk|zip|aab)$/i.test(a.name||''))return;
+     var c=+a.download_count||0;tot+=c;items.push({n:a.name,c:c});
+   })});
+   set('dl',tot);
+   var ul=document.getElementById('files');ul.innerHTML='';
+   if(!items.length){ul.innerHTML='<li>لا ملفات بعد</li>';return}
+   items.sort(function(a,b){return b.c-a.c});
+   items.forEach(function(it){
+     var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');
+     s.textContent=it.n;b.textContent=fmt(it.c);li.appendChild(s);li.appendChild(b);ul.appendChild(li);
+   });
+ })
+ .catch(function(){document.getElementById('files').innerHTML='<li>تعذّر قراءة التحميلات</li>'});
+})();
+</script>
+</body></html>

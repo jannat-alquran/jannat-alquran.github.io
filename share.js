@@ -189,30 +189,7 @@ function build(){
  lg.setAttribute('aria-label','اختيار لغة الموقع');
  lg.onclick=function(ev){ev.stopPropagation();openLang(lg)};
  bar.appendChild(lg);
- var vp=pill(),dp=pill();
- vp.id='si_vc';vp.innerHTML=EYE+' <span>الزائرون: …</span>';
- dp.id='si_dc';dp.innerHTML=DL+' <span>التحميلات: …</span>';
- var ft=document.querySelector('footer');
- var fbar=document.createElement('div');fbar.id='si_fbar';
- fbar.style.cssText='display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px auto 6px;max-width:96%';
- fbar.appendChild(vp);fbar.appendChild(dp);
- var oldvc=document.getElementById('vc');if(oldvc)oldvc.style.display='none';
- if(ft){ft.appendChild(fbar)}else{var wr=document.querySelector('.wrap');(wr||document.body).appendChild(fbar)}
  hd.parentNode.insertBefore(bar,hd.nextSibling);
- try{
-  fetch('https://jannat-counter.samisaleh875.workers.dev/stats').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-   var n=+(d.views!==undefined?d.views:d.value);if(!(n>=0))return;
-   vp.innerHTML=EYE+' <span>الزائرون: <bdi>'+arNum(n)+'</bdi></span>';
-  }).catch(function(){});
- }catch(e){}
- try{
-  fetch('https://api.github.com/repos/jannat-alquran/jannat-alquran.github.io/releases?per_page=100').then(function(r){return r.json()}).then(function(ls){
-   if(!ls||!ls.length)return;var tot=0;
-   ls.forEach(function(rel){(rel.assets||[]).forEach(function(a){if(/\.apk$/i.test(a.name||''))tot+=(a.download_count||0)})});
-   if(!tot)return;
-   dp.innerHTML=DL+' <span>التحميلات: <bdi>'+dlWord(tot)+'</bdi></span>';
-  }).catch(function(){});
- }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 }catch(e){}
