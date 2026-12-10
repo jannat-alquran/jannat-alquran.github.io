@@ -1,0 +1,44 @@
+name: apply-v198
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch nav.js
+        run: |
+          python3 - <<'PYEOF'
+          import io,hashlib
+          p='nav.js'
+          s=io.open(p,encoding='utf-8').read()
+          h=hashlib.sha256(s.encode()).hexdigest()
+          assert h=='10ad718b9310fd25cb7ad8d063fc1e8342634fe7456da679211535d7a2369c97', 'nav.js base sha mismatch '+h
+          old="if(!ready().length){document.addEventListener('DOMContentLoaded',run);setTimeout(run,900)}run()})();"
+          new="if(!ready().length){document.addEventListener('DOMContentLoaded',run);setTimeout(run,900)}run();try{var st=document.createElement('style');st.id='jqlgW';st.textContent='#lang{width:auto!important;min-width:96px!important;max-width:none!important;padding:4px 10px!important}';document.head.appendChild(st)}catch(e){}})();"
+          assert s.count(old)==1, 'block count %d' % s.count(old)
+          s=s.replace(old,new)
+          io.open(p,'w',encoding='utf-8').write(s)
+          h2=hashlib.sha256(s.encode()).hexdigest()
+          assert h2=='bd2ee257d5043ebe75ff0156bff1f3ed68a98bce419876606e890fba61e8d283', 'nav.js out sha mismatch '+h2
+          print('NAV OK',h,'->',h2)
+          PYEOF
+      - name: verify and bump version
+        run: |
+          python3 - <<'PYEOF'
+          import io,json,hashlib
+          h=hashlib.sha256(io.open('nav.js','rb').read()).hexdigest()
+          assert h=='bd2ee257d5043ebe75ff0156bff1f3ed68a98bce419876606e890fba61e8d283', h
+          v=json.load(io.open('version.json',encoding='utf-8'))
+          v['build']='v198'
+          io.open('version.json','w',encoding='utf-8').write(json.dumps(v,ensure_ascii=False,indent=2))
+          print('nav sha',h,'version',v)
+          PYEOF
+      - name: commit
+        run: |
+          git config user.name 'jannat-bot'
+          git config user.email 'jannat-bot@users.noreply.github.com'
+          git add nav.js version.json
+          git commit -m 'v198: header language select sizes to its content (no clipped names)'
+          git push
