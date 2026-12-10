@@ -192,7 +192,7 @@ jobs:
 
           if __name__ == '__main__':
               main()
-PYEOF
+          PYEOF
           python3 /tmp/gen189.py .
           python3 - <<'PY'
           import hashlib
