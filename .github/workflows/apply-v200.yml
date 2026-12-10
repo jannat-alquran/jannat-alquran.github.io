@@ -1,0 +1,68 @@
+name: apply-v200
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: check base
+        run: |
+          python3 - <<'PYEOF'
+          import io,hashlib
+          s=io.open('index.html',encoding='utf-8').read()
+          h=hashlib.sha256(s.encode()).hexdigest()
+          assert h=='68c20475dff3b3a798f752724553b6d2beb7b6d1305265da849510f4019da3bf', 'base sha mismatch '+h
+          print('BASE OK',h)
+          PYEOF
+      - name: generate v200
+        run: |
+          cat > /tmp/gen200.py <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """v200: prayer section opens on its times (saved city, else Disuq/Egypt default; no geolocation prompt)."""
+          import io, os, re, hashlib
+          SRC=os.environ.get('JQ_SRC','/tmp/wf/live_v199.html')
+          DST=os.environ.get('JQ_DST','/tmp/jnq/v200/index.html')
+          s=io.open(SRC,encoding='utf-8').read(); orig=s
+          assert "var BUILD='v199'" in s, 'build marker'
+          old="function initP(){try{const s=JSON.parse(localStorage.getItem('pl')||'null');if(s){$('pc').value=s.c;$('pk').value=s.k;$('pm').value=s.m;getP()}}catch(e){}}"
+          assert s.count(old)==1, 'initP count %d' % s.count(old)
+          new=("function initP(){try{const s=JSON.parse(localStorage.getItem('pl')||'null');"
+               "if(s&&s.c){$('pc').value=s.c;$('pk').value=s.k||'';$('pm').value=s.m||'';getP();return}}catch(e){}"
+               "try{var c0=$('pc'),k0=$('pk');"
+               "if(c0&&k0&&!c0.value.trim()){c0.value='Disuq';k0.value='Egypt';getP()}}catch(e){}}")
+          s=s.replace(old,new,1)
+          assert s.count(new)==1
+          s=re.sub(r"var BUILD='v19[0-9]'","var BUILD='v200'",s,count=1)
+          io.open(DST,'w',encoding='utf-8').write(s)
+          def strip(t,bf,bt):
+              i=t.find('<style id="jq191c">'); j=t.find('<script id="jqpre">'); k=t.find('</head>')
+              mm=re.search(r'<script\b[^>]*>(?:(?!</script>).)*__jq191(?:(?!</script>).)*</script>\s*',t,re.S)
+              return (t[:i]+t[mm.end():]).replace(t[j:k],'').replace("var BUILD='%s'"%bf,"var BUILD='%s'"%bt)
+          a=strip(s,'v200','v199'); b=strip(orig,'v199','v199')
+          a=a.replace(new,'<<INITP>>'); b=b.replace(old,'<<INITP>>')
+          assert a==b, 'ARABIC MARKUP CHANGED'
+          print('arabic base identical sha', hashlib.sha256(a.encode()).hexdigest())
+          print('bytes',len(s.encode('utf-8')),'sha256',hashlib.sha256(s.encode('utf-8')).hexdigest())
+          PYEOF
+          JQ_SRC=index.html JQ_DST=index.html python3 /tmp/gen200.py
+      - name: verify and bump version
+        run: |
+          python3 - <<'PYEOF'
+          import io,hashlib,json
+          s=io.open('index.html',encoding='utf-8').read()
+          h=hashlib.sha256(s.encode()).hexdigest()
+          assert h=='1a59d257b154d2c16fcc7801d3cd9a000a2e9fd2651f772a408aefe4ec4950b4', 'final sha mismatch '+h
+          v=json.load(io.open('version.json',encoding='utf-8'))
+          v['build']='v200'
+          io.open('version.json','w',encoding='utf-8').write(json.dumps(v,ensure_ascii=False,indent=2))
+          print('final ok',len(s),h,v)
+          PYEOF
+      - name: commit
+        run: |
+          git config user.name 'jannat-bot'
+          git config user.email 'jannat-bot@users.noreply.github.com'
+          git add index.html version.json
+          git commit -m 'v200: prayer section opens on its times (saved city, else Disuq/Egypt; no geolocation prompt)'
+          git push
