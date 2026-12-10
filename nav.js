@@ -1263,7 +1263,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 (function () {
   if (window.__linkCap2) return; window.__linkCap2 = 1;
   var CSS_ID = 'jq_linkcap_css2';
-  var L = { ar: '\u0643\u0644 \u0631\u0648\u0627\u0628\u0637\u064a', en: 'All my links' };
+  var L = { ar: '\u0631\u0648\u0627\u0628\u0637\u064a', en: 'My links' };
   function isEN() {
     try { var g = (typeof LG !== 'undefined' && LG) ? LG : null; if (g) return /^en/i.test(String(g)); } catch (e) {}
     try {
