@@ -11,7 +11,7 @@ var D={
 "مشاركة":"Share",
 "نسخ الرابط":"Copy link",
 "بحث":"Search",
-"بحث في القرآن":"Search the Quran",
+"البحث":"Search",
 "عرض الكل ←":"See all ←",
 "كل الأقسام ←":"All sections ←",
 "كل المواقع ←":"All sites ←",
