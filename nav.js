@@ -1013,7 +1013,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
       '.rayk_err{margin-top:16px;background:#fff3f3;border:2px solid #f0c9c9;border-radius:16px;padding:14px 16px;font-size:18px;font-weight:700;color:#8a2b2b}',
       '.rayk_note{font-size:16px;line-height:1.8;color:#456;margin-top:12px}',
       '.rayk_mail{display:inline-block;margin-top:10px;font-size:17px;font-weight:800;color:#0d5c66}',
-      '.rayk_hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;overflow:hidden}',
+      '.rayk_hp{position:fixed !important;left:-9999px !important;top:0 !important;width:1px;height:1px;overflow:hidden}',
       '@media (min-width:700px){#rayk_in .rayk_lbl,#rayk_in input,#rayk_in select,#rayk_in textarea{max-width:760px;margin-left:auto !important;margin-right:auto !important;display:block}',
       '@media (min-width:700px){#rayk_in .rayk_btn{max-width:760px;margin-left:auto !important;margin-right:auto !important}',
       'body.dark #rayk_in{color:#e6f4f7}',
