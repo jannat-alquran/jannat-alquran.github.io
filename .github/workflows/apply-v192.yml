@@ -1,0 +1,205 @@
+name: apply-v192
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-v192.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build v192 (English homepage + language menu) with sha locks
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          got = sha('index.html')
+          assert got == 'd36528369c079ba31ddd95470ce82da0bf82d43ce5a8efeec4cf5b4c80260636', 'base index.html ' + got
+          print('BASE OK', got)
+          PY
+          cat > /tmp/gen192.py <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """v191: language menu that fits 360px + homepage follows the chosen language."""
+          import hashlib, io, re, sys
+
+          SRC = 'index.html'
+          DST = 'index.html'
+
+          s = io.open(SRC, encoding='utf-8').read()
+          orig = s
+
+          # ---------- guard: one-shot ----------
+          assert '__jq191' not in s, 'already patched'
+          assert s.count('</body>') == 1, 'body end count'
+          assert s.count("var BUILD='v189'") == 1, 'build marker'
+
+          X = {
+           'nav_home': {'ar':'الرئيسية','en':'Home','fr':'Accueil','ur':'ہوم','id':'Beranda','tr':'Ana Sayfa','es':'Inicio','hi':'होम','bn':'হোম','pt':'Início','ru':'Главная','ja':'ホーム','zh':'首页','de':'Start','sw':'Mwanzo','fa':'خانه'},
+           'nav_quran': {'ar':'القرآن','en':'Quran','fr':'Coran','ur':'قرآن','id':'Al-Quran','tr':"Kur'an",'es':'Corán','hi':'क़ुरआन','bn':'কুরআন','pt':'Corão','ru':'Коран','ja':'クルアーン','zh':'古兰经','de':'Koran','sw':"Qur'an",'fa':'قرآن'},
+           'nav_tafsir': {'ar':'التفسير','en':'Tafsir','fr':'Tafsir','ur':'تفسیر','id':'Tafsir','tr':'Tefsir','es':'Tafsir','hi':'तफ़सीर','bn':'তাফসীর','pt':'Tafsir','ru':'Тафсир','ja':'タフスィール','zh':'经注','de':'Tafsir','sw':'Tafsir','fa':'تفسیر'},
+           'nav_adhkar': {'ar':'الأذكار','en':'Adhkar','fr':'Adhkar','ur':'اذکار','id':'Zikir','tr':'Zikirler','es':'Adhkar','hi':'अज़कार','bn':'যিকর','pt':'Adhkar','ru':'Азкар','ja':'ズィクル','zh':'赞念','de':'Adhkar','sw':'Dhikri','fa':'اذکار'},
+           'nav_prayer': {'ar':'الصلاة','en':'Prayer','fr':'Prière','ur':'نماز','id':'Salat','tr':'Namaz','es':'Oración','hi':'नमाज़','bn':'নামাজ','pt':'Oração','ru':'Намаз','ja':'礼拝','zh':'礼拜','de':'Gebet','sw':'Swala','fa':'نماز'},
+           'nav_hadith': {'ar':'الحديث','en':'Hadith','fr':'Hadith','ur':'حدیث','id':'Hadis','tr':'Hadis','es':'Hadiz','hi':'हदीस','bn':'হাদীস','pt':'Hadith','ru':'Хадис','ja':'ハディース','zh':'圣训','de':'Hadith','sw':'Hadithi','fa':'حدیث'},
+           'nav_radio': {'ar':'الراديو','en':'Radio','fr':'Radio','ur':'ریڈیو','id':'Radio','tr':'Radyo','es':'Radio','hi':'रेडियो','bn':'রেডিও','pt':'Rádio','ru':'Радио','ja':'ラジオ','zh':'广播','de':'Radio','sw':'Redio','fa':'رادیو'},
+           'nav_kids': {'ar':'الأطفال','en':'Kids','fr':'Enfants','ur':'بچے','id':'Anak','tr':'Çocuklar','es':'Niños','hi':'बच्चे','bn':'শিশু','pt':'Crianças','ru':'Дети','ja':'キッズ','zh':'儿童','de':'Kinder','sw':'Watoto','fa':'کودکان'},
+           'nav_asma': {'ar':'الأسماء','en':'Names','fr':"Noms d'Allah",'ur':'اللہ کے نام','id':'Nama Allah','tr':"Allah'ın İsimleri",'es':'Nombres de Allah','hi':'अल्लाह के नाम','bn':'আল্লাহর নাম','pt':'Nomes de Allah','ru':'Имена Аллаха','ja':'御名','zh':'尊名','de':'Namen Allahs','sw':'Majina ya Allah','fa':'نامهای خدا'},
+           'nav_duaa': {'ar':'الأدعية','en':'Duas','fr':'Invocations','ur':'دعائیں','id':'Doa','tr':'Dualar','es':'Súplicas','hi':'दुआएँ','bn':'দুআ','pt':'Súplicas','ru':'Дуа','ja':'ドゥアー','zh':'祈祷','de':'Bittgebete','sw':'Dua','fa':'دعاها'},
+           'nav_qna': {'ar':'أسئلة وأجوبة','en':'Questions & Answers','fr':'Questions et réponses','ur':'سوالات و جوابات','id':'Tanya & Jawab','tr':'Sorular ve Cevaplar','es':'Preguntas y respuestas','hi':'प्रश्न और उत्तर','bn':'প্রশ্ন ও উত্তর','pt':'Perguntas e respostas','ru':'Вопросы и ответы','ja':'質問と回答','zh':'问答','de':'Fragen und Antworten','sw':'Maswali na Majibu','fa':'پرسش و پاسخ'},
+           'nav_age': {'ar':'حاسبة العمر','en':'Age calculator','fr':"Calcul de l'âge",'ur':'عمر کیلکولیٹر','id':'Kalkulator usia','tr':'Yaş hesaplama','es':'Calculadora de edad','hi':'आयु कैलकुलेटर','bn':'বয়স ক্যালকুলেটর','pt':'Calculadora de idade','ru':'Калькулятор возраста','ja':'年齢計算','zh':'年龄计算器','de':'Altersrechner','sw':'Kikokotoo cha umri','fa':'محاسبه سن'},
+           'nav_khatma': {'ar':'ختمة القرآن','en':'Quran khatma','fr':'Khatma du Coran','ur':'قرآن ختمہ','id':'Khatam Quran','tr':"Kur'an hatmi",'es':'Jatma del Corán','hi':'क़ुरआन ख़त्मा','bn':'কুরআন খতম','pt':'Khatma do Corão','ru':'Хатм Корана','ja':'クルアーン通読','zh':'古兰经通读','de':'Koran-Khatma','sw':"Khatma ya Qur'an",'fa':'ختم قرآن'},
+           'nav_feedback': {'ar':'شاركنا رأيك','en':'Your feedback','fr':'Votre avis','ur':'اپنی رائے دیں','id':'Masukan Anda','tr':'Görüşünüz','es':'Tu opinión','hi':'अपनी राय दें','bn':'আপনার মতামত','pt':'Sua opinião','ru':'Ваш отзыв','ja':'ご意見','zh':'您的反馈','de':'Ihr Feedback','sw':'Maoni yako','fa':'نظر شما'},
+           'siteName': {'ar':'جنة القرءان','en':'Jannat Al-Quran','fr':'Jannat Al-Quran','ur':'جنة القرءان','id':'Jannat Al-Quran','tr':'Jannat Al-Quran','es':'Jannat Al-Quran','hi':'जन्नत अल-क़ुरआन','bn':'জান্নাত আল-কুরআন','pt':'Jannat Al-Quran','ru':'Джаннат аль-Куран','ja':'ジャンナト・アル＝クルアーン','zh':'詹纳特古兰','de':'Jannat Al-Quran','sw':'Jannat Al-Quran','fa':'جنة القرءان'},
+           'searchSite': {'ar':'ابحث في الموقع…','en':'Search the site…','fr':'Rechercher sur le site…','ur':'سائٹ میں تلاش کریں…','id':'Cari di situs…','tr':'Sitede ara…','es':'Buscar en el sitio…','hi':'साइट में खोजें…','bn':'সাইটে খুঁজুন…','pt':'Pesquisar no site…','ru':'Поиск по сайту…','ja':'サイト内検索…','zh':'搜索本站…','de':'Website durchsuchen…','sw':'Tafuta kwenye tovuti…','fa':'جستجو در سایت…'},
+           'langT': {'ar':'اختر اللغة','en':'Choose language','fr':'Choisir la langue','ur':'زبان منتخب کریں','id':'Pilih bahasa','tr':'Dil seçin','es':'Elegir idioma','hi':'भाषा चुनें','bn':'ভাষা নির্বাচন করুন','pt':'Escolher idioma','ru':'Выберите язык','ja':'言語を選択','zh':'选择语言','de':'Sprache wählen','sw':'Chagua lugha','fa':'انتخاب زبان'},
+           'langBtn': {'ar':'اللغة','en':'Language','fr':'Langue','ur':'زبان','id':'Bahasa','tr':'Dil','es':'Idioma','hi':'भाषा','bn':'ভাষা','pt':'Idioma','ru':'Язык','ja':'言語','zh':'语言','de':'Sprache','sw':'Lugha','fa':'زبان'},
+           'langClose': {'ar':'إغلاق','en':'Close','fr':'Fermer','ur':'بند کریں','id':'Tutup','tr':'Kapat','es':'Cerrar','hi':'बंद करें','bn':'বন্ধ করুন','pt':'Fechar','ru':'Закрыть','ja':'閉じる','zh':'关闭','de':'Schließen','sw':'Funga','fa':'بستن'},
+          }
+
+          import json
+          XJS = json.dumps(X, ensure_ascii=False)
+
+          SEC = {'home':'nav_home','quran':'nav_quran','tafsir':'nav_tafsir','adhkar':'nav_adhkar',
+                 'prayer':'nav_prayer','hadith':'nav_hadith','radio':'nav_radio','kids':'nav_kids',
+                 'asma':'nav_asma','duaa':'nav_duaa','msq':'nav_qna','age':'nav_age',
+                 'khatma':'nav_khatma','rayk':'nav_feedback'}
+
+          # ---------- 1. static chips get data-i ----------
+          for sec, key in [('home','nav_home'),('quran','nav_quran'),('tafsir','nav_tafsir'),
+                           ('adhkar','nav_adhkar'),('prayer','nav_prayer'),('hadith','nav_hadith'),
+                           ('radio','nav_radio'),('kids','nav_kids'),('asma','nav_asma'),('duaa','nav_duaa')]:
+              old = '<button type="button" class="on" data-sec="%s">' % sec if sec == 'home' else '<button type="button" data-sec="%s">' % sec
+              new = old[:-1] + ' data-i="%s">' % key
+              assert s.count(old) == 1, 'chip %s count %d' % (sec, s.count(old))
+              s = s.replace(old, new)
+
+          # ---------- 2. header search placeholder ----------
+          old = '<input id="mxq" type="search" placeholder="ابحث في الموقع…"'
+          assert s.count(old) == 1, 'mxq'
+          s = s.replace(old, '<input id="mxq" type="search" data-ip="searchSite" placeholder="ابحث في الموقع…"')
+
+          # ---------- 3. site heading ----------
+          old = '<h1>جنة القرءان</h1>'
+          assert s.count(old) == 1, 'h1'
+          s = s.replace(old, '<h1 data-i="siteName">جنة القرءان</h1>')
+
+          # ---------- 4. BUILD ----------
+          s = s.replace("var BUILD='v189'", "var BUILD='v192'")
+
+          # ---------- 5. injected block ----------
+          BLOCK = u'''<style id="jq191c">
+          #jqlb{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px !important;min-width:44px !important;height:44px !important;width:44px !important;padding:0;border:0;border-radius:12px;background:rgba(0,0,0,.07);color:inherit;font:inherit;font-size:15px;font-weight:700;cursor:pointer;flex:0 0 auto}
+          #si_lg{min-height:44px !important;min-width:44px !important}
+          #jqlang{position:fixed;inset:0;z-index:99999;display:none;background:rgba(0,0,0,.6)}
+          #jqlang.on{display:flex;align-items:center;justify-content:center;padding:10px}
+          #jqlangP{width:min(370px,calc(100vw - 20px));max-width:100%;max-height:min(80vh,600px);overflow:auto;background:#fff;color:#111;border-radius:18px;padding:14px 14px 12px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+          body.dark #jqlangP{background:#1c1f24;color:#f2f2f2}
+          #jqlangP h3{margin:0 0 12px;font-size:19px;text-align:center;font-weight:800}
+          #jqlangG{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+          #jqlangG button{min-height:48px;font-size:17px;font-weight:700;border:1.5px solid rgba(127,127,127,.45);border-radius:12px;background:transparent;color:inherit;cursor:pointer;padding:6px 6px;line-height:1.25;font-family:inherit}
+          #jqlangG button.on{background:#0a7d4f;color:#fff;border-color:#0a7d4f}
+          #jqlangX{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:rgba(127,127,127,.18);font-size:17px;font-weight:800;cursor:pointer;color:inherit;font-family:inherit}
+          </style>
+          <div id="jqlang" role="dialog" aria-modal="true" aria-labelledby="jqlangT"><div id="jqlangP"><h3 id="jqlangT">اختر اللغة</h3><div id="jqlangG"></div><button id="jqlangX" type="button">إغلاق</button></div></div>
+          <script id="jq191">
+          (function(){
+          if(window.__jq191)return;window.__jq191=1;
+          var X=__XJS__;
+          var SEC=__SEC__;
+          var HMAP=__HMAP__;
+          var HRE=__HRE__;
+          var LANGS=[["ar","العربية"],["en","English"],["fr","Français"],["ur","اردو"],["id","Indonesia"],["tr","Türkçe"],["es","Español"],["hi","हिन्दी"],["bn","বাংলা"],["pt","Português"],["ru","Русский"],["ja","日本語"],["zh","中文"],["de","Deutsch"],["sw","Kiswahili"],["fa","فارسی"]];
+          function cur(){var l="ar";try{l=localStorage.getItem("lg")||"ar"}catch(e){}return l}
+          function label(k){var l=cur();if(l==="ar")return (X[k]&&X[k].ar)||"";try{var v=L(k);if(v)return v}catch(e){}return (X[k]&&(X[k][l]||X[k].en))||""}
+          function extend(){try{if(typeof I==="undefined")return;for(var k in X){for(var l in X[k]){if(l==="ar")continue;if(I[l]&&!I[l][k])I[l][k]=X[k][l]}}}catch(e){}}
+          function isRTL(l){return l==="ar"||l==="ur"||l==="fa"}
+          function syncChips(){var ch=document.getElementById("mxchips");if(!ch)return;var bs=ch.querySelectorAll("button");for(var i=0;i<bs.length;i++){var b=bs[i];var k=SEC[b.getAttribute("data-sec")];if(!k)continue;var v=label(k);if(!v)continue;var t=(b.textContent||"").replace(/[\\u200b-\\u200f]/g,"").trim();if(t!==v)b.textContent=v+"\\u200b"}}
+          function syncRoot(){var l=cur();try{if(document.documentElement.lang!==l)document.documentElement.lang=l;var d=isRTL(l)?"rtl":"ltr";if(document.documentElement.dir!==d)document.documentElement.dir=d}catch(e){}window.jqLang=l}
+          function syncModal(){var t=document.getElementById("jqlangT");if(t)t.textContent=label("langT");var x=document.getElementById("jqlangX");if(x)x.textContent=label("langClose");var lb=label("langBtn");var si2=document.getElementById("si_lg");if(si2&&lb){si2.textContent="";if(window.__jqSiSvg){try{si2.appendChild(window.__jqSiSvg)}catch(e){}}si2.appendChild(document.createTextNode(" "+lb));si2.setAttribute("aria-label",lb);si2.title=lb}var g=document.getElementById("jqlangG");if(!g)return;var l=cur();for(var i=0;i<g.children.length;i++){var c=g.children[i];c.className=(c.getAttribute("data-l")===l)?"on":""}}
+          function homePass(){
+           var l=cur();var home=document.getElementById("home");if(!home)return;
+           var skip={vod:1,vodsrc:1,dm_t:1};
+           var w=document.createTreeWalker(home,NodeFilter.SHOW_TEXT);var n;
+           while((n=w.nextNode())){
+            var el=n.parentElement;if(!el)continue;
+            var pid=el.id||(el.parentElement?el.parentElement.id:"");if(skip[pid])continue;
+            var raw=n.nodeValue;var t=(raw||"").replace(/[\u200b-\u200f\ufeff]/g,"").trim();
+            if(!t)continue;
+            if(!n.__ar)n.__ar=raw;
+            if(l==="ar"){ if(n.nodeValue!==n.__ar) n.nodeValue=n.__ar; continue; }
+            if(l!=="en")continue;
+            var out=HMAP[t];
+            if(out===undefined){for(var i=0;i<HRE.length;i++){var re=new RegExp(HRE[i][0]);if(re.test(t)){out=t.replace(re,HRE[i][1]);break}}}
+            if(out!==undefined&&n.nodeValue!==out)n.nodeValue=out;
+           }
+          }
+          function apply(){syncRoot();
+           try{ if(typeof LG==="undefined"||LG!==cur()){
+            var f=document.getElementById("foot");var extra=[];if(f){var kk=f.children;for(var i=1;i<kk.length;i++)extra.push(kk[i].cloneNode(true))}
+            setLang(cur());
+            if(extra.length&&f){for(var j=0;j<extra.length;j++)f.appendChild(extra[j])}
+           } }catch(e){}
+           syncChips();syncModal()}
+          function pick(l){try{localStorage.setItem("lg",l)}catch(e){}try{window.jqLang=l}catch(e){}apply();setTimeout(apply,120);setTimeout(apply,600)}
+          function build(){
+           var g=document.getElementById("jqlangG");
+           if(g&&!g.children.length){for(var i=0;i<LANGS.length;i++){var b=document.createElement("button");b.type="button";b.setAttribute("data-l",LANGS[i][0]);b.setAttribute("lang",LANGS[i][0]);b.textContent=LANGS[i][1];b.onclick=function(){pick(this.getAttribute("data-l"));langOpen(0)};g.appendChild(b)}}
+           var si=document.getElementById("si_lg");
+           if(si){ if(!si.__jq191){si.__jq191=1;si.onclick=function(e){if(e)e.preventDefault();langOpen(1);return false}} var sv=si.querySelector("svg");if(sv&&!window.__jqSiSvg)window.__jqSiSvg=sv; }
+          }
+          function langOpen(on){var m=document.getElementById("jqlang");if(!m)return;build();syncModal();m.className=on?"on":"";document.documentElement.style.overflow=on?"hidden":"";try{if(on)m.querySelector("button").focus();else{var sb=document.getElementById("si_lg");if(sb)sb.focus()}}catch(e){}}
+          window.jqLangOpen=langOpen;
+          document.addEventListener("click",function(e){var m=document.getElementById("jqlang");if(m&&m.className==="on"&&e.target===m)langOpen(0)});
+          document.addEventListener("keydown",function(e){if(e.key==="Escape")langOpen(0)});
+          function boot(){extend();build();apply();[150,500,1200,2500,4500].forEach(function(t){setTimeout(function(){build();apply()},t)});
+           try{var mo=new MutationObserver(function(){syncChips();syncRoot();homePass();syncModal()});var ch=document.getElementById("mxchips");if(ch)mo.observe(ch,{childList:true,subtree:true,characterData:true})}catch(e){}
+           setInterval(function(){syncRoot();syncChips();homePass()},1200);
+          }
+          if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+          })();
+          </script>
+          '''
+          HMAP_JS = '{"آية تستوقف قلبك": "A verse for your heart", "آية أخرى": "Another verse", "حفظ الآية كصورة": "Save verse as image", "نسخ الآية": "Copy verse", "ابدأ القراءة": "Start reading", "يومك مع القرآن": "Your day with the Quran", "عرض الكل": "See all", "وردك اليوم": "Today\'s wird", "آيات اليوم:": "Today\'s verses:", "سلسلة": "Series", "أكمل وردك الآن": "Continue your wird", "ابدأ من هنا": "Start here", "المصحف الشريف": "The Holy Quran", "مواقيت الصلاة والقبلة": "Prayer times & Qibla", "بحث في القرآن": "Search the Quran", "فهرس السور": "Surah index", "ركن الأطفال": "Kids corner", "كل الأقسام": "All sections", "أسئلة متحقَّق منها من القرآن والحديث الثابت، والمصدر مكتوب تحت كل إجابة.": "Questions checked against the Quran and authentic hadith, with the source under every answer.", "افتح الأسئلة": "Open the questions", "جرعة اليوم": "Today\'s dose", "رسالة اليوم": "Today\'s message", "حديث": "Hadith", "اقرأ الحديث كاملًا": "Read the full hadith", "الفائدة:": "The lesson:", "فضل الذكر بعد الصلاة.": "The virtue of remembering Allah after prayer.", "سنة اليوم": "Today\'s Sunnah", "ركعتا الفجر": "The two rak\'ahs of Fajr", "طبّقتُ سنة اليوم": "I did today\'s Sunnah", "سنة أخرى": "Another Sunnah", "لم تسجّل تطبيقًا بعد": "You have not marked one yet", "العدّاد محفوظ على جهازك فقط.": "The counter is saved on your device only.", "مواقع موثوقة": "Trusted sites", "مواقع مفيدة": "Useful sites", "مواقع إسلامية موثوقة تم التأكد منها، تفتح في صفحة جديدة بأمان.": "Checked Islamic sites that open safely in a new tab.", "القرآن الكريم (Quran.com)": "The Holy Quran (Quran.com)", "قراءة واستماع وتفسير بواجهة سهلة.": "Read, listen and tafsir in a simple interface.", "تفسير (tafsir.app)": "Tafsir (tafsir.app)", "تفاسير كثيرة للقرآن في مكان واحد.": "Many Quran commentaries in one place.", "الإسلام سؤال وجواب": "Islam Q&A", "إجابات مفصلة على أسئلة المسلمين.": "Detailed answers to Muslims\' questions.", "دار الإفتاء المصرية": "Egyptian Dar al-Ifta", "الفتاوى الرسمية في مصر.": "The official fatwas in Egypt.", "الدرر السنية (الموسوعة الحديثية)": "Al-Durar al-Saniyyah (hadith encyclopedia)", "البحث في الأحاديث مع بيان درجتها.": "Search hadith with their grading.", "المكتبة الشاملة": "Al-Maktaba al-Shamela", "آلاف الكتب الإسلامية للقراءة والبحث.": "Thousands of Islamic books to read and search.", "موقع mp3quran": "mp3quran", "تلاوات مئات القراء بروايات مختلفة.": "Recitations by hundreds of reciters in different narrations.", "مكتبة الإسكندرية": "Bibliotheca Alexandrina", "مكتبة مصر الكبرى ومصادرها الرقمية.": "Egypt\'s great library and its digital sources.", "كل المواقع": "All sites", "تعلّم وتعرّف": "Learn and discover", "موسوعة الشيوخ": "Scholars encyclopedia", "تراجم العلماء والدعاة وأعمالهم ومؤلفاتهم في مكان واحد، مع بحث سريع وتصنيف واضح.": "Biographies of scholars and preachers, their work and their books in one place, with fast search and clear categories.", "افتح موسوعة الشيوخ": "Open the scholars encyclopedia", "انشر تؤجر": "Share and be rewarded", "شارك عبر واتساب": "Share on WhatsApp", "«الدال على الخير كفاعله»": "\\"Whoever guides to good has the reward of the doer\\"", "يوم  •  ختمتك": "Day  •  your khatma", "days  •  ختمتك": "days  •  your khatma"}'
+          HRE_JS = '[["^باقي (\\\\d+) آية على وردك اليوم$", "\\\\1 verses left in today\'s wird"], ["^(\\\\d+) من (\\\\d+)$", "\\\\1 of \\\\2"], ["^(\\\\d+) آية$", "\\\\1 verses"], ["^(\\\\d+) verses left in your portion اليوم$", "\\\\1 verses left in today\'s portion"], ["^(?:days|يوم)\\\\s*•\\\\s*ختمتك$", "days  •  your khatma"]]'
+          BLOCK = BLOCK.replace('__XJS__', XJS).replace('__SEC__', json.dumps(SEC, ensure_ascii=False))
+          BLOCK = BLOCK.replace('__HMAP__', HMAP_JS).replace('__HRE__', HRE_JS)
+
+          assert s.count('</body>') == 1
+          s = s.replace('</body>', BLOCK + '</body>')
+
+          # ---------- write ----------
+          import os
+
+          io.open(DST, 'w', encoding='utf-8').write(s)
+
+          # ---------- verify ----------
+          assert '__jq191' in s
+          assert s.count("var BUILD='v192'") == 1
+          assert s.count('data-i="nav_home"') == 1
+          assert s.count('id="jqlang"') == 1
+          assert s.count('id="jq191"') == 1
+          h = hashlib.sha256(s.encode('utf-8')).hexdigest()
+          print('bytes', len(s.encode('utf-8')), 'sha256', h)
+          PYEOF
+          python3 /tmp/gen192.py
+          python3 - <<'PY'
+          import hashlib
+          import io
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          got = sha('index.html')
+          assert got == '6b257cbce1d476c3892dc76dc9174f69cfc29468014e943473e350752ed4de5a', 'out index.html ' + got
+          io.open('version.json', 'w', encoding='utf-8').write('{"build":"v192","updated":"2026-12-10"}')
+          print('OUT OK', got)
+          PY
+      - name: Commit index.html and version.json
+        run: |
+          git config user.name "jannat-bot"
+          git config user.email "actions@github.com"
+          git add index.html version.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "v192: English homepage + language menu (language button 44px)"
+          git push
