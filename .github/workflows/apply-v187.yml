@@ -1,0 +1,61 @@
+name: apply-v187
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-v187.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch 11 static pages and nav.js
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          OLD_MAIN = 'main{display:grid;gap:16px;padding:22px 0 6px}'
+          NEW_MAIN = 'main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 0 6px}'
+          pages = [
+              ('adhkar.html', '4b2c8cd17b39491651946c88b396f4f51e36615ab4d060e6754cc71dd7fbf09e', 'cdaca367ac694a4bed7fc0c67d83bd937882b0a7f673d0f171bf22a4b8340952'),
+              ('apps.html', '304d7d418db4092297255f000de899d9eb7129315eabdd730a4357cb7de09d8f', '307990ef610a709044cade122428b1a9a766999e9d0f8184d3a69b5019696837'),
+              ('hadith.html', 'bc266f7bb518b91df6c1671901983fc89e6d4d48c1160974863db625c921583f', '920fc2b5a70a03b35f786fdf3804cfa1022c4f393a5da3a26844e79e768068eb'),
+              ('kids.html', '1e654965b9d08e55d0357040a954d0a21fa491c4cfe5a528d40345dace771b73', 'c37d0107caf03f3efc19bb8cc2f7d8ccdfe78010802660fa5c41187b70448cad'),
+              ('lib.html', 'cdaaa2289fc2207fe4006ca6f7eafb95ef9cee0d1e457cfae6a5dc071f573f5f', 'aa6b2856892a75b030124c07a175484de4f86ae0e6322493b31ceeebea7831f7'),
+              ('prayer.html', '66a0422de52020a1f46acb63657d917f6b9af67a80f0f0f1ba539a896d697b17', '3256dd969266351e54a740982b25a9290f2e6009f554bc5c5497864f70820d5f'),
+              ('quran.html', 'd3086f0a29034712604cba0451cf5ceddecc5ca6a24dfc6a09521180d1ab839f', 'abece268f8cac64739d95449eef0dbcebfd56551c2c4ae2a00ba08df6fb9a20e'),
+              ('radio.html', '2f26981459997e16bb88b9b35ced87a11693e0ee2639972efa556fff0857268f', '38ad243121760557e261be61980fa86206bade13d474a3ba1ee68750c40fbb77'),
+              ('ruqya.html', 'e9044dedb3538d109c039cee69da656fc3fc442f6d19a76c4e4995935d1e55b6', 'b38a3c41d3d0fcd6630c80383dfd054ad9bf20dd1c22a497ab37c5f0e6fff772'),
+              ('tafsir.html', '8b7b4e4920b041908a16e353b0421d040ab827ea9c436d84c7bba660c30661b2', '5e27141b4c12424de8e27135e38fe4ed8d677ddc454f06dcd311303396d081a1'),
+              ('tasbeeh.html', 'baa2b2187c5619bccd9b25d5a38f444705769eb0efa9ff5c5e65107708012205', '69840ba182f5219d1f731afeba6ee72e9ac615e56e8908dd01dae9f364fd4a0d'),
+          ]
+          for fn, h_in, h_out in pages:
+              assert sha(fn) == h_in, 'base ' + fn + ' ' + sha(fn)
+              s = open(fn, encoding='utf-8').read()
+              assert s.count(OLD_MAIN) == 1, 'occ ' + fn + ' ' + str(s.count(OLD_MAIN))
+              s = s.replace(OLD_MAIN, NEW_MAIN)
+              open(fn, 'w', encoding='utf-8').write(s)
+              assert sha(fn) == h_out, 'out ' + fn + ' ' + sha(fn)
+          assert sha('nav.js') == '57a01953bdb0a4a68e3dfa65832f7866d0a09da2b907a4f69564e3a2b5cd06ff', 'nav base ' + sha('nav.js')
+          n = open('nav.js', encoding='utf-8').read()
+          A = "'#msq .msq_search{display:flex;gap:8px;align-items:center;margin:0 0 12px}'"
+          B = "'#msq .msq_search{display:flex;gap:8px;align-items:center;margin:0 0 12px;min-width:0}'"
+          C = "'#msq .msq_search input{flex:1;"
+          D = "'#msq .msq_search input{flex:1;min-width:0;"
+          assert n.count(A) == 1 and n.count(C) == 1, 'nav occ'
+          n = n.replace(A, B).replace(C, D)
+          open('nav.js', 'w', encoding='utf-8').write(n)
+          assert sha('nav.js') == '7b897b6a5860a1aec284743b3e5be13883a44df192b36051a512141575590263', 'nav out ' + sha('nav.js')
+          open('version.json', 'w', encoding='utf-8').write('{"build":"v187","updated":"2026-12-10"}')
+          print('PATCH OK', len(pages), sha('nav.js'))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'jannat-bot'
+          git config user.email 'jannat-bot@users.noreply.github.com'
+          git add -A
+          git commit -m 'v187: fix 360px clipping on 11 static pages (grid minmax(0,1fr)) and Q&A search box min-width'
+          git push
