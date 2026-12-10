@@ -1,0 +1,47 @@
+name: apply-v186
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-v186.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index.html and nav.js
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          idx = 'index.html'
+          nav = 'nav.js'
+          assert sha(idx) == 'd7d0b77d56d8b4d619c4b59c2ad527fc8b526f162205c0ae772da2e8555844d0', 'index base ' + sha(idx)
+          assert sha(nav) == 'fb347d17091f6d656b6ab619b0a03ecb95300d2e43452277326ce9ce4309a699', 'nav base ' + sha(nav)
+          s = open(idx, encoding='utf-8').read()
+          assert s.count('</head>') == 1
+          assert 'v186-wide' not in s
+          css = '<style id="v186-wide">@media (min-width:1500px){main{max-width:1440px!important}}.shelf-row{align-items:stretch}</style>'
+          s = s.replace('</head>', css + '</head>')
+          open(idx, 'w', encoding='utf-8').write(s)
+          n = open(nav, encoding='utf-8').read()
+          old = '.rayk_hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;overflow:hidden}'
+          new = '.rayk_hp{position:fixed !important;left:-9999px !important;top:0 !important;width:1px;height:1px;overflow:hidden}'
+          assert n.count(old) == 1, 'nav occurrences ' + str(n.count(old))
+          n = n.replace(old, new)
+          open(nav, 'w', encoding='utf-8').write(n)
+          assert sha(idx) == '74e7e49a59f28e494fd431422fd870e4070c1831e0725da01c23a9f84eb8d229', 'index out ' + sha(idx)
+          assert sha(nav) == '57a01953bdb0a4a68e3dfa65832f7866d0a09da2b907a4f69564e3a2b5cd06ff', 'nav out ' + sha(nav)
+          open('version.json', 'w', encoding='utf-8').write('{"build":"v186","updated":"2026-12-10"}')
+          print('PATCH OK', sha(idx), sha(nav))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'jannat-bot'
+          git config user.email 'jannat-bot@users.noreply.github.com'
+          git add -A
+          git commit -m 'v186: main 1440px on wide screens, equal-height shelf cards, fix honeypot causing 10k px horizontal scroll on static pages'
+          git push
