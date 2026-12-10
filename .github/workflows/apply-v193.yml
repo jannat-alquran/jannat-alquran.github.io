@@ -9,6 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: strip v192 block
         run: |
+          python3 - <<'PYEOF'
           import io,re,hashlib
           p='index.html'
           s=io.open(p,encoding='utf-8').read()
@@ -23,6 +24,7 @@ jobs:
           assert hb=='2ae843f840b01c4083154467845469389d12e0823ba92756f22da22c31804a00', 'stripped sha mismatch '+hb
           io.open(p,'w',encoding='utf-8').write(base)
           print('strip ok', len(base), hb)
+          PYEOF
       - name: generate v193
         run: |
           cat > /tmp/gen193.py <<'PYEOF'
@@ -204,6 +206,7 @@ jobs:
           JQ_SRC=index.html JQ_DST=index.html python3 /tmp/gen193.py
       - name: verify and bump version
         run: |
+          python3 - <<'PYEOF'
           import io,hashlib,json
           s=io.open('index.html',encoding='utf-8').read()
           h=hashlib.sha256(s.encode()).hexdigest()
@@ -212,6 +215,7 @@ jobs:
           v['build']='v193'
           io.open('version.json','w',encoding='utf-8').write(json.dumps(v,ensure_ascii=False,indent=2))
           print('final ok', len(s), h, v)
+          PYEOF
       - name: commit
         run: |
           git config user.name 'jannat-bot'
