@@ -918,7 +918,7 @@ function renderP(d){PD=d;$('pmsg').textContent='';const t=d.timings;
  const la=+d.meta.latitude,lo=+d.meta.longitude,r=Math.PI/180,kl=21.4225*r,kn=39.8262*r,dl=kn-lo*r;
  let br=Math.atan2(Math.sin(dl)*Math.cos(kl),Math.cos(la*r)*Math.sin(kl)-Math.sin(la*r)*Math.cos(kl)*Math.cos(dl))/r;br=(br+360)%360;
  $("qarr").style.transform='rotate('+br+'deg)';$('qd').textContent=Math.round(br)+(L('deg')||'° من الشمال مع عقارب الساعة')}
-function initP(){try{const s=JSON.parse(localStorage.getItem('pl')||'null');if(s){$('pc').value=s.c;$('pk').value=s.k;$('pm').value=s.m;getP()}}catch(e){}}
+function initP(){try{const s=JSON.parse(localStorage.getItem('pl')||'null');if(s&&s.c){$('pc').value=s.c;$('pk').value=s.k||'';$('pm').value=s.m||'';getP();return}}catch(e){}try{var c0=$('pc'),k0=$('pk');if(c0&&k0&&!c0.value.trim()){c0.value='Disuq';k0.value='Egypt';getP()}}catch(e){}}
 
 buildNav();
 $('sl').innerHTML=mk(SITES);
@@ -1320,7 +1320,7 @@ var _sh=show;show=function(id,pop){_sh(id,pop);if(id=='asma'){renderAsmaT();load
 setLang=(function(p){return function(l){p(l);renderAsmaT()}})(setLang);renderAsmaT();buildNav();
 </script>
 <script>
-var BUILD='v199';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
+var BUILD='v200';try{document.getElementById('vstamp').textContent=BUILD}catch(e){}try{if(/JannatQuranApp/i.test(navigator.userAgent))document.documentElement.className+=' apk'}catch(e){}
 (function(){function chk(){fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){var v=d&&(d.build||d.version);if(!v||v===BUILD)return;var k='rl'+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}
  (window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}):Promise.resolve()).then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update()}))}):0}).catch(function(){}).then(function(){_rl()})}).catch(function(){})}
  setTimeout(chk,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
