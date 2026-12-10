@@ -1,0 +1,253 @@
+name: apply-v188
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-v188.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build v188 (copyright notice + legal pages)
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          IN = {'index.html': '74e7e49a59f28e494fd431422fd870e4070c1831e0725da01c23a9f84eb8d229', 'copyright.html': 'e6de34a50c5541134a372081a771967a6974dd7924c40fcb441bec635a0fac1f', 'nav.js': '7b897b6a5860a1aec284743b3e5be13883a44df192b36051a512141575590263', 'adhkar.html': 'cdaca367ac694a4bed7fc0c67d83bd937882b0a7f673d0f171bf22a4b8340952', 'apps.html': '307990ef610a709044cade122428b1a9a766999e9d0f8184d3a69b5019696837', 'hadith.html': '920fc2b5a70a03b35f786fdf3804cfa1022c4f393a5da3a26844e79e768068eb', 'kids.html': 'c37d0107caf03f3efc19bb8cc2f7d8ccdfe78010802660fa5c41187b70448cad', 'lib.html': 'aa6b2856892a75b030124c07a175484de4f86ae0e6322493b31ceeebea7831f7', 'prayer.html': '3256dd969266351e54a740982b25a9290f2e6009f554bc5c5497864f70820d5f', 'quran.html': 'abece268f8cac64739d95449eef0dbcebfd56551c2c4ae2a00ba08df6fb9a20e', 'radio.html': '38ad243121760557e261be61980fa86206bade13d474a3ba1ee68750c40fbb77', 'ruqya.html': 'b38a3c41d3d0fcd6630c80383dfd054ad9bf20dd1c22a497ab37c5f0e6fff772', 'tafsir.html': '5e27141b4c12424de8e27135e38fe4ed8d677ddc454f06dcd311303396d081a1', 'tasbeeh.html': '69840ba182f5219d1f731afeba6ee72e9ac615e56e8908dd01dae9f364fd4a0d'}
+          for f, h in IN.items():
+              got = sha(f)
+              assert got == h, 'base ' + f + ' ' + got
+          print('BASE OK')
+          PY
+          cat > /tmp/gen188.py <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          import hashlib
+
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+          NOTICE_AR = '© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة'
+
+          PAGES = {}
+
+          PAGES['privacy'] = {
+           'ar_title': 'الخصوصية', 'en_title': 'Privacy',
+           'desc': 'سياسة الخصوصية في موقع جنة القرءان: لا حسابات ولا تتبّع ولا إعلانات، وما يُحفظ على جهازك وما يُرسل عبر الشبكة.',
+           'ar': '''<h1>الخصوصية</h1>
+          <p>هذا الموقع صدقة جارية، مجاني بالكامل، ولا يحتاج حسابًا ولا تسجيلًا. لا نطلب اسمك ولا بريدك ولا رقم هاتفك، ولا نبيع أي بيانات ولا نشاركها لأغراض تسويقية.</p>
+          <h2>ما يُحفظ على جهازك</h2>
+          <p>موضع القراءة، والورد اليومي، وإعدادات الصوت وحجم الخط، وتفضيل اللغة العربية أو الإنجليزية. تُحفظ في متصفحك (localStorage) وتبقى على جهازك ولا تصل إلينا، ويمكنك مسحها في أي وقت من إعدادات المتصفح.</p>
+          <p>ويحفظ الموقع نسخة من صفحاته على جهازك (service worker) ليعمل أسرع وبلا إنترنت. هذه النسخة على جهازك وحده.</p>
+          <h2>ما يُرسل عبر الشبكة</h2>
+          <p>لبعض المحتوى نرسل طلبًا إلى خدمة خارجية: نص القرآن (alquran.cloud)، ومواقيت الصلاة (aladhan.com)، والطقس (open-meteo.com)، والتفسير (quranenc.com)، والتلاوات (mp3quran.net وradiojar)، وفيديوهات التلاوات (YouTube)، وعدّاد زيارات بسيط على Cloudflare Workers. بحكم الاتصال ترى هذه الخدمات عنوان IP الخاص بك؛ ولا نرسل إليها اسمك ولا بريدك، ولا نستخدمها لتعريفك شخصيًا.</p>
+          <h2>الملاحظات والرسائل</h2>
+          <p>إذا كتبت في «شاركنا رأيك» أو راسلتنا بالبريد، فنص رسالتك وعنوان بريدك إن كتبته يصلان إلى إدارة الموقع لغرض الرد أو التصحيح فقط. لا تطلب منك الإدارة بيانات حساسة، ولا نحتفظ بشيء لأي غرض آخر.</p>
+          <h2>الكوكيز والتتبّع</h2>
+          <p>لا إعلانات، ولا كوكيز تتبّع، ولا تحليلات زوار، ولا أدوات تتبّع من أطراف ثالثة.</p>
+          <h2>الأطفال</h2>
+          <p>الموقع مناسب لكل الأعمار، ولا يجمع أي بيانات عن الأطفال.</p>
+          <h2>حقوقك</h2>
+          <p>لك أن تطلب حذف أي ملاحظة أرسلتها أو تصحيح أي خطأ، بمراسلتنا على <a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a>.</p>
+          <p style="font-size:16px">آخر تحديث: ديسمبر ٢٠٢٦.</p>''',
+           'en': '''<h1>Privacy</h1>
+          <p>This site is a free charitable project. It needs no account and no sign-up. We do not ask for your name, email or phone number, and we do not sell or share any data for marketing.</p>
+          <h2>What is stored on your device</h2>
+          <p>Your reading position, daily portion, audio and font settings, and your Arabic or English preference. These live in your browser (localStorage) and stay on your device; they never reach us, and you can clear them from your browser settings at any time.</p>
+          <p>The site also keeps a copy of its pages on your device (service worker) so it opens faster and works offline. That copy stays on your device.</p>
+          <h2>What is sent over the network</h2>
+          <p>Some content is fetched from outside services: Quran text (alquran.cloud), prayer times (aladhan.com), weather (open-meteo.com), tafsir (quranenc.com), recitations (mp3quran.net and radiojar), recitation videos (YouTube), and a simple visit counter on Cloudflare Workers. Because of the connection these services see your IP address; we do not send them your name or email and we do not use them to identify you.</p>
+          <h2>Notes and messages</h2>
+          <p>If you use the feedback card or email us, your message and any address you include reach the site team only to reply or to correct an error. We never ask for sensitive data and keep nothing for any other purpose.</p>
+          <h2>Cookies and tracking</h2>
+          <p>No advertising, no tracking cookies, no visitor analytics and no third-party trackers.</p>
+          <h2>Children</h2>
+          <p>The site suits all ages and collects no data about children.</p>
+          <h2>Your rights</h2>
+          <p>You may ask us to delete a note you sent or to correct an error at <a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a>.</p>
+          <p style="font-size:16px">Last updated: December 2026.</p>''',
+          }
+
+          PAGES['terms'] = {
+           'ar_title': 'شروط الاستخدام', 'en_title': 'Terms of Use',
+           'desc': 'شروط استخدام موقع جنة القرءان: الملكية، والمصادر، وحدود المسؤولية، والاستخدام المقبول.',
+           'ar': '''<h1>شروط الاستخدام</h1>
+          <p>باستخدامك هذا الموقع فإنك توافق على هذه الشروط. الموقع مجاني بالكامل، بلا إعلانات ولا اشتراكات ولا مقابل مادي.</p>
+          <h2>الملكية والاستخدام</h2>
+          <p>الكود البرمجي والتصميم والمحتوى الأصلي في هذا الموقع ملك لـ<b>سامي صالح</b>، ولا يجوز نسخها أو إعادة نشرها أو بيعها أو استخدامها تجاريًا إلا بإذن مسبق. النص القرآني من مشروع تنزيل برخصة CC-BY ويُعرض كما هو دون تغيير، وخط المصحف من مجمع الملك فهد ويُستخدم دون تعديل. تفاصيل المصادر في <a href="copyright.html">صفحة حقوق الملكية</a>.</p>
+          <h2>حدود المسؤولية</h2>
+          <p>نحرص على الدقة، لكن قد يظهر خطأ في نص أو تفسير أو حساب. مواقيت الصلاة حسابية وقد تختلف عن الرؤية أو عن مسجدك بدقائق؛ تحقق من مسجدك عند الشك. وحاسبات الزكاة والمواريث للاسترشاد وليست فتوى، ولا نقدّم استشارات طبية أو قانونية.</p>
+          <h2>الاستخدام المقبول</h2>
+          <p>لا يجوز تعطيل الموقع أو محاولة اختراقه أو إثقاله بسحب آلي مكثف يضر بالخدمة أو يمنع غيرك من الاستفادة.</p>
+          <h2>تغيير الخدمة</h2>
+          <p>قد نضيف أقسامًا أو نعدّل ما نعرضه أو نوقف خدمةً في أي وقت. الموقع لا ينشئ أي التزام مالي على أي طرف.</p>
+          <h2>التواصل</h2>
+          <p>أي سؤال عن هذه الشروط: <a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a>.</p>
+          <p style="font-size:16px">آخر تحديث: ديسمبر ٢٠٢٦.</p>''',
+           'en': '''<h1>Terms of Use</h1>
+          <p>By using this site you agree to these terms. The site is completely free: no advertising, no subscriptions and no payment of any kind.</p>
+          <h2>Ownership and use</h2>
+          <p>The code, design and original content of this site belong to <b>Sami Saleh</b> and may not be copied, republished, sold or used commercially without prior permission. The Quran text is from the Tanzil Project under CC-BY and is shown unchanged; the Quran typeface is from the King Fahd Complex and is used unmodified. Sources are listed on the <a href="copyright.html">copyright page</a>.</p>
+          <h2>Limits of responsibility</h2>
+          <p>We work carefully, but a text, a tafsir passage or a calculation may contain an error. Prayer times are computed and may differ from sighting or from your mosque by a few minutes; check with your mosque when in doubt. The zakat and inheritance calculators are guidance, not a fatwa. We give no medical or legal advice.</p>
+          <h2>Acceptable use</h2>
+          <p>Do not disrupt the site, attempt to break into it, or load it with heavy automated scraping that harms the service or blocks other visitors.</p>
+          <h2>Changes to the service</h2>
+          <p>We may add sections, change what we show, or stop a service at any time. The site creates no financial obligation on anyone.</p>
+          <h2>Contact</h2>
+          <p>Questions about these terms: <a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a>.</p>
+          <p style="font-size:16px">Last updated: December 2026.</p>''',
+          }
+
+          PAGES['contact'] = {
+           'ar_title': 'اتصل بنا', 'en_title': 'Contact',
+           'desc': 'تواصل مع إدارة موقع جنة القرءان: بريد مباشر للتصحيح والاقتراحات وطلبات حقوق المحتوى.',
+           'ar': '''<h1>اتصل بنا</h1>
+          <p>يسعدنا أن نسمع منك: خطأ في نص أو تفسير، ملاحظة على الصوت أو التحميل، اقتراح قسم جديد، أو طلب حذف محتوى بحقوق.</p>
+          <h2>البريد</h2>
+          <p style="font-size:22px"><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></p>
+          <p>نقرأ كل رسالة، والرد عادة خلال أيام قليلة. اكتب بريدك في الرسالة إن أردت الرد عليك.</p>
+          <h2>أسرع طريقة</h2>
+          <p>كارت «شاركنا رأيك» أسفل صفحات الموقع يصلنا مباشرة، ويصلح للتصحيح السريع والاقتراحات القصيرة.</p>
+          <h2>ما لا نستطيع تقديمه</h2>
+          <p>لا نقدّم فتاوى شخصية ولا استشارات طبية أو قانونية. لحالتك الخاصة اسأل عالمًا موثوقًا أو دار الإفتاء في بلدك.</p>
+          <h2>الخصوصية</h2>
+          <p>لا ترسل بيانات حساسة. ما ترسله يُستخدم للرد فقط، كما هو موضح في <a href="privacy.html">صفحة الخصوصية</a>.</p>''',
+           'en': '''<h1>Contact</h1>
+          <p>We are glad to hear from you: an error in a text or a tafsir passage, a problem with audio or loading, an idea for a new section, or a rights holder asking us to remove content.</p>
+          <h2>Email</h2>
+          <p style="font-size:22px"><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></p>
+          <p>We read every message and usually reply within a few days. Include your address if you would like an answer.</p>
+          <h2>The quickest way</h2>
+          <p>The feedback card at the bottom of every page reaches us directly and suits quick corrections and short suggestions.</p>
+          <h2>What we cannot provide</h2>
+          <p>We do not give personal fatwas or medical or legal advice. For your own case, ask a trusted scholar or the fatwa authority in your country.</p>
+          <h2>Privacy</h2>
+          <p>Please send no sensitive data. What you send is used only to reply, as explained on the <a href="privacy.html">privacy page</a>.</p>''',
+          }
+
+          def build_pages():
+              base = open('copyright.html', encoding='utf-8').read()
+              i = base.index('<main>')
+              j = base.index('</main>') + len('</main>')
+              head, foot = base[:i], base[j:]
+              assert base.count('<title>حقوق الملكية | جنة القرءان</title>') == 1
+              assert base.count('"Copyright | Jannat Al-Quran"') == 1
+              assert base.count('"حقوق الملكية | جنة القرءان"') == 1
+              made = {}
+              for key, d in PAGES.items():
+                  head2 = head.replace('<title>حقوق الملكية | جنة القرءان</title>',
+                                       '<title>%s | جنة القرءان</title>' % d['ar_title'])
+                  head2 = head2.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',
+                                        '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="%s"><link rel="canonical" href="https://jannat-alquran.github.io/%s.html">' % (d['desc'], key))
+                  body = '<main><div class="only-ar">' + d['ar'] + '</div><div class="only-en">' + d['en'] + '</div></main>'
+                  page = head2 + body + foot
+                  page = page.replace('"Copyright | Jannat Al-Quran"', '"%s | Jannat Al-Quran"' % d['en_title'])
+                  page = page.replace('"حقوق الملكية | جنة القرءان"', '"%s | جنة القرءان"' % d['ar_title'])
+                  fn = key + '.html'
+                  open(fn, 'w', encoding='utf-8').write(page)
+                  made[fn] = sha(fn)
+              return made
+
+          LINKS_PAGE = ('<a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · '
+                        '<a href="contact.html">اتصل بنا</a> · <a href="copyright.html">حقوق الملكية</a>')
+
+          LEGAL_LINKS_PAGE = ('<div style="margin-top:8px;font-size:14px;font-weight:700;line-height:1.9;color:inherit">' + NOTICE_AR + '</div>'
+                              '<div style="margin-top:2px;font-size:14px;line-height:1.9;color:inherit">' + LINKS_PAGE + '</div>')
+
+          LEGAL_LINKS_LEGAL = ('<div class="only-ar" style="margin-top:8px;font-size:16px;font-weight:700">' + NOTICE_AR + '</div>'
+                               '<div class="only-ar" style="margin-top:2px;font-size:16px;font-weight:600">'
+                               '<a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · '
+                               '<a href="contact.html">اتصل بنا</a> · <a href="copyright.html">حقوق الملكية</a></div>'
+                               '<div class="only-en" style="margin-top:8px;font-size:16px;font-weight:700">© 2026 Sami Saleh — All rights reserved</div>'
+                               '<div class="only-en" style="margin-top:2px;font-size:16px;font-weight:600">'
+                               '<a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · '
+                               '<a href="contact.html">Contact</a> · <a href="copyright.html">Copyright</a></div>')
+
+          def add_before_close(s, open_tag, addition):
+              i = s.index(open_tag)
+              j = s.index('</footer>', i)
+              return s[:j] + addition + s[j:]
+
+          def patch_copyright():
+              s = open('copyright.html', encoding='utf-8').read()
+              assert s.count('<footer>') == 1
+              open('copyright.html', 'w', encoding='utf-8').write(add_before_close(s, '<footer>', LEGAL_LINKS_LEGAL))
+              return sha('copyright.html')
+
+          def patch_index():
+              s = open('index.html', encoding='utf-8').read()
+              anchor = '<div style="font-size:17px;line-height:1.9">إن رأيت محتوى يستحق الحذف'
+              assert s.count(anchor) == 1, s.count(anchor)
+              j = s.index('</section>', s.index('id="rights"'))
+              line = ('<div style="margin-top:12px;font-size:17px;line-height:1.9;font-weight:700;color:#0d4f5c">'
+                      'الموقع ومحتواه الأصلي ملك لسامي صالح — جميع الحقوق محفوظة</div>')
+              open('index.html', 'w', encoding='utf-8').write(s[:j] + line + s[j:])
+              return sha('index.html')
+
+          CREDIT_OLD = ('d.innerHTML = T(\'<span style="white-space:nowrap">\\u00a9 2026 \\u0633\\u0627\\u0645\\u064a '
+                        '\\u0635\\u0627\\u0644\\u062d</span> \\u2014 \\u062c\\u0645\\u064a\\u0639 \\u0627\\u0644\\u062d\\u0642'
+                        '\\u0648\\u0642 \\u0645\\u062d\\u0641\\u0648\\u0638\\u0629\',\n'
+                        '      \'<span style="white-space:nowrap">\\u00a9 2026 Sami Saleh</span> \\u2014 All rights reserved\');')
+
+          LINKS_CREDIT_AR = ('<div style="margin-top:6px;font-size:15px;font-weight:600">'
+                             '<a href="privacy.html" style="color:#0d5c66">الخصوصية</a> · '
+                             '<a href="terms.html" style="color:#0d5c66">الشروط</a> · '
+                             '<a href="contact.html" style="color:#0d5c66">اتصل بنا</a> · '
+                             '<a href="copyright.html" style="color:#0d5c66">حقوق الملكية</a></div>')
+          LINKS_CREDIT_EN = ('<div style="margin-top:6px;font-size:15px;font-weight:600">'
+                             '<a href="privacy.html" style="color:#0d5c66">Privacy</a> · '
+                             '<a href="terms.html" style="color:#0d5c66">Terms</a> · '
+                             '<a href="contact.html" style="color:#0d5c66">Contact</a> · '
+                             '<a href="copyright.html" style="color:#0d5c66">Copyright</a></div>')
+
+          CREDIT_NEW = ("d.innerHTML = T('<span style=\"white-space:nowrap\">" + NOTICE_AR + "</span>" + LINKS_CREDIT_AR + "',\n"
+                        "      '<span style=\"white-space:nowrap\">© 2026 Sami Saleh</span> — All rights reserved" + LINKS_CREDIT_EN + "');")
+
+          def patch_nav():
+              s = open('nav.js', encoding='utf-8').read()
+              assert s.count(CREDIT_OLD) == 1, s.count(CREDIT_OLD)
+              open('nav.js', 'w', encoding='utf-8').write(s.replace(CREDIT_OLD, CREDIT_NEW))
+              return sha('nav.js')
+
+          def patch_pages():
+              pages = ['adhkar', 'apps', 'hadith', 'kids', 'lib', 'prayer', 'quran', 'radio', 'ruqya', 'tafsir', 'tasbeeh']
+              out = {}
+              for p in pages:
+                  fn = p + '.html'
+                  s = open(fn, encoding='utf-8').read()
+                  assert s.count('<footer>') == 1, fn
+                  open(fn, 'w', encoding='utf-8').write(add_before_close(s, '<footer>', LEGAL_LINKS_PAGE))
+                  out[fn] = sha(fn)
+              return out
+
+          if __name__ == '__main__':
+              print('copyright', patch_copyright())
+              print('pages', build_pages())
+              print('index', patch_index())
+              print('nav', patch_nav())
+              for k, v in patch_pages().items():
+                  print(k, v)
+              open('version.json', 'w', encoding='utf-8').write('{"build":"v188","updated":"2026-12-10"}')
+          PYEOF
+          python3 /tmp/gen188.py
+          python3 - <<'PY'
+          import hashlib
+          def sha(p):
+              return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+          OUT = {'index.html': '59d63a9aa56497274c3c99e6a6b3c03fcf6cb51ffd2372edb62b77a5c6bda13c', 'copyright.html': '1e516cf5d9ed50b67246bc8b519d7352ddbae5d1c4ff3ee26b2f2a78f29642d1', 'nav.js': 'ad7de840441e1e6f6a1355cd28faa2e4e2a8b45fb6e298dccc80b93da4b712c4', 'privacy.html': 'cb43e7fe10d6e5edcfb09094d5efc639a0767c3ddfccd9eb4345b6a7d073c8cd', 'terms.html': '049b197123403d2f0729d42f538ff58a58fb1dd20ca5f779522b2913ce888d51', 'contact.html': 'a77ff4f5a1586a5883b8ec92623b1e38ab2bf02387382ab29c6f4795935432b0', 'adhkar.html': '8bd1b403845ab84b46ca948dd5be739836a09f4cb4a1bde2a8847612acea4ed3', 'apps.html': '8a9a9710f429894f7a658a5749f5a0a28fd6cb4f2a0e2d8177982f16114a2c75', 'hadith.html': '0a4157a172297b2d8de80150338b8fd28eb31b414f3a9c1909b04c44cdcdf84d', 'kids.html': 'f9afcbaa557b62e9357d898f9a03b5eb2c7dbe1618407c4899bd19de069483e4', 'lib.html': '7ae901a198d72171cef1f788b8f621211b1e3ba286d8353b1d833df4a2dfc966', 'prayer.html': '10e5d5dc5b1854758931bf7cbd84fd309e0040a3522a3ba0503175f60330da84', 'quran.html': 'fd8e4b30c41064a607eb62a71cee99f668822728ddff1d9a3ad5c45c10b4f2c5', 'radio.html': '5c022935a71ad2141b3b4c32ddc66aee7c8ac7ad3fefb56dcfcddf97d8cdb1ce', 'ruqya.html': 'eb76bfb1c6121f2564d2a28312918d951c211ceb30bcc7eea859cc8ecdc0f969', 'tafsir.html': 'eaf7d8dbb06148555202cbaf91819f45c0b4f734242018cefbaa08ba55d86c9c', 'tasbeeh.html': '258add7ed48bda4647c15c608f8f3a8c44a4b1f9b42b7c6263b33be4ef18a128'}
+          for f, h in OUT.items():
+              got = sha(f)
+              assert got == h, 'out ' + f + ' ' + got
+          print('OUTPUT OK')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'jannat-bot'
+          git config user.email 'jannat-bot@users.noreply.github.com'
+          git add -A
+          git commit -m 'v188: copyright notice in footer, privacy/terms/contact pages, rights line'
+          git push
