@@ -198,3 +198,13 @@
 
   w.SamiInstall = { version: '2', mount: mount, open: open, auto: auto, isInstalled: function () { return installed; }, canPrompt: function () { return !!deferred; } };
 })(window, document);
+
+/* عدّاد الزيارات والتحميلات — من sami-stats */
+(function () {
+  if (document.getElementById('sami-counter') || window.__samiCounterLoader) return;
+  window.__samiCounterLoader = 1;
+  var d = document.createElement('script');
+  d.src = 'https://sami-stats.samisaleh875.workers.dev/c.js?site=jannat';
+  d.async = true;
+  (document.head || document.documentElement).appendChild(d);
+})();
