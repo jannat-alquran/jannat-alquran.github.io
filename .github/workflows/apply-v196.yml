@@ -1,0 +1,235 @@
+name: apply-v196
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: check base and write maps
+        run: |
+          python3 - <<'PYEOF'
+          import io,hashlib
+          s=io.open('index.html',encoding='utf-8').read()
+          h=hashlib.sha256(s.encode()).hexdigest()
+          assert h=='b1a2ccab332157001761a008adf1b0c39bbe1c974800843a9567219940a9a239', 'base sha mismatch '+h
+          print('BASE OK', h)
+          PYEOF
+          cat > /tmp/map_es.json <<'JEOF'
+          {
+           "آية تستوقف قلبك": "Un versículo para tu corazón",
+           "آية أخرى": "Otro versículo",
+           "حفظ الآية كصورة": "Guardar el versículo como imagen",
+           "نسخ الآية": "Copiar el versículo",
+           "ابدأ القراءة": "Empezar a leer",
+           "يومك مع القرآن": "Tu día con el Corán",
+           "عرض الكل": "Ver todo",
+           "وردك اليوم": "El wird de hoy",
+           "آيات اليوم:": "Los versículos de hoy:",
+           "سلسلة": "Serie",
+           "أكمل وردك الآن": "Continuar tu wird",
+           "ابدأ من هنا": "Empezar aquí",
+           "المصحف الشريف": "El Sagrado Corán",
+           "مواقيت الصلاة والقبلة": "Horarios de oración y alquibla",
+           "بحث في القرآن": "Buscar en el Corán",
+           "فهرس السور": "Índice de suras",
+           "ركن الأطفال": "Rincón infantil",
+           "كل الأقسام": "Todas las secciones",
+           "أسئلة متحقَّق منها من القرآن والحديث الثابت، والمصدر مكتوب تحت كل إجابة.": "Preguntas verificadas con el Corán y hadices auténticos, con la fuente bajo cada respuesta.",
+           "افتح الأسئلة": "Abrir las preguntas",
+           "جرعة اليوم": "La dosis del día",
+           "رسالة اليوم": "El mensaje del día",
+           "حديث": "Hadiz",
+           "أسئلة وأجوبة": "Preguntas y respuestas",
+           "اقرأ الحديث كاملًا": "Leer el hadiz completo",
+           "الفائدة:": "Para recordar:",
+           "فضل الذكر بعد الصلاة.": "El mérito del dhikr después de la oración.",
+           "سنة اليوم": "La sunna de hoy",
+           "ركعتا الفجر": "Las dos rakas del Fayr",
+           "طبّقتُ سنة اليوم": "He cumplido la sunna de hoy",
+           "سنة أخرى": "Otra sunna",
+           "لم تسجّل تطبيقًا بعد": "Aún no has marcado nada",
+           "العدّاد محفوظ على جهازك فقط.": "El contador se guarda solo en tu dispositivo.",
+           "مواقع موثوقة": "Sitios de confianza",
+           "مواقع مفيدة": "Sitios útiles",
+           "مواقع إسلامية موثوقة تم التأكد منها، تفتح في صفحة جديدة بأمان.": "Sitios islámicos verificados que se abren con seguridad en una pestaña nueva.",
+           "القرآن الكريم (Quran.com)": "El Sagrado Corán (Quran.com)",
+           "قراءة واستماع وتفسير بواجهة سهلة.": "Lectura, escucha y tafsir en una interfaz sencilla.",
+           "تفسير (tafsir.app)": "Tafsir (tafsir.app)",
+           "تفاسير كثيرة للقرآن في مكان واحد.": "Muchos comentarios del Corán en un solo lugar.",
+           "الإسلام سؤال وجواب": "Islam Q&A",
+           "إجابات مفصلة على أسئلة المسلمين.": "Respuestas detalladas a las preguntas de los musulmanes.",
+           "دار الإفتاء المصرية": "Dar al-Ifta de Egipto",
+           "الفتاوى الرسمية في مصر.": "Las fatwas oficiales en Egipto.",
+           "الدرر السنية (الموسوعة الحديثية)": "Al-Durar al-Saniyya (enciclopedia del hadiz)",
+           "البحث في الأحاديث مع بيان درجتها.": "Buscar hadices con su grado de autenticidad.",
+           "المكتبة الشاملة": "Al-Maktaba al-Shamila",
+           "آلاف الكتب الإسلامية للقراءة والبحث.": "Miles de libros islámicos para leer y buscar.",
+           "موقع mp3quran": "mp3quran",
+           "تلاوات مئات القراء بروايات مختلفة.": "Recitaciones de cientos de recitadores en distintas transmisiones.",
+           "مكتبة الإسكندرية": "Bibliotheca Alexandrina",
+           "مكتبة مصر الكبرى ومصادرها الرقمية.": "La gran biblioteca de Egipto y sus fuentes digitales.",
+           "كل المواقع": "Todos los sitios",
+           "تعلّم وتعرّف": "Aprender y descubrir",
+           "موسوعة الشيوخ": "Enciclopedia de los sabios",
+           "تراجم العلماء والدعاة وأعمالهم ومؤلفاتهم في مكان واحد، مع بحث سريع وتصنيف واضح.": "Biografías de sabios y predicadores, sus obras y sus libros en un solo lugar, con búsqueda rápida y categorías claras.",
+           "افتح موسوعة الشيوخ": "Abrir la enciclopedia de los sabios",
+           "انشر تؤجر": "Comparte y serás recompensado",
+           "شارك عبر واتساب": "Compartir en WhatsApp",
+           "«الدال على الخير كفاعله»": "«Quien guía al bien tiene la recompensa de quien lo hace»",
+           "يوم  •  ختمتك": "Día  •  tu jatma",
+           "days  •  ختمتك": "días  •  tu jatma"
+          }
+          JEOF
+          cat > /tmp/map_de.json <<'JEOF'
+          {
+           "آية تستوقف قلبك": "Ein Vers für dein Herz",
+           "آية أخرى": "Ein weiterer Vers",
+           "حفظ الآية كصورة": "Vers als Bild speichern",
+           "نسخ الآية": "Vers kopieren",
+           "ابدأ القراءة": "Lesen beginnen",
+           "يومك مع القرآن": "Dein Tag mit dem Koran",
+           "عرض الكل": "Alle anzeigen",
+           "وردك اليوم": "Das heutige Wird",
+           "آيات اليوم:": "Die heutigen Verse:",
+           "سلسلة": "Reihe",
+           "أكمل وردك الآن": "Dein Wird fortsetzen",
+           "ابدأ من هنا": "Hier beginnen",
+           "المصحف الشريف": "Der Heilige Koran",
+           "مواقيت الصلاة والقبلة": "Gebetszeiten und Qibla",
+           "بحث في القرآن": "Im Koran suchen",
+           "فهرس السور": "Surenverzeichnis",
+           "ركن الأطفال": "Kinderecke",
+           "كل الأقسام": "Alle Bereiche",
+           "أسئلة متحقَّق منها من القرآن والحديث الثابت، والمصدر مكتوب تحت كل إجابة.": "Geprüfte Fragen aus Koran und authentischen Hadithen, mit der Quelle unter jeder Antwort.",
+           "افتح الأسئلة": "Die Fragen öffnen",
+           "جرعة اليوم": "Die heutige Dosis",
+           "رسالة اليوم": "Die heutige Botschaft",
+           "حديث": "Hadith",
+           "أسئلة وأجوبة": "Fragen und Antworten",
+           "اقرأ الحديث كاملًا": "Den vollständigen Hadith lesen",
+           "الفائدة:": "Zum Merken:",
+           "فضل الذكر بعد الصلاة.": "Der Vorzug des Dhikr nach dem Gebet.",
+           "سنة اليوم": "Die heutige Sunna",
+           "ركعتا الفجر": "Die zwei Rakʿa des Fadschr",
+           "طبّقتُ سنة اليوم": "Ich habe die heutige Sunna befolgt",
+           "سنة أخرى": "Eine weitere Sunna",
+           "لم تسجّل تطبيقًا بعد": "Noch nichts markiert",
+           "العدّاد محفوظ على جهازك فقط.": "Der Zähler wird nur auf deinem Gerät gespeichert.",
+           "مواقع موثوقة": "Vertrauenswürdige Seiten",
+           "مواقع مفيدة": "Nützliche Seiten",
+           "مواقع إسلامية موثوقة تم التأكد منها، تفتح في صفحة جديدة بأمان.": "Geprüfte islamische Seiten, die sich sicher in einem neuen Tab öffnen.",
+           "القرآن الكريم (Quran.com)": "Der Heilige Koran (Quran.com)",
+           "قراءة واستماع وتفسير بواجهة سهلة.": "Lesen, Hören und Tafsir in einer einfachen Oberfläche.",
+           "تفسير (tafsir.app)": "Tafsir (tafsir.app)",
+           "تفاسير كثيرة للقرآن في مكان واحد.": "Viele Korankommentare an einem Ort.",
+           "الإسلام سؤال وجواب": "Islam Q&A",
+           "إجابات مفصلة على أسئلة المسلمين.": "Ausführliche Antworten auf die Fragen der Muslime.",
+           "دار الإفتاء المصرية": "Dar al-Ifta Ägypten",
+           "الفتاوى الرسمية في مصر.": "Die offiziellen Fatwas in Ägypten.",
+           "الدرر السنية (الموسوعة الحديثية)": "Al-Durar al-Saniyya (Hadith-Enzyklopädie)",
+           "البحث في الأحاديث مع بيان درجتها.": "Hadithe mit ihrer Einstufung suchen.",
+           "المكتبة الشاملة": "Al-Maktaba al-Schamila",
+           "آلاف الكتب الإسلامية للقراءة والبحث.": "Tausende islamische Bücher zum Lesen und Suchen.",
+           "موقع mp3quran": "mp3quran",
+           "تلاوات مئات القراء بروايات مختلفة.": "Rezitationen von Hunderten Rezitatoren in verschiedenen Überlieferungen.",
+           "مكتبة الإسكندرية": "Bibliotheca Alexandrina",
+           "مكتبة مصر الكبرى ومصادرها الرقمية.": "Ägyptens große Bibliothek und ihre digitalen Quellen.",
+           "كل المواقع": "Alle Seiten",
+           "تعلّم وتعرّف": "Lernen und entdecken",
+           "موسوعة الشيوخ": "Gelehrten-Enzyklopädie",
+           "تراجم العلماء والدعاة وأعمالهم ومؤلفاتهم في مكان واحد، مع بحث سريع وتصنيف واضح.": "Biografien von Gelehrten und Predigern, ihre Werke und Bücher an einem Ort, mit schneller Suche und klaren Kategorien.",
+           "افتح موسوعة الشيوخ": "Die Gelehrten-Enzyklopädie öffnen",
+           "انشر تؤجر": "Teilen und belohnt werden",
+           "شارك عبر واتساب": "Auf WhatsApp teilen",
+           "«الدال على الخير كفاعله»": "«Wer zum Guten führt, hat den Lohn dessen, der es tut»",
+           "يوم  •  ختمتك": "Tag  •  deine Chatma",
+           "days  •  ختمتك": "Tage  •  deine Chatma"
+          }
+          JEOF
+      - name: generate v196
+        run: |
+          cat > /tmp/gen196.py <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """v196: add Spanish + German to the homepage language maps."""
+          import io, os, re, json, hashlib
+          SRC = os.environ.get('JQ_SRC', '/tmp/wf/live_v195.html')
+          DST = os.environ.get('JQ_DST', '/tmp/jnq/v196/index.html')
+          s = io.open(SRC, encoding='utf-8').read()
+          orig = s
+          assert "var BUILD='v195'" in s, 'build marker'
+
+          def obj_span(name, text):
+              i = text.find('var %s=' % name)
+              assert i > 0, name
+              head = i + len('var %s=' % name)
+              obj, end = json.JSONDecoder().raw_decode(text[head:])
+              return obj, head, head + end
+
+          hmap, a0, a1 = obj_span('HMAP', s)
+          assert set(hmap) == {'en', 'id', 'ur', 'tr', 'fr'}, list(hmap)
+          es = json.load(io.open(os.environ.get('JQ_MAP_ES', '/tmp/map_es.json'), encoding='utf-8'))
+          de = json.load(io.open(os.environ.get('JQ_MAP_DE', '/tmp/map_de.json'), encoding='utf-8'))
+          en = hmap['en']
+          assert set(es) == set(en) and set(de) == set(en), 'map keys'
+          hmap['es'] = es; hmap['de'] = de
+          s = s[:a0] + json.dumps(hmap, ensure_ascii=False) + s[a1:]
+
+          hre, b0, b1 = obj_span('HRE', s)
+          hre['es'] = [["^باقي (\\d+) آية على وردك اليوم$", "Quedan $1 versículos en tu wird de hoy"],
+                       ["^(\\d+) من (\\d+)$", "$1 de $2"],
+                       ["^(\\d+) آية$", "$1 versículos"],
+                       ["^يوم\\s*•\\s*ختمتك$", "Día  •  tu jatma"]]
+          hre['de'] = [["^باقي (\\d+) آية على وردك اليوم$", "Heute bleiben $1 Verse in deinem Wird"],
+                       ["^(\\d+) من (\\d+)$", "$1 von $2"],
+                       ["^(\\d+) آية$", "$1 Verse"],
+                       ["^يوم\\s*•\\s*ختمتك$", "Tag  •  deine Chatma"]]
+          s = s[:b0] + json.dumps(hre, ensure_ascii=False) + s[b1:]
+
+          old = 'var READY={ar:1,en:1,id:1,ur:1,tr:1,fr:1}'
+          assert s.count(old) == 1, 'READY'
+          s = s.replace(old, 'var READY={ar:1,en:1,id:1,ur:1,tr:1,fr:1,es:1,de:1}')
+
+          i = s.find('var X=')
+          X, end = json.JSONDecoder().raw_decode(s[i+6:])
+          X.setdefault('imgB', {}).update({'es': 'Guardar el versículo como imagen', 'de': 'Vers als Bild speichern'})
+          X.setdefault('copyB2', {}).update({'es': 'Copiar el versículo', 'de': 'Vers kopieren'})
+          s = s[:i+6] + json.dumps(X, ensure_ascii=False) + s[i+6+end:]
+
+          oldg = '/^(en|id|ur|tr|fr)$/'
+          assert s.count(oldg) == 1, 'guard regex'
+          s = s.replace(oldg, '/^(en|id|ur|tr|fr|es|de)$/')
+
+          s = re.sub(r"var BUILD='v19[0-9]'", "var BUILD='v196'", s, count=1)
+          io.open(DST, 'w', encoding='utf-8').write(s)
+
+          def strip(text, b_from, b_to):
+              i = text.find('<style id="jq191c">'); j = text.find('<script id="jqpre">'); k = text.find('</head>')
+              m = re.search(r'<script\b[^>]*>(?:(?!</script>).)*__jq191(?:(?!</script>).)*</script>\s*', text, re.S)
+              return (text[:i] + text[m.end():]).replace(text[j:k], '').replace("var BUILD='%s'" % b_from, "var BUILD='%s'" % b_to)
+          a = strip(s, 'v196', 'v195'); b = strip(orig, 'v195', 'v195')
+          assert a == b, 'ARABIC MARKUP CHANGED'
+          print('arabic base identical sha', hashlib.sha256(a.encode()).hexdigest())
+          print('bytes', len(s.encode('utf-8')), 'sha256', hashlib.sha256(s.encode('utf-8')).hexdigest())
+          PYEOF
+          JQ_SRC=index.html JQ_DST=index.html python3 /tmp/gen196.py
+      - name: verify and bump version
+        run: |
+          python3 - <<'PYEOF'
+          import io,hashlib,json
+          s=io.open('index.html',encoding='utf-8').read()
+          h=hashlib.sha256(s.encode()).hexdigest()
+          assert h=='89b27e75e049f5ad4d3d86fc544603c2655e6a89cdb4f730a28c4297e6d05861', 'final sha mismatch '+h
+          v=json.load(io.open('version.json',encoding='utf-8'))
+          v['build']='v196'
+          io.open('version.json','w',encoding='utf-8').write(json.dumps(v,ensure_ascii=False,indent=2))
+          print('final ok', len(s), h, v)
+          PYEOF
+      - name: commit
+        run: |
+          git config user.name 'jannat-bot'
+          git config user.email 'jannat-bot@users.noreply.github.com'
+          git add index.html version.json
+          git commit -m 'v196: Spanish + German homepage (8 languages)'
+          git push
