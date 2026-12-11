@@ -919,7 +919,7 @@ function setLang(l){LG=l;try{localStorage.setItem('lg',l)}catch(e){}
  const rtl=(l=='ar'||l=='ur'||l=='fa');document.documentElement.lang=l;document.documentElement.dir=rtl?'rtl':'ltr';$('lang').value=l;
  document.querySelectorAll('[data-i]').forEach(e=>{if(!e.dataset.ar)e.dataset.ar=e.textContent;e.textContent=L(e.dataset.i)||e.dataset.ar});
  document.querySelectorAll('[data-ip]').forEach(e=>{if(!e.dataset.ar)e.dataset.ar=e.placeholder;const k=e.dataset.ip;e.placeholder=L(k)||(k=='city'?'المدينة (بالإنجليزية)':k=='country'?'الدولة (بالإنجليزية)':e.dataset.ar)});
- $('foot').innerHTML=(L('foot')||'جعله الله عملاً صالحاً متقبلاً يُنتفع به إلى يوم القيامة 🤍').replace(/🤍/g,icE('🤍'));if(!$('foot').querySelector('.ded'))$('foot').insertAdjacentHTML('beforeend','<div class="ded" style="margin:10px auto 0;padding:4px 12px;width:fit-content;max-width:94%;border:1px solid #ddc27a;border-radius:14px;background:linear-gradient(180deg,#fffefa,#fdf5dc);color:#7a5a0c;font-size:12.5px;line-height:1.6;box-shadow:0 0 0 2px #f7e9c3"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg> صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>');
+ $('foot').innerHTML=(L('foot')||'جعله الله عملاً صالحاً متقبلاً يُنتفع به إلى يوم القيامة 🤍').replace(/🤍/g,icE('🤍'));
  buildNav();$('hjnow').textContent=hijriNow();if(PD)renderP(PD);const an=$('arn');an.style.display=LG=='ar'?'none':'block';an.textContent=L('ar_note')||''}
 function toggleTheme(){const d=document.body.classList.toggle('dark');$('thm').innerHTML=icE(d?'☀️':'🌙');try{localStorage.setItem('th',d?'d':'l')}catch(e){}}
 /* prayer */
@@ -4252,6 +4252,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </script>
 <script src="hifz.js" defer></script><script src="mood.js" defer></script><script src="offline.js" defer></script><script src="ayat.js"></script>
 <script src="tadabburlog.js"></script>
-<script src="hifzplan.js"></script><script src="asklearn.js"></script><script src="sira.js"></script></body></html>
+<script src="hifzplan.js"></script><script src="asklearn.js"></script><script src="sira.js"></script><script>(function(){var DIV='<div class="ded" style="margin:10px auto 0;padding:4px 12px;width:fit-content;max-width:94%;border:1px solid #ddc27a;border-radius:14px;background:linear-gradient(180deg,#fffefa,#fdf5dc);color:#7a5a0c;font-size:12.5px;line-height:1.6;box-shadow:0 0 0 2px #f7e9c3"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C7 16.5 3 13 3 8.8 3 5.9 5.2 4 7.5 4c1.8 0 3.4 1 4.5 2.6C13.1 5 14.7 4 16.5 4 18.8 4 21 5.9 21 8.8c0 4.2-4 7.7-9 12.2z"/></svg> صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>';function fix(){var f=document.getElementById("foot");if(!f)return;var ds=f.querySelectorAll(".ded");for(var i=1;i<ds.length;i++)ds[i].remove();if(!f.querySelector(".ded"))f.insertAdjacentHTML("beforeend",DIV);}fix();setTimeout(fix,200);setTimeout(fix,900);var f=document.getElementById("foot");if(f&&window.MutationObserver){new MutationObserver(function(){fix()}).observe(f,{childList:true});}})();</script></body></html>
 
 
