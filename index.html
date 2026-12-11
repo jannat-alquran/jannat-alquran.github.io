@@ -1485,7 +1485,7 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitDed);}
 '🎵':'M10 3l10-1v13a3.5 3.5 0 1 1-2-3.2V6.5L12 7.2v10.3a3.5 3.5 0 1 1-2-3.2z',
 '🧊':'M12 2l8 4.5v11L12 22l-8-4.5v-11z'
  };
- function svg(p){return '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-.2em"><path d="'+p+'"/></svg>'}
+ function svg(p){return '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-.2em">'+(String(p).charAt(0)==='<'?p:'<path d="'+p+'"/>')+'</svg>'}
  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
  var SKIP={SCRIPT:1,STYLE:1,OPTION:1,TEXTAREA:1,TITLE:1,NOSCRIPT:1};
  function convText(t){
