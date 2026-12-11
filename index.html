@@ -4558,6 +4558,7 @@ function t3compare(text) {
 var T3M = {
   CDN: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js',
   CDN2: 'https://unpkg.com/@huggingface/transformers@4.3.2/dist/transformers.min.js',
+  CDN3: 'https://esm.sh/@huggingface/transformers@4.3.2',
   MIRROR: 'https://hf-mirror.com/',
   MODELS: {
     base: { id: 'Mustanad/whisper-base-ar-quran-onnx', dtype: 'q8', size: '١٠٢' },
@@ -4581,7 +4582,7 @@ var T3M = {
         if (t > 0) { T3.loadPct = Math.round(100 * l / t); t3prog(T3.loadPct, 'بنحمّل النموذج: ' + T3.loadPct + '%'); }
       }
     };
-    var libs = [T3M.CDN2, T3M.CDN];
+    var libs = [T3M.CDN2, T3M.CDN3, T3M.CDN];
     function tryLib(i) {
       if (i >= libs.length) { var e = new Error('lib'); e.stage = 'lib'; return Promise.reject(e); }
       return import(libs[i]).catch(function (e) {
@@ -4604,11 +4605,15 @@ var T3M = {
       return lib.pipeline('automatic-speech-recognition', m.id, { dtype: m.dtype, progress_callback: prog });
     }
     start.then(function (lib) {
-      return makePipe(lib).catch(function (e) {
+      var HOME = location.origin + '/tasmi3m/';
+      return makePipe(lib, HOME).catch(function (e) {
         try { console.warn('tasmi3 model host1 fail', e); } catch (_) {}
-        T3.loadPct = 0;
-        t3prog(1, 'بنحمّل النموذج من سيرفر بديل…');
-        return makePipe(lib, T3M.MIRROR);
+        T3.loadPct = 0; t3prog(1, 'بنحمّل النموذج من سيرفر بديل…');
+        return makePipe(lib, 'https://huggingface.co/').catch(function (e2) {
+          try { console.warn('tasmi3 model host2 fail', e2); } catch (_) {}
+          T3.loadPct = 0; t3prog(1, 'بنحمّل النموذج من مرآة…');
+          return makePipe(lib, T3M.MIRROR);
+        });
       });
     }).then(function (asr) {
       T3.asr = asr; T3.model = key; T3.loading = false; T3.loadPct = 0;
@@ -4821,7 +4826,7 @@ function t3onbtn() {
         } else if (pct > 0 && pct < 100) {
           t3msg('الموديل محتاج ينزل ' + mm.size + ' ميجا، والنت قطع عند ' + pct + '%. جرّب تاني على واي فاي — التحميل بيبدأ من الأول. ولو مساحة الجهاز قليلة، اختار النسخة الأصغر أو استخدم «التسميع السريع».');
         } else {
-          t3msg('ملفات الموديل (' + mm.size + ' ميجا) مش اتحملت من الشبكة. دوس الزر تاني — ولو النت موبايل، استنى لما تلاقي واي فاي: التحميل بياخد من الباقة.');
+          t3msg('سيرفر الموديل مش متاح من الشبكة الحالية (' + mm.size + ' ميجا). جرّبنا موقعنا ثم السيرفر الأصلي ثم مرآة، والتلاتة فشلوا. دوس الزر تاني، ولو المشكلة فضلت جرّب شبكة تانية.');
         }
         T3.loadPct = 0;
         return;
