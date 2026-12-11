@@ -1,4 +1,4 @@
-const V='jannat-v377',CORE=['./','index.html','adhkar.html','adhkar.js','manifest.webmanifest','icon.svg','share.js','nav.js','i18n.js','app_vayah.js','tasmi3.json'];
+const V='jannat-v378',CORE=['./','index.html','adhkar.html','adhkar.js','manifest.webmanifest','icon.svg','share.js','nav.js','i18n.js','app_vayah.js','tasmi3.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.indexOf(V)!==0&&x.indexOf('jq-audio')!==0).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
