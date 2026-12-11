@@ -4619,32 +4619,41 @@ var T3M = {
       },
       _get: async function (url, onP) {
         var c = await this.open();
-        var size = await this.size(c, url);
-        if (!size) { var e0 = new Error('size'); e0.stage = 'size'; e0.url = url; throw e0; }
-        var parts = [], got = 0, CH = this.CH;
-        for (var off = 0; off < size; off += CH) {
-          var end = Math.min(off + CH, size) - 1, want = end - off + 1;
+        var CH = this.CH, off = 0, parts = [], got = 0, total = 0, done = false, guard = 0;
+        while (!done) {
+          if (++guard > 400) { var eg = new Error('loop'); eg.stage = 'loop'; eg.url = url; throw eg; }
           var key = new Request(url + '?c=' + off);
           var buf = null;
-          if (c) { try { var hit = await c.match(key); if (hit) { buf = await hit.arrayBuffer(); if (buf.byteLength !== want) buf = null; } } catch (e) {} }
+          if (c) { try { var hit = await c.match(key); if (hit) { buf = await hit.arrayBuffer(); if (!buf.byteLength) buf = null; } } catch (e) {} }
           if (!buf) {
+            var endB = off + CH - 1;
             for (var a = 0; a < 6 && !buf; a++) {
               try {
-                var r = await T3NAT(url, { headers: { Range: 'bytes=' + off + '-' + end }, cache: 'no-store' });
-                if (r.ok) {
+                var r = await T3NAT(url, { headers: { Range: 'bytes=' + off + '-' + endB }, cache: 'no-store' });
+                if (r.status === 200) {
+                  var whole = await r.arrayBuffer();
+                  parts = [whole]; got = whole.byteLength; total = got; done = true; buf = null; break;
+                }
+                if (r.status === 206) {
+                  var cr = r.headers.get('content-range') || '';
+                  var mt = /\/(\d+)\s*$/.exec(cr);
+                  if (mt) total = parseInt(mt[1], 10);
                   var b = await r.arrayBuffer();
-                  if (b.byteLength === want) { buf = b; if (c) { try { await c.put(key, new Response(b)); } catch (e) {} } }
-                  else if (r.status === 200 && b.byteLength === size) { buf = b; }
+                  if (b.byteLength) { buf = b; if (c) { try { await c.put(key, new Response(b)); } catch (e) {} } }
                 }
               } catch (e) {}
-              if (!buf) await new Promise(function (f) { setTimeout(f, 800 * (a + 1)); });
+              if (!buf && !done) await new Promise(function (f) { setTimeout(f, 700 * (a + 1)); });
             }
-            if (!buf) { var e1 = new Error('chunk'); e1.stage = 'chunk'; e1.url = url; e1.at = off; throw e1; }
+            if (!done && !buf) { var e1 = new Error('chunk'); e1.stage = 'chunk'; e1.url = url; e1.at = off; throw e1; }
           }
-          parts.push(buf); got += buf.byteLength;
-          if (onP) onP(got, size, url);
+          if (buf) {
+            parts.push(buf); got += buf.byteLength; off += buf.byteLength;
+            if (onP) onP(got, total || got, url);
+            if (buf.byteLength < CH) done = true;
+            if (total && got >= total) done = true;
+          }
         }
-        if (got !== size) { var e2 = new Error('short'); e2.stage = 'short'; e2.url = url; throw e2; }
+        if (total && got !== total) { var e2 = new Error('short'); e2.stage = 'short'; e2.url = url; throw e2; }
         return new Blob(parts);
       }
     };
