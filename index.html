@@ -4557,6 +4557,8 @@ function t3compare(text) {
 /* ---------- on-device models ---------- */
 var T3M = {
   CDN: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js',
+  CDN2: 'https://unpkg.com/@huggingface/transformers@4.3.2/dist/transformers.min.js',
+  MIRROR: 'https://hf-mirror.com/',
   MODELS: {
     base: { id: 'Mustanad/whisper-base-ar-quran-onnx', dtype: 'q8', size: '١٠٢' },
     tiny: { id: 'emadjumaah/mishkat-whisper-tiny-ar-quran-onnx', dtype: 'int8', size: '٤١' }
@@ -4579,14 +4581,31 @@ var T3M = {
         if (t > 0) { T3.loadPct = Math.round(100 * l / t); t3prog(T3.loadPct, 'بنحمّل النموذج: ' + T3.loadPct + '%'); }
       }
     };
-    var start = T3M.lib ? Promise.resolve(T3M.lib) : import(T3M.CDN).then(function (lib) {
+    var libs = [T3M.CDN, T3M.CDN2];
+    function tryLib(i) {
+      if (i >= libs.length) { var e = new Error('lib'); e.stage = 'lib'; return Promise.reject(e); }
+      return import(libs[i]).catch(function (e) {
+        try { console.warn('tasmi3 lib fail', libs[i], e); } catch (_) {}
+        return tryLib(i + 1);
+      });
+    }
+    var start = T3M.lib ? Promise.resolve(T3M.lib) : tryLib(0).then(function (lib) {
       T3M.lib = lib;
       lib.env.allowLocalModels = false;
       lib.env.useBrowserCache = true;
       return lib;
     });
-    start.then(function (lib) {
+    function makePipe(lib, host) {
+      if (host) lib.env.remoteHost = host;
       return lib.pipeline('automatic-speech-recognition', m.id, { dtype: m.dtype, progress_callback: prog });
+    }
+    start.then(function (lib) {
+      return makePipe(lib).catch(function (e) {
+        try { console.warn('tasmi3 model host1 fail', e); } catch (_) {}
+        T3.loadPct = 0;
+        t3prog(1, 'بنحمّل النموذج من سيرفر بديل…');
+        return makePipe(lib, T3M.MIRROR);
+      });
     }).then(function (asr) {
       T3.asr = asr; T3.model = key; T3.loading = false; T3.loadPct = 0;
       t3prog(null); t3btn();
@@ -4793,10 +4812,12 @@ function t3onbtn() {
       if (err) {
         var mm = (T3M.MODELS && T3M.MODELS[key]) || { size: '' };
         var pct = T3.loadPct || 0;
-        if (pct > 0 && pct < 100) {
+        if (err && err.stage === 'lib') {
+          t3msg('مكتبة التشغيل نفسها مش اتحملت من الشبكة (ملف صغير ٦٠٠ كيلو). دوس الزر تاني — ولو فضلت المشكلة، النت عندك بيمنع التحميل من السيرفرات دي، جرّب على واي فاي أو شبكة تانية.');
+        } else if (pct > 0 && pct < 100) {
           t3msg('الموديل محتاج ينزل ' + mm.size + ' ميجا، والنت قطع عند ' + pct + '%. جرّب تاني على واي فاي — التحميل بيبدأ من الأول. ولو مساحة الجهاز قليلة، اختار النسخة الأصغر أو استخدم «التسميع السريع».');
         } else {
-          t3msg('تعذّر تحميل الموديل (' + mm.size + ' ميجا) على جهازك. اتأكد إن النت شغال والمساحة كافية، وجرّب تاني — أو استخدم «التسميع السريع».');
+          t3msg('ملفات الموديل (' + mm.size + ' ميجا) مش اتحملت من الشبكة. دوس الزر تاني — ولو النت موبايل، استنى لما تلاقي واي فاي: التحميل بياخد من الباقة.');
         }
         T3.loadPct = 0;
         return;
