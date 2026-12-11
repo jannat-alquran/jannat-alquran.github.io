@@ -1,0 +1,44 @@
+name: apply-v224
+on:
+  workflow_dispatch:
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: drop the charity phrase from the privacy page body
+        run: |
+          python3 - <<'PYEOF'
+          import hashlib, json, sys
+          PINS = [{"path": "privacy.html", "before": "cb43e7fe10d6e5edcfb09094d5efc639a0767c3ddfccd9eb4345b6a7d073c8cd", "after": "83fee3e08faac7811837f97220e0d165fd4e4799a94cc9f55fb7fa9678e5eeb4"}]
+          OLD = "هذا الموقع صدقة جارية، مجاني بالكامل، ولا يحتاج حسابًا ولا تسجيلًا."
+          NEW = "هذا الموقع مجاني بالكامل، ولا يحتاج حسابًا ولا تسجيلًا."
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          fails = 0
+          for p in PINS:
+              b = open(p['path'], 'rb').read()
+              if sha(b) != p['before']:
+                  print('SHA-BEFORE-MISMATCH', p['path']); fails += 1; continue
+              s = b.decode('utf-8')
+              if s.count(OLD) != 1:
+                  print('ANCHOR-COUNT', p['path'], s.count(OLD)); fails += 1; continue
+              nb = s.replace(OLD, NEW).encode('utf-8')
+              if sha(nb) != p['after']:
+                  print('SHA-AFTER-MISMATCH', p['path'], sha(nb)); fails += 1; continue
+              open(p['path'], 'wb').write(nb)
+              print('OK', p['path'])
+          print('FAILS', fails)
+          sys.exit(1 if fails else 0)
+
+          PYEOF
+      - name: commit
+        run: |
+          git config user.name "jannat-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "v224: privacy page no longer repeats the charity phrase in the body"
+          git push
