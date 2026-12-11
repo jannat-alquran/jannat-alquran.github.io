@@ -1,0 +1,543 @@
+{
+ "version": 2,
+ "updated": "2026-12-11",
+ "note": "آيات الصلاة والحفظ. كل آية سطر. group: sami = آيات مختارة، mashhura = آيات مشهورة (مرتبة بالسور). الأرقام من quran-uthmani.txt المستخدم في الموقع.",
+ "groups": [
+  {
+   "id": "sami",
+   "title": "آيات مختارة"
+  },
+  {
+   "id": "mashhura",
+   "title": "آيات مشهورة"
+  }
+ ],
+ "ayat": [
+  {
+   "id": "naba-21-30",
+   "group": "sami",
+   "surah": 78,
+   "surah_name": "النبأ",
+   "from": 21,
+   "to": 30,
+   "note": "الركعة الأولى: من ﴿إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا﴾ لآخر الربع ﴿فَذُوقُوا۟ فَلَن نَّزِيدَكُمْ إِلَّا عَذَابًا﴾",
+   "rakah": 1
+  },
+  {
+   "id": "naba-31-40",
+   "group": "sami",
+   "surah": 78,
+   "surah_name": "النبأ",
+   "from": 31,
+   "to": 40,
+   "note": "الركعة الثانية: من ﴿إِنَّ لِلْمُتَّقِينَ مَفَازًا﴾ لآخر السورة",
+   "rakah": 2
+  },
+  {
+   "id": "anbiya-87-88",
+   "group": "sami",
+   "surah": 21,
+   "surah_name": "الأنبياء",
+   "from": 87,
+   "to": 88,
+   "note": "دعاء ذي النون ﴿وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًا﴾ و﴿فَٱسْتَجَبْنَا لَهُۥ﴾"
+  },
+  {
+   "id": "naml-29-30",
+   "group": "sami",
+   "surah": 27,
+   "surah_name": "النمل",
+   "from": 29,
+   "to": 30,
+   "note": "كتاب سليمان ﴿إِنِّىٓ أُلْقِىَ إِلَىَّ كِتَٰبٌ كَرِيمٌ﴾ و﴿إِنَّهُۥ مِن سُلَيْمَٰنَ﴾"
+  },
+  {
+   "id": "rum-40",
+   "group": "sami",
+   "surah": 30,
+   "surah_name": "الروم",
+   "from": 40,
+   "to": 40,
+   "note": "﴿ٱللَّهُ ٱلَّذِى خَلَقَكُمْ ثُمَّ رَزَقَكُمْ ثُمَّ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ﴾"
+  },
+  {
+   "id": "kahf-107",
+   "group": "sami",
+   "surah": 18,
+   "surah_name": "الكهف",
+   "from": 107,
+   "to": 107,
+   "note": "﴿إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ كَانَتْ لَهُمْ جَنَّٰتُ ٱلْفِرْدَوْسِ نُزُلًا﴾"
+  },
+  {
+   "id": "mash-1-1",
+   "group": "mashhura",
+   "surah": 1,
+   "surah_name": "الفاتحة",
+   "from": 1,
+   "to": 7,
+   "topic": "الدعاء والهداية",
+   "criterion": "تُقرأ في كل ركعة"
+  },
+  {
+   "id": "mash-2-152",
+   "group": "mashhura",
+   "surah": 2,
+   "surah_name": "البقرة",
+   "from": 152,
+   "to": 152,
+   "topic": "الذكر والشكر",
+   "criterion": "أمر مباشر + وعد مقابل"
+  },
+  {
+   "id": "mash-2-153",
+   "group": "mashhura",
+   "surah": 2,
+   "surah_name": "البقرة",
+   "from": 153,
+   "to": 153,
+   "topic": "الصبر والصلاة",
+   "criterion": "أمر مباشر للمؤمنين"
+  },
+  {
+   "id": "mash-2-155",
+   "group": "mashhura",
+   "surah": 2,
+   "surah_name": "البقرة",
+   "from": 155,
+   "to": 157,
+   "topic": "الابتلاء والصبر",
+   "criterion": "خبر + بشارة للصابرين"
+  },
+  {
+   "id": "mash-2-186",
+   "group": "mashhura",
+   "surah": 2,
+   "surah_name": "البقرة",
+   "from": 186,
+   "to": 186,
+   "topic": "قرب الله من الداعي",
+   "criterion": "خبر عن إجابة الدعاء"
+  },
+  {
+   "id": "mash-2-201",
+   "group": "mashhura",
+   "surah": 2,
+   "surah_name": "البقرة",
+   "from": 201,
+   "to": 201,
+   "topic": "خيري الدنيا والآخرة",
+   "criterion": "دعاء"
+  },
+  {
+   "id": "mash-2-255",
+   "group": "mashhura",
+   "surah": 2,
+   "surah_name": "البقرة",
+   "from": 255,
+   "to": 255,
+   "topic": "التوحيد وأسماء الله",
+   "criterion": "مشهورة بالاسم: آية الكرسي"
+  },
+  {
+   "id": "mash-2-256",
+   "group": "mashhura",
+   "surah": 2,
+   "surah_name": "البقرة",
+   "from": 256,
+   "to": 256,
+   "topic": "حرية الاعتقاد",
+   "criterion": "خبر جامع"
+  },
+  {
+   "id": "mash-2-285",
+   "group": "mashhura",
+   "surah": 2,
+   "surah_name": "البقرة",
+   "from": 285,
+   "to": 286,
+   "topic": "خواتيم البقرة: التكليف بقدر الوسع",
+   "criterion": "خبر + دعاء في آخره"
+  },
+  {
+   "id": "mash-3-8",
+   "group": "mashhura",
+   "surah": 3,
+   "surah_name": "آل عمران",
+   "from": 8,
+   "to": 8,
+   "topic": "الثبات على الهداية",
+   "criterion": "دعاء"
+  },
+  {
+   "id": "mash-3-139",
+   "group": "mashhura",
+   "surah": 3,
+   "surah_name": "آل عمران",
+   "from": 139,
+   "to": 139,
+   "topic": "الثبات وعدم الوهن",
+   "criterion": "نهي + بشارة"
+  },
+  {
+   "id": "mash-3-159",
+   "group": "mashhura",
+   "surah": 3,
+   "surah_name": "آل عمران",
+   "from": 159,
+   "to": 159,
+   "topic": "الرحمة والمشورة والعفو",
+   "criterion": "أمر + خبر"
+  },
+  {
+   "id": "mash-3-173",
+   "group": "mashhura",
+   "surah": 3,
+   "surah_name": "آل عمران",
+   "from": 173,
+   "to": 173,
+   "topic": "التوكل",
+   "criterion": "قول مأثور: حسبنا الله ونعم الوكيل"
+  },
+  {
+   "id": "mash-3-185",
+   "group": "mashhura",
+   "surah": 3,
+   "surah_name": "آل عمران",
+   "from": 185,
+   "to": 185,
+   "topic": "حقيقة الموت",
+   "criterion": "خبر جامع"
+  },
+  {
+   "id": "mash-4-36",
+   "group": "mashhura",
+   "surah": 4,
+   "surah_name": "النساء",
+   "from": 36,
+   "to": 36,
+   "topic": "بر الوالدين وصلة الرحم",
+   "criterion": "أمر مباشر"
+  },
+  {
+   "id": "mash-4-58",
+   "group": "mashhura",
+   "surah": 4,
+   "surah_name": "النساء",
+   "from": 58,
+   "to": 58,
+   "topic": "الأمانة والعدل في الحكم",
+   "criterion": "أمر مباشر"
+  },
+  {
+   "id": "mash-5-8",
+   "group": "mashhura",
+   "surah": 5,
+   "surah_name": "المائدة",
+   "from": 8,
+   "to": 8,
+   "topic": "العدل ولو على النفس",
+   "criterion": "أمر مباشر"
+  },
+  {
+   "id": "mash-6-162",
+   "group": "mashhura",
+   "surah": 6,
+   "surah_name": "الأنعام",
+   "from": 162,
+   "to": 163,
+   "topic": "الإخلاص في الصلاة والنسك",
+   "criterion": "خبر عن العبد"
+  },
+  {
+   "id": "mash-7-55",
+   "group": "mashhura",
+   "surah": 7,
+   "surah_name": "الأعراف",
+   "from": 55,
+   "to": 56,
+   "topic": "الدعاء والإصلاح",
+   "criterion": "أمر مباشر"
+  },
+  {
+   "id": "mash-7-199",
+   "group": "mashhura",
+   "surah": 7,
+   "surah_name": "الأعراف",
+   "from": 199,
+   "to": 199,
+   "topic": "العفو والأمر بالمعروف",
+   "criterion": "أمر مباشر"
+  },
+  {
+   "id": "mash-9-40",
+   "group": "mashhura",
+   "surah": 9,
+   "surah_name": "التوبة",
+   "from": 40,
+   "to": 40,
+   "topic": "معية الله والنصرة",
+   "criterion": "خبر"
+  },
+  {
+   "id": "mash-10-62",
+   "group": "mashhura",
+   "surah": 10,
+   "surah_name": "يونس",
+   "from": 62,
+   "to": 62,
+   "topic": "أولياء الله",
+   "criterion": "خبر + بشارة"
+  },
+  {
+   "id": "mash-11-88",
+   "group": "mashhura",
+   "surah": 11,
+   "surah_name": "هود",
+   "from": 88,
+   "to": 88,
+   "topic": "التوفيق من الله",
+   "criterion": "خبر على لسان نبي"
+  },
+  {
+   "id": "mash-12-87",
+   "group": "mashhura",
+   "surah": 12,
+   "surah_name": "يوسف",
+   "from": 87,
+   "to": 87,
+   "topic": "الرجاء وعدم اليأس",
+   "criterion": "أمر مباشر"
+  },
+  {
+   "id": "mash-13-28",
+   "group": "mashhura",
+   "surah": 13,
+   "surah_name": "الرعد",
+   "from": 28,
+   "to": 28,
+   "topic": "الطمأنينة بالذكر",
+   "criterion": "خبر"
+  },
+  {
+   "id": "mash-14-7",
+   "group": "mashhura",
+   "surah": 14,
+   "surah_name": "إبراهيم",
+   "from": 7,
+   "to": 7,
+   "topic": "الشكر والزيادة",
+   "criterion": "خبر + وعد"
+  },
+  {
+   "id": "mash-14-40",
+   "group": "mashhura",
+   "surah": 14,
+   "surah_name": "إبراهيم",
+   "from": 40,
+   "to": 41,
+   "topic": "إقامة الصلاة ودعاء الذرية",
+   "criterion": "دعاء"
+  },
+  {
+   "id": "mash-15-49",
+   "group": "mashhura",
+   "surah": 15,
+   "surah_name": "الحجر",
+   "from": 49,
+   "to": 50,
+   "topic": "الرحمة والعذاب",
+   "criterion": "أمر بالتبشير"
+  },
+  {
+   "id": "mash-17-23",
+   "group": "mashhura",
+   "surah": 17,
+   "surah_name": "الإسراء",
+   "from": 23,
+   "to": 24,
+   "topic": "بر الوالدين",
+   "criterion": "أمر + نهي"
+  },
+  {
+   "id": "mash-17-80",
+   "group": "mashhura",
+   "surah": 17,
+   "surah_name": "الإسراء",
+   "from": 80,
+   "to": 80,
+   "topic": "دعاء دخول الصدق",
+   "criterion": "دعاء"
+  },
+  {
+   "id": "mash-18-10",
+   "group": "mashhura",
+   "surah": 18,
+   "surah_name": "الكهف",
+   "from": 10,
+   "to": 10,
+   "topic": "دعاء الفتية",
+   "criterion": "دعاء"
+  },
+  {
+   "id": "mash-20-25",
+   "group": "mashhura",
+   "surah": 20,
+   "surah_name": "طه",
+   "from": 25,
+   "to": 28,
+   "topic": "شرح الصدر وتيسير الأمر",
+   "criterion": "دعاء على لسان نبي"
+  },
+  {
+   "id": "mash-25-74",
+   "group": "mashhura",
+   "surah": 25,
+   "surah_name": "الفرقان",
+   "from": 74,
+   "to": 74,
+   "topic": "دعاء الأسرة والذرية",
+   "criterion": "دعاء"
+  },
+  {
+   "id": "mash-26-80",
+   "group": "mashhura",
+   "surah": 26,
+   "surah_name": "الشعراء",
+   "from": 80,
+   "to": 80,
+   "topic": "الشفاء من الله",
+   "criterion": "خبر على لسان نبي"
+  },
+  {
+   "id": "mash-27-62",
+   "group": "mashhura",
+   "surah": 27,
+   "surah_name": "النمل",
+   "from": 62,
+   "to": 62,
+   "topic": "إجابة دعوة المضطر",
+   "criterion": "استفهام تقريري"
+  },
+  {
+   "id": "mash-29-69",
+   "group": "mashhura",
+   "surah": 29,
+   "surah_name": "العنكبوت",
+   "from": 69,
+   "to": 69,
+   "topic": "المجاهدة والهداية",
+   "criterion": "وعد"
+  },
+  {
+   "id": "mash-39-53",
+   "group": "mashhura",
+   "surah": 39,
+   "surah_name": "الزمر",
+   "from": 53,
+   "to": 53,
+   "topic": "سعة الرحمة والمغفرة",
+   "criterion": "نهي عن القنوط + خبر"
+  },
+  {
+   "id": "mash-40-60",
+   "group": "mashhura",
+   "surah": 40,
+   "surah_name": "غافر",
+   "from": 60,
+   "to": 60,
+   "topic": "الأمر بالدعاء والوعد بالإجابة",
+   "criterion": "أمر + وعد"
+  },
+  {
+   "id": "mash-49-13",
+   "group": "mashhura",
+   "surah": 49,
+   "surah_name": "الحجرات",
+   "from": 13,
+   "to": 13,
+   "topic": "التقوى ميزان التفاضل",
+   "criterion": "خبر جامع"
+  },
+  {
+   "id": "mash-55-13",
+   "group": "mashhura",
+   "surah": 55,
+   "surah_name": "الرحمن",
+   "from": 13,
+   "to": 13,
+   "topic": "نعم الله",
+   "criterion": "تتكرر في السورة ٣١ مرة"
+  },
+  {
+   "id": "mash-59-22",
+   "group": "mashhura",
+   "surah": 59,
+   "surah_name": "الحشر",
+   "from": 22,
+   "to": 24,
+   "topic": "أسماء الله الحسنى",
+   "criterion": "خبر جامع"
+  },
+  {
+   "id": "mash-65-2",
+   "group": "mashhura",
+   "surah": 65,
+   "surah_name": "الطلاق",
+   "from": 2,
+   "to": 3,
+   "topic": "التوكل والرزق",
+   "criterion": "وعد"
+  },
+  {
+   "id": "mash-94-5",
+   "group": "mashhura",
+   "surah": 94,
+   "surah_name": "الشرح",
+   "from": 5,
+   "to": 6,
+   "topic": "الفرج بعد العسر",
+   "criterion": "خبر مؤكد"
+  },
+  {
+   "id": "mash-109-1",
+   "group": "mashhura",
+   "surah": 109,
+   "surah_name": "الكافرون",
+   "from": 1,
+   "to": 6,
+   "topic": "التوحيد والبراءة من الشرك",
+   "criterion": "تُقرأ في الصلاة"
+  },
+  {
+   "id": "mash-112-1",
+   "group": "mashhura",
+   "surah": 112,
+   "surah_name": "الإخلاص",
+   "from": 1,
+   "to": 4,
+   "topic": "التوحيد",
+   "criterion": "تُقرأ في الصلاة"
+  },
+  {
+   "id": "mash-113-1",
+   "group": "mashhura",
+   "surah": 113,
+   "surah_name": "الفلق",
+   "from": 1,
+   "to": 5,
+   "topic": "الاستعاذة",
+   "criterion": "تُقرأ في الصلاة"
+  },
+  {
+   "id": "mash-114-1",
+   "group": "mashhura",
+   "surah": 114,
+   "surah_name": "الناس",
+   "from": 1,
+   "to": 6,
+   "topic": "الاستعاذة",
+   "criterion": "تُقرأ في الصلاة"
+  }
+ ]
+}
