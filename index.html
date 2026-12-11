@@ -4259,7 +4259,7 @@ var HMAP={"en": {"آية تستوقف قلبك": "A verse for your heart", "آي
 var HRE={"en": [["^باقي (\\d+) آية على وردك اليوم$", "$1 verses left in today's wird"], ["^(\\d+) من (\\d+)$", "$1 of $2"], ["^(\\d+) آية$", "$1 verses"], ["^(?:days|يوم)\\s*•\\s*ختمتك$", "days  •  your khatma"], ["^(\\d+) verses left in your portion اليوم$", "$1 verses left in today's portion"]], "id": [["^باقي (\\d+) آية على وردك اليوم$", "$1 ayat lagi di wird hari ini"], ["^(\\d+) من (\\d+)$", "$1 dari $2"], ["^(\\d+) آية$", "$1 ayat"], ["^يوم\\s*•\\s*ختمتك$", "Hari  •  khatma Anda"]], "ur": [["^باقي (\\d+) آية على وردك اليوم$", "آج کے ورد میں $1 آیات باقی"], ["^(\\d+) من (\\d+)$", "$2 میں سے $1"], ["^(\\d+) آية$", "$1 آیات"], ["^يوم\\s*•\\s*ختمتك$", "دن  •  آپ کی ختم"]], "tr": [["^باقي (\\d+) آية على وردك اليوم$", "Bugünkü virdinizde $1 ayet kaldı"], ["^(\\d+) من (\\d+)$", "$1 / $2"], ["^(\\d+) آية$", "$1 ayet"], ["^يوم\\s*•\\s*ختمتك$", "Gün  •  hatminiz"]], "fr": [["^باقي (\\d+) آية على وردك اليوم$", "Il reste $1 versets dans votre wird du jour"], ["^(\\d+) من (\\d+)$", "$1 sur $2"], ["^(\\d+) آية$", "$1 versets"], ["^يوم\\s*•\\s*ختمتك$", "Jour  •  votre khatma"]], "es": [["^باقي (\\d+) آية على وردك اليوم$", "Quedan $1 versículos en tu wird de hoy"], ["^(\\d+) من (\\d+)$", "$1 de $2"], ["^(\\d+) آية$", "$1 versículos"], ["^يوم\\s*•\\s*ختمتك$", "Día  •  tu jatma"]], "de": [["^باقي (\\d+) آية على وردك اليوم$", "Heute bleiben $1 Verse in deinem Wird"], ["^(\\d+) من (\\d+)$", "$1 von $2"], ["^(\\d+) آية$", "$1 Verse"], ["^يوم\\s*•\\s*ختمتك$", "Tag  •  deine Chatma"]]};
 var READY={ar:1,en:1,id:1,ur:1,tr:1,fr:1,es:1,de:1};
 var LANGS=[["ar","العربية"],["en","English"],["fr","Français"],["ur","اردو"],["id","Indonesia"],["tr","Türkçe"],["es","Español"],["hi","हिन्दी"],["bn","বাংলা"],["pt","Português"],["ru","Русский"],["ja","日本語"],["zh","中文"],["de","Deutsch"],["sw","Kiswahili"],["fa","فارسی"]];
-function cur(){var l="ar";try{var q=(location.search.match(/[?&]lang=([a-z][a-z])/)||[])[1];if(q&&READY[q]){try{localStorage.setItem("lg",q)}catch(e){}return q}}catch(e){}try{l=localStorage.getItem("lg")||"ar"}catch(e){}return l}
+function cur(){/* جنة القرءان عربي بالكامل: اللغة ثابتة على العربية، مفيش تبديل تلقائي ولا من الرابط */try{localStorage.setItem("lg","ar")}catch(e){}return "ar"}
 function label(k){var l=cur();if(l==="ar")return (X[k]&&X[k].ar)||"";try{var v=L(k);if(v)return v}catch(e){}return (X[k]&&(X[k][l]||X[k].en))||""}
 function extend(){try{if(typeof I==="undefined")return;for(var k in X){for(var l in X[k]){if(l==="ar")continue;if(I[l]&&!I[l][k])I[l][k]=X[k][l]}}}catch(e){}}
 function isRTL(l){return l==="ar"||l==="ur"||l==="fa"}
@@ -4291,7 +4291,7 @@ function apply(){syncRoot();
   if(extra.length&&f){for(var j=0;j<extra.length;j++)f.appendChild(extra[j])}
  } }catch(e){}
  syncChips();syncModal()}
-function pick(l){try{localStorage.setItem("lg",l)}catch(e){}try{window.jqLang=l}catch(e){}apply();setTimeout(apply,120);setTimeout(apply,600)}
+function pick(l){if(l!=="ar")l="ar";try{localStorage.setItem("lg",l)}catch(e){}try{window.jqLang=l}catch(e){}apply();setTimeout(apply,120);setTimeout(apply,600)}
 function build(){
  var g=document.getElementById("jqlangG");
  if(g&&!g.children.length){for(var i=0;i<LANGS.length;i++){if(!READY[LANGS[i][0]])continue;var b=document.createElement("button");b.type="button";b.setAttribute("data-l",LANGS[i][0]);b.setAttribute("lang",LANGS[i][0]);b.textContent=LANGS[i][1];b.onclick=function(){pick(this.getAttribute("data-l"));langOpen(0)};g.appendChild(b)}}
