@@ -189,9 +189,9 @@ function sq(s){return SQ[nmz(s)]||null}
 var ATTRS={"placeholder":1,"aria-label":1,"title":1,"alt":1};
 function norm(s){return (s||"").replace(/\s+/g," ").trim()}
 function lang(){
-  try{var l=localStorage.getItem("jq_lang");
-    if(!l){var p=new URLSearchParams(location.search),q=p.get("lang");if(q)l=q}
-    return l==="en"?"en":"ar"}catch(e){return "ar"}
+  /* الموقع عربي بالكامل: اللغة ثابتة على العربية، ومفيش تبديل تلقائي حسب لغة المتصفح. */
+  try{localStorage.setItem("jq_lang","ar")}catch(e){}
+  return "ar"
 }
 var L=lang();
 function translateNode(t){
@@ -226,6 +226,7 @@ function style(){
   document.head.appendChild(s);
 }
 function btn(){
+  return; /* زر تبديل اللغة متوقف: الموقع عربي بالكامل */
   if(document.querySelector(".jq-lang"))return;
   var b=document.createElement("button");
   b.className="jq-lang";b.type="button";
