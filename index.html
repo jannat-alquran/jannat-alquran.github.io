@@ -4593,6 +4593,7 @@ var T3M = {
         var err = new Error('lib'); err.stage = 'lib'; throw err;
       }
     }
+    var T3NAT = window.__jqNativeFetch || window.fetch.bind(window);
     var T3DL = {
       CH: 2 * 1024 * 1024,
       cname: 't3dl2',
@@ -4602,7 +4603,7 @@ var T3M = {
         if (c) { try { var m = await c.match(sk); if (m) { var n0 = parseInt(await m.text(), 10); if (n0 > 0) return n0; } } catch (e) {} }
         for (var a = 0; a < 4; a++) {
           try {
-            var r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+            var r = await T3NAT(url, { method: 'HEAD', cache: 'no-store' });
             var n = parseInt(r.headers.get('content-length') || '0', 10);
             if (r.ok && n > 0) { if (c) { try { await c.put(sk, new Response(String(n))); } catch (e) {} } return n; }
           } catch (e) {}
@@ -4610,7 +4611,13 @@ var T3M = {
         }
         return 0;
       },
-      get: async function (url, onP) {
+      get: function (url, onP) {
+        if (!T3INF[url]) {
+          T3INF[url] = this._get(url, onP).then(function (b) { delete T3INF[url]; return b; }, function (e) { delete T3INF[url]; throw e; });
+        }
+        return T3INF[url];
+      },
+      _get: async function (url, onP) {
         var c = await this.open();
         var size = await this.size(c, url);
         if (!size) { var e0 = new Error('size'); e0.stage = 'size'; e0.url = url; throw e0; }
@@ -4623,7 +4630,7 @@ var T3M = {
           if (!buf) {
             for (var a = 0; a < 6 && !buf; a++) {
               try {
-                var r = await fetch(url, { headers: { Range: 'bytes=' + off + '-' + end }, cache: 'no-store' });
+                var r = await T3NAT(url, { headers: { Range: 'bytes=' + off + '-' + end }, cache: 'no-store' });
                 if (r.ok) {
                   var b = await r.arrayBuffer();
                   if (b.byteLength === want) { buf = b; if (c) { try { await c.put(key, new Response(b)); } catch (e) {} } }
@@ -4637,9 +4644,11 @@ var T3M = {
           parts.push(buf); got += buf.byteLength;
           if (onP) onP(got, size, url);
         }
+        if (got !== size) { var e2 = new Error('short'); e2.stage = 'short'; e2.url = url; throw e2; }
         return new Blob(parts);
       }
     };
+    var T3INF = {};
     var files = {};
     function t3setP(name, loaded, total) {
       files[name] = { loaded: loaded, total: total };
