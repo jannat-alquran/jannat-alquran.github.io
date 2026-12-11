@@ -4572,16 +4572,7 @@ var T3M = {
     if (!m) { done(new Error('no model')); return; }
     T3.loading = true; T3.pick = key;
     t3prog(1, 'بنحمّل النموذج (' + m.size + ' ميجا)… أول مرة بس، وبعدها بيفضل على جهازك');
-    var files = {};
-    var prog = function (p) {
-      if (!p) return;
-      if (p.status === 'progress' && p.total) {
-        files[p.file] = { loaded: p.loaded, total: p.total };
-        var l = 0, t = 0, k;
-        for (k in files) { l += files[k].loaded; t += files[k].total; }
-        if (t > 0) { T3.loadPct = Math.round(100 * l / t); t3prog(T3.loadPct, 'بنحمّل النموذج: ' + T3.loadPct + '%'); }
-      }
-    };
+    var prog = function (p) { if (p && p.status === 'progress' && p.total) t3setP(p.file, p.loaded, p.total); };
     async function tryLib() {
       try {
         var r = await fetch(T3M.LIB);
@@ -4602,11 +4593,81 @@ var T3M = {
         var err = new Error('lib'); err.stage = 'lib'; throw err;
       }
     }
-    var start = T3M.lib ? Promise.resolve(T3M.lib) : tryLib().then(function (lib) {
+    var T3DL = {
+      CH: 2 * 1024 * 1024,
+      cname: 't3dl2',
+      open: async function () { try { return await caches.open(this.cname); } catch (e) { return null; } },
+      size: async function (c, url) {
+        var sk = new Request(url + '?sz=1');
+        if (c) { try { var m = await c.match(sk); if (m) { var n0 = parseInt(await m.text(), 10); if (n0 > 0) return n0; } } catch (e) {} }
+        for (var a = 0; a < 4; a++) {
+          try {
+            var r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+            var n = parseInt(r.headers.get('content-length') || '0', 10);
+            if (r.ok && n > 0) { if (c) { try { await c.put(sk, new Response(String(n))); } catch (e) {} } return n; }
+          } catch (e) {}
+          await new Promise(function (f) { setTimeout(f, 600 * (a + 1)); });
+        }
+        return 0;
+      },
+      get: async function (url, onP) {
+        var c = await this.open();
+        var size = await this.size(c, url);
+        if (!size) { var e0 = new Error('size'); e0.stage = 'size'; e0.url = url; throw e0; }
+        var parts = [], got = 0, CH = this.CH;
+        for (var off = 0; off < size; off += CH) {
+          var end = Math.min(off + CH, size) - 1, want = end - off + 1;
+          var key = new Request(url + '?c=' + off);
+          var buf = null;
+          if (c) { try { var hit = await c.match(key); if (hit) { buf = await hit.arrayBuffer(); if (buf.byteLength !== want) buf = null; } } catch (e) {} }
+          if (!buf) {
+            for (var a = 0; a < 6 && !buf; a++) {
+              try {
+                var r = await fetch(url, { headers: { Range: 'bytes=' + off + '-' + end }, cache: 'no-store' });
+                if (r.ok) {
+                  var b = await r.arrayBuffer();
+                  if (b.byteLength === want) { buf = b; if (c) { try { await c.put(key, new Response(b)); } catch (e) {} } }
+                  else if (r.status === 200 && b.byteLength === size) { buf = b; }
+                }
+              } catch (e) {}
+              if (!buf) await new Promise(function (f) { setTimeout(f, 800 * (a + 1)); });
+            }
+            if (!buf) { var e1 = new Error('chunk'); e1.stage = 'chunk'; e1.url = url; e1.at = off; throw e1; }
+          }
+          parts.push(buf); got += buf.byteLength;
+          if (onP) onP(got, size, url);
+        }
+        return new Blob(parts);
+      }
+    };
+    var files = {};
+    function t3setP(name, loaded, total) {
+      files[name] = { loaded: loaded, total: total };
+      var l = 0, t = 0, k;
+      for (k in files) { l += files[k].loaded; t += files[k].total; }
+      if (t > 0) { T3.loadPct = Math.round(100 * l / t); t3prog(T3.loadPct, 'بنحمّل النموذج: ' + T3.loadPct + '%'); }
+    }
+    var T3BASE = location.origin + '/m2/';
+    var start = T3M.lib ? Promise.resolve(T3M.lib) : tryLib().then(async function (lib) {
       T3M.lib = lib;
       lib.env.allowLocalModels = false;
-      lib.env.useBrowserCache = true;
-      try { lib.env.backends.onnx.wasm.wasmPaths = { mjs: T3M.WMS, wasm: T3M.WMW }; } catch (e) { try { console.warn('wasmPaths', e); } catch (_) {} }
+      lib.env.useBrowserCache = false;
+      lib.env.fetch = async function (u, o) {
+        var url = (typeof u === 'string') ? u : ((u && u.url) || '');
+        var method = (o && o.method) || (u && u.method) || 'GET';
+        if (url.indexOf(T3BASE) === 0 && method === 'GET') {
+          var blob = await T3DL.get(url, function (g, t) { t3setP(url.split('/').pop() + '@' + g, g, t); });
+          return new Response(blob);
+        }
+        return fetch(u, o);
+      };
+      try {
+        var wb = await T3DL.get(T3M.WMW, function (g, t) { t3setP('wasm@' + g, g, t); });
+        lib.env.backends.onnx.wasm.wasmPaths = { mjs: T3M.WMS, wasm: URL.createObjectURL(wb) };
+      } catch (e) {
+        try { console.warn('tasmi3 wasm chunk fail', e); } catch (_) {}
+        lib.env.backends.onnx.wasm.wasmPaths = { mjs: T3M.WMS, wasm: T3M.WMW };
+      }
       return lib;
     });
     function makePipe(lib, host) {
