@@ -673,7 +673,7 @@ html.senior .v{font-size:27px!important;line-height:2.4!important}
 </div></div>
 </section>
 <section id="tasmi3"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg> التسميع</h2>
-<p class="t3sub">اختار سورة قصيرة، دوس «ابدأ التسميع»، واقرا بصوت واضح قريب من المايك. الكلمة الصح بتتعلّم أخضر، والغلط أحمر، واللي ما اتقراش بيتشاور بالأصفر.</p><p class="t3sub t3info">التسميع بيشتغل على جهازك لوحده: نموذج صغير بينزل مرة واحدة (حوالي ١٠٠ ميجا) ويفضل محفوظ في المتصفح، وبعد كده يشتغل حتى بدون إنترنت، وما بيتسجلش صوتك على أي سيرفر.</p>
+<p class="t3sub">اختار سورة قصيرة، دوس «ابدأ التسميع»، واقرا بصوت واضح قريب من المايك. الكلمة الصح بتتعلّم أخضر، والغلط أحمر، واللي ما اتقراش بيتشاور بالأصفر.</p><p class="t3sub t3info">التسميع بيشتغل على جهازك لوحده: بيحتاج تنزيل نموذج <b>مرة واحدة</b> ويفضل محفوظ في المتصفح، وبعد كده يشتغل حتى بدون إنترنت، وما بيتسجلش صوتك على أي سيرفر.</p><div id="t3m" class="t3m"><div class="t3mt">قبل ما تبدأ: اختار حجم النموذج اللي هينزل على جهازك (مرة واحدة بس، وبعدها محفوظ):</div><div class="t3mrow"><button type="button" class="t3mb" data-m="base">الدقيق<br><b>١٠٢ ميجا</b></button><button type="button" class="t3mb" data-m="tiny">الأسرع والأصغر<br><b>٤١ ميجا</b></button></div><div class="t3mh" id="t3mh">الدقيق أدق في السور الطويلة، والأصغر أسرع في التحميل وأخف على الجهاز ومناسب للسور القصيرة.</div></div>
 <div id="t3pick" class="t3chips"></div>
 <div id="t3v" class="t3verse">جارٍ تحميل نص السورة…</div>
 <div id="t3row"><button type="button" id="t3btn" class="t3big">ابدأ التسميع</button><button type="button" id="t3clr" class="t3alt">مسح</button></div><div id="t3prog" class="t3prog"></div>
@@ -710,6 +710,14 @@ html.senior .v{font-size:27px!important;line-height:2.4!important}
 #tasmi3 .t3plab{font-size:18px;color:#0d4f5c;margin-top:8px;line-height:1.7;font-weight:700}
 #tasmi3 .t3verse .w.opt{background:#eef3f6;color:#5b6b73;border-bottom:1px dotted #9fb3bd}
 #tasmi3 .t3fast{color:#0e7490;font-weight:700;text-decoration:underline}
+#tasmi3 .t3m{margin:0 0 14px;border:1px solid #bcd7e6;border-radius:14px;padding:12px;background:#fff}
+#tasmi3 .t3mt{font-size:18px;line-height:1.8;color:#123;font-weight:700;margin-bottom:10px}
+#tasmi3 .t3mrow{display:flex;gap:10px;flex-wrap:wrap}
+#tasmi3 .t3mb{flex:1 1 140px;font:inherit;font-size:19px;line-height:1.5;padding:12px 10px;border-radius:12px;border:2px solid #bcd7e6;background:#f4fafd;color:#0d4f5c;cursor:pointer}
+#tasmi3 .t3mb b{font-size:21px}
+#tasmi3 .t3mb.on{border-color:#0e7490;background:#e3f2f7;box-shadow:0 0 0 2px #cbe7f0 inset}
+#tasmi3 .t3mh{font-size:16px;line-height:1.8;color:#3d5a68;margin-top:10px}
+#tasmi3 .t3big.off{background:#9db6c1;border-color:#9db6c1;cursor:default}
 </style></section>
 <section id="hijri"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zm12 7H5v10h14V9zM6.6 11h3v3h-3z"/></svg> <span data-i="hjT">التاريخ الهجري</span></h2>
 <p class="src" style="text-align:right;font-size:16px;line-height:1.7">حوّل بين التاريخ الميلادي والهجري. الحساب يجري في جهازك بتقويم أم القرى، وهو تقديري وقد يختلف يوماً بحسب رؤية الهلال.</p>
@@ -4379,15 +4387,15 @@ function mkBack(){var l=document.getElementById('mk_l'),d=document.getElementByI
   var _tlK=tl;tl=function(t){if(t[0]=='maktaba')return navIco('maktaba','📚')+' المكتبة';return _tlK(t)};
   buildNav();}
 }catch(e){try{console.warn('maktaba',e)}catch(_){}}})();
-/* ===== tasmi3 on-device engine (v1) =====
+/* ===== tasmi3 on-device engine (v2) =====
    Word-by-word recitation check that runs entirely in the visitor's browser:
-   Whisper (tarteel-ai/whisper-base-ar-quran, Apache-2.0) quantized to int8 ONNX,
-   executed by transformers.js + onnxruntime-web (WASM). No server, no account, no cost.
-   The model is downloaded once (~100 MB) and kept in the browser cache. */
+   Whisper fine-tuned on Quran (tarteel-ai/whisper-base-ar-quran, Apache-2.0), quantized to
+   ONNX int8, executed by transformers.js + onnxruntime-web (WASM). No server, no account, no cost.
+   The model is downloaded once, by an explicit press, and kept in the browser cache. */
 (function () { try {
 var T3 = { cur: 112, data: null, fin: '', itm: '', rec: null, running: false, built: false, errored: false,
-  asr: null, loading: false, loadPct: 0, engine: 'local', ctx: null, stream: null, node: null, buf: [], rate: 0,
-  t0: 0, tick: null, lastVoice: 0, spoke: false, busy: false };
+  asr: null, pick: null, model: null, loading: false, loadPct: 0, ctx: null, stream: null, node: null, buf: [],
+  rate: 0, t0: 0, tick: null, lastVoice: 0, spoke: false, busy: false };
 
 function $i(id) { return document.getElementById(id); }
 function t3norm(s) {
@@ -4446,9 +4454,12 @@ function t3btn() {
   var b = $i('t3btn'); if (!b) return;
   if (T3.busy) { b.textContent = 'جاري التحليل…'; b.className = 't3big rec'; b.disabled = true; return; }
   b.disabled = false;
-  if (T3.running) { b.textContent = 'وقّف وصحّح'; b.className = 't3big rec'; }
-  else if (T3.asr) { b.textContent = 'ابدأ التسميع'; b.className = 't3big'; }
-  else { b.textContent = 'حمّل نموذج التسميع (مرة واحدة)'; b.className = 't3big'; }
+  if (T3.running) { b.textContent = 'وقّف وصحّح'; b.className = 't3big rec'; return; }
+  if (T3.asr) { b.textContent = 'ابدأ التسميع'; b.className = 't3big'; return; }
+  if (!T3.pick) { b.textContent = 'اختار النموذج الأول'; b.className = 't3big off'; b.disabled = true; return; }
+  var m = T3M.MODELS[T3.pick];
+  b.textContent = 'حمّل النموذج (' + m.size + ' ميجا) وابدأ';
+  b.className = 't3big';
 }
 function t3prog(pct, label) {
   var w = $i('t3prog'); if (!w) return;
@@ -4461,8 +4472,7 @@ var BASM = 'بسم الله الرحمن الرحيم', ISTI = 'اعوذ بال�
 function t3trimLead(got, exp) {
   var e0 = exp.slice(0, 6).join(' ');
   var b = BASM.split(' '), s = ISTI.split(' ');
-  var out = got.slice();
-  var changed = true;
+  var out = got.slice(), changed = true;
   while (changed) {
     changed = false;
     if (out.length >= s.length && out.slice(0, s.length).join(' ') === ISTI && e0.indexOf(ISTI) < 0) { out = out.slice(s.length); changed = true; }
@@ -4484,44 +4494,52 @@ function t3compare(text) {
     var e2 = r2.st.filter(function (x) { return x !== 'ok'; }).length + r2.extra.length;
     if (e2 < e1) { r = { st: r.st.slice(0, 4).map(function () { return 'opt'; }).concat(r2.st), extra: r2.extra }; }
   }
-  var ok = 0, bad = 0, miss = 0;
-  r.st.forEach(function (x) { if (x === 'ok') ok++; else if (x === 'bad') bad++; else if (x === 'miss') miss++; });
+  var ok = 0, bad = 0, miss = 0, opt = 0;
+  r.st.forEach(function (x) { if (x === 'ok') ok++; else if (x === 'bad') bad++; else if (x === 'miss') miss++; else if (x === 'opt') opt++; });
   t3render(r.st);
-  var s = $i('t3stat');
-  if (s) s.innerHTML = '<b>صح ' + ok + '</b> · غلط ' + bad + ' · ناقص ' + miss + ' · من ' + exp.length + ' كلمة' + (r.extra.length ? ' · زايد ' + r.extra.length : '');
+  var s = $i('t3stat'), total = exp.length - opt;
+  if (s) s.innerHTML = '<b>صح ' + ok + '</b> · غلط ' + bad + ' · ناقص ' + miss + ' · من ' + total + ' كلمة'
+    + (r.extra.length ? ' · زايد ' + r.extra.length : '') + (opt ? ' (البسملة اختيارية)' : '');
   t3msg('');
-  return { ok: ok, bad: bad, miss: miss, extra: r.extra.length };
+  return { ok: ok, bad: bad, miss: miss, opt: opt, extra: r.extra.length, total: total };
 }
 
-/* ---------- on-device model ---------- */
+/* ---------- on-device models ---------- */
 var T3M = {
   CDN: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js',
-  MODEL: 'Mustanad/whisper-base-ar-quran-onnx',
+  MODELS: {
+    base: { id: 'Mustanad/whisper-base-ar-quran-onnx', dtype: 'q8', size: '١٠٢' },
+    tiny: { id: 'emadjumaah/mishkat-whisper-tiny-ar-quran-onnx', dtype: 'int8', size: '٤١' }
+  },
   lib: null,
-  load: function (done) {
-    if (T3.asr) { done(null); return; }
+  load: function (key, done) {
+    if (T3.asr && T3.model === key) { done(null); return; }
     if (T3.loading) return;
-    T3.loading = true;
-    t3prog(1, 'بنحمّل نموذج التسميع… لو أول مرة بس');
-    var files = {}, totalBytes = 0;
+    var m = T3M.MODELS[key];
+    if (!m) { done(new Error('no model')); return; }
+    T3.loading = true; T3.pick = key;
+    t3prog(1, 'بنحمّل النموذج (' + m.size + ' ميجا)… أول مرة بس، وبعدها بيفضل على جهازك');
+    var files = {};
     var prog = function (p) {
       if (!p) return;
       if (p.status === 'progress' && p.total) {
         files[p.file] = { loaded: p.loaded, total: p.total };
-        var l = 0, t = 0;
-        for (var k in files) { l += files[k].loaded; t += files[k].total; }
+        var l = 0, t = 0, k;
+        for (k in files) { l += files[k].loaded; t += files[k].total; }
         if (t > 0) { T3.loadPct = Math.round(100 * l / t); t3prog(T3.loadPct, 'بنحمّل النموذج: ' + T3.loadPct + '%'); }
       }
     };
-    import(T3M.CDN).then(function (lib) {
+    var start = T3M.lib ? Promise.resolve(T3M.lib) : import(T3M.CDN).then(function (lib) {
       T3M.lib = lib;
       lib.env.allowLocalModels = false;
       lib.env.useBrowserCache = true;
-      return lib.pipeline('automatic-speech-recognition', T3M.MODEL, { dtype: 'q8', progress_callback: prog });
+      return lib;
+    });
+    start.then(function (lib) {
+      return lib.pipeline('automatic-speech-recognition', m.id, { dtype: m.dtype, progress_callback: prog });
     }).then(function (asr) {
-      T3.asr = asr; T3.loading = false;
-      t3prog(null);
-      t3btn();
+      T3.asr = asr; T3.model = key; T3.loading = false;
+      t3prog(null); t3btn();
       t3live('النموذج جاهز على جهازك. دوس «ابدأ التسميع» واقرا.');
       done(null);
     }).catch(function (e) {
@@ -4544,7 +4562,7 @@ function t3stopRec() {
 }
 function t3resample(buf, from, to) {
   if (from === to) return buf;
-  var ratio = to / from, n = Math.floor(buf.length * ratio), out = new Float32Array(n), i, j;
+  var ratio = to / from, n = Math.floor(buf.length * ratio), out = new Float32Array(n), i;
   for (i = 0; i < n; i++) {
     var x = i / ratio, i0 = Math.floor(x), f = x - i0;
     out[i] = (buf[i0] || 0) * (1 - f) + (buf[i0 + 1] || 0) * f;
@@ -4695,13 +4713,33 @@ function t3chips() {
     })(bs[i]);
   }
 }
+function t3models() {
+  var box = $i('t3m'); if (!box) return;
+  var bs = box.querySelectorAll('.t3mb');
+  for (var i = 0; i < bs.length; i++) {
+    (function (b) {
+      b.addEventListener('click', function () {
+        if (T3.loading || T3.busy) return;
+        T3.pick = b.getAttribute('data-m');
+        for (var j = 0; j < bs.length; j++) bs[j].className = 't3mb' + (bs[j] === b ? ' on' : '');
+        var h = $i('t3mh');
+        if (h) h.textContent = (T3.pick === 'tiny')
+          ? 'النسخة الأصغر أسرع في التحميل وأخف على الجهاز، وأدق مع السور القصيرة. لو قرأت سورة طويلة اختار الدقيق.'
+          : 'النسخة الدقيقة أدق مع السور الطويلة والتسجيلات الهادية، وتحميلها أكبر مرة واحدة بس.';
+        t3btn();
+      });
+    })(bs[i]);
+  }
+}
 function t3onbtn() {
   if (T3.busy) return;
   if (T3.running) { t3finishRec(); return; }
   if (!T3.asr) {
-    T3M.load(function (err) {
+    if (!T3.pick) { t3msg('اختار حجم النموذج الأول من فوق.'); return; }
+    var key = T3.pick;
+    T3M.load(key, function (err) {
       if (err) {
-        t3msg('تعذّر تحميل النموذج على جهازك (ممكن تكون المساحة أو الاتصال). جرّب تاني، أو استخدم «التسميع السريع» اللي تحت.');
+        t3msg('تعذّر تحميل النموذج على جهازك (ممكن تكون المساحة أو الاتصال). جرّب تاني، أو اختار النسخة الأصغر، أو استخدم «التسميع السريع» اللي تحت.');
         return;
       }
       t3startLocal();
@@ -4719,27 +4757,12 @@ function t3init() {
     if (T3.running) t3finishRec();
     T3.fin = ''; T3.itm = ''; var s = $i('t3stat'); if (s) s.textContent = ''; t3msg(''); t3live(''); t3prog(null); t3render(null);
   });
+  t3models();
   fetch('tasmi3.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     T3.data = d; t3chips(); t3render(null); t3btn();
   }).catch(function () { var v = $i('t3v'); if (v) v.textContent = ''; t3msg('تعذّر تحميل نص السور. اتأكد من الاتصال وجرّب تاني.'); });
 }
 window.t3sim = function (t) { return t3compare(t || ''); };
-/* test hook: run the whole pipeline on an audio URL (used to verify the engine) */
-window.t3aud = function (url) {
-  return fetch(url).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    var ctx = new AC();
-    return ctx.decodeAudioData(ab).then(function (buf) {
-      var d = buf.getChannelData(0), out = new Float32Array(d.length); out.set(d);
-      try { ctx.close(); } catch (_) {}
-      return new Promise(function (res) {
-        var old = T3.asr;
-        t3analyze(out, buf.sampleRate);
-        var iv = setInterval(function () { if (!T3.busy && T3.asr) { clearInterval(iv); res({ text: $i('t3live') ? $i('t3live').textContent : '', stat: $i('t3stat') ? $i('t3stat').textContent : '' }); } }, 200);
-      });
-    });
-  });
-};
 var ix = -1, i;
 for (i = 0; i < tabs.length; i++) if (tabs[i][0] === 'tasmi3') ix = i;
 if (ix < 0) {
