@@ -4554,7 +4554,7 @@ var T3M = {
     start.then(function (lib) {
       return lib.pipeline('automatic-speech-recognition', m.id, { dtype: m.dtype, progress_callback: prog });
     }).then(function (asr) {
-      T3.asr = asr; T3.model = key; T3.loading = false;
+      T3.asr = asr; T3.model = key; T3.loading = false; T3.loadPct = 0;
       t3prog(null); t3btn();
       t3live('النموذج جاهز على جهازك. دوس «ابدأ التسميع» واقرا.');
       done(null);
@@ -4757,7 +4757,14 @@ function t3onbtn() {
     var key = T3.pick;
     T3M.load(key, function (err) {
       if (err) {
-        t3msg('تعذّر تحميل النموذج على جهازك (ممكن تكون المساحة أو الاتصال). جرّب تاني، أو اختار النسخة الأصغر، أو استخدم «التسميع السريع» اللي تحت.');
+        var mm = (T3M.MODELS && T3M.MODELS[key]) || { size: '' };
+        var pct = T3.loadPct || 0;
+        if (pct > 0 && pct < 100) {
+          t3msg('الموديل محتاج ينزل ' + mm.size + ' ميجا، والنت قطع عند ' + pct + '%. جرّب تاني على واي فاي — التحميل بيبدأ من الأول. ولو مساحة الجهاز قليلة، اختار النسخة الأصغر أو استخدم «التسميع السريع».');
+        } else {
+          t3msg('تعذّر تحميل الموديل (' + mm.size + ' ميجا) على جهازك. اتأكد إن النت شغال والمساحة كافية، وجرّب تاني — أو استخدم «التسميع السريع».');
+        }
+        T3.loadPct = 0;
         return;
       }
       t3startLocal();
