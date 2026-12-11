@@ -169,7 +169,7 @@ async function saShow(i){
       '<button class="b" type="button" onclick="saPlay('+i+',5)">تكرار ٥</button>'+
       '<button class="b" type="button" onclick="saPlay('+i+',10)">تكرار ١٠</button>'+
       '<button class="b" type="button" onclick="saStop()">إيقاف</button>'+
-      '<button class="b" type="button" onclick="saHide('+i+')">اختبار: أخفِ الآية</button></div>'+
+      '<button class="b" type="button" onclick="saHide('+i+')">اختبر حفظك</button></div>'+
       '<div id="sa_msg'+i+'" class="src" style="font-size:15px;margin-top:6px"></div>';
   box.innerHTML=hh;box.setAttribute('data-on','1');
  }catch(err){box.innerHTML='<div class="src" style="font-size:16px">تعذر تحميل الآية، تحقق من الاتصال.</div>'}
@@ -181,7 +181,7 @@ function saHide(i){
  var hidden=vs.length&&vs[0].style.visibility==='hidden';
  [].forEach.call(vs,function(v){v.style.visibility=hidden?'visible':'hidden'});
  var b=box.querySelector('button[onclick^="saHide"]');
- if(b)b.textContent=hidden?'اختبار: أخفِ الآية':'أظهر الآية';
+ if(b)b.textContent=hidden?'اختبر حفظك':'أظهر الآية';
 }
 
 async function saPlay(i,times){
