@@ -206,9 +206,9 @@ window.jannatAyatLoad=samiLoad;
 
 var loaded=false;
 function ayatInit(){
-  try{saRender()}catch(e){}
   if(loaded)return;
   loaded=true;
+  try{saRender()}catch(e){}
   samiLoad();
 }
 
