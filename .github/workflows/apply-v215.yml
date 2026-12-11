@@ -1,0 +1,54 @@
+name: apply-v215
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fix emoji svg wrapper + cache v358
+        run: |
+          python3 - <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """apply-v215 fix emoji svg wrapper + cache v358"""
+          import hashlib
+
+          PRE = {
+           'index.html': '9df645c623394be5edc5cf5052a9072b81c9d54720639f684d10a225077d070e',
+           'sw.js':      'f6735f6065dd666c161bf0faa49093f980dae13068579336db9353777fa1fe7f',
+          }
+          POST = {
+           'index.html': 'e80087be8ffb2f6810a347c4980d790dbc094add0c2d407627fd7760fe8abe29',
+           'sw.js':      'a4b41f30a8cdf4f1461eb7560235e3e05372de1fec544373d2c7ce95a22f4792',
+          }
+          OLD = 'function svg(p){return \'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-.2em"><path d="\'+p+\'"/></svg>\'}'
+          NEW = 'function svg(p){return \'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:-.2em">\'+(String(p).charAt(0)===\'<\'?p:\'<path d="\'+p+\'"/>\')+\'</svg>\'}'
+
+          def sha(b): return hashlib.sha256(b).hexdigest()
+
+          h = open('index.html', encoding='utf-8').read()
+          assert sha(h.encode()) == PRE['index.html'], 'index: sha before'
+          assert h.count(OLD) == 1, 'index: svg fn count %d' % h.count(OLD)
+          h = h.replace(OLD, NEW, 1)
+          assert sha(h.encode()) == POST['index.html'], 'index: sha after'
+          open('index.html','w',encoding='utf-8').write(h)
+          print('  index.html:', len(h.encode()), 'bytes')
+
+          s = open('sw.js', encoding='utf-8').read()
+          assert sha(s.encode()) == PRE['sw.js'], 'sw: sha before'
+          s = s.replace("const V='jannat-v357'", "const V='jannat-v358'")
+          assert sha(s.encode()) == POST['sw.js'], 'sw: sha after'
+          open('sw.js','w',encoding='utf-8').write(s)
+          print('  sw.js:', len(s.encode()), 'bytes')
+          print('ALL OK')
+
+          PYEOF
+          git config user.name "jannat-bot"
+          git config user.email "jannat-bot@users.noreply.github.com"
+          git add index.html sw.js
+          git commit -m "v215: fix emoji icon wrapper + cache v358"
+          git push
