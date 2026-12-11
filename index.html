@@ -4500,26 +4500,60 @@ function t3compare(text) {
   var exp = t3exp(), got = t3toks(text);
   if (!exp.length) { t3msg('نص السورة لسه ما اتحمّلش. استنى لحظة وجرّب تاني.'); return; }
   if (!got.length) { t3msg('ما وصلناش صوت. اتأكد إن المايك شغال ومسموح للموقع، واقرا بصوت أعلى.'); return; }
-  got = t3trimLead(got, exp);
-  var r = t3align(exp, got);
-  /* Fatiha: the بسملة at the start is optional in practice; keep whichever reading fits better */
-  var first = exp.slice(0, 4).join(' ');
-  if (first === BASM) {
-    var exp2 = exp.slice(4), r2 = t3align(exp2, got);
-    var e1 = r.st.filter(function (x) { return x !== 'ok'; }).length + r.extra.length;
-    var e2 = r2.st.filter(function (x) { return x !== 'ok'; }).length + r2.extra.length;
-    if (e2 < e1) { r = { st: r.st.slice(0, 4).map(function () { return 'opt'; }).concat(r2.st), extra: r2.extra }; }
-  }
-  var ok = 0, bad = 0, miss = 0, opt = 0;
-  r.st.forEach(function (x) { if (x === 'ok') ok++; else if (x === 'bad') bad++; else if (x === 'miss') miss++; else if (x === 'opt') opt++; });
-  t3render(r.st);
-  var s = $i('t3stat'), total = exp.length - opt;
-  if (s) s.innerHTML = '<b>صح ' + ok + '</b> · غلط ' + bad + ' · ناقص ' + miss + ' · من ' + total + ' كلمة'
-    + (r.extra.length ? ' · زايد ' + r.extra.length : '') + (opt ? ' (البسملة اختيارية)' : '');
-  t3msg('');
-  return { ok: ok, bad: bad, miss: miss, opt: opt, extra: r.extra.length, total: total };
-}
 
+  /* البسملة مش جزء من عدّ الآيات: تتقاس لوحدها، وماتتحسبش ناقصة، وماتزحزحش المقارنة. */
+  var hasBasm = exp.slice(0, 4).join(' ') === BASM;
+  var expCore = exp, gotCore = t3trimLead(got, exp), basmStat = '';
+  if (hasBasm) {
+    expCore = exp.slice(4);
+    var bm = BASM.split(' ');
+    if (gotCore.length >= bm.length && gotCore.slice(0, bm.length).join(' ') === BASM) {
+      basmStat = 'البسملة: صح';
+      gotCore = gotCore.slice(bm.length);
+    } else {
+      basmStat = 'البسملة: مش مقروءة (اختيارية)';
+    }
+  }
+
+  var r = t3align(expCore, gotCore);
+
+  var lastTouched = -1, i;
+  for (i = 0; i < r.st.length; i++) if (r.st[i] !== 'miss') lastTouched = i;
+  var ayEnds = [], su = t3surah(), skip = 0;
+  if (su && su.v) {
+    var acc = 0;
+    su.v.forEach(function (v) {
+      var w = v.split(/\s+/).filter(function (x) { return t3norm(x); });
+      if (hasBasm && acc === 0) { skip = w.length; acc += w.length; return; }
+      acc += w.length; ayEnds.push(acc - skip);
+    });
+  }
+  var countedEnd = expCore.length, stopAyah = 0;
+  if (lastTouched < 0) {
+    countedEnd = 0;
+  } else if (ayEnds.length) {
+    for (i = 0; i < ayEnds.length; i++) { if (lastTouched < ayEnds[i]) { countedEnd = ayEnds[i]; stopAyah = i + 1; break; } }
+    if (!stopAyah) { stopAyah = ayEnds.length; }
+  }
+  var partial = countedEnd < expCore.length;
+
+  var ok = 0, bad = 0, miss = 0;
+  for (i = 0; i < countedEnd; i++) { var c = r.st[i]; if (c === 'ok') ok++; else if (c === 'bad') bad++; else miss++; }
+
+  var full = (hasBasm ? ['opt', 'opt', 'opt', 'opt'] : []).concat(r.st);
+  t3render(full);
+
+  var s = $i('t3stat');
+  var head = (countedEnd === 0)
+    ? 'مفيش كلام بعد' + (hasBasm ? ' البسملة' : ' البداية')
+    : '<b>صح ' + ok + '</b> · غلط ' + bad + ' · ناقص ' + miss + ' · من ' + countedEnd + ' كلمة';
+  var tail = (basmStat ? ' · ' + basmStat : '')
+    + (r.extra.length ? ' · زايد ' + r.extra.length : '')
+    + (partial && countedEnd > 0 ? ' · وقفت عند الآية ' + stopAyah + '، والباقي مش متحسب' : '');
+  if (s) s.innerHTML = head + tail;
+  t3msg('');
+  return { ok: ok, bad: bad, miss: miss, opt: 0, extra: r.extra.length, total: countedEnd, partial: partial };
+}
 /* ---------- on-device models ---------- */
 var T3M = {
   CDN: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js',
