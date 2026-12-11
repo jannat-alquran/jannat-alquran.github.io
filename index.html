@@ -4605,7 +4605,7 @@ var T3M = {
       return lib.pipeline('automatic-speech-recognition', m.id, { dtype: m.dtype, progress_callback: prog });
     }
     start.then(function (lib) {
-      return makePipe(lib, location.origin + '/tasmi3m/').catch(function (e) {
+      return makePipe(lib, location.origin + '/m2/').catch(function (e) {
         try { console.warn('tasmi3 model own-host fail', e); } catch (_) {}
         T3.loadPct = 0; t3prog(1, 'بنحمّل النموذج من السيرفر الأصلي…');
         return makePipe(lib, 'https://huggingface.co/').catch(function (e2) {
