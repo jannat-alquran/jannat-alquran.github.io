@@ -1,0 +1,82 @@
+name: apply-v214
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: tadabbur journal + ayat render fix + cache v357
+        run: |
+          python3 - <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """apply-v213 tadabbur journal + ayat render fix + cache v357"""
+          import base64, gzip, hashlib, os
+
+          PRE = {
+           'index.html': '482f76fd5e65de44c47a2ea7ce48bedfc629d86b5427c06a26c60576e1ea9b7f',
+           'ayat.js':    '792e5d0905194bd0e11cb405a3d8a06006a14963af33c06444d7ad19704a70c4',
+           'sw.js':      '4d041bf2e08bd91283180a1f82cce9412b466fd4c04862c3dbaed26596c3a0d0',
+          }
+          POST = {
+           'index.html': '9df645c623394be5edc5cf5052a9072b81c9d54720639f684d10a225077d070e',
+           'ayat.js':    '8882c5246826b9b824fe841800891786527914a03d897a6385ad55171f375dae',
+           'sw.js':      'f6735f6065dd666c161bf0faa49093f980dae13068579336db9353777fa1fe7f',
+          }
+          PAY_TDL = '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'
+          PAY_AYAT = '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'
+          PAY_SEC = 'H4sIAAAAAAAC/61VzVLbMBB+FY2YzrQHx3Z+IDhODu2llz5DR7EVW62xPLLyAzcKLRmml74CPQApP0NnSuFNpLfpynZISJgeSiexHEmrb3e//VbxcxpIxlPEwi6WJCT9/lAkPMI9P2QjFCQkz7s4ICKElbje8/NRNF9lAUYjRsev+aSLHeSgehO+GA1YksCZoRA0lW94wgVGRDBixSwMaQp+xJACXEZkjMDtuyZqxK5LWqiFDIwL79bIbbzdXixZLau1N4dOeUoxyqXgH+mqo3LVGrNQxl3s1rYflhKW0g+cgX/Bh2mI7aUI2qgdt2F06+VrM24931lAsiVfNjDXQ36ekbSnj/VUf9bH6lTNkJqpa3WmbsDC7Pm2oTmbk5yLwIDuJuBc0om0SMKi1BMsimVnwFNp5WyPeu5WNukYp1ZMzZZngumpU30A8GdIXYGr3+pGzfQB0vv6GKkTcH+O1Hc9RRDKVN3Cc6++InjN4HOp99Vdaao/w/wXzC+RutBHgPTToIAdrN3qw/L8BTzXgKgPwf7UZHWjLtR9zbezUktVEjtERCy1JM88t55N8KPNlYSK6bhMaMtxOoGh3dtwwuagFXQqpD6Xku94mwYLEj5czszMF9mhlxD7FYRtiL/Rx698G3z3fJZmQ1l2QJi8F3SAkdzNKsIxyhIS0JgnIRVdDMn9MKhegQ053qtrpE/02UOVCjV4ruO86PT5xGTD0sjrcwHnIdjJctXakGRGwtBYGDY6pZnnZhOU84SFaCMY0AYNqg1LkJAN89K2wBmQHZbseiyNqWDy2WwWyNBwJZtLqqmoMowQQckDW9IwJPgYpNpcoWqhPlOFQ6OkfX1k1KSPlspTbEz1J71vlHZvTtVqtX+mc6UJ/je99pyBR0yHLIfUd71BQuEgDNZYkMwzQyeCHyawdeH3h6DcdN7pffxAak5GdK7B0shIu+rJQnfzypz7dmnwFzQ6yVbB9Bfo4W/QukUFlm6jBVxZb5PjHGcnj/BT19JSATYf59ku0iyRyjFurJ+qOyvibK+Jc+3mq9Rqji7UCj1esAK3U9n4hjFYvDM0xY3H2SQsl/ipS8lZC9qu/iR7fwCaebrcLgcAAA=='
+
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def unp(s): return gzip.decompress(base64.b64decode(s))
+
+          assert not os.path.exists('tadabburlog.js'), 'tadabburlog.js exists'
+          tdl = unp(PAY_TDL)
+          assert sha(tdl) == 'b412b47b3ee25b27cf9bcc4d8738800d68a5c1d7591b54763aa7012aedd2a80b'
+          assert 'يوميات تدبر' in tdl.decode('utf-8')
+          open('tadabburlog.js','wb').write(tdl)
+          print('  tadabburlog.js:', len(tdl), 'bytes')
+
+          h = open('index.html', encoding='utf-8').read()
+          assert sha(h.encode()) == PRE['index.html'], 'index: sha before'
+          assert 'id="tadabburlog"' not in h, 'index: section already there'
+          sec = unp(PAY_SEC).decode('utf-8')
+          assert 'id="tadabburlog"' in sec and 'tdl_save' in sec
+          i = h.find('<footer id="foot"')
+          assert i > 0 and h.count('<footer id="foot"') == 1
+          h = h[:i] + sec + '\n' + h[i:]
+          k = h.rfind('</body>')
+          h = h[:k] + '<script src="tadabburlog.js"></script>\n' + h[k:]
+          assert h.count('id="tadabburlog"') == 1
+          assert h.count('tadabburlog.js') == 1
+          assert sha(h.encode()) == POST['index.html'], 'index: sha after'
+          open('index.html','w',encoding='utf-8').write(h)
+          print('  index.html:', len(h.encode()), 'bytes')
+
+          a = open('ayat.js', encoding='utf-8').read()
+          assert sha(a.encode()) == PRE['ayat.js'], 'ayat: sha before'
+          newa = unp(PAY_AYAT)
+          assert sha(newa) == POST['ayat.js'], 'ayat: payload sha'
+          assert 'if(loaded)return;' in newa.decode('utf-8')
+          open('ayat.js','wb').write(newa)
+          print('  ayat.js:', len(newa), 'bytes')
+
+          s = open('sw.js', encoding='utf-8').read()
+          assert sha(s.encode()) == PRE['sw.js'], 'sw: sha before'
+          s = s.replace("const V='jannat-v356'", "const V='jannat-v357'")
+          assert sha(s.encode()) == POST['sw.js'], 'sw: sha after'
+          open('sw.js','w',encoding='utf-8').write(s)
+          print('  sw.js:', len(s.encode()), 'bytes')
+
+          print('ALL OK')
+
+          PYEOF
+          git config user.name "jannat-bot"
+          git config user.email "jannat-bot@users.noreply.github.com"
+          git add tadabburlog.js index.html ayat.js sw.js
+          git commit -m "v213: يوميات تدبر + ayat render fix + cache v357"
+          git push
