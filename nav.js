@@ -160,17 +160,18 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
    §2.3 «...you will not copy, reproduce, alter, modify, create derivative works from, rent, lease,
    loan, sell, distribute or publicly display any of the Content (except for your own personal,
    non commercial use) accessed by the Service without the prior written consent of Quran.com.»
-   أُلغي طلب api.quran.com وأُخفي زر «استمع للآية» وأُبقيت تلاوات mp3quran كما هي بإسنادها. */
+   ثم في v384: اتشال الاعتماد على quran.com بالكامل، والاستماع آية بآية بقى من everyayah.com
+   (أرشيف مفتوح بلا مفاتيح ولا حساب) بنفس القارئ محمد صديق المنشاوي مرتّل. لذلك رجع زر «آية بآية» شغّال. */
 (function(){
  function addCss(){try{var st=document.createElement('style');
   st.textContent='#jqtaf.on{margin-bottom:96px!important}#reader{padding-bottom:6px}';
   document.head.appendChild(st);}catch(e){}}
  function hideListen(){try{[].forEach.call(document.querySelectorAll('button'),function(b){
-  var t=(b.textContent||'').trim();if(/استمع للآية|Listen to the verse|Listen to verse/.test(t))b.style.display='none';});}catch(e){}}
+  var t=(b.textContent||'').trim();if(false&&/استمع للآية|Listen to the verse|Listen to verse/.test(t))b.style.display='none';});}catch(e){}}
  function init(){addCss();hideListen();setTimeout(hideListen,1500);setTimeout(hideListen,4000);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
  setTimeout(init,2000);
- try{Object.defineProperty(window,'jqAyahs',{configurable:true,get:function(){return function(){}},set:function(){}});}catch(e){window.jqAyahs=function(){};}
+ /* v384: مفيش تعطيل لـ jqAyahs — الصوت بقى من everyayah.com */
 })();
 
 /* ===== v264: إرجاع مشغّل تلاوة السورة (mp3quran.net) بعد التحقق من ترخيصه =====
