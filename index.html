@@ -4636,8 +4636,8 @@ var T3M = {
                 }
                 if (r.status === 206) {
                   var cr = r.headers.get('content-range') || '';
-                  var mt = /\/(\d+)\s*$/.exec(cr);
-                  if (mt) total = parseInt(mt[1], 10);
+                  var mm = /bytes\s+(\d+)-(\d+)\/(\d+)/.exec(cr);
+                  if (mm) total = parseInt(mm[3], 10);
                   var b = await r.arrayBuffer();
                   if (b.byteLength) { buf = b; if (c) { try { await c.put(key, new Response(b)); } catch (e) {} } }
                 }
@@ -4649,7 +4649,6 @@ var T3M = {
           if (buf) {
             parts.push(buf); got += buf.byteLength; off += buf.byteLength;
             if (onP) onP(got, total || got, url);
-            if (buf.byteLength < CH) done = true;
             if (total && got >= total) done = true;
           }
         }
