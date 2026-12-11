@@ -4605,14 +4605,13 @@ var T3M = {
       return lib.pipeline('automatic-speech-recognition', m.id, { dtype: m.dtype, progress_callback: prog });
     }
     start.then(function (lib) {
-      var HOME = location.origin + '/tasmi3m/';
-      return makePipe(lib, HOME).catch(function (e) {
+      return makePipe(lib, 'https://huggingface.co/').catch(function (e) {
         try { console.warn('tasmi3 model host1 fail', e); } catch (_) {}
-        T3.loadPct = 0; t3prog(1, 'بنحمّل النموذج من سيرفر بديل…');
-        return makePipe(lib, 'https://huggingface.co/').catch(function (e2) {
+        T3.loadPct = 0; t3prog(1, 'بنحمّل النموذج من مرآة…');
+        return makePipe(lib, T3M.MIRROR).catch(function (e2) {
           try { console.warn('tasmi3 model host2 fail', e2); } catch (_) {}
-          T3.loadPct = 0; t3prog(1, 'بنحمّل النموذج من مرآة…');
-          return makePipe(lib, T3M.MIRROR);
+          T3.loadPct = 0; t3prog(1, 'بنحمّل النموذج من موقعنا…');
+          return makePipe(lib, location.origin + '/tasmi3m/');
         });
       });
     }).then(function (asr) {
