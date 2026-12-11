@@ -1,0 +1,243 @@
+name: apply-v217
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: add ask-and-learn + search index + cache v360
+        run: |
+          python3 - <<'PYEOF'
+          # -*- coding: utf-8 -*-
+          """apply-v217 ask-and-learn section + tafsir search index + cache v360"""
+          import hashlib, base64, gzip, json, io, os, re, collections
+
+          PRE = {
+           'index.html': '407ee0529defda8e898bc92b2fe41d3643d9266dc6d39d04c3c78f013d6a1593',
+           'sw.js':      'd180c717d3d200e5e41367aa32f8d059f2e4e664b8b4dd8720101dbbf1e301e2',
+          }
+          POST = {
+           'index.html': 'b85afff214d50a6f51fe7283f3e893221ce02e24176843bb4a461007dc5cbaea',
+           'sw.js':      '0567ad09f7f5b3fc46cdbcbd9f0c741c4c01579dfbb917aaa7421d6e15ac9277',
+          }
+          JS_SHA = '61b0f2412306de1738469d27c8d2663a2e22ff24ff1e65e93a3096dbed709b24'
+          IDX_TOTAL = 2518982
+          IDX_FILES = 28
+          IDX_SHA = {'i_062f.json':'84a74906368f38b87d890e106cf06ab8d00c779522b746c2a12523c6338aa60b',
+                     'i_0627.json':'48c3192103106aaf92025706eea079d45d3ce02817ab2e81cfba2966297a514d'}
+          SECTION_B64 = (
+          'PHNlY3Rpb24gaWQ9ImFza2xlYXJuIj48ZGl2IGNsYXNzPSJjYXJkIj48aDI+PHN2ZyBjbGFzcz0i'
+          'aWMiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iY3VycmVudENvbG9yIiBhcmlhLWhpZGRlbj0i'
+          'dHJ1ZSI+PHBhdGggZD0iTTEyIDNhNiA2IDAgMCAwLTMuNSAxMC45Yy41LjQuOCAxIC44IDEuNnYu'
+          'NWg1LjR2LS41YzAtLjYuMy0xLjIuOC0xLjZBNiA2IDAgMCAwIDEyIDN6IiBmaWxsPSJub25lIiBz'
+          'dHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lam9pbj0i'
+          'cm91bmQiLz48cGF0aCBkPSJNMTAgMTloNE0xMC43IDIxaDIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tl'
+          'PSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQi'
+          'Lz48L3N2Zz4gPHNwYW4+2KfYs9ij2YQg2YjYp9iq2LnZhNmFPC9zcGFuPjwvaDI+PHAgY2xhc3M9'
+          'InNyYyIgc3R5bGU9InRleHQtYWxpZ246cmlnaHQ7Zm9udC1zaXplOjE3cHg7bGluZS1oZWlnaHQ6'
+          'MS45Ij7Yp9mD2KrYqCDYs9ik2KfZhNmD2Iwg2YjYp9mE2KzZiNin2Kgg2YXZhiDYqtmB2LPZitix'
+          'INin2YTYs9i52K/ZiiDYo9mIINin2YTZhdiu2KrYtdixINmB2Yog2KfZhNiq2YHYs9mK2LEg2KPZ'
+          'iCDYrdiv2YrYqyDYqNiv2LHYrNiq2Ycg2YjYsdmC2YXZhy4g2KfZhNmF2YjZgti5INmF2KfYqNmK'
+          '2KPZhNmB2LQg2YPZhNin2YUg2YXZhiDYudmG2K/Zhzog2YPZhCDYpdis2KfYqNipINmF2LnYp9mH'
+          '2Kcg2YXYtdiv2LHZh9inLjwvcD48ZGl2IHN0eWxlPSJkaXNwbGF5OmZsZXg7Z2FwOjhweDttYXJn'
+          'aW4tdG9wOjEycHgiPjxpbnB1dCBpZD0iYWtfcSIgdHlwZT0ic2VhcmNoIiBpbnB1dG1vZGU9InNl'
+          'YXJjaCIgcGxhY2Vob2xkZXI9Itin2YPYqtioINiz2KTYp9mE2YPigKYiIHN0eWxlPSJmbGV4OjE7'
+          'bWluLXdpZHRoOjA7Zm9udC1zaXplOjE4cHg7cGFkZGluZzoxMnB4O2JvcmRlcjoxcHggc29saWQg'
+          'I2NmZTNlYztib3JkZXItcmFkaXVzOjEycHg7dGV4dC1hbGlnbjpyaWdodDtmb250LWZhbWlseTpp'
+          'bmhlcml0O2JhY2tncm91bmQ6I2ZmZiI+PGJ1dHRvbiBjbGFzcz0iYiIgaWQ9ImFrX2dvIiB0eXBl'
+          'PSJidXR0b24iIHN0eWxlPSJ3aGl0ZS1zcGFjZTpub3dyYXAiPtin2LPYo9mEPC9idXR0b24+PC9k'
+          'aXY+PGRpdiBpZD0iYWtfY2hpcHMiIHN0eWxlPSJkaXNwbGF5OmZsZXg7ZmxleC13cmFwOndyYXA7'
+          'Z2FwOjhweDttYXJnaW4tdG9wOjEwcHgiPjwvZGl2PjxkaXYgaWQ9ImFrX21zZyIgY2xhc3M9InNy'
+          'YyIgc3R5bGU9ImZvbnQtc2l6ZToxNnB4O21hcmdpbi10b3A6MTBweDt0ZXh0LWFsaWduOnJpZ2h0'
+          'Ij48L2Rpdj48ZGl2IGlkPSJha19vdXQiIHN0eWxlPSJtYXJnaW4tdG9wOjZweCI+PC9kaXY+PHAg'
+          'Y2xhc3M9InNyYyIgc3R5bGU9ImZvbnQtc2l6ZToxNXB4O21hcmdpbi10b3A6MTRweDt0ZXh0LWFs'
+          'aWduOnJpZ2h0Ij7Yp9mE2YXYtdin2K/YsTog2KrZgdiz2YrYsSDYp9mE2LPYudiv2Yog2YjYp9mE'
+          '2YXYrtiq2LXYsSDZgdmKINin2YTYqtmB2LPZitixICjYs9mI2LHYqSDZiNix2YLZhSDYp9mE2KLZ'
+          'itipKdiMINmI2KfZhNij2K3Yp9iv2YrYqyDYqNij2LHZgtin2YXZh9inINmI2K/Ysdis2KfYqtmH'
+          '2Kcg2YXZhiBzdW5uYWguY29tLjwvcD48L2Rpdj48L3NlY3Rpb24+'
+          )
+          JS_GZ_B64 = (
+          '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'
+          )
+
+          def sha(b): return hashlib.sha256(b).hexdigest()
+
+          js = gzip.decompress(base64.b64decode(JS_GZ_B64))
+          assert sha(js) == JS_SHA, 'asklearn.js: sha'
+          open('asklearn.js','wb').write(js)
+          print('  asklearn.js:', len(js), 'bytes')
+
+          # -*- coding: utf-8 -*-
+          BASE='tafsir'
+          DIA=re.compile(r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
+          STOP=set('''من في علي الي عن ان كان كانت هذا هذه ذلك تلك التي الذي الذين ما لا لم لن قد كل بعض غير بين مع او ثم حتي اذا كما كذلك هو هي هم هن انا نحن انت لكن بل ولا وما ومن وفي وعلي والي وعن وان فهو فهي قال قالت يقول تعالي الله سبحانه اي اما اذ اذن هناك هنا كيف متي اين لماذا هل نعم جدا ايضا فيه فيها منه منها عليه عليها اليه اليها به بها له لها مثل نحو عند لدي بعد قبل فوق تحت حول دون سوي خلا عدا خلال ضمن حسب وفق ايها ياها وقد وكان وكذلك فان ولم فلا بها وهذا وهذه وهم'''.split())
+          def norm(s):
+              s=DIA.sub('',s)
+              for a,b in (('أ','ا'),('إ','ا'),('آ','ا'),('ٱ','ا'),('ى','ي'),('ة','ه'),('ؤ','و'),('ئ','ي'),('ء','')):
+                  s=s.replace(a,b)
+              s=re.sub(r'[^\u0621-\u064A0-9 ]',' ',s)
+              return s
+          SUF=('ها','هم','هن','كم','نا','ات','ون','ين','يه','ية','ه','ي')
+          PRE_=('وال','بال','كال','فال','ال','و','ف','ب','ك','ل')
+          def stem(w):
+              for s in SUF:
+                  if w.endswith(s) and len(w)-len(s)>=3: w=w[:-len(s)];break
+              for p in PRE_:
+                  if w.startswith(p) and len(w)-len(p)>=3: w=w[len(p):];break
+              return w
+          def toks(s):
+              out=[]
+              for w in norm(s).split():
+                  if len(w)<3 or w in STOP or w.isdigit(): continue
+                  st=stem(w)
+                  if len(st)<3 or st in STOP: continue
+                  out.append(st)
+              return out
+          tf=collections.defaultdict(lambda: collections.defaultdict(int))
+          for sura in range(1,115):
+              d=json.load(io.open('%s/s/%03d.json'%(BASE,sura),encoding='utf-8'))
+              for aya,txt in d.items():
+                  ref=sura*1000+int(aya)
+                  for w in toks(txt): tf[w][ref]+=1
+          post={}
+          for w,m in tf.items():
+              if len(m)>4500: continue
+              post[w]=sorted(ref*100+min(c,99) for ref,c in m.items())
+          shards=collections.defaultdict(dict)
+          for w,vals in post.items(): shards[w[0]][w]=vals
+          os.makedirs('idx',exist_ok=True)
+          tot=0
+          for k,v in sorted(shards.items()):
+              b=json.dumps(v,ensure_ascii=False,separators=(',',':')).encode()
+              io.open('idx/i_%04x.json'%ord(k),'wb').write(b); tot+=len(b)
+
+          files = sorted(os.listdir('idx'))
+          assert len(files) == IDX_FILES, 'idx: file count %d' % len(files)
+          tot = sum(os.path.getsize('idx/'+f) for f in files)
+          assert tot == IDX_TOTAL, 'idx: total %d' % tot
+          for f, want in IDX_SHA.items():
+              assert sha(open('idx/'+f,'rb').read()) == want, 'idx: sha '+f
+          print('  idx:', len(files), 'shards', tot, 'bytes')
+
+          sec = base64.b64decode(SECTION_B64).decode()
+          SCR = '<script src="asklearn.js"></script>'
+          h = open('index.html', encoding='utf-8').read()
+          assert sha(h.encode()) == PRE['index.html'], 'index: sha before'
+          assert 'asklearn' not in h, 'index: already patched'
+          assert h.count('<footer id="foot"') == 1, 'index: footer count'
+          assert h.count('</body>') == 1, 'index: body count'
+          h = h.replace('<footer id="foot"', sec + '<footer id="foot"', 1)
+          h = h.replace('</body>', SCR + '</body>', 1)
+          assert sha(h.encode()) == POST['index.html'], 'index: sha after'
+          open('index.html','w',encoding='utf-8').write(h)
+          print('  index.html:', len(h.encode()), 'bytes')
+
+          s = open('sw.js', encoding='utf-8').read()
+          assert sha(s.encode()) == PRE['sw.js'], 'sw: sha before'
+          s = s.replace("const V='jannat-v359'", "const V='jannat-v360'")
+          assert sha(s.encode()) == POST['sw.js'], 'sw: sha after'
+          open('sw.js','w',encoding='utf-8').write(s)
+          print('  sw.js:', len(s.encode()), 'bytes')
+          print('ALL OK')
+
+          PYEOF
+          git config user.name "jannat-bot"
+          git config user.email "jannat-bot@users.noreply.github.com"
+          git add index.html sw.js asklearn.js idx
+          git commit -m "v217: اسأل واتعلم + فهرس البحث + cache v360"
+          git push
