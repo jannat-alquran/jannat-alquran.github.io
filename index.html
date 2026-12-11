@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://sami-stats.samisaleh875.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; media-src 'self' https://*.radiojar.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://everyayah.com; connect-src 'self' https://sami-stats.samisaleh875.workers.dev https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://api.github.com https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://jannat-counter.samisaleh875.workers.dev https://quranenc.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><script>(function(){try{localStorage.removeItem('vc_owner')}catch(e){}try{var p=new URLSearchParams(location.search);if(p.has('owner')){p.delete('owner');var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}})();</script><script>try{if(localStorage.getItem("th")=="d"){var s=document.createElement("style");s.textContent="html{background:#0b1d27}";document.head.appendChild(s)}}catch(e){}</script><script>
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://sami-stats.samisaleh875.workers.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; media-src 'self' https://*.radiojar.com https://backup.qurango.net https://cdn.mp3quran.net https://www.mp3quran.net https://everyayah.com; connect-src 'self' https://sami-stats.samisaleh875.workers.dev https://api.alquran.cloud https://api.aladhan.com https://geocoding-api.open-meteo.com https://cdn.jsdelivr.net https://api.github.com https://www.mp3quran.net https://cdn.mp3quran.net https://backup.qurango.net https://jannat-counter.samisaleh875.workers.dev https://quranenc.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><script>(function(){try{localStorage.removeItem('vc_owner')}catch(e){}try{var p=new URLSearchParams(location.search);if(p.has('owner')){p.delete('owner');var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}}catch(e){}})();</script><script>try{if(localStorage.getItem("th")=="d"){var s=document.createElement("style");s.textContent="html{background:#0b1d27}";document.head.appendChild(s)}}catch(e){}</script><script>
 /* v179: one network layer - bundled local data first, then network, then the offline cache as a fallback */
 (function(){
 var P='jqc:',IX='jqc_ix',MAX=2500000;
@@ -4556,9 +4556,9 @@ function t3compare(text) {
 }
 /* ---------- on-device models ---------- */
 var T3M = {
-  CDN: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js',
-  CDN2: 'https://unpkg.com/@huggingface/transformers@4.3.2/dist/transformers.min.js',
-  CDN3: 'https://esm.sh/@huggingface/transformers@4.3.2',
+  LIB: '/m2/vendor/tf.min.js.gz',
+  WMS: '/m2/vendor/ort-wasm-simd-threaded.asyncify.mjs',
+  WMW: '/m2/vendor/ort-wasm-simd-threaded.asyncify.wasm',
   MIRROR: 'https://hf-mirror.com/',
   MODELS: {
     base: { id: 'Mustanad/whisper-base-ar-quran-onnx', dtype: 'q8', size: '١٠٢' },
@@ -4582,22 +4582,31 @@ var T3M = {
         if (t > 0) { T3.loadPct = Math.round(100 * l / t); t3prog(T3.loadPct, 'بنحمّل النموذج: ' + T3.loadPct + '%'); }
       }
     };
-    var libs = [T3M.CDN2, T3M.CDN3, T3M.CDN];
-    function tryLib(i) {
-      if (i >= libs.length) { var e = new Error('lib'); e.stage = 'lib'; return Promise.reject(e); }
-      return import(libs[i]).catch(function (e) {
-        try { console.warn('tasmi3 lib fail', libs[i], e); } catch (_) {}
-        return tryLib(i + 1);
-      });
+    async function tryLib() {
+      try {
+        var r = await fetch(T3M.LIB);
+        if (!r.ok) { var e1 = new Error('HTTP ' + r.status); e1.stage = 'lib'; throw e1; }
+        var buf = await r.arrayBuffer();
+        var txt;
+        if (typeof DecompressionStream === 'function') {
+          txt = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+        } else {
+          var e2 = new Error('DecompressionStream'); e2.stage = 'lib'; throw e2;
+        }
+        var u = URL.createObjectURL(new Blob([txt], { type: 'text/javascript' }));
+        var m = await import(u);
+        URL.revokeObjectURL(u);
+        return m;
+      } catch (e) {
+        try { console.warn('tasmi3 lib fail', T3M.LIB, e); } catch (_) {}
+        var err = new Error('lib'); err.stage = 'lib'; throw err;
+      }
     }
-    var start = T3M.lib ? Promise.resolve(T3M.lib) : tryLib(0).then(function (lib) {
+    var start = T3M.lib ? Promise.resolve(T3M.lib) : tryLib().then(function (lib) {
       T3M.lib = lib;
       lib.env.allowLocalModels = false;
       lib.env.useBrowserCache = true;
-      try {
-        var ORT = 'https://unpkg.com/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/';
-        lib.env.backends.onnx.wasm.wasmPaths = { mjs: ORT + 'ort-wasm-simd-threaded.asyncify.mjs', wasm: ORT + 'ort-wasm-simd-threaded.asyncify.wasm' };
-      } catch (e) { try { console.warn('wasmPaths', e); } catch (_) {} }
+      try { lib.env.backends.onnx.wasm.wasmPaths = { mjs: T3M.WMS, wasm: T3M.WMW }; } catch (e) { try { console.warn('wasmPaths', e); } catch (_) {} }
       return lib;
     });
     function makePipe(lib, host) {
@@ -4821,7 +4830,7 @@ function t3onbtn() {
         var mm = (T3M.MODELS && T3M.MODELS[key]) || { size: '' };
         var pct = T3.loadPct || 0;
         if (err && err.stage === 'lib') {
-          t3msg('مكتبة التشغيل نفسها مش اتحملت من الشبكة (ملف صغير ٦٠٠ كيلو). دوس الزر تاني — ولو فضلت المشكلة، النت عندك بيمنع التحميل من السيرفرات دي، جرّب على واي فاي أو شبكة تانية.');
+          t3msg('ملف مكتبة التشغيل مش اتحمّل من الموقع نفسه (m2/vendor/tf.min.js.gz). الملف ده من عندنا مش من سيرفر برّه، فالمشكلة في النشر أو في المتصفح مش في نتك. جرّب تحديث الصفحة مرة، ولو فضلت قولّي.');
         } else if (pct > 0 && pct < 100) {
           t3msg('الموديل محتاج ينزل ' + mm.size + ' ميجا، والنت قطع عند ' + pct + '%. جرّب تاني على واي فاي — التحميل بيبدأ من الأول. ولو مساحة الجهاز قليلة، اختار النسخة الأصغر أو استخدم «التسميع السريع».');
         } else {
