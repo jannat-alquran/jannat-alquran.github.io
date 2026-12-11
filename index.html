@@ -4581,7 +4581,7 @@ var T3M = {
         if (t > 0) { T3.loadPct = Math.round(100 * l / t); t3prog(T3.loadPct, 'بنحمّل النموذج: ' + T3.loadPct + '%'); }
       }
     };
-    var libs = [T3M.CDN, T3M.CDN2];
+    var libs = [T3M.CDN2, T3M.CDN];
     function tryLib(i) {
       if (i >= libs.length) { var e = new Error('lib'); e.stage = 'lib'; return Promise.reject(e); }
       return import(libs[i]).catch(function (e) {
@@ -4593,6 +4593,10 @@ var T3M = {
       T3M.lib = lib;
       lib.env.allowLocalModels = false;
       lib.env.useBrowserCache = true;
+      try {
+        var ORT = 'https://unpkg.com/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/';
+        lib.env.backends.onnx.wasm.wasmPaths = { mjs: ORT + 'ort-wasm-simd-threaded.asyncify.mjs', wasm: ORT + 'ort-wasm-simd-threaded.asyncify.wasm' };
+      } catch (e) { try { console.warn('wasmPaths', e); } catch (_) {} }
       return lib;
     });
     function makePipe(lib, host) {
