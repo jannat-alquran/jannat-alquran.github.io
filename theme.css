@@ -1,0 +1,98 @@
+/* ===== أربع لوحات لونية للموقع — ذهبي / زمردي / برونزي (الافتراضي) / سماوي ===== */
+:root[data-jqt="gold"]{
+  --t-bg1:#f7f2e6; --t-bg2:#f1e8d4; --t-accent:#7d5430; --t-accent2:#b3893f;
+  --t-ink:#2a2214; --t-muted:#6b5a41; --t-card:#fffdf7; --t-line:#e7dcc2;
+  --t-h1:#5b3d1f; --t-h2:#7d5430; --t-soft:#fbf6e9;
+}
+:root[data-jqt="emerald"]{
+  --t-bg1:#f2f6f2; --t-bg2:#e7efe8; --t-accent:#0b5a46; --t-accent2:#0d6b52;
+  --t-ink:#16241e; --t-muted:#54655c; --t-card:#ffffff; --t-line:#d9e5dc;
+  --t-h1:#073f32; --t-h2:#0b5a46; --t-soft:#eef5f0;
+}
+:root[data-jqt="bronze"]{
+  --t-bg1:#dff0f8; --t-bg2:#c9e6f2; --t-accent:#8a5a30; --t-accent2:#a8763f;
+  --t-ink:#1f2a33; --t-muted:#4d5f6b; --t-card:#fffdf8; --t-line:#dfd3c0;
+  --t-h1:#6d4526; --t-h2:#8a5a30; --t-soft:#f6f0e4;
+}
+:root[data-jqt="sky"]{
+  --t-bg1:#e6f4fd; --t-bg2:#cfe9f9; --t-accent:#17607e; --t-accent2:#1b6d8c;
+  --t-ink:#16242c; --t-muted:#4a6070; --t-card:#ffffff; --t-line:#cfe3ec;
+  --t-h1:#0f4a63; --t-h2:#17607e; --t-soft:#f0f8fd;
+}
+
+/* خلفية الصفحة والزخرفة الخفيفة */
+html{background:var(--t-bg1)!important}
+html body{
+  background-color:var(--t-bg1)!important;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'><g fill='none' stroke='%23000000' stroke-opacity='0.05' stroke-width='1.1'><path d='M90 14l14 34 34 14-34 14-14 34-14-34-34-14 34-14z'/><circle cx='90' cy='90' r='60' stroke-opacity='0.035'/></g></svg>"),
+    linear-gradient(170deg,var(--t-bg1) 0%,var(--t-bg2) 100%)!important;
+  background-size:180px 180px,100% 100%!important;
+  background-attachment:fixed,fixed!important;
+  color:var(--t-ink)!important;
+}
+html header{
+  background:linear-gradient(165deg,var(--t-h1) 0%,var(--t-h2) 60%,var(--t-accent2) 130%)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.12)!important;
+}
+html .card{background:var(--t-card)!important;border:1px solid var(--t-line)!important;box-shadow:0 8px 22px rgba(0,0,0,.05)!important}
+html .card h2,.card h3{color:var(--t-h1)!important}
+html .b{background:linear-gradient(180deg,var(--t-accent2),var(--t-accent))!important;color:#fdf9ee!important;border:1px solid rgba(255,255,255,.22)!important}
+html .b:hover{filter:brightness(1.05)}
+html .chip,.slk{background:var(--t-card)!important;border:1px solid var(--t-line)!important;color:var(--t-ink)!important}
+html .chip.on,.slk.on{background:linear-gradient(180deg,var(--t-accent2),var(--t-accent))!important;color:#fdf9ee!important;border-color:var(--t-accent2)!important}
+html input,select,textarea{background:var(--t-card)!important;border:1px solid var(--t-line)!important;color:var(--t-ink)!important}
+html .src,.src small{color:var(--t-muted)!important}
+html a{color:var(--t-accent)}
+html .jqkbar{background:var(--t-soft)!important;border-color:var(--t-line)!important}
+html .jqkgrid div{background:var(--t-soft)!important;border-color:var(--t-line)!important}
+
+
+/* الأزرار الدائرية (الأقسام) */
+html .chips button{background:var(--t-card)!important;border:1px solid var(--t-line)!important;color:var(--t-ink)!important}
+html .chips button.on,.mx-chips button.on{background:linear-gradient(180deg,var(--t-accent2),var(--t-accent))!important;color:#fdf9ee!important;border-color:var(--t-accent)!important}
+#drawer button.on,#drawer button:hover{background:var(--t-soft)!important}
+html .mx-chips button{background:var(--t-card)!important;border-color:var(--t-line)!important;color:var(--t-ink)!important}
+
+/* ===== زر اللون + لوحة الاختيار ===== */
+#jqtBtn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:0
+}
+#jqtBtn svg{width:22px;height:22px}
+#jqtSheet{position:fixed;inset:0;z-index:99998;display:none;background:rgba(10,20,26,.45);align-items:flex-end;justify-content:center}
+#jqtSheet.on{display:flex}
+#jqtBox{width:100%;max-width:520px;background:var(--t-card);border-radius:18px 18px 0 0;padding:16px 16px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+#jqtBox h3{margin:0 0 4px;font-size:20px;color:var(--t-h1)}
+#jqtBox p{margin:0 0 12px;font-size:15px;color:var(--t-muted);line-height:1.7}
+.jqtOpt{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;margin:8px 0;border-radius:14px;border:1px solid var(--t-line);background:var(--t-soft);font:inherit;font-size:18px;font-weight:700;color:var(--t-ink);cursor:pointer}
+.jqtOpt .dot{width:26px;height:26px;border-radius:50%;flex:0 0 auto;border:2px solid rgba(0,0,0,.12)}
+.jqtOpt .ck{margin-inline-start:auto;color:var(--t-accent);font-weight:800;font-size:16px}
+.jqtOpt[aria-pressed="true"]{border-color:var(--t-accent2);box-shadow:inset 0 0 0 2px rgba(0,0,0,.05)}
+#jqtClose{width:100%;margin-top:6px;padding:12px;border-radius:14px;border:1px solid var(--t-line);background:transparent;font:inherit;font-size:17px;font-weight:700;color:var(--t-muted);cursor:pointer}
+
+/* بقايا ألوان قديمة */
+html .shelf-h a,html .shelf-h h2{color:var(--t-h1)!important}
+html #pinst{color:var(--t-h1)!important}
+html .langpill,html #langbtn,html #lp{background:var(--t-card)!important;color:var(--t-accent)!important;border-color:var(--t-line)!important}
+html .ln{background:var(--t-line)!important}
+html svg.ic{color:inherit}
+
+/* ===== الوضع الليلي: لوحات اللون متلمسش الوضع الليلي ===== */
+html[data-jqdark="1"]{background:#0b1d27!important}
+html body.dark{background-image:none!important;background-color:#0b1d27!important;color:#e6f1f5!important}
+html body.dark header{background:rgba(14,35,46,.95)!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
+html body.dark .card,html body.dark .hero{background:#12303f!important;border-color:#1d4a5c!important;box-shadow:none!important}
+html body.dark .card h2,html body.dark .card h3,html body.dark .jqkbig{color:#e9f6f1!important}
+html body.dark .chips button,html body.dark .mx-chips button{background:#0e2a38!important;color:#e6f1f5!important;border-color:#2b5a70!important}
+html body.dark .chips button.on,html body.dark .mx-chips button.on{background:linear-gradient(180deg,var(--t-accent2),var(--t-accent))!important;color:#08171d!important;border-color:var(--t-accent2)!important}
+html body.dark .slk{background:#0e2a38!important;color:#cde!important;border-color:#1b4a5c!important}
+html body.dark .src,html body.dark .src small,html body.dark .jqadst{color:#9bb8c4!important}
+html body.dark input,html body.dark select,html body.dark textarea{background:#0e2a38!important;color:#e6f1f5!important;border-color:#2b5a70!important}
+html body.dark .jqkgrid div,html body.dark .jqkbar{background:#0e2a38!important;border-color:#1d4a5c!important}
+html body.dark #drawer button.on,html body.dark #drawer button:hover{background:#12303f!important}
+html body.dark .jqtOpt{background:#0e2a38!important;border-color:#1d4a5c!important;color:#e6f1f5!important}
+html body.dark #jqtBox{background:#12303f!important}
+html body.dark #jqtBox h3{color:#e9f6f1!important}
+html body.dark #jqtBox p,html body.dark #jqtClose{color:#9bb8c4!important}
