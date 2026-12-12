@@ -255,7 +255,7 @@ function addLinks(){
  var ft=document.querySelector('footer');
  if(!ft||document.getElementById('si_links'))return;
  var a=document.createElement('a');
- a.id='si_links';a.href='https://sami-links.pages.dev';a.target='_blank';a.rel='noopener';
+ a.id='si_links';a.href='https://rawabti.pages.dev/';a.target='_blank';a.rel='noopener';
  a.setAttribute('aria-label','روابطي');a.title='روابطي';
  a.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:6px auto 4px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:inherit;text-decoration:none;opacity:.85';
  a.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.5 13.4a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>';
