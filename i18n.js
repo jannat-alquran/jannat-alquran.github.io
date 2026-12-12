@@ -41,6 +41,7 @@ var D={
 "مواقع مفيدة":"Useful sites",
 "مواقع موثوقة":"Trusted sites",
 "موسوعة الشيوخ":"Scholars Encyclopedia",
+"الخطب والدروس":"Sermons and lessons",
 "افتح موسوعة الشيوخ ←":"Open the Scholars Encyclopedia ←",
 "انشر تؤجر":"Share and be rewarded",
 "شارك عبر واتساب":"Share on WhatsApp",
