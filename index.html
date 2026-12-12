@@ -1854,13 +1854,24 @@ const SRQ=['الصبر','الرحمة','الصلاة','الوالدين','الج
 let SR=[],SRT=0;
 function initSrch(){if(!$('srquick').innerHTML){$('srquick').innerHTML=SRQ.map(function(w){return '<button class="b" style="margin:3px;font-size:15px" onclick="srPick(\''+w+'\')">'+w+'</button>'}).join('')}}
 function srPick(w){$('sqi').value=w;srGo()}
+async function srSearch(kw){
+ const r=await fetch(API+'search/'+encodeURIComponent(kw)+'/all/quran-simple');
+ if(r.status===404){
+  let b=null;
+  try{const ct=String(r.headers.get('content-type')||'');if(ct.indexOf('json')>-1)b=await r.json()}catch(e){}
+  if(b&&b.code===404&&/not\s*found/i.test(String(b.status||''))&&typeof b.data==='string')return [];
+  throw 0;
+ }
+ if(!r.ok)throw 0;
+ const d=(await r.json()).data;
+ return (d&&d.matches)?d.matches:[];
+}
 async function srGo(){const kw=$('sqi').value.trim().replace(/\s+/g,' ');
  if(kw.length<2){$('srmsg').textContent='اكتب حرفين على الأقل';return}
  $('srmsg').textContent='جارٍ البحث...';$('srres').innerHTML='';
  try{uniScan(kw)}catch(e){}
- try{const d=(await j(API+'search/'+encodeURIComponent(kw)+'/all/quran-simple')).data;
-  SR=(d&&d.matches)?d.matches:[];SRT=SR.length;srShow(0);
- }catch(e){$('srmsg').textContent='تعذر البحث الآن. تحقق من الإنترنت وحاول مرة أخرى.';SR=[];SRT=0}}
+ try{SR=await srSearch(kw);SRT=SR.length;srShow(0)}
+ catch(e){$('srmsg').textContent='تعذر البحث الآن. تحقق من الإنترنت وحاول مرة أخرى.';SR=[];SRT=0}}
 function srShow(from){
  if(from===0){$('srres').innerHTML=''}
  const part=SR.slice(from,from+30);
