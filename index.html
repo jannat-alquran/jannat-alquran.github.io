@@ -457,10 +457,10 @@ html.senior .v{font-size:27px!important;line-height:2.4!important}
  <div class="src">اضغط على أي آية لتسمعها وتقرأ تفسيرها الميسر في مكانها</div>
  <div class="mus" id="text"></div>
  <div style="margin:8px 0"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.5 1.6 2.5 4.3 2.7 8H9.3c.2-3.7 1.2-6.4 2.7-8zM8 4.6C6.6 6 5.7 8.6 5.4 12H2.8A9.2 9.2 0 0 1 8 4.6zm8 0A9.2 9.2 0 0 1 21.2 12h-2.6c-.3-3.4-1.2-6-2.6-7.4zM2.8 14h2.6c.3 3.4 1.2 6 2.6 7.4A9.2 9.2 0 0 1 2.8 14zm6.5 0h5.4c-.2 3.7-1.2 6.4-2.7 8-1.5-1.6-2.5-4.3-2.7-8zm9.3 0h2.6a9.2 9.2 0 0 1-5.2 7.4c1.4-1.4 2.3-4 2.6-7.4z"/></svg> <span data-i="trL">ترجمة معاني القرآن</span>: <select id="trs" onchange="trans()"><option value="">بدون ترجمة</option><option value="en.sahih">English - Sahih International</option><option value="en.transliteration">Transliteration (نقل صوتي)</option><option value="fr.hamidullah">Français - Hamidullah</option><option value="es.cortes">Español - Cortes</option><option value="de.aburida">Deutsch - Abu Rida</option><option value="tr.diyanet">Türkçe - Diyanet</option><option value="id.indonesian">Indonesia</option><option value="ur.jalandhry">اردو - جالندھری</option><option value="ru.kuliev">Русский - Kuliev</option><option value="zh.jian">中文 - 马坚</option><option value="ja.japanese">日本語 - 日本ムスリム協会</option><option value="bn.bengali">বাংলা - মুহিউদ্দীন খান</option><option value="hi.hindi">हिन्दी - सुहेल फ़ारूक़</option><option value="sw.barwani">Kiswahili - Barwani</option><option value="fa.ansarian">فارسی - انصاریان</option></select></div><div id="trb" style="display:none;line-height:1.9;font-size:17px;background:#f4fbff;border-radius:10px;padding:8px;margin-bottom:8px"></div>
-<div id="tf"><div>التفسير: <select id="ted" onchange="tafsir()"><option value="ar.muyassar">الميسر</option><option value="ar.jalalayn">الجلالين</option><option value="ar.qurtubi">القرطبي</option><option value="ar.baghawi">البغوي</option><option value="ar.miqbas">ابن عباس (تنوير المقباس)</option></select> <b id="tn"></b></div><div id="tb"></div></div>
+<div id="tf"><div>التفسير: <select id="ted" onchange="tafsir()"><option value="ar.muyassar">الميسر</option><option value="ar.saadi">السعدي</option></select> <b id="tn"></b></div><div id="tb"></div></div>
  <div style="text-align:center;margin:8px 0"><button class="b" onclick="vimg()">صورة الآية للمشاركة</button></div>
  <div style="text-align:center"><button class="b" onclick="go(-1)">السورة السابقة</button><button class="b" onclick="go(1)">السورة التالية</button></div>
- <div class="note">النص برواية حفص (alquran.cloud) والتفاسير منها أيضاً. راجع المصحف وكتب التفسير عند الحاجة.</div></div>
+ <div class="note">النص والتفسير من ملفات الموقع نفسه (الميسر). راجع المصحف وكتب التفسير عند الحاجة.</div></div>
 </section>
 
 <section id="tafsir"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 5.5h5a3.5 3.5 0 0 1 3.5 3.5V20a3 3 0 0 0-3-3H2.5zM21.5 5.5h-5A3.5 3.5 0 0 0 13 9V20a3 3 0 0 1 3-3h5.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg> <span data-i="tafT">التفسير</span></h2>
@@ -1132,7 +1132,7 @@ function playSurah(){const r=RECS[$('rec').value];
 function go(d){const n=cur+d;if(n>=1&&n<=114)openS(n)}
 
 /* tafsir */
-const TED=[['ar.muyassar','الميسر','q'],['ar-tafsir-ibn-kathir','ابن كثير','g'],['ar-tafsir-al-tabari','الطبري','g'],['ar.jalalayn','الجلالين','a'],['ar.qurtubi','القرطبي','a'],['ar.baghawi','البغوي','a'],['ar.miqbas','ابن عباس','a']];
+const TED=[['ar.muyassar','الميسر','m'],['ar.saadi','السعدي','s']];
 const TG='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/';
 let tEd=0,tFull='',tReq=0;
 async function initT(){if(!S.length){try{S=(await j(API+'surah')).data}catch(e){$('tbody').textContent='تعذر تحميل القائمة. تأكد من الإنترنت.';return}}tafInit()}
@@ -1148,6 +1148,7 @@ async function openTaf(s,a){show('tafsir');if(!$('tsur').options.length)await in
 const QE='https://quranenc.com/api/v1/translation/sura/arabic_moyassar/';let QEC={};
 async function qeAya(su,ay){if(!QEC[su]){try{const d=await j(QE+su);QEC[su]=(d&&d.result)||[]}catch(e){QEC[su]=[]}}const r=QEC[su].filter(function(x){return +x.aya===+ay})[0];return r?clean(r.translation||''):''}
 async function tafText(i,s,a){const e=TED[i];
+ if(e[2]=='m'||e[2]=='s'){try{const d=await j('tafsir/'+e[2]+'/'+('00'+s).slice(-3)+'.json');return clean(d[String(a)]||'')}catch(x){return ''}}
  if(e[2]=='q')return await qeAya(s,a);
  if(e[2]=='a'){const d=(await j(API+'ayah/'+s+':'+a+'/'+e[0])).data;return clean(d.text||'')}
  const d=await j(TG+e[0]+'/'+s+'/'+a+'.json');return (d.text||'').trim()}
@@ -3249,7 +3250,7 @@ function render(){
   box.innerHTML=ayahHtml(ref,d[0],d[1]);done=true}).catch(function(){
   box.innerHTML=hadithHtml(hi)+'<p class="src" style="font-size:15px">تعذّر تحميل آية اليوم الآن، فعرضنا حديث اليوم بدلًا منها.</p>'})}
 window.dmRender=render;
-try{render()}catch(e){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){try{render()}catch(e){}});else try{render()}catch(e){}
 })();
 </script>
 <script>
@@ -4280,8 +4281,12 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
  function searchJson(q){var nq=normAr(q),ms=[],c=0;if(nq.length>=2){buildNX();for(var sn=1;sn<=114;sn++){var a=NX[sn]||[];for(var an=1;an<a.length;an++){if(a[an]&&a[an].indexOf(nq)>-1){c++;if(ms.length<200)ms.push({number:gIdx(sn,an)+1,text:TX[sn][an],numberInSurah:an,surah:{number:sn,name:sName(sn),englishName:SURA[sn-1].ename}})}}}}return{code:200,status:'OK',data:{count:c,matches:ms}}}
  function metaJson(){function ref(g){var f=fromG(g);return{surah:f.sn,ayah:f.an}}return{code:200,status:'OK',data:{surahs:{count:114,references:SURA.map(function(s){return{number:s.index,surah:s.index,ayah:1,name:sName(s.index),englishName:s.ename,numberOfAyahs:s.ayas,revelationType:s.type}})},pages:{count:604,references:PG.map(function(p){return ref(p.start)})},juzs:{count:30,references:JZ.map(function(j){return ref(j.start)})},hizbQuarters:{count:240,references:[]},sajdas:{count:15,references:[]}}}}
  function ayahJson(u){var m=u.match(/\/v1\/ayah\/(\d+)(?::(\d+))?\/quran-uthmani/);if(!m)return null;var sn,an;if(m[2]){sn=+m[1];an=+m[2]}else{var f=fromG(+m[1]-1);sn=f.sn;an=f.an}var o=ayahObj(sn,an);return{code:200,status:'OK',data:o}}
+ var TF={};
+ function tfFile(k,n){var key=k+n;if(!TF[key]){TF[key]=fetch('tafsir/'+k+'/'+('00'+n).slice(-3)+'.json').then(function(r){if(!r.ok)throw 0;return r.json()});TF[key].catch(function(){delete TF[key]})}return TF[key]}
  window.__jqLocalServe=function(url){
   try{
+   var mq=/quranenc\.com\/api\/v1\/translation\/sura\/arabic_moyassar\/(\d+)/.exec(url);
+   if(mq)return tfFile('m',+mq[1]).then(function(d){var a2=Object.keys(d).map(function(k){return{aya:+k,translation:d[k]}});a2.sort(function(x,y){return x.aya-y.aya});return resp({result:a2})}).catch(function(){return window.__jqNativeFetch(url)});
    if(url.indexOf('api.alquran.cloud/v1/')<0)return null;
    var m,kind=null,arg=0;
    if((m=url.match(/\/v1\/surah\/(\d+)\/quran-uthmani/))){kind='surah';arg=+m[1]}
@@ -4289,6 +4294,9 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
    else if((m=url.match(/\/v1\/page\/(\d+)\/quran-uthmani/))){kind='page';arg=+m[1]}
    else if((m=url.match(/\/v1\/juz\/(\d+)\/quran-uthmani/))){kind='juz';arg=+m[1]}
    else if((m=url.match(/\/v1\/hizbQuarter\/(\d+)\/quran-uthmani/))){kind='quarter';arg=+m[1]}
+   else if((m=url.match(/\/v1\/ayah\/(\d+):(\d+)\/editions\/quran-uthmani,ar\.(muyassar|saadi)/))){kind='tfe';arg=[+m[1],+m[2],m[3]==='saadi'?'s':'m']}
+   else if((m=url.match(/\/v1\/ayah\/(\d+):(\d+)\/ar\.(muyassar|saadi)/))){kind='tf1';arg=[+m[1],+m[2],m[3]==='saadi'?'s':'m']}
+   else if((m=url.match(/\/v1\/surah\/(\d+)\/ar\.(muyassar|saadi)/))){kind='tfs';arg=[+m[1],m[2]==='saadi'?'s':'m']}
    else if((m=url.match(/\/v1\/search\/([^\/]+)\/all\//))){kind='search';arg=decodeURIComponent(m[1])}
    else if(/\/v1\/meta/.test(url)){kind='meta'}
    else{var aj=ayahJson(url);if(aj)return Promise.resolve(resp(aj));return null}
@@ -4299,6 +4307,9 @@ setTimeout(go,900);setTimeout(go,2500);setTimeout(goN,1200);setTimeout(goN,3000)
     if(kind==='juz')return resp(juzJson(arg));
     if(kind==='quarter')return resp(quarterJson(arg));
     if(kind==='search')return resp(searchJson(arg));
+    if(kind==='tfe')return load().then(function(){return tfFile(arg[2],arg[0])}).then(function(d){return resp({code:200,status:'OK',data:[{text:TX[arg[0]][arg[1]]||''},{text:d[String(arg[1])]||''}]})});
+    if(kind==='tf1')return tfFile(arg[2],arg[0]).then(function(d){return resp({code:200,status:'OK',data:{text:d[String(arg[1])]||''}})});
+    if(kind==='tfs')return tfFile(arg[1],arg[0]).then(function(d){return resp({code:200,status:'OK',data:{number:arg[0],ayahs:Object.keys(d).map(function(k){return{numberInSurah:+k,text:d[k]}})}})});
     return resp(metaJson());
    }).catch(function(){window.__acCalls++;return window.__jqNativeFetch(url)});
   }catch(e){return null}
