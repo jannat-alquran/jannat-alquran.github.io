@@ -1121,7 +1121,7 @@ async function openS(n){cur=n;$('reader').style.display='block';$('text').textCo
  try{const d=(await j(API+'surah/'+n+'/quran-uthmani')).data;$('sname').textContent=d.name;
  let bas='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
  let t=d.ayahs.map((a,i)=>{let x=clean(a.text);if(i==0&&n!=1&&n!=9)x=x.split(' ').slice(4).join(' ');return `<span class="v" onclick="pick(${a.numberInSurah},this)">${x} <span class="num">﴿${a.numberInSurah}﴾</span></span>`}).join(' ');
- if(n!=1&&n!=9)t='<div style="text-align:center">'+bas+'</div>'+t;$('text').innerHTML=t;trans()}catch(e){$('text').textContent='تعذر التحميل'}
+ if(n!=1&&n!=9)t='<div style="text-align:center">'+bas+'</div>'+t;$('text').innerHTML=t;trans()}catch(e){JQFAIL($('text'),function(){openS(cur)})}
  $('reader').scrollIntoView({behavior:'smooth'})}
 async function trans(){const e=$('trs').value,b=$('trb');if(!e){b.style.display='none';return}
  b.style.display='block';b.dir=e=='ur.jalandhry'?'rtl':'ltr';b.textContent='...';
@@ -1273,7 +1273,7 @@ async function loadRuqya(){const box=$('rq');box.innerHTML='جارٍ التحم�
   let hh='<h3 style="margin:16px 0 4px">📜 أدعية الرقية الثابتة عن النبي صلى الله عليه وسلم</h3>';
   RQH.forEach(e=>{hh+='<div class="dhikr"><b>'+e[0]+'</b><div class="ayah" style="font-size:23px;text-align:right">«'+e[1]+'»</div><div class="src">'+e[2]+' — '+e[3]+'</div><details style="margin-top:6px"><summary class="src" style="cursor:pointer">نص الحديث كاملاً</summary><div class="src" style="text-align:right;line-height:2;font-size:16px;color:#33505e">'+e[4]+'</div></details></div>'});
   $('rqh').innerHTML=hh;
- }catch(e){box.innerHTML='تعذر التحميل. تحقق من الاتصال ثم أعد فتح القسم.'}}
+ }catch(e){JQFAIL(box,loadRuqya)}}
 function rqStopSeq(){if(RQS){mqStop(RQS);RQS.onended=null;RQS.onerror=null;RQS.pause();RQS=null}var b=document.getElementById('rqallb');if(b)b.textContent='تشغيل الرقية كاملة';var t=document.getElementById('rqtahb');if(t)t.textContent='تشغيل التحصين متكرراً'}
 function rqPlaySeq(list,btnId){
  if(RQS){rqStopSeq();return}
@@ -2137,7 +2137,7 @@ async function htShow(t){
   $('htm').textContent=list.length?(list.length+' حديث في «'+t+'»'):'لا توجد أحاديث لهذا الموضوع';
   Array.prototype.forEach.call(document.querySelectorAll('#htr .b'),function(btn,k){btn.setAttribute('data-t',t);btn.setAttribute('data-i',k)});
   Array.prototype.forEach.call(document.querySelectorAll('#htr .b'),function(btn){btn.onclick=function(){htCopyBtn(btn)}});
- }catch(e){$('htm').textContent='تعذر التحميل. تحقق من الإنترنت وحاول مرة أخرى.'}
+ }catch(e){JQFAIL($('htm'),function(){htShow(t)})}
 }
 function htCopyBtn(btn){
  const t=btn.getAttribute('data-t'),k=+btn.getAttribute('data-i');
@@ -5069,6 +5069,21 @@ show = function (id, pop) { _t3show(id, pop); if (id === 'tasmi3') t3init(); };
 <script>/* تشغيل كارت الأذكار وكارت الرقية عند الاقتراب من الشاشة */(function(){function vis(el,fn){if(!el)return;if(!("IntersectionObserver"in window)){try{fn()}catch(e){}return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();try{fn()}catch(x){}}})},{rootMargin:"700px 0px"});io.observe(el)}function ak(){try{window._akL=0;window.__jqAdkInj=0}catch(e){}if(typeof window.renderAK==="function"){try{window.renderAK()}catch(e){}}setTimeout(function(){var box=document.getElementById("ak");if(!box)return;if(!/جارٍ التحميل/.test(box.textContent))return;var sc=document.createElement("script");sc.src="/adhkar.js?v=ak1";sc.onload=function(){try{window._akL=0;window.renderAK()}catch(e){}};sc.onerror=function(){box.innerHTML='<a href="/adhkar.html" style="font-weight:800">افتح الأذكار كاملة ←</a>'};document.head.appendChild(sc)},2200)}function rq(){if(typeof window.loadRuqya==="function"){try{window.loadRuqya()}catch(e){}}}function start(){vis(document.getElementById("ak"),ak);vis(document.getElementById("rq"),rq)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();</script>
 
 <script>/* JQLANG_BOOT */window.addEventListener("load",function(){try{var l=localStorage.getItem("lg");if(l&&l!=="ar"&&typeof setLang==="function")setLang(l)}catch(e){}});</script>
+<script>/* JQFAIL: one honest failure box with a retry button */(function(){
+window.JQFAIL=function(el,retry){
+ if(!el) return;
+ var box=document.createElement('div');
+ box.className='jqerr';
+ box.style.cssText='text-align:center;padding:14px;border:2px solid #d97706;border-radius:14px;background:#fff8e6;color:#7a5a00;font-weight:700;line-height:1.9';
+ box.appendChild(document.createTextNode('تعذر التحميل، حاول تاني '));
+ var b=document.createElement('button');
+ b.type='button'; b.textContent='إعادة المحاولة';
+ b.style.cssText='font:inherit;font-weight:800;padding:8px 14px;border-radius:12px;border:2px solid #d97706;background:#fff;color:#7a5a00;cursor:pointer';
+ b.onclick=function(){ try{ retry&&retry(); }catch(e){ location.reload(); } };
+ box.appendChild(b);
+ el.textContent=''; el.appendChild(box);
+};
+})();</script>
 <script>/* JQWATCH v3 */(function(){
 var IDS=["ak","rq","t3v"], LIMIT=12000;
 function txt(e){return (e&&e.textContent||"").replace(/\s+/g," ").trim();}
