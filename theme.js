@@ -23,6 +23,8 @@
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H13a2 2 0 0 1 0-4h4a4 4 0 0 0 0-8h-5z"/><circle cx="7.5" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="6.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
   }
   function build(){
+    /* The site colour picker lives inside the shared «أ» control (sami-a11y.js). */
+    return;
     if(document.getElementById('jqtBtn'))return;
     var hdr=document.querySelector('header'); if(!hdr)return;
     var btn=document.createElement('button');
