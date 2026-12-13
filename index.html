@@ -1389,8 +1389,22 @@ var fl=true;var _sh=window.show;window.show=function(id){var r=_sh.apply(this,ar
 })();
 </script><script>
 function _rl(){var p=false;try{document.querySelectorAll('audio').forEach(function(a){if(!a.paused&&!a.ended)p=true})}catch(e){}if(p){setTimeout(_rl,60000)}else{location.reload()}}
-if('serviceWorker' in navigator){var _swr=false,_swp=false;try{navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swr)return;if(document.hidden){_swr=true;_rl()}_swp=true});document.addEventListener('visibilitychange',function(){if(_swp&&document.hidden&&!_swr){_swr=true;_rl()}})}catch(e){}
-window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').then(function(r){r.update();setInterval(function(){try{r.update()}catch(e){}},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)try{r.update()}catch(e){}})}).catch(function(){})}catch(e){}})}
+if('serviceWorker' in navigator){
+ var _swHad=!!navigator.serviceWorker.controller,_swr=false,_swPend=false;
+ try{
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+   if(_swr||!_swHad)return;
+   if(document.hidden){_swPend=true;return}
+   if((window.NAV||[]).length>1)return;
+   _swr=true;_rl();
+  });
+  document.addEventListener('visibilitychange',function(){
+   if(document.hidden||!_swPend)return; _swPend=false;
+   if(_swr)return; if((window.NAV||[]).length>1)return; _swr=true; _rl();
+  });
+ }catch(e){}
+ window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').then(function(r){r.update();setInterval(function(){try{r.update()}catch(e){}},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)try{r.update()}catch(e){}})}).catch(function(){})}catch(e){}})
+}
 </script>
 <a id="updb" target="_blank" rel="noopener"><span id="updt"></span><button class="x" onclick="event.preventDefault();var u=document.getElementById('updb');u.style.display='none';document.body.classList.remove('upd-on')">✕</button></a>
 <script>/* keeps --upd-h in step with the banner's real height (icons, wrapping, rotation) so the bar never covers the header */
