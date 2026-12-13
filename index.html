@@ -4382,7 +4382,7 @@ function apply(){syncRoot();
   if(extra.length&&f){for(var j=0;j<extra.length;j++)f.appendChild(extra[j])}
  } }catch(e){}
  syncChips();syncModal()}
-function pick(l){if(l!=="ar")l="ar";try{localStorage.setItem("lg",l)}catch(e){}try{window.jqLang=l}catch(e){}apply();setTimeout(apply,120);setTimeout(apply,600)}
+function pick(l){if(!l)l="ar";try{localStorage.setItem("lg",l)}catch(e){}try{window.jqLang=l}catch(e){}apply();setTimeout(apply,120);setTimeout(apply,600)}
 function build(){
  var g=document.getElementById("jqlangG");
  if(g&&!g.children.length){for(var i=0;i<LANGS.length;i++){if(!READY[LANGS[i][0]])continue;var b=document.createElement("button");b.type="button";b.setAttribute("data-l",LANGS[i][0]);b.setAttribute("lang",LANGS[i][0]);b.textContent=LANGS[i][1];b.onclick=function(){pick(this.getAttribute("data-l"));langOpen(0)};g.appendChild(b)}}
