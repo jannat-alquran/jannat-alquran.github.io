@@ -230,6 +230,8 @@ function applyZ(v,save){z=Math.min(1.8,Math.max(0.9,Math.round(v*10)/10));
  if(m)m.disabled=(z<=0.9); if(p)p.disabled=(z>=1.8);
 }
 function buildFS(){
+ /* The shared «أ» control (sami-a11y.js) owns text size across the site. */
+ return;
  if(document.getElementById('fm'))return;
  var bar=document.getElementById('si_bar');
  if(!bar||document.getElementById('si_fs'))return;
@@ -242,7 +244,7 @@ function buildFS(){
  document.getElementById('si_fsp').onclick=function(){applyZ(z+0.1,true)};
  applyZ(z,false);
 }
-if(!document.getElementById('fm'))applyZ(z,false);
+/* body zoom retired in favour of sami-a11y.js */
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buildFS);else buildFS();
 var n=0;(function t(){n++;if(!document.getElementById('si_fs')&&!document.getElementById('fm')&&n<20){buildFS();setTimeout(t,300)}})();
 }catch(e){}
