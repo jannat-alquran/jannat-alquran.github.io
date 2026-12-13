@@ -4731,9 +4731,13 @@ var T3M = {
         var wr = await T3NAT(T3M.WMW, { cache: 'no-store' });
         if (!wr.ok) throw new Error('wasm HTTP ' + wr.status);
         var wbuf = await wr.arrayBuffer();
+        lib.env.backends.onnx.wasm.numThreads = 1;
+        lib.env.backends.onnx.wasm.proxy = false;
         lib.env.backends.onnx.wasm.wasmPaths = { mjs: T3M.WMS, wasm: URL.createObjectURL(new Blob([wbuf], { type: 'application/wasm' })) };
       } catch (e) {
         try { console.warn('tasmi3 wasm fetch fail', e); } catch (_) {}
+        lib.env.backends.onnx.wasm.numThreads = 1;
+        lib.env.backends.onnx.wasm.proxy = false;
         lib.env.backends.onnx.wasm.wasmPaths = { mjs: T3M.WMS, wasm: T3M.WMW };
       }
       return lib;
