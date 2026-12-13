@@ -5069,7 +5069,44 @@ show = function (id, pop) { _t3show(id, pop); if (id === 'tasmi3') t3init(); };
 <script>/* تشغيل كارت الأذكار وكارت الرقية عند الاقتراب من الشاشة */(function(){function vis(el,fn){if(!el)return;if(!("IntersectionObserver"in window)){try{fn()}catch(e){}return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();try{fn()}catch(x){}}})},{rootMargin:"700px 0px"});io.observe(el)}function ak(){try{window._akL=0;window.__jqAdkInj=0}catch(e){}if(typeof window.renderAK==="function"){try{window.renderAK()}catch(e){}}setTimeout(function(){var box=document.getElementById("ak");if(!box)return;if(!/جارٍ التحميل/.test(box.textContent))return;var sc=document.createElement("script");sc.src="/adhkar.js?v=ak1";sc.onload=function(){try{window._akL=0;window.renderAK()}catch(e){}};sc.onerror=function(){box.innerHTML='<a href="/adhkar.html" style="font-weight:800">افتح الأذكار كاملة ←</a>'};document.head.appendChild(sc)},2200)}function rq(){if(typeof window.loadRuqya==="function"){try{window.loadRuqya()}catch(e){}}}function start(){vis(document.getElementById("ak"),ak);vis(document.getElementById("rq"),rq)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();</script>
 
 <script>/* JQLANG_BOOT */window.addEventListener("load",function(){try{var l=localStorage.getItem("lg");if(l&&l!=="ar"&&typeof setLang==="function")setLang(l)}catch(e){}});</script>
-<script>/* JQWATCH v2 */(function(){var t0={},IDS=["ak","rq","t3v"];function isStuck(e){return e&&/جارٍ التحميل|جارٍ تحميل/.test(e.textContent)&&e.textContent.length<60}function build(id,el){var box=document.createElement("div");box.className="jqerr";box.style.cssText="text-align:center;padding:14px;border:2px solid #d97706;border-radius:14px;background:#fff8e6;color:#7a5a00;font-weight:700;line-height:1.9";box.appendChild(document.createTextNode("تعذر التحميل، حاول تاني "));var b=document.createElement("button");b.type="button";b.textContent="إعادة المحاولة";b.style.cssText="font:inherit;font-weight:800;padding:8px 14px;border-radius:12px;border:2px solid #d97706;background:#fff;color:#7a5a00;cursor:pointer";b.onclick=function(){box.remove();delete t0[id];el.textContent="جارٍ التحميل...";if(id==="ak"){window._akL=0;try{window.renderAK()}catch(e){}}else if(id==="rq"){try{window.loadRuqya()}catch(e){}}else{try{location.reload()}catch(e){}}};box.appendChild(b);el.textContent="";el.appendChild(box)}function tick(){for(var i=0;i<IDS.length;i++){var id=IDS[i],e=document.getElementById(id);if(!e)continue;if(!isStuck(e)){delete t0[id];continue}if(!t0[id]){t0[id]=Date.now();continue}if(Date.now()-t0[id]<12000)continue;if(e.querySelector(".jqerr"))continue;build(id,e)}}try{console.log("[jqwatch] armed");setInterval(function(){console.log("[jqwatch] tick");tick()},2000)}catch(e){console.log("[jqwatch] fail",e)}})();</script>
+<script>/* JQWATCH v3 */(function(){
+var IDS=["ak","rq","t3v"], LIMIT=12000;
+function txt(e){return (e&&e.textContent||"").replace(/\s+/g," ").trim();}
+function isPh(e){var t=txt(e); if(!t) return true; return (/جارٍ التحميل|جارٍ تحميل|جاري التحميل|جاري تحميل|loading/i.test(t)&&t.length<90);}
+function isReal(e){ if(!e||e.querySelector(".jqerr")) return false; var t=txt(e); return t.length>=20 && !isPh(e); }
+function build(id,el){
+ var box=document.createElement("div");
+ box.className="jqerr";
+ box.style.cssText="text-align:center;padding:14px;border:2px solid #d97706;border-radius:14px;background:#fff8e6;color:#7a5a00;font-weight:700;line-height:1.9";
+ box.appendChild(document.createTextNode("تعذر التحميل، حاول تاني "));
+ var b=document.createElement("button");
+ b.type="button"; b.textContent="إعادة المحاولة";
+ b.style.cssText="font:inherit;font-weight:800;padding:8px 14px;border-radius:12px;border:2px solid #d97706;background:#fff;color:#7a5a00;cursor:pointer";
+ b.onclick=function(){
+   box.remove();
+   el.dataset.t0=String(Date.now());          /* new user-initiated attempt: fresh window */
+   el.textContent="جارٍ التحميل...";
+   if(id==="ak"){window._akL=0;try{window.renderAK()}catch(e){}}
+   else if(id==="rq"){try{window.loadRuqya()}catch(e){}}
+   else{try{location.reload()}catch(e){}}
+ };
+ box.appendChild(b);
+ el.textContent=""; el.appendChild(box);
+}
+function tick(){
+ for(var i=0;i<IDS.length;i++){
+  var id=IDS[i], e=document.getElementById(id);
+  if(!e) continue;
+  if(isReal(e)){ if(e.dataset.t0) delete e.dataset.t0; continue; }   /* real content arrived */
+  if(!isPh(e)) continue;                                            /* unknown state: leave the clock alone */
+  if(!e.dataset.t0) e.dataset.t0=String(Date.now());                 /* stamp ONCE, never reset */
+  if(e.querySelector(".jqerr")) continue;
+  if(Date.now()-Number(e.dataset.t0)<LIMIT) continue;
+  build(id,e);
+ }
+}
+try{console.log("[jqwatch] armed v3");setInterval(function(){tick()},2000)}catch(e){console.log("[jqwatch] fail",e)}
+})();</script>
 </body></html>
 
 
