@@ -881,7 +881,7 @@ html.senior .v{font-size:27px!important;line-height:2.4!important}
 
 <script>
 const SITE='https://jannat-alquran.github.io/';
-const API='https://api.alquran.cloud/v1/',HAD='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
+const API='https://api.alquran.cloud/v1/',HAD='had/';
 const $=id=>document.getElementById(id);
 const tabs=[['home','🏠','الرئيسية'],['prayer','🕌','مواقيت الصلاة والقبلة'],['quran','📖','المصحف الشريف'],['search','🔎','البحث'],['fatwa','⚖','الفتاوى'],['htopic','📜','حديث حسب الموضوع'],['quiz','❓','اختبارات ومعلومات'],['qaall','❓','أسئلة وأجوبة'],['ramadan','🌙','رمضان'],['hijri','📅','التاريخ الهجري'],['radio','📻','الإذاعة'],['tafsir','📚','التفسير'],['hadith','📜','الحديث'],['adhkar','📿','الأذكار'],['asma','🌟','أسماء الله الحسنى ومعانيها'],['tasbeeh','🔢','السبحة'],['ruqya','🛡️','الرقية'],['kids','👶','ركن الأطفال'],['lib','📚','المكتبات الكبرى'],['heritage','🏺','التراث المصري'],['zakat','💰','حاسبة الزكاة'],['sites','🌐','مواقع مفيدة'],['rights','©','المصادر والحقوق']];
 const SITES=[
@@ -1203,7 +1203,7 @@ let HN=null;
 function initH(){hsel().then(function(){try{showH(0)}catch(e){}})}
 async function hsel(){const c=$('hc').value;$('hb').style.display='none';
  $('hnum').style.display=c=='bukhari'?'inline-block':'none';$('hnw').style.display=c=='bukhari'?'none':'inline';
- if(c!='bukhari'){$('hn').innerHTML='<option>...</option>';try{HN=(await j(HAD+'ara-'+c+'.json')).hadiths.filter(h=>h.text);
+ if(c!='bukhari'){$('hn').innerHTML='<option>...</option>';try{HN=(await j(HAD+c+'.json')).hadiths.filter(h=>h.text);
   $('hn').innerHTML=HN.map((h,i)=>`<option value="${i}">حديث ${h.hadithnumber}</option>`).join('')}catch(e){$('hn').innerHTML='<option>تعذر التحميل</option>'}}}
 function hbox(t,n,src,grade){
  const b=$('hb');b.style.display='block';
@@ -1212,11 +1212,17 @@ function hbox(t,n,src,grade){
  if(grade&&String(grade).trim()) html+='<div class="hgrade"><b>درجة الحديث:</b> '+grade+'</div>';
  html+='<div class="hnote">نص الحديث منقول كما هو من المصدر، وأي حكم على الحديث مكتوب في سطر «درجة الحديث» لو موجود.</div>';
  b.innerHTML=html}
+var HSZ=200,HSC={};
+async function hGet(b,n){if(!(n>0)||n>7600)return null;var s=Math.floor(n/HSZ)*HSZ,k=b+'/'+s;if(!HSC[k]){var d=await j(HAD+b+'/s'+s+'.json');HSC[k]=d.hadiths||[]}
+ var a=HSC[k];for(var i=0;i<a.length;i++){if(String(a[i].hadithnumber)===String(n))return a[i]}return null}
 async function showH(n){const c=$('hc').value;
  if(c!='bukhari'){if(!HN)return;const h=HN[n!=null?n:$('hn').value];if(h)hbox(h.text,h.hadithnumber,c=='nawawi'?'الأربعون النووية':'الأحاديث القدسية',(h.grades&&h.grades[0]&&h.grades[0].grade)||'');return}
  const num=n||+$('hnum').value;if(!num)return;
- try{const d=await j(HAD+'ara-bukhari/'+num+'.json');const h=d.hadiths[0];hbox(h.text,num,'صحيح البخاري',(h.grades&&h.grades[0]&&h.grades[0].grade)||'')}catch(e){hbox('تعذر التحميل أو الرقم غير موجود','','')}}
-function randH(){const c=$('hc').value;if(c=='bukhari')showH(1+Math.floor(Math.random()*7000));else if(HN)showH(Math.floor(Math.random()*HN.length))}
+ try{const h=await hGet('bukhari',num);if(!h||!h.text)throw 0;hbox(h.text,h.hadithnumber,'صحيح البخاري',(h.grades&&h.grades[0]&&h.grades[0].grade)||'')}catch(e){hbox('الرقم غير موجود في النسخة المحلية من الكتاب','','')}}
+async function randH(){const c=$('hc').value;if(c=='bukhari'){
+ try{const s=Math.floor(Math.random()*38)*200;const d=await j(HAD+'bukhari/s'+s+'.json');const a=(d.hadiths||[]).filter(h=>h.text);if(!a.length)return;
+  const h=a[Math.floor(Math.random()*a.length)];hbox(h.text,h.hadithnumber,'صحيح البخاري',(h.grades&&h.grades[0]&&h.grades[0].grade)||'')}catch(e){}
+ }else if(HN)showH(Math.floor(Math.random()*HN.length))}
 /* adhkar */
 function akEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function akLoad(g,c){try{const a=JSON.parse(localStorage.getItem('akp:'+g+':'+c)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -2111,7 +2117,7 @@ function initHT(){
 }
 async function htOne(b,n){
  const key=b+n; if(HTC[key])return HTC[key];
- const d=await j(HAD+'ara-'+b+'/'+n+'.json'); const h=(d.hadiths||[])[0]; if(!h||!h.text)throw 0;
+ const h=await hGet(b,n); if(!h||!h.text)throw 0;
  HTC[key]=h.text; return h.text;
 }
 async function htShow(t){
