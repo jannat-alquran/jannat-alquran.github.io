@@ -28,7 +28,7 @@ li b{font-size:27px;direction:ltr;flex:0 0 auto}
 .lock{text-align:center;font-size:23px;padding:70px 10px}
 footer{text-align:center;font-size:15px;opacity:.55;margin-top:32px}
 </style>
-</head><body>
+<style id="jfoot-css">footer.jfoot{display:flex!important;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:24px 14px 32px;margin:26px 0 0;font-size:17px;line-height:1.9;width:100%;box-sizing:border-box}footer.jfoot>*{order:9}footer.jfoot .fapp{order:1;margin:0}footer.jfoot #sami-counter{order:2;margin:0}footer.jfoot .flinks{order:3}footer.jfoot .ded,footer.jfoot .only-ar{order:3.5}footer.jfoot .fcopy{order:4}footer.jfoot .fdl{display:inline-block;background:#0e7490;color:#fff!important;text-decoration:none;font-weight:800;border-radius:14px;padding:12px 20px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}footer.jfoot .flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 0;font-weight:700;font-size:17px}footer.jfoot .flinks a{color:#0e7490;text-decoration:none;padding:7px 9px;white-space:nowrap}footer.jfoot .flinks a:not(:last-child)::after{content:"·";color:#8fb3bd;margin-inline-start:14px;font-weight:400}footer.jfoot .fcopy{font-size:16px;opacity:.85}html[data-theme="dark"] footer.jfoot .flinks a{color:#7fd3e3}html[data-theme="dark"] footer.jfoot .fdl{background:#12586a;color:#eaf6f9!important}@media(max-width:400px){footer.jfoot .flinks{font-size:16px}footer.jfoot .flinks a{padding:7px 6px}footer.jfoot .flinks a:not(:last-child)::after{margin-inline-start:9px}footer.jfoot .fdl{font-size:17px;padding:11px 16px}}</style></head><body>
 <div class="wrap">
 <div id="lock" class="lock">هذه الصفحة خاصة.</div>
 <div id="app" hidden>
@@ -42,7 +42,7 @@ footer{text-align:center;font-size:15px;opacity:.55;margin-top:32px}
 <h2>تحميلات كل ملف</h2>
 <ul id="files"><li>…</li></ul>
 <p class="note">الزائر يُحسب مرة واحدة في اليوم: بصمة مشفّرة تُبنى من الشبكة والمتصفح ولا يُخزَّن منها عنوان IP. الروبوتات وأدوات الفحص لا تُحسب، وفتح هذه الصفحة نفسها لا يُحسب.</p>
-<footer>جنة القرءان — صفحة خاصة</footer>
+<footer class="jfoot" id="foot"><div class="fapp"><a class="fdl" href="https://github.com/jannat-alquran/jannat-alquran.github.io/releases/download/v1.5/Jannat-Alquran-1.5.apk" rel="noopener">⬇ تحميل تطبيق جنة القرءان (APK)</a></div><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/contact.html">اتصل بنا</a><a id="si_links" href="https://rawabti.pages.dev/" target="_blank" rel="noopener" aria-label="روابطي" title="روابطي">روابطي</a></nav><div class="fcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div></footer>
 </div>
 </div>
 <script>
@@ -81,4 +81,5 @@ fetch('https://api.github.com/repos/jannat-alquran/jannat-alquran.github.io/rele
 })();
 </script>
 <script defer src="/qfont.js"></script>
+<script defer src="https://sami-stats.samisaleh875.workers.dev/c.js?site=jannat"></script>
 </body></html>
