@@ -1006,11 +1006,13 @@ const dstr=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'-
 function praySafe(lat,lng,method){try{return window.prayLocal(lat,lng).data}catch(e){return j('https://api.aladhan.com/v1/timings/'+dstr()+'?latitude='+lat+'&longitude='+lng+(method?'&method='+method:'')).then(function(r){return r.data})}}
 async function getP(){const c=$('pc').value.trim(),k=$('pk').value.trim();if(!c){$('pmsg').textContent=L('errcity')||'اكتب اسم المدينة والدولة بالإنجليزية';return}
  $('pmsg').textContent=L('loading')||'جارٍ التحميل...';const m=$('pm').value;
+ var lc=null;try{lc=window.cityFind?window.cityFind(c):null}catch(e){}
+ if(lc){try{const d0=await praySafe(lc.latitude,lc.longitude,m);d0.meta.latitude=lc.latitude;d0.meta.longitude=lc.longitude;d0.meta.city=lc.name;try{localStorage.setItem('pl',JSON.stringify({c:c,k:k,m:m}))}catch(e){}renderP(d0);return}catch(e){}}
  try{const g=(await j('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(c)+'&count=10&language=en&format=json')).results||[];
   const kk=k.toLowerCase();const r=g.find(x=>kk&&x.country&&x.country.toLowerCase()==kk)||g.find(x=>kk&&x.country&&(x.country.toLowerCase().includes(kk)||kk.includes(x.country.toLowerCase())))||g[0];if(!r)throw 0;
   const d=await praySafe(r.latitude,r.longitude,m);
   d.meta.latitude=r.latitude;d.meta.longitude=r.longitude;
-  try{localStorage.setItem('pl',JSON.stringify({c,k,m}))}catch(e){}renderP(d)}catch(e){$('pmsg').textContent=L('errcity')||'لم أجد المدينة، تأكد من الكتابة بالإنجليزية'}}
+  try{localStorage.setItem('pl',JSON.stringify({c,k,m}))}catch(e){}renderP(d)}catch(e){$('pmsg').textContent='مش لاقي المدينة في القائمة المحلية، ومحتاج نت للبحث عنها. اكتب الاسم بالإنجليزية أو استخدم «موقعي».'}}
 function geoP(){if(!navigator.geolocation){$('pmsg').textContent=L('errloc')||'تحديد الموقع غير متاح هنا. اكتب مدينتك ودولتك';return}
  $('pmsg').textContent=L('loading')||'جارٍ التحميل...';
  navigator.geolocation.getCurrentPosition(async p=>{try{const m=$('pm').value;const d=await praySafe(p.coords.latitude,p.coords.longitude,m);d.meta.latitude=p.coords.latitude;d.meta.longitude=p.coords.longitude;renderP(d)}catch(e){$('pmsg').textContent='Error'}},
@@ -3944,6 +3946,7 @@ var tries=0;
  });
 })();
 </script>
+<script src="cities.js?v=1"></script>
 <script src="prayer-local.js?v=1"></script>
 <script src="nav.js" defer></script>
 <style>.nav4h{opacity:0!important;pointer-events:none!important}</style><script>/* v193: keep the side nav cluster from covering text */(function(){var lastY=window.scrollY||0,tid=null;function small(){return window.innerWidth<=560}function get(){return document.querySelector('.nav4')}function setHide(h){var n=get();if(!n)return;if(h)n.classList.add('nav4h');else n.classList.remove('nav4h')}function onScroll(){var y=window.scrollY||0;if(small()){if(y<lastY-8){setHide(false);clearTimeout(tid);tid=setTimeout(function(){setHide(true)},2600)}else if(y>lastY+8){setHide(true);clearTimeout(tid)}}else{if(y>lastY+8)setHide(true);else if(y<lastY-8)setHide(false)}lastY=y}function init(){var n=get();if(!n)return;n.style.transition='opacity .25s ease';if(small())setHide(true);window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){if(!small())setHide(false)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1500)})();</script><style>.jqarw{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang="en"] .jqarw{transform:scaleX(-1)}.jqtri{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:currentColor}</style>
