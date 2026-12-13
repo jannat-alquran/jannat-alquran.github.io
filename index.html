@@ -481,7 +481,7 @@ html.senior .v{font-size:27px!important;line-height:2.4!important}
  <input id="pc" placeholder="City" data-ip="city" style="width:46%"><input id="pk" placeholder="Country" data-ip="country" style="width:46%">
  <select id="pm"><option value="">Auto</option><option value="5">Egyptian General Authority</option><option value="4">Umm Al-Qura (Makkah)</option><option value="3">Muslim World League</option><option value="2">ISNA (North America)</option><option value="1">Karachi</option><option value="13">Diyanet (Turkey)</option><option value="11">MUIS (Singapore)</option><option value="12">UOIF (France)</option><option value="20">KEMENAG (Indonesia)</option></select>
  <button class="b" onclick="getP()" data-i="pshow">عرض المواقيت</button><button class="b" onclick="geoP()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg> <span data-i="pgeo">موقعي</span></button>
- <div id="pmsg" class="src"></div><div class="pt" id="ptimes"></div><div id="pnext" class="src"></div>
+ <div id="pmsg" class="src"></div><div class="pt" id="ptimes"></div><p class="src" id="pnote" style="display:none;margin-top:8px">المواقيت محسوبة فلكيًا داخل الموقع بطريقة الهيئة المصرية العامة للمساحة (الفجر ١٩.٥° والعشاء ١٧.٥°). أي فرق دقيقة أو دقيقتين عن مسجدك بيرجع لتقويم المسجد.</p><div id="pnext" class="src"></div>
  <h2 style="font-size:20px"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 5.5l-2 5.5-5.5 2 2-5.5zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg> <span data-i="qibla">اتجاه القبلة</span></h2><div id="qar"><i id="qarr"></i></div><div id="qd" class="src"></div>
  <div class="note" data-i="pnote">المواقيت من واجهة Aladhan المجانية حسب طريقة الحساب المختارة. اختر الطريقة المعتمدة في بلدك. تحقق من التقويم المحلي.</div></div></div><div class="card" id="fastc"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.5a7.2 7.2 0 0 0 11 11z"/></svg> <span data-i="fsT">الصيام التطوعي</span></h2><div id="fsb"></div></div></section>
 <section id="radio"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.8 5.2l10 3-.3 1.3H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h9.7L6.2 6.6zM7.5 18.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm9.5-5h4v2h-4z"/></svg> <span data-i="radioT">البث الصوتي المباشر</span></h2>
@@ -1003,20 +1003,21 @@ function toggleTheme(){const d=document.body.classList.toggle('dark');const tb=$
 /* prayer */
 let PD=null;
 const dstr=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear()};
+function praySafe(lat,lng,method){try{return window.prayLocal(lat,lng).data}catch(e){return j('https://api.aladhan.com/v1/timings/'+dstr()+'?latitude='+lat+'&longitude='+lng+(method?'&method='+method:'')).then(function(r){return r.data})}}
 async function getP(){const c=$('pc').value.trim(),k=$('pk').value.trim();if(!c){$('pmsg').textContent=L('errcity')||'اكتب اسم المدينة والدولة بالإنجليزية';return}
  $('pmsg').textContent=L('loading')||'جارٍ التحميل...';const m=$('pm').value;
  try{const g=(await j('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(c)+'&count=10&language=en&format=json')).results||[];
   const kk=k.toLowerCase();const r=g.find(x=>kk&&x.country&&x.country.toLowerCase()==kk)||g.find(x=>kk&&x.country&&(x.country.toLowerCase().includes(kk)||kk.includes(x.country.toLowerCase())))||g[0];if(!r)throw 0;
-  const d=(await j('https://api.aladhan.com/v1/timings/'+dstr()+'?latitude='+r.latitude+'&longitude='+r.longitude+(m?'&method='+m:''))).data;
+  const d=await praySafe(r.latitude,r.longitude,m);
   d.meta.latitude=r.latitude;d.meta.longitude=r.longitude;
   try{localStorage.setItem('pl',JSON.stringify({c,k,m}))}catch(e){}renderP(d)}catch(e){$('pmsg').textContent=L('errcity')||'لم أجد المدينة، تأكد من الكتابة بالإنجليزية'}}
 function geoP(){if(!navigator.geolocation){$('pmsg').textContent=L('errloc')||'تحديد الموقع غير متاح هنا. اكتب مدينتك ودولتك';return}
  $('pmsg').textContent=L('loading')||'جارٍ التحميل...';
- navigator.geolocation.getCurrentPosition(async p=>{try{const m=$('pm').value;const d=(await j('https://api.aladhan.com/v1/timings/'+dstr()+'?latitude='+p.coords.latitude+'&longitude='+p.coords.longitude+(m?'&method='+m:''))).data;d.meta.latitude=p.coords.latitude;d.meta.longitude=p.coords.longitude;renderP(d)}catch(e){$('pmsg').textContent='Error'}},
+ navigator.geolocation.getCurrentPosition(async p=>{try{const m=$('pm').value;const d=await praySafe(p.coords.latitude,p.coords.longitude,m);d.meta.latitude=p.coords.latitude;d.meta.longitude=p.coords.longitude;renderP(d)}catch(e){$('pmsg').textContent='Error'}},
  ()=>{$('pmsg').textContent=L('errloc')||'تحديد الموقع محجوب هنا. اكتب مدينتك ودولتك'},{timeout:10000})}
 const PR=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
 const pname=k=>(LG=='ar'?PN.ar[k]:I[LG][k]);
-function renderP(d){PD=d;$('pmsg').textContent='';const t=d.timings;
+function renderP(d){PD=d;$('pmsg').textContent='';const t=d.timings;var _pn=document.getElementById('pnote');if(_pn)_pn.style.display='block';
  $('ptimes').innerHTML=PR.map(k=>`<div id="p_${k}"><b>${pname(k)}</b><span>${t[k].slice(0,5)}</span></div>`).join('');
  const h=d.date.hijri;$('hj').textContent=(LG=='ar'?h.weekday.ar+' ':'')+h.day+' '+(LG=='ar'?h.month.ar:h.month.en)+' '+h.year+'\u00A0هـ'+' • '+d.meta.timezone;
  let nowM;try{const f=new Intl.DateTimeFormat('en-GB',{timeZone:d.meta.timezone,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');nowM=+f[0]*60+ +f[1]}catch(e){const n=new Date();nowM=n.getHours()*60+n.getMinutes()}
@@ -3943,6 +3944,7 @@ var tries=0;
  });
 })();
 </script>
+<script src="prayer-local.js?v=1"></script>
 <script src="nav.js" defer></script>
 <style>.nav4h{opacity:0!important;pointer-events:none!important}</style><script>/* v193: keep the side nav cluster from covering text */(function(){var lastY=window.scrollY||0,tid=null;function small(){return window.innerWidth<=560}function get(){return document.querySelector('.nav4')}function setHide(h){var n=get();if(!n)return;if(h)n.classList.add('nav4h');else n.classList.remove('nav4h')}function onScroll(){var y=window.scrollY||0;if(small()){if(y<lastY-8){setHide(false);clearTimeout(tid);tid=setTimeout(function(){setHide(true)},2600)}else if(y>lastY+8){setHide(true);clearTimeout(tid)}}else{if(y>lastY+8)setHide(true);else if(y<lastY-8)setHide(false)}lastY=y}function init(){var n=get();if(!n)return;n.style.transition='opacity .25s ease';if(small())setHide(true);window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){if(!small())setHide(false)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,1500)})();</script><style>.jqarw{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[lang="en"] .jqarw{transform:scaleX(-1)}.jqtri{display:inline-block;width:1em;height:1em;vertical-align:-.15em;fill:currentColor}</style>
 <script>/* v194: text arrows/triangles become inline SVG (no font glyphs) */
