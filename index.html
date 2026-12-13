@@ -1208,7 +1208,7 @@ async function hsel(){const c=$('hc').value;$('hb').style.display='none';
 function hbox(t,n,src,grade){
  const b=$('hb');b.style.display='block';
  var html='<div class="hmatn">'+t+'</div>';
- html+='<div class="htakhrij">رواه: '+src+(n?' — رقم '+n:'')+'</div>';
+ html+='<div class="htakhrij">المصدر: '+src+(n?' — رقم '+n:'')+'</div>';
  if(grade&&String(grade).trim()) html+='<div class="hgrade"><b>درجة الحديث:</b> '+grade+'</div>';
  html+='<div class="hnote">نص الحديث منقول كما هو من المصدر، وأي حكم على الحديث مكتوب في سطر «درجة الحديث» لو موجود.</div>';
  b.innerHTML=html}
