@@ -270,7 +270,7 @@ var n=0;(function t(){n++;if(!document.getElementById('si_links')&&n<25){addLink
 })();
 
 /* Jannat: load shared UI scripts on every page (i18n + fixed nav buttons) */
-(function(){try{if(window.__jqLoader)return;window.__jqLoader=1;var a=['i18n.js','nav.js'];for(var i=0;i<a.length;i++){if(document.querySelector('script[src="'+a[i]+'"]'))continue;var s=document.createElement('script');s.src=a[i];s.defer=1;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(window.__jqLoader)return;window.__jqLoader=1;var a=['/i18n.js','/nav.js'];for(var i=0;i<a.length;i++){if(document.querySelector('script[src="'+a[i]+'"]'))continue;var s=document.createElement('script');s.src=a[i];s.defer=1;document.head.appendChild(s)}}catch(e){}})();
 
 /* Jannat: turquoise palette restored */
 (function(){try{var s=document.createElement('style');s.id='jq_turq';s.textContent=":root{--g:#0e7490;--g2:#1595a8;--jq-green:#0e7490;--jq-green-d:#0a4f5c;--si:#0e7490;--si2:#1595a8}.brand,a.brand{color:#0e7490!important}.bprimary{background:#0e7490!important;border-color:#0e7490!important}.nav a{border-color:#cfe8ee!important}.nav a:hover{background:#eef8fa!important;color:#0e7490!important}.card h1,.card h2{color:#0e7490!important}footer a,.ded a{color:#0e7490!important}";document.head.appendChild(s)}catch(e){}})();
