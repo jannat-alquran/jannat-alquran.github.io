@@ -54,7 +54,7 @@
   }
 
   function init() {
-    fetch('qa.json?v=1').then(function (r) { return r.json(); }).then(function (d) {
+    fetch('/qa.json?v=1').then(function (r) { return r.json(); }).then(function (d) {
       DATA = d;
       renderChips();
       render();

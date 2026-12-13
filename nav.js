@@ -110,7 +110,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
   var s=curS||surahNo();
   if(cache[s]){paint();return}
   tx.textContent='…';
-  fetch('tafsir/'+(ed==='s'?'s':'m')+'/'+pad3(s)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){cache[s]=d;paint()}).catch(function(){tx.textContent=en()?'Could not load the tafsir':'تعذر تحميل التفسير';more.style.display='none'})
+  fetch('/tafsir/'+(ed==='s'?'s':'m')+'/'+pad3(s)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){cache[s]=d;paint()}).catch(function(){tx.textContent=en()?'Could not load the tafsir':'تعذر تحميل التفسير';more.style.display='none'})
  }
  function open(a){
   var s=surahNo();
@@ -317,7 +317,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
 (function(){
  if(window.__jqMsq2)return; window.__jqMsq2=1;
  var NAME_AR='أسئلة وأجوبة', NAME_EN='Questions & Answers';
- var SRC='qa.json?v=20261208a', PAGE=20, TESTN=10;
+ var SRC='/qa.json?v=20261208a', PAGE=20, TESTN=10;
  var DATA=[], state={cat:'all', q:'', shown:PAGE, mode:'bank'}, loadState='loading';
  var CAT_ORDER=['العقيدة','الطهارة','الصلاة','الزكاة','الصوم','الحج','الأيمان والنذور','الأسرة','المعاملات','الأخلاق','القرآن والتفسير','الحديث','السيرة','الدعاء والذكر','الأنبياء','الصحابة','الملائكة','يوم القيامة','العبادات','الكعبة والحرم'];
  var CAT_EN={'العقيدة':'Creed','الطهارة':'Purification','الصلاة':'Prayer','الزكاة':'Zakat','الصوم':'Fasting','الحج':'Hajj','الأيمان والنذور':'Oaths and vows','الأسرة':'Family','المعاملات':'Dealings','الأخلاق':'Manners','القرآن والتفسير':'Quran and tafsir','الحديث':'Hadith','السيرة':'Seerah','الدعاء والذكر':'Supplication and dhikr','الأنبياء':'Prophets','الصحابة':'The Companions','الملائكة':'The Angels','يوم القيامة':'The Day of Resurrection','العبادات':'Worship','الكعبة والحرم':'The Kaaba and the Sanctuary'};
@@ -1552,7 +1552,7 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     if (window._akL || window.__jqAdkInj) { setTimeout(function () { loadAdk(cb); }, 400); return; }
     window.__jqAdkInj = 1; window._akL = 1;
     var s = document.createElement('script');
-    s.src = 'adhkar.js';
+    s.src = '/adhkar.js';
     s.onload = function () { window._akL = 0; cb(); };
     s.onerror = function () { window._akL = 0; window.__jqAdkInj = 0; };
     document.head.appendChild(s);
@@ -1985,7 +1985,7 @@ window.__secDefV331 = 1;
     if (loading) return;
     loading = true;
     showMsg(T('جارٍ تحميل السورة…', 'Loading the surah\u2026'));
-    fetch('kids.json?v=1', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    fetch('/kids.json?v=1', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       for (var k in j) { if (j.hasOwnProperty(k) && (!D[k] || !D[k].ayahs)) D[k] = j[k]; }
       loading = false; clearMsg(); paint();
     }).catch(function () {
