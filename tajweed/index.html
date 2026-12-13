@@ -74,6 +74,9 @@ body{font-size:21px;line-height:2.05}
 .tj-opts button.no{background:#fde8e8;border-color:#d14343;color:#8f2020}
 .tj-msg{font-size:18px;font-weight:700;margin-top:10px;min-height:26px}
 .tj-src{font-size:17px;color:var(--muted);margin-top:16px}
+.tj-play{font:inherit;font-size:20px;font-weight:800;padding:12px 20px;border-radius:14px;border:2px solid var(--brand);background:#fff;color:var(--brand-d);cursor:pointer}
+.tj-play.playing{background:#0e7490;color:#fff;border-color:#0e7490}
+.tj-cred{font-size:16px;color:var(--muted);margin-top:6px}
 @media(max-width:420px){body{font-size:20px}.tj-h1{font-size:29px}.tj-ayah{font-size:24px}.tj-grid{grid-template-columns:1fr}}
 </style>
 </head><body><div class="wrap"><main>
@@ -82,7 +85,7 @@ body{font-size:21px;line-height:2.05}
     <div style="font-size:17px;color:#4a6570;margin-bottom:6px"><a href="https://jannat-alquran.github.io/" style="color:#0e7490;text-decoration:none">جنة القرءان</a> › التجويد › الباب الأول</div>
     <h1 class="tj-h1">مخارج الحروف</h1>
     <p class="tj-lead">المخرج هو المكان اللي بيتولّد منه صوت الحرف. والعلماء قسّموا مخارج الحروف إلى ستة مخارج رئيسة، وكل مخرج ليه حروفه. هنا تلاقي كل مخرج بحروفه، وكلمة مثال، وآية بالرسم العثماني، واختبار صغير بعد كل مخرج.</p>
-    <div class="tj-note">الصوت لسه مش متاح: مكان كل حرف محجوز، وهنحطه أول ما نلاقي تسجيل موثوق ومرخّص لحروف الهجاء المفردة. مفيش صوت مُصنَّع (TTS) في الموقع.</div>
+    <div class="tj-note">الصوت اللي هتسمعه هو تلاوة آية المثال بصوت قارئ حقيقي، والحرف مسموع جواها. مكان صوت الحرف المفرد محجوز وفاضي لحد ما نلاقي تسجيل مرخّص. مفيش صوت مُصنَّع (TTS) في الموقع.</div>
     <p class="tj-src">المصدر: متن الجزرية لابن الجزري (ملك عام)، والصياغة من عندنا بالفصحى البسيطة. الآيات من الرسم العثماني.</p>
   </section>
   <div class="tj-grid">
@@ -97,6 +100,8 @@ body{font-size:21px;line-height:2.05}
   <div class="tj-lbl">آية مثال بالرسم العثماني</div>
   <div class="tj-ayah" data-ayah="halq">اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ</div>
   <div class="tj-ref">البقرة ٢:٢٥٥</div>
+  <div style="margin-top:12px"><button type="button" class="tj-play" data-src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/262.mp3" data-alt="https://cdn.islamic.network/quran/audio/64/ar.alafasy/262.mp3">🔊 اسمع الحرف في الآية</button></div>
+  <div class="tj-cred">الصوت: تلاوة الآية من مشاري راشد العفاسي</div>
   <div class="tj-q"><h3>اختبر نفسك</h3><p style="margin:0 0 10px">أي حرف من الحروف دي مخرجه من وسط الحلق؟</p>
     <div class="tj-opts"><button type="button" data-ok="1">ح</button><button type="button" data-ok="0">ق</button><button type="button" data-ok="0">ف</button></div><div class="tj-msg" aria-live="polite"></div></div>
 </section><section class="tj-card" id="c-aqsa">
@@ -110,6 +115,8 @@ body{font-size:21px;line-height:2.05}
   <div class="tj-lbl">آية مثال بالرسم العثماني</div>
   <div class="tj-ayah" data-ayah="aqsa">قُلْ هُوَ اللَّهُ أَحَدٌ</div>
   <div class="tj-ref">الإخلاص ١١٢:١</div>
+  <div style="margin-top:12px"><button type="button" class="tj-play" data-src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/6222.mp3" data-alt="https://cdn.islamic.network/quran/audio/64/ar.alafasy/6222.mp3">🔊 اسمع الحرف في الآية</button></div>
+  <div class="tj-cred">الصوت: تلاوة الآية من مشاري راشد العفاسي</div>
   <div class="tj-q"><h3>اختبر نفسك</h3><p style="margin:0 0 10px">أي حرف مخرجه من أقصى اللسان؟</p>
     <div class="tj-opts"><button type="button" data-ok="1">ك</button><button type="button" data-ok="0">ج</button><button type="button" data-ok="0">ش</button></div><div class="tj-msg" aria-live="polite"></div></div>
 </section><section class="tj-card" id="c-wasat">
@@ -123,6 +130,8 @@ body{font-size:21px;line-height:2.05}
   <div class="tj-lbl">آية مثال بالرسم العثماني</div>
   <div class="tj-ayah" data-ayah="wasat">وَالشَّمْسِ وَضُحَاهَا</div>
   <div class="tj-ref">الشمس ٩١:١</div>
+  <div style="margin-top:12px"><button type="button" class="tj-play" data-src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/6044.mp3" data-alt="https://cdn.islamic.network/quran/audio/64/ar.alafasy/6044.mp3">🔊 اسمع الحرف في الآية</button></div>
+  <div class="tj-cred">الصوت: تلاوة الآية من مشاري راشد العفاسي</div>
   <div class="tj-q"><h3>اختبر نفسك</h3><p style="margin:0 0 10px">أي حرف من الحروف دي من وسط اللسان؟</p>
     <div class="tj-opts"><button type="button" data-ok="1">ش</button><button type="button" data-ok="0">ق</button><button type="button" data-ok="0">ط</button></div><div class="tj-msg" aria-live="polite"></div></div>
 </section><section class="tj-card" id="c-taraf">
@@ -136,6 +145,8 @@ body{font-size:21px;line-height:2.05}
   <div class="tj-lbl">آية مثال بالرسم العثماني</div>
   <div class="tj-ayah" data-ayah="taraf">قُلْ أَعُوذُ بِرَبِّ النَّاسِ</div>
   <div class="tj-ref">الناس ١١٤:١</div>
+  <div style="margin-top:12px"><button type="button" class="tj-play" data-src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/6231.mp3" data-alt="https://cdn.islamic.network/quran/audio/64/ar.alafasy/6231.mp3">🔊 اسمع الحرف في الآية</button></div>
+  <div class="tj-cred">الصوت: تلاوة الآية من مشاري راشد العفاسي</div>
   <div class="tj-q"><h3>اختبر نفسك</h3><p style="margin:0 0 10px">أي حرف من الحروف دي من طرف اللسان؟</p>
     <div class="tj-opts"><button type="button" data-ok="1">ت</button><button type="button" data-ok="0">م</button><button type="button" data-ok="0">ب</button></div><div class="tj-msg" aria-live="polite"></div></div>
 </section><section class="tj-card" id="c-shafatan">
@@ -149,6 +160,8 @@ body{font-size:21px;line-height:2.05}
   <div class="tj-lbl">آية مثال بالرسم العثماني</div>
   <div class="tj-ayah" data-ayah="shafatan">قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ</div>
   <div class="tj-ref">الفلق ١١٣:١</div>
+  <div style="margin-top:12px"><button type="button" class="tj-play" data-src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/6226.mp3" data-alt="https://cdn.islamic.network/quran/audio/64/ar.alafasy/6226.mp3">🔊 اسمع الحرف في الآية</button></div>
+  <div class="tj-cred">الصوت: تلاوة الآية من مشاري راشد العفاسي</div>
   <div class="tj-q"><h3>اختبر نفسك</h3><p style="margin:0 0 10px">أي حرف مخرجه من الشفتين معًا؟</p>
     <div class="tj-opts"><button type="button" data-ok="1">ب</button><button type="button" data-ok="0">ف</button><button type="button" data-ok="0">ه</button></div><div class="tj-msg" aria-live="polite"></div></div>
 </section><section class="tj-card" id="c-khayshum">
@@ -162,6 +175,8 @@ body{font-size:21px;line-height:2.05}
   <div class="tj-lbl">آية مثال بالرسم العثماني</div>
   <div class="tj-ayah" data-ayah="khayshum">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</div>
   <div class="tj-ref">الكوثر ١٠٨:١</div>
+  <div style="margin-top:12px"><button type="button" class="tj-play" data-src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/6205.mp3" data-alt="https://cdn.islamic.network/quran/audio/64/ar.alafasy/6205.mp3">🔊 اسمع الحرف في الآية</button></div>
+  <div class="tj-cred">الصوت: تلاوة الآية من مشاري راشد العفاسي</div>
   <div class="tj-q"><h3>اختبر نفسك</h3><p style="margin:0 0 10px">فين الغُنة؟</p>
     <div class="tj-opts"><button type="button" data-ok="1">في الخيشوم</button><button type="button" data-ok="0">في الشفتين</button><button type="button" data-ok="0">في الحلق</button></div><div class="tj-msg" aria-live="polite"></div></div>
 </section>
@@ -173,8 +188,10 @@ body{font-size:21px;line-height:2.05}
 </div>
 </main>
 
+<audio id="tj-au" preload="none"></audio>
 <script>
 (function(){
+ /* مكان صوت الحرف المفرد محجوز وفاضي عن قصد: مستني مصدر تسجيلات مرخّص لحروف الهجاء. ممنوع TTS وممنوع ملفات من مواقع غير مرخّصة. */
  var LOCAL={halq:"اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",aqsa:"قُلْ هُوَ اللَّهُ أَحَدٌ",wasat:"وَالشَّمْسِ وَضُحَاهَا",taraf:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ",shafatan:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",khayshum:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ"};
  var REF={halq:"2:255",aqsa:"112:1",wasat:"91:1",taraf:"114:1",shafatan:"113:1",khayshum:"108:1"};
  function strip(t){return t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/,'');}
@@ -199,6 +216,20 @@ body{font-size:21px;line-height:2.05}
   next();
  }
  try{tryApi()}catch(e){}
+ var AU=document.getElementById('tj-au');
+ function resetAll(){document.querySelectorAll('.tj-play').forEach(function(b){b.classList.remove('playing');b.textContent='🔊 اسمع الحرف في الآية';});}
+ function stopAu(){try{AU.pause();AU.currentTime=0}catch(e){}resetAll();}
+ document.querySelectorAll('.tj-play').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   if(btn.classList.contains('playing')){stopAu();return;}
+   stopAu();
+   var tried=false;
+   function play(src){ AU.src=src; AU.play().catch(function(){ if(!tried&&btn.dataset.alt){tried=true;play(btn.dataset.alt);} else {btn.textContent='الصوت مش راح يفتح، جرّب تاني';} }); }
+   btn.classList.add('playing'); btn.textContent='⏸ إيقاف';
+   play(btn.dataset.src);
+  });
+ });
+ if(AU){ AU.addEventListener('ended',function(){resetAll()}); AU.addEventListener('error',function(){var b=document.querySelector('.tj-play.playing');if(b)b.textContent='الصوت مش راح يفتح، جرّب تاني';}); }
  document.querySelectorAll('.tj-opts').forEach(function(box){
   box.addEventListener('click',function(ev){
    var b=ev.target.closest('button'); if(!b) return;
