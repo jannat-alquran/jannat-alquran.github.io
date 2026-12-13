@@ -4506,7 +4506,7 @@ function t3btn() {
   if (T3.asr) { b.textContent = 'ابدأ التسميع'; b.className = 't3big'; return; }
   if (!T3.pick) { b.textContent = 'اختار النموذج الأول'; b.className = 't3big off'; b.disabled = true; return; }
   var m = T3M.MODELS[T3.pick];
-  b.textContent = 'حمّل النموذج (' + m.size + ' ميجا) وابدأ';
+  b.textContent = 'تشغيل التسميع — تحميل ' + m.size + ' ميجا مرة واحدة';
   b.className = 't3big';
 }
 function t3prog(pct, label) {
@@ -4705,8 +4705,25 @@ var T3M = {
         var url = (typeof u === 'string') ? u : ((u && u.url) || '');
         var method = (o && o.method) || (u && u.method) || 'GET';
         if (url.indexOf(T3BASE) === 0 && method === 'GET') {
-          var blob = await T3DL.get(url, function (g, t) { t3setP(url.split('/').pop() + '@' + g, g, t); });
-          return new Response(blob);
+          var store = null;
+          try { store = await caches.open('t3model1'); } catch (e) { store = null; }
+          if (store) { try { var hit = await store.match(url); if (hit) return hit; } catch (e) {} }
+          var res = await T3NAT(url, { cache: 'no-store' });
+          if (!res.ok) return res;
+          var total = parseInt(res.headers.get('content-length') || '0', 10);
+          var reader = (res.body && res.body.getReader) ? res.body.getReader() : null;
+          if (!reader) { if (store) { try { await store.put(url, res.clone()); } catch (e) {} } return res; }
+          var chunks = [], got = 0, nm = url.split('/').pop();
+          for (;;) {
+            var step = await reader.read();
+            if (step.done) break;
+            chunks.push(step.value); got += step.value.byteLength;
+            t3setP(nm, got, Math.max(total, got));
+          }
+          var blob = new Blob(chunks, { type: res.headers.get('content-type') || 'application/octet-stream' });
+          var out = new Response(blob, { status: 200, headers: { 'content-type': blob.type } });
+          if (store) { try { await store.put(url, out.clone()); } catch (e) {} }
+          return out;
         }
         return fetch(u, o);
       };
