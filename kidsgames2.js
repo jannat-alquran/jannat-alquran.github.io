@@ -45,7 +45,7 @@
       var it = list[Math.floor(Math.random() * list.length)];
       var right = it.w.slice();
       var mixed = shuffle(right.slice());
-      box1 = box('jgo_box'); if (!box1) return;
+      box1 = box('jgo_box'); if (!box1) return; box1.hidden = false;
       var h = '<div class="jlg_q">رتّب كلمات الآية بالترتيب</div>' +
         '<div class="jgo_line" id="jgo_line"></div>' +
         '<div class="jgo_pool" id="jgo_pool">' +
@@ -91,7 +91,7 @@
       if (opts.indexOf(c) < 0) opts.push(c);
     }
     shuffle(opts);
-    box2 = box('jgw_box'); if (!box2) return;
+    box2 = box('jgw_box'); if (!box2) return; box2.hidden = false;
     var h = '<div class="jlg_q">أي كلمة تبدأ بحرف «' + WORDS[ans][0] + '»؟</div><div class="jlg_opts jgw_opts">' +
       opts.map(function (o) { return '<button type="button" class="jlg_o jgo_opt" data-o="' + o + '">' + WORDS[o][1] + '</button>'; }).join('') +
       '</div><div id="jgw_msg" class="jlg_msg"></div>';
