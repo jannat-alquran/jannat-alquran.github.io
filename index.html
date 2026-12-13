@@ -4481,14 +4481,23 @@ function t3render(st) {
   var s = t3surah(), box = $i('t3v'); if (!box) return;
   if (!s) { box.textContent = 'جارٍ تحميل نص السورة…'; return; }
   var h = '', k = 0;
+  var B4 = ['بِسْمِ', 'ٱللَّهِ', 'ٱلرَّحْمَٰنِ', 'ٱلرَّحِيمِ'].map(t3norm).join(' ');
+  function emit(w) {
+    var n = t3norm(w), c = '';
+    if (st && n) c = st[k] || 'miss';
+    h += '<span class="w ' + c + '">' + t3esc(w) + '</span> ';
+    if (n) k++;
+  }
   s.v.forEach(function (v, vi) {
+    var words = v.split(/\s+/).filter(Boolean);
+    if (vi === 0 && words.length > 4 && s.name.indexOf('الفاتحة') < 0 &&
+        words.slice(0, 4).map(t3norm).join(' ') === B4) {
+      h += '<span class="vsep">البسملة</span>';
+      words.slice(0, 4).forEach(emit);
+      words = words.slice(4);
+    }
     h += '<span class="vsep">' + t3esc(s.name) + ' — آية ' + (vi + 1) + '</span>';
-    v.split(/\s+/).forEach(function (w) {
-      var n = t3norm(w), c = '';
-      if (st && n) c = st[k] || 'miss';
-      h += '<span class="w ' + c + '">' + t3esc(w) + '</span> ';
-      if (n) k++;
-    });
+    words.forEach(emit);
   });
   box.innerHTML = h;
 }
