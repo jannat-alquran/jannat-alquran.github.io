@@ -168,6 +168,8 @@ html.bm .wrap{padding:0 10px 34px}
 (function(){
 var items=[].slice.call(document.querySelectorAll('#list .nm'));
 var q=document.getElementById('q'), cnt=document.getElementById('cnt');
+var AR='٠١٢٣٤٥٦٧٨٩';
+function num(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
 function norm(s){return (s||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}
 for(var i=0;i<items.length;i++){ items[i].dataset.s=norm(items[i].textContent); }
 function run(){
@@ -176,7 +178,7 @@ function run(){
     var ok=!v||items[i].dataset.s.indexOf(v)>=0;
     items[i].style.display=ok?'':'none'; if(ok) shown++;
   }
-  cnt.textContent = v? ('لقيت '+shown+' اسم') : ('كل الأسماء: '+items.length);
+  cnt.textContent = v? ('لقيت '+num(shown)+(shown===1?' اسم':' أسماء')) : ('كل الأسماء: '+num(items.length));
 }
 q.addEventListener('input',run);
 document.getElementById('clr').onclick=function(){ q.value=''; run(); };
