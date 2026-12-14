@@ -1054,7 +1054,7 @@ let NAV=['home'];
 function show(id,pop){if(id==='tajweed'){location.href='/tajweed/';return}if(id==='tadabbur'||id==='cards'||id==='problems'||id==='m3jam'||id==='alam'||id==='ramadanplan'||id==='muraja3a'||id==='khatma'||id==='ayah'){location.href='/'+id+'/';return}
  if(!pop&&id!=NAV[NAV.length-1]){NAV.push(id);try{history.pushState({s:id},'')}catch(e){}}
  menu(0);try{if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel();document.querySelectorAll('.ttsb').forEach(function(b){b.style.background=''})}catch(e){}document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));
- document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);
+ document.querySelectorAll('#dnav button').forEach(b=>b.classList.toggle('on',b.dataset.id==id));scrollTo(0,0);if(id==='quran'){try{var __n=localStorage.getItem('sami.lastSura');if(!__n){var __L=JSON.parse(localStorage.getItem('jq_last')||'null');if(__L)__n=__L.s||__L.surah;}if(!__n)__n='1';if(!window.__jqIdxWanted){window.__pendingSura=__n;setTimeout(function(){openS(__n)},800)}}catch(e){}}
  if(!inited[id]){var __im={quran:'initQ',tafsir:'initT',radio:'initR',hadith:'initH',adhkar:'renderAK',prayer:'initP',ruqya:'loadRuqya',tasbeeh:'setT',zakat:'initZ',search:'initSrch',fatwa:'initFt',htopic:'initHT',ramadan:'initRM',hijri:'initHJ',kids:'kmInit',rijal:'renderRijal',cards:'cgInit',duaa:'duInit',wasaya:'wsInit',lugha:'ltInit',tadabbur:'tdInit',asmaa:'asInit',ad3iya:'adInit',seera:'srInit',wirdp:'wpInit',rattil:'rtInit',qradio:'qrInit'};var __f=__im[id]?window[__im[id]]:null;if(typeof __f==='function'){inited[id]=1;try{__f()}catch(e){try{console.warn('init '+id,e)}catch(_){}}}else{window.__irt=window.__irt||{};__irt[id]=(__irt[id]||0)+1;if(__irt[id]<=10)setTimeout(function(){var el2=document.getElementById(id);if(!inited[id]&&el2&&el2.classList.contains('on'))show(id,1)},300)}}}
 function goBack(){if(NAV.length>1){try{history.back()}catch(e){NAV.pop();show(NAV[NAV.length-1],1)}}else show('home',1)}
 function dlBlob(b,name){try{var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);if(a.parentNode)a.parentNode.removeChild(a)},8000);return true}catch(e){return false}}
@@ -1125,7 +1125,7 @@ async function initQ(){drawRecs();
 function drawS(){const q=$('q').value.trim();$('surahs').innerHTML=S.filter(s=>!q||s.name.includes(q)).map(s=>`<button onclick="openS(${s.number})">${s.number}. ${s.name.replace('سُورَةُ ','')}</button>`).join('')}
 $('q').oninput=drawS;
 const pad=n=>String(n).padStart(3,'0');
-async function openS(n){cur=n;$('reader').style.display='block';$('text').textContent='...';$('tf').style.display='none';
+async function openS(n){if(window.__pendingSura){if(String(n)!==String(window.__pendingSura)){n=window.__pendingSura}else{window.__pendingSura=null}}cur=n;try{localStorage.setItem('sami.lastSura',String(n))}catch(e){}$('reader').style.display='block';$('text').textContent='...';$('tf').style.display='none';
  try{const d=(await j(API+'surah/'+n+'/quran-uthmani')).data;$('sname').textContent=d.name;
  let bas='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
  let t=d.ayahs.map((a,i)=>{let x=clean(a.text);if(i==0&&n!=1&&n!=9)x=x.split(' ').slice(4).join(' ');return `<span class="v" onclick="pick(${a.numberInSurah},this)">${x} <span class="num">﴿${a.numberInSurah}﴾</span></span>`}).join(' ');
