@@ -76,7 +76,7 @@ footer.jfoot a{color:var(--brand)}
 <script>
 
 (function(){
-  var roots=null, words=null, ayat=null, tcache={};
+  var roots=null, WM=null, ayat=null, tcache={};
   var out=document.getElementById('out'), q=document.getElementById('q'),
       meta=document.getElementById('meta'), empty=document.getElementById('empty'),
       chipsEl=document.getElementById('chips'), letEl=document.getElementById('letters');
@@ -84,6 +84,20 @@ footer.jfoot a{color:var(--brand)}
 
   var POP = ['وسوس','فلق','غسق','هشم','حبط','صرر','صبر','كبد','رجس','نفق','زكو','خبت','طغو','وقر','سلم','قنط','بسط','عرف','نكر','شفع'];
 
+
+  var U=['صفر','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة'];
+  var TEEN=['عشرة','حداشر','اتناشر','تلتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر'];
+  var TEN=['','','عشرين','تلاتين','أربعين','خمسين','ستين','سبعين','تمانين','تسعين'];
+  var HUN=['','مية','ميتين','تلتمية','ربعمية','خمسمية','ستمية','سبعمية','تمنمية','تسعمية'];
+  function words(n){
+    n=+n||0;
+    if(n<10) return U[n];
+    if(n<20) return TEEN[n-10];
+    if(n<100){ var t=Math.floor(n/10), u=n%10; return u? (U[u]+' و'+TEN[t]) : TEN[t]; }
+    if(n<1000){ var h=Math.floor(n/100), r=n%100; return r? (HUN[h]+' و'+words(r)) : HUN[h]; }
+    if(n<1000000){ var th=Math.floor(n/1000), rr=n%1000; var tw = th===1? 'ألف' : (th===2? 'ألفين' : words(th)+' آلاف'); return rr? (tw+' و'+words(rr)) : tw; }
+    return String(n);
+  }
   function norm(s){
     return (s||'').replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\uFEFF\u0671]/g,'')
       .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
@@ -122,11 +136,11 @@ footer.jfoot a{color:var(--brand)}
   for(var i=1;i<=114;i++) SURA[i]=NAMES[i];
 
   function load(){
-    var p1=fetch('/m3jam/words.json').then(function(r){return r.json()}).then(function(d){words=d});
+    var p1=fetch('/m3jam/words.json').then(function(r){return r.json()}).then(function(d){WM=d});
     var p2=fetch('/m3jam/roots.json').then(function(r){return r.json()}).then(function(d){roots=d});
     var p3=fetch('/m3jam/ayat.json').then(function(r){return r.json()}).then(function(d){ayat=d});
     Promise.all([p1,p2,p3]).then(function(){
-      meta.textContent='المعجم جاهز: '+Object.keys(roots).length+' جذر قرآني. اكتب كلمة أو اختار حرف.';
+      meta.textContent='المعجم جاهز: '+words(Object.keys(roots).length)+' جذر قرآني. اكتب كلمة أو اختار حرف.';
       run();
     }).catch(function(){ meta.textContent='مش قادر أحمّل بيانات المعجم. اضغط هنا للمحاولة تاني.'; meta.onclick=function(){ location.reload(); }; });
   }
@@ -176,7 +190,7 @@ footer.jfoot a{color:var(--brand)}
     var list=[];
     if(term){
       var seen={};
-      var rootHit = roots[term]? term : (words && words[normword(term)]) || (words && words[term]);
+      var rootHit = roots[term]? term : (WM && WM[normword(term)]) || (WM && WM[term]);
       if(rootHit && roots[rootHit]){ list.push(rootHit); seen[rootHit]=1; }
       keys.forEach(function(k){
         if(seen[k]) return;
@@ -201,9 +215,9 @@ footer.jfoot a{color:var(--brand)}
     out.innerHTML='';
     list.forEach(function(r){ out.appendChild(rootCard(r)); });
     empty.hidden = list.length>0 || !(term||activeLetter);
-    if(term){ meta.textContent = list.length? ('لقيت '+list.length+' جذر') : 'مفيش نتيجة'; }
-    else if(activeLetter){ meta.textContent = 'جذور تبدأ بحرف «'+activeLetter+'»: '+list.length; }
-    else { meta.textContent = Object.keys(roots).length+' جذر قرآني. اكتب كلمة أو اختار حرف.'; }
+    if(term){ meta.textContent = list.length? ('لقيت '+words(list.length)+' جذر') : 'مفيش نتيجة'; }
+    else if(activeLetter){ meta.textContent = 'جذور تبدأ بحرف «'+activeLetter+'»: '+words(list.length); }
+    else { meta.textContent = words(Object.keys(roots).length)+' جذر قرآني. اكتب كلمة أو اختار حرف.'; }
   }
 
   q.addEventListener('input', function(){ activeLetter=null; Array.prototype.forEach.call(letEl.children,function(c){c.className='letter'}); run(); });

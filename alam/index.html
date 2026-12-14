@@ -70,6 +70,20 @@ footer.jfoot a{color:var(--brand)}
       meta=document.getElementById('meta'), empty=document.getElementById('empty'),
       chipsEl=document.getElementById('chips');
   var NAMES=['','الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+
+  var U=['صفر','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة'];
+  var TEEN=['عشرة','حداشر','اتناشر','تلتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر'];
+  var TEN=['','','عشرين','تلاتين','أربعين','خمسين','ستين','سبعين','تمانين','تسعين'];
+  var HUN=['','مية','ميتين','تلتمية','ربعمية','خمسمية','ستمية','سبعمية','تمنمية','تسعمية'];
+  function words(n){
+    n=+n||0;
+    if(n<10) return U[n];
+    if(n<20) return TEEN[n-10];
+    if(n<100){ var t=Math.floor(n/10), u=n%10; return u? (U[u]+' و'+TEN[t]) : TEN[t]; }
+    if(n<1000){ var h=Math.floor(n/100), r=n%100; return r? (HUN[h]+' و'+words(r)) : HUN[h]; }
+    if(n<1000000){ var th=Math.floor(n/1000), rr=n%1000; var tw = th===1? 'ألف' : (th===2? 'ألفين' : words(th)+' آلاف'); return rr? (tw+' و'+words(rr)) : tw; }
+    return String(n);
+  }
   function refName(ref){ var p=ref.split(':'); return NAMES[+p[0]]+' — آية '+p[1]; }
 
   var CH=[['الكل','all'],['أعلام (أشخاص)','name'],['أماكن وأقوام','place']];
@@ -98,7 +112,7 @@ footer.jfoot a{color:var(--brand)}
   function card(d){
     var el=document.createElement('div'); el.className='acard';
     var label = d.kind==='name' ? 'من الأعلام' : 'من الأماكن والأقوام';
-    el.innerHTML='<div class="ahead"><div class="aname">'+d.name+'</div><div class="ameta">'+d.n+' آية · '+label+'</div></div><div class="aybox"></div>';
+    el.innerHTML='<div class="ahead"><div class="aname">'+d.name+'</div><div class="ameta">'+words(d.n)+' آية · '+label+'</div></div><div class="aybox"></div>';
     var box=el.querySelector('.aybox');
     var n = shown[d.name] || 3;
     d.a.slice(0,n).forEach(function(ref){
@@ -129,7 +143,7 @@ footer.jfoot a{color:var(--brand)}
     out.innerHTML='';
     list.forEach(function(d){ out.appendChild(card(d)); });
     empty.hidden = list.length>0;
-    meta.textContent = list.length ? ('لقيت '+list.length+' ('+D.filter(function(x){return x.kind==='name'}).length+' علم و'+D.filter(function(x){return x.kind==='place'}).length+' مكان)') : 'مفيش نتيجة';
+    meta.textContent = list.length ? ('لقيت '+words(list.length)+' ('+words(D.filter(function(x){return x.kind==='name'}).length)+' علم و'+words(D.filter(function(x){return x.kind==='place'}).length)+' مكان)') : 'مفيش نتيجة';
   }
 
   Promise.all([
