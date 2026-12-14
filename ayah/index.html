@@ -172,7 +172,7 @@ function renderTajweed(text){
   if(!rs.length){ box.innerHTML='<p>مفيش في الآية دي نون ساكنة أو تنوين أو ميم ساكنة بحكم واضح من الحرف اللي بعدها.</p>'; return; }
   var seen={}, list=[];
   for(var i=0;i<rs.length;i++){ var key=rs[i].r+'|'+rs[i].w; if(seen[key]) continue; seen[key]=1; if(list.length<4) list.push(rs[i]); }
-  var h='<p class="src">عدد المواضع اللي فيها حكم: '+num(rs.length)+'</p>';
+  var h='<p class="src">المواضع اللي فيها حكم: '+num(rs.length)+(rs.length>list.length?' — دي أول '+num(list.length)+' منهم':'')+'</p>';
   for(var j=0;j<list.length;j++){
     h+='<div class="tjrow"><div class="w">'+esc(list[j].w)+'</div><div><span class="r">'+list[j].r+'</span>، '+list[j].kind+' و'+list[j].why+'</div></div>';
   }
