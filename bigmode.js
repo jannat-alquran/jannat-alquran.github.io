@@ -40,7 +40,8 @@
     if (on) root.classList.add('bm'); else root.classList.remove('bm');
     var b = document.getElementById('bm-btn');
     if (b) {
-      b.textContent = on ? '↩ رجوع للوضع العادي' : '🔎 وضع كبير ومريح';
+      b.textContent = on ? 'رجوع للوضع العادي' : 'وضع كبير ومريح';
+      b.setAttribute('aria-label', on ? 'رجوع للوضع العادي' : 'تشغيل وضع كبير ومريح للقراءة');
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.title = on ? 'إرجاع الخط والألوان لحجمها الطبيعي' : 'تكبير الخط وتقوية التباين وتكبير الأزرار';
     }
