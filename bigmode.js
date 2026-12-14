@@ -17,6 +17,8 @@
     'html.bm .ayah{font-size:29px !important;line-height:2.35 !important}',
     'html.bm .sami-headbar a,html.bm .sami-headbar button{padding:0 !important;min-height:46px !important;min-width:46px !important;font-size:0 !important}',
     'html.bm .sami-headbar svg{width:26px !important;height:26px !important;min-width:26px !important;flex:0 0 auto !important}',
+    'html.bm svg.ic{width:22px !important;height:22px !important;min-width:22px !important;flex:0 0 auto !important}',
+    'html.bm button:has(> svg:only-child){padding:8px 10px !important;min-width:46px !important}',
     'html.bm .deco{display:none !important}',
     'html.bm *{box-shadow:none !important;text-shadow:none !important}',
     '.bm-bar{position:relative;z-index:2147482500;display:flex;justify-content:center;padding:10px 12px 4px;background:transparent}',
