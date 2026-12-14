@@ -154,6 +154,8 @@ function tajweed(t){
       if(!isSakin(t.slice(i+1,n.i))) continue;
       if(c==='\u0645'){
         if(n.c==='\u0628') out.push({w:pairAt(t,i,n.i), r:'إخفاء شفوي', kind:'ميم ساكنة', why:'بعدها باء فبتتخفى بغنة'});
+        else if(n.c==='\u0645') out.push({w:pairAt(t,i,n.i), r:'إدغام شفوي', kind:'ميم ساكنة', why:'بعدها ميم فبتدغم فيها بغنة'});
+        else out.push({w:pairAt(t,i,n.i), r:'إظهار شفوي', kind:'ميم ساكنة', why:'بعدها حرف غير الباء والميم فبتظهر'});
         continue;
       }
       var r=ruleFor(n.c);
