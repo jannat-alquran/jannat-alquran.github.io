@@ -15,7 +15,17 @@
     ru: ['Скачать', 'Язык', 'Выбрать язык']
   }[lang] || ['تحميل التطبيق', 'اللغة', 'اختر اللغة'];
 
+  function samiReserveTop(){
+    try{
+      var need = 8 + 46 + 12;
+      var b = document.body; if(!b) return;
+      var pt = parseFloat(getComputedStyle(b).paddingTop) || 0;
+      if(pt < need) b.style.paddingTop = need + 'px';
+    }catch(e){}
+  }
   var CSS = ''
+     + 'html{scroll-padding-top:70px}'
+     
     + '.sami-headbar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;z-index:2147482500;'
     + 'display:flex;flex-direction:row;gap:8px;align-items:center;direction:ltr}'
     + '.sami-headbar a,.sami-headbar button{width:46px;height:46px;min-width:46px;display:flex;align-items:center;'
@@ -244,4 +254,27 @@
   try {
     new MutationObserver(function () { rehide(); }).observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
+
+  function samiFadeOnScroll(){
+    try{
+      var bar=document.querySelector('.sami-headbar'); if(!bar) return;
+      bar.style.transition='opacity .18s ease';
+      var last=window.pageYOffset||0;
+      window.addEventListener('scroll', function(){
+        var y=window.pageYOffset||0;
+        if(y>150 && y>last){ bar.style.opacity='.18'; }
+        else { bar.style.opacity='1'; }
+        last=y;
+      }, {passive:true});
+    }catch(e){}
+  }
+  function samiBootReserve(){
+    samiReserveTop();
+    samiFadeOnScroll();
+    setTimeout(samiReserveTop, 400);
+    setTimeout(samiReserveTop, 1500);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', samiBootReserve);
+  else samiBootReserve();
+  window.addEventListener('load', samiReserveTop);
 })();
