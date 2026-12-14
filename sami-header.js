@@ -258,12 +258,12 @@
   function samiFadeOnScroll(){
     try{
       var bar=document.querySelector('.sami-headbar'); if(!bar) return;
-      bar.style.transition='opacity .18s ease';
+      bar.style.transition='opacity .18s ease, transform .2s ease';
       var last=window.pageYOffset||0;
       window.addEventListener('scroll', function(){
         var y=window.pageYOffset||0;
-        if(y>150 && y>last){ bar.style.opacity='.18'; }
-        else { bar.style.opacity='1'; }
+        if(y>150 && y>last){ bar.style.opacity='0'; bar.style.transform='translateY(-140%)'; bar.style.pointerEvents='none'; }
+        else { bar.style.opacity='1'; bar.style.transform='translateY(0)'; bar.style.pointerEvents='auto'; }
         last=y;
       }, {passive:true});
     }catch(e){}
