@@ -15,6 +15,8 @@
     'html.bm .card,html.bm .tj-card,html.bm section.card{background:#ffffff !important;border:2px solid #86b7c9 !important;box-shadow:none !important}',
     'html.bm a{color:#075a72 !important;text-decoration:underline}',
     'html.bm .ayah{font-size:29px !important;line-height:2.35 !important}',
+    'html.bm .sami-headbar a,html.bm .sami-headbar button{padding:0 !important;min-height:46px !important;min-width:46px !important;font-size:0 !important}',
+    'html.bm .sami-headbar svg{width:26px !important;height:26px !important;min-width:26px !important;flex:0 0 auto !important}',
     'html.bm .deco{display:none !important}',
     'html.bm *{box-shadow:none !important;text-shadow:none !important}',
     '.bm-bar{position:relative;z-index:2147482500;display:flex;justify-content:center;padding:10px 12px 4px;background:transparent}',
