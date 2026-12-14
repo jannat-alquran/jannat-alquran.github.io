@@ -5141,6 +5141,7 @@ try{console.log("[jqwatch] armed v3");setInterval(function(){tick()},2000)}catch
   if(!box) return;
   var st={}; try{ st=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ st={}; }
   function save(){ try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){} }
+  function arNum(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}); }
   function dayKey(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   var data=null, cur=null, reads=0;
   var idx=Math.floor(Date.now()/86400000)%SHORT.length;
@@ -5155,8 +5156,9 @@ try{console.log("[jqwatch] armed v3");setInterval(function(){tick()},2000)}catch
     var today=dayKey();
     var done=st[today]||{};
     reads=done.reads||0;
-    readBtn.textContent='قرأتها مرة ('+reads+'/3)';
-    starsEl.textContent='نجومك: '+(st.total||0)+' نجمة'+(done.star? ' · خدت نجمة النهارده':'');
+    readBtn.textContent='قرأتها مرة ('+arNum(reads)+' من ٣)';
+    var tot=st.total||0;
+    starsEl.textContent='نجومك: '+(tot? (arNum(tot)+' نجمة') : 'لسه مفيش نجوم')+(done.star? ' · خدت نجمة النهارده':'');
   }
   readBtn.addEventListener('click', function(){
     var today=dayKey(); st[today]=st[today]||{reads:0,star:false};
