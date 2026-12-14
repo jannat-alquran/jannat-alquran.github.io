@@ -576,7 +576,11 @@ html.senior .v{font-size:27px!important;line-height:2.4!important}
  <div class="note"><b>أحكام مهمة:</b> الرقية قراءة قرآن وأدعية ثابتة عن النبي صلى الله عليه وسلم. تُشرع بكلام الله وما ثبت من الأدعية بلا شرك ولا تمائم ولا رُقى مجهولة المصدر، ولا يُلجأ إلى السحرة والمشعوذين. الشفاء بيد الله وحده، والرقية لا تُغني عن الطبيب.</div>
  <p class="src">نصوص القرآن من المصحف العثماني بالرسم والتشكيل الكامل، والأحاديث من كتب السنة المعتمدة مع درجتها. الاستماع بصوت الشيخ مشاري العفاسي.</p></div></section>
 
-<section id="kids"><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5c0 3-2.2 5.5-5 5.5S7 10 7 7a5 5 0 0 1 5-5zM6 22c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5z"/></svg> <span data-i="kidsT">ركن براعم الإيمان</span></h2><p class="src">تعليم القرآن بصوت «المصحف المعلم» للشيخ المنشاوي: اضغط السورة لتسمعها وتقرأها.</p>
+<section id="kids"><div class="card" id="wirdcard"><h2><span aria-hidden="true">🌟</span> <span>ورد الطفل النهارده</span></h2>
+<p class="src" style="text-align:right;font-size:17px;line-height:1.9">سورة قصيرة كل يوم. اقراها تلات مرات، وكل يوم تخلصه تاخد نجمة.</p>
+<div id="wirdbox" style="margin-top:10px"><div class="src" id="wirdmsg">جارٍ التحميل…</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="b" id="wirdread" type="button">قرأتها مرة</button><button class="b" id="wirdnext" type="button">سورة تانية</button></div>
+<div class="src" id="wirdstars" style="text-align:right;font-size:16px;margin-top:10px"></div></div><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5c0 3-2.2 5.5-5 5.5S7 10 7 7a5 5 0 0 1 5-5zM6 22c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5z"/></svg> <span data-i="kidsT">ركن براعم الإيمان</span></h2><p class="src">تعليم القرآن بصوت «المصحف المعلم» للشيخ المنشاوي: اضغط السورة لتسمعها وتقرأها.</p>
  <div class="grid" id="kg"></div><audio id="ka" controls preload="none" style="width:100%;margin-top:8px"></audio>
  <div class="ayah" id="kt" style="font-size:24px"></div></div>
  <div class="card"><h2><span aria-hidden="true">🔤</span> <span>حروف الهجاء وأصواتها</span></h2><p class="src" style="text-align:right;font-size:17px;line-height:1.9">اضغط على أي حرف تسمع اسمه، وتشوف شكله في أول الكلمة وفي نصها وفي آخرها، ومعاه كلمة تبدأ بيه.</p><div class="jlg" id="jlg"></div><div id="jli" class="jli" hidden></div></div><div class="card"><h2><span aria-hidden="true">🎮</span> <span>لعبة: اسمع واختار</span></h2><p class="src" style="text-align:right;font-size:17px;line-height:1.9">تسمع اسم الحرف وتختار الحرف الصح من أربعة. كل إجابة صح بتاخد نجمة.</p><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px"><button type="button" class="b" id="jlg_start">ابدأ اللعبة</button><div class="src" style="font-size:17px">نجومك: <b id="jls">0</b> ⭐ · شارتك: <b id="jlb">برعم صغير</b></div></div><div id="jlg_box" class="jlg_box" hidden></div></div><div class="card"><h2><span aria-hidden="true">🧩</span> <span>لعبة: رتّب كلمات الآية</span></h2><p class="src" style="text-align:right;font-size:17px;line-height:1.9">كلمات آية قصيرة متلخبطة — اضغط عليها بالترتيب الصح. كل آية تظبطها بتاخد نجمة.</p><button type="button" class="b" id="jgo_start">ابدأ اللعبة</button><div id="jgo_box" class="jlg_box" hidden></div></div><div class="card"><h2><span aria-hidden="true">🔎</span> <span>لعبة: الكلمة اللي تبدأ بالحرف</span></h2><p class="src" style="text-align:right;font-size:17px;line-height:1.9">بيطلع لك حرف، وتختار الكلمة اللي تبدأ بيه من تلات كلمات.</p><button type="button" class="b" id="jgw_start">ابدأ اللعبة</button><div id="jgw_box" class="jlg_box" hidden></div></div><div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2h3v1.5H7V21h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg> مشاهدة للصغار</h2><div id="kl"></div><p class="src">تفتح نتائج البحث في يوتيوب، اختر ما يناسب أولادك.</p></div>
@@ -5127,6 +5131,42 @@ function tick(){
 try{console.log("[jqwatch] armed v3");setInterval(function(){tick()},2000)}catch(e){console.log("[jqwatch] fail",e)}
 })();</script>
 <script src="/sami-header.js" data-site="jannat" data-apk="https://jannat-alquran.github.io/apps.html" data-globe="1" data-langclick="#lang" defer></script>
-<script src="/bigmode.js" defer></script></body></html>
+<script src="/bigmode.js" defer></script><script>
+(function(){
+  var SHORT=[112,113,114,108,103,110,111,106,107,105,95,97,99,101];
+  var K='sami.kids.wird.v1';
+  var box=document.getElementById('wirdbox'), msg=document.getElementById('wirdmsg'),
+      starsEl=document.getElementById('wirdstars'), readBtn=document.getElementById('wirdread'),
+      nextBtn=document.getElementById('wirdnext');
+  if(!box) return;
+  var st={}; try{ st=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ st={}; }
+  function save(){ try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){} }
+  function dayKey(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  var data=null, cur=null, reads=0;
+  var idx=Math.floor(Date.now()/86400000)%SHORT.length;
+  fetch('/kids.json').then(function(r){return r.json()}).then(function(d){
+    data=d; cur=SHORT[idx]; render();
+  }).catch(function(){ msg.textContent='مش قادر أحمّل السور. جرّب تحدّث الصفحة.'; });
+  function render(){
+    if(!data||!data[cur]) return;
+    var s=data[cur];
+    msg.innerHTML='<div style="font-weight:800;color:#0a5b73;font-size:20px;text-align:right">'+s.name+'</div>'+
+      s.ayahs.map(function(a){ return '<div style="font-size:24px;line-height:2.1;text-align:right;margin-top:6px">'+a.t+'</div>'; }).join('');
+    var today=dayKey();
+    var done=st[today]||{};
+    reads=done.reads||0;
+    readBtn.textContent='قرأتها مرة ('+reads+'/3)';
+    starsEl.textContent='نجومك: '+(st.total||0)+' نجمة'+(done.star? ' · خدت نجمة النهارده':'');
+  }
+  readBtn.addEventListener('click', function(){
+    var today=dayKey(); st[today]=st[today]||{reads:0,star:false};
+    if(st[today].reads<3) st[today].reads++;
+    if(st[today].reads>=3 && !st[today].star){ st[today].star=true; st.total=(st.total||0)+1; }
+    save(); render();
+  });
+  nextBtn.addEventListener('click', function(){ idx=(idx+1)%SHORT.length; cur=SHORT[idx]; render(); });
+})();
+</script>
+</body></html>
 
 

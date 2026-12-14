@@ -82,6 +82,9 @@ footer.jfoot a{color:var(--brand)}
     if(n<1000){ var h=Math.floor(n/100), r=n%100; return r? (HUN[h]+' و'+words(r)) : HUN[h]; }
     return String(n);
   }
+  function arNum(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}); }
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function fmt(k){ var p=k.split('-'); return arNum(+p[2])+' '+MONTHS[+p[1]-1]+' '+arNum(+p[0]); }
   function dayKey(ts){ var d=new Date(ts); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function today(){ return dayKey(Date.now()); }
   function addDays(k, n){ var p=k.split('-'); var d=new Date(+p[0], +p[1]-1, +p[2]); d.setDate(d.getDate()+n); return dayKey(d.getTime()); }
@@ -115,10 +118,10 @@ footer.jfoot a{color:var(--brand)}
 
   function item(o, isDue){
     var el=document.createElement('div'); el.className='item';
-    var badge = isDue? '<span class="ibadge">مستحقة النهارده</span>' : '<span class="ibadge ok">بعد '+ (o.due===today()? 'النهارده':'كمان') +'</span>';
-    var lastTxt = o.last? ('آخر تسميع: '+dayKey(o.last)) : 'مفيش تاريخ تسميع';
+    var badge = isDue? '<span class="ibadge">مستحقة النهارده</span>' : '<span class="ibadge ok">مستحقة بعدين</span>';
+    var lastTxt = o.last? ('آخر تسميع: '+fmt(dayKey(o.last))) : 'مفيش تاريخ تسميع';
     el.innerHTML='<div class="ihead"><div class="iname">'+o.name+'</div>'+badge+'</div>'+
-      '<div class="meta">'+words(o.ayas)+' آية مسجّلة · '+lastTxt+' · مراجعة رقم '+words(o.reps+1)+'</div>'+
+      '<div class="meta">آيات مسجّلة: '+words(o.ayas)+' · '+lastTxt+' · مراجعة رقم '+words(o.reps+1)+'</div>'+
       '<div class="row">'+
         '<button class="btn pri" type="button" data-act="ok" data-s="'+o.s+'">راجعتها تمام</button>'+
         '<button class="btn" type="button" data-act="again" data-s="'+o.s+'">محتاج مراجعة</button>'+
@@ -160,7 +163,7 @@ footer.jfoot a{color:var(--brand)}
     if(later.length){
       later.forEach(function(o){
         var el=item(o,false);
-        el.querySelector('.ibadge').textContent='بعد '+o.due;
+        el.querySelector('.ibadge').textContent='بعد '+fmt(o.due);
         laterEl.appendChild(el);
       });
     } else {
