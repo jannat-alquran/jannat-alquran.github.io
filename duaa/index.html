@@ -26,7 +26,8 @@ ul{list-style:none;margin:0;padding:0}
 .src{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.8}
 .src a{color:var(--brand);font-weight:700;text-decoration:none}
 .search{display:flex;gap:8px;margin:10px 0 4px}
-input[type=search]{flex:1;min-width:0;font:inherit;font-size:18px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:right}
+input[type=search]{flex:1;min-width:0;font:inherit;font-size:18px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:right;color:#123;outline:none}
+input[type=search]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,116,144,.15)}
 .count{font-size:15px;color:var(--muted);margin-top:6px}
 .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .links a{font-size:17px;font-weight:700;padding:10px 14px;border-radius:13px;border:2px solid var(--brand);background:#fff;color:var(--brand);text-decoration:none}
