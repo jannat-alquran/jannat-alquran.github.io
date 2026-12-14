@@ -675,11 +675,39 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
     if (!d) {
       d = document.createElement('div');
       d.id = 'snf_credit';
-      f.parentNode.insertBefore(d, f.nextSibling);
+      f.appendChild(d);
     }
-    d.innerHTML = T('<span style="white-space:nowrap">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</span><div style="margin-top:6px;font-size:15px;font-weight:600"><a href="privacy.html" style="color:#0d5c66">الخصوصية</a> · <a href="terms.html" style="color:#0d5c66">الشروط</a> · <a href="contact.html" style="color:#0d5c66">اتصل بنا</a> · <a href="copyright.html" style="color:#0d5c66">حقوق الملكية</a></div>',
-      '<span style="white-space:nowrap">© 2026 Sami Saleh</span> — All rights reserved<div style="margin-top:6px;font-size:15px;font-weight:600"><a href="privacy.html" style="color:#0d5c66">Privacy</a> · <a href="terms.html" style="color:#0d5c66">Terms</a> · <a href="contact.html" style="color:#0d5c66">Contact</a> · <a href="copyright.html" style="color:#0d5c66">Copyright</a></div>');
+    /* سطر الحقوق يظهر مرة واحدة بس: نشيل نسخته اللي جوّه فوتر الموقع نفسه قبل ما نحقن */
+    try {
+      var fcopy = f.querySelector('.fcopy');
+      if (fcopy) {
+        for (var ci = fcopy.childNodes.length - 1; ci >= 0; ci--) {
+          var cnd = fcopy.childNodes[ci];
+          if (cnd.nodeType === 3 && cnd.nodeValue.indexOf('\u00a9') !== -1) fcopy.removeChild(cnd);
+        }
+      }
+    } catch (e) {}
+    d.innerHTML = T('<span style="white-space:nowrap">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</span>',
+      '<span style="white-space:nowrap">© 2026 Sami Saleh</span> — All rights reserved');
     d.setAttribute('style', 'text-align:center;font-size:16px;font-weight:700;color:#0d4f5c;line-height:1.8;padding:10px 12px 16px;direction:rtl');
+    /* سطر الحقوق آخر الفوتر، والصدقة قبله، وزرار «روابطي» من غير خلفية بيضا */
+    function fixFoot(){
+      try {
+        var fc = f.querySelector('.fcopy'), lk = f.querySelector('.flinks');
+        if (fc && lk && fc.nextElementSibling !== lk) { f.insertBefore(fc, lk); }
+        var dd = document.getElementById('snf_credit');
+        if (dd) { f.appendChild(dd); dd.style.setProperty('order','9','important'); }
+        var si = document.getElementById('si_links');
+        if (si) {
+          si.style.setProperty('background','transparent','important');
+          si.style.setProperty('border','0','important');
+          si.style.setProperty('box-shadow','none','important');
+          si.style.setProperty('border-radius','0','important');
+          si.style.setProperty('padding','0 4px','important');
+        }
+      } catch (e) {}
+    }
+    fixFoot(); setTimeout(fixFoot, 600); setTimeout(fixFoot, 1800); setTimeout(fixFoot, 3500);
     /* no personal credit line anywhere else on the site */
     var vs = document.getElementById('vstamp');
     if (vs && vs.parentNode) vs.parentNode.removeChild(vs);
