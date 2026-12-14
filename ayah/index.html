@@ -53,7 +53,7 @@ html.bm .ayah{font-size:34px}
     <button class="b" id="bimg" type="button">صورة للمشاركة</button>
   </div>
   <div id="amsg" class="src" aria-live="polite"></div>
-  <audio id="aud" controls preload="none"></audio>
+  <audio id="aud" controls preload="metadata"></audio>
   <div class="src" id="asrc">الصوت: تلاوة مشاري راشد العفاسي من cdn.islamic.network، والموقع ما بيستضيفش أي ملف صوت.</div>
   <div class="nav">
     <button class="b" id="bprev" type="button">الآية السابقة</button>
@@ -187,7 +187,13 @@ function cleanSaadi(t){
   s=s.replace(/¬[^¥]*¥/g,'');
   return s.trim();
 }
+function setNav(){
+  var first=(S===1&&A===1), last=(S===114&&A===META.surahs[113].ayat);
+  $('bprev').disabled=first; $('bnext').disabled=last;
+  $('bprev').style.opacity=first?'0.45':'1'; $('bnext').style.opacity=last?'0.45':'1';
+}
 function setRef(){
+  setNav();
   $('ref').textContent='سورة '+surahName(S)+' — الآية '+num(A);
   document.title='سورة '+surahName(S)+' — الآية '+num(A)+' | نص وتفسير وصوت';
   var u=new URL(location.href); u.searchParams.set('s',S); u.searchParams.set('a',A);
@@ -205,7 +211,9 @@ function loadAyah(){
     $('atext').textContent=txt;
     renderTajweed(txt);
     var off=META.surahs[S-1].offset;
-    $('aud').src='https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+(off+A)+'.mp3';
+    var au=$('aud');
+    au.src='https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+(off+A)+'.mp3';
+    au.load();
   }).catch(function(){ $('atext').innerHTML='<span class="err">النص مش راضي يتحمّل. جرّب تحديث الصفحة.</span>'; });
 
   getJSON('/tafsir/s/'+s3+'.json').then(function(d){
@@ -253,6 +261,8 @@ function fillAyahs(){
 }
 function go(ns,na){
   if(ns<1||ns>114) return;
+  if(ns===1&&na<1) return;
+  if(ns===114&&na>META.surahs[113].ayat) return;
   if(na<1){ ns--; if(ns<1){ns=1;na=1} else na=META.surahs[ns-1].ayat; }
   if(na>META.surahs[ns-1].ayat){ ns++; if(ns>114){ns=114;na=META.surahs[113].ayat} else na=1; }
   S=ns; A=na;
