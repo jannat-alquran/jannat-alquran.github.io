@@ -25,6 +25,35 @@
     el.appendChild(wrap);
   };
 
+  /* نسخة محلية لنص الآية: لو API.alquran.cloud وقع، بنجيب النص من ملف المصحف الموجود في الموقع */
+  var AYMAP = null, AYP = null;
+  function loadAyat() {
+    if (AYP) return AYP;
+    AYP = fetch('/quran-uthmani.txt').then(function (r) { return r.text(); }).then(function (t) {
+      var m = {};
+      t.split('\n').forEach(function (line) {
+        var p = line.split('|');
+        if (p.length === 3) m[p[0] + ':' + p[1]] = p[2];
+      });
+      AYMAP = m;
+      return m;
+    }).catch(function () { AYMAP = {}; return AYMAP; });
+    return AYP;
+  }
+  var AYRE = /api\.alquran\.cloud\/v1\/ayah\/(\d+):(\d+)\/quran-uthmani/;
+  function localAyahResponse(sura, aya) {
+    return loadAyat().then(function (m) {
+      var txt = m[sura + ':' + aya];
+      if (!txt) throw new Error('no local ayah');
+      var body = JSON.stringify({ code: 200, status: 'OK', data: {
+        number: 0, text: txt, numberInSurah: +aya, juz: 0, page: 0,
+        surah: { number: +sura, name: '', englishName: '', ayahs: [] },
+        edition: { identifier: 'quran-uthmani', language: 'ar', name: 'المصحف العثماني (نسخة الموقع)' }
+      } });
+      return new Response(body, { status: 200, headers: { 'Content-Type': 'application/json' } });
+    });
+  }
+
   if (origFetch) {
     window.fetch = function (input, init) {
       init = init || {};
@@ -33,11 +62,15 @@
       if (!ctrl) return origFetch(input, init);
       init.signal = ctrl.signal;
       var t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, TIMEOUT);
+      var url = (typeof input === 'string') ? input : (input && input.url) || '';
+      var mm = url.match(AYRE);
       return origFetch(input, init).then(function (r) {
         clearTimeout(t);
+        if (mm && (!r || !r.ok)) return localAyahResponse(mm[1], mm[2]);
         return r;
       }, function (e) {
         clearTimeout(t);
+        if (mm) return localAyahResponse(mm[1], mm[2]);
         throw e;
       });
     };
