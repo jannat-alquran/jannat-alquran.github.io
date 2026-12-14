@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الآية كاملة: نص وتفسير وصوت — جنة القرءان</title>
+<meta name="description" content="صفحة لكل آية: النص العثماني، والتفسير الميسر وتفسير الجلالين والسعدي والمختصر، وحكم تجويدي، وصوت الآية، وآيات قريبة منها في المعنى.">
+<style>
+:root{--brand:#0e7490;--brand-d:#0a5b73;--line:#cfe3ec;--cream:#fffdf8;--muted:#4a6570}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#dff0f8;color:#123;font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",Tahoma,sans-serif;font-size:20px;line-height:1.95;text-align:right}
+.wrap{max-width:820px;margin:0 auto;padding:14px 12px 34px}
+main{display:block}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:14px 12px;margin:0 0 14px;box-shadow:0 1px 3px rgba(14,116,144,.06)}
+h1{font-size:26px;margin:6px 0 10px;color:var(--brand-d);text-align:center;line-height:1.5}
+h2{font-size:22px;margin:4px 0 10px;color:var(--brand-d);text-align:center}
+h3{font-size:19px;margin:14px 0 6px;color:#0a5b73}
+p{margin:8px 0}
+.crumb{font-size:16px;color:var(--muted);margin:0 0 8px}
+.crumb a{color:var(--brand);text-decoration:none}
+.ayah{font-family:"KFGQPC Hafs","Amiri","Noto Naskh Arabic",serif;font-size:29px;line-height:2.35;text-align:center;background:#f4fbff;border:1px solid var(--line);border-radius:14px;padding:14px 10px;margin:6px 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 6px}
+button.b,a.b{font:inherit;font-size:17px;font-weight:700;padding:10px 14px;border-radius:13px;border:2px solid var(--brand);background:#fff;color:var(--brand);cursor:pointer;text-decoration:none;display:inline-block}
+button.b.primary{background:var(--brand);color:#fff}
+.nav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}
+select{font:inherit;font-size:17px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#123;max-width:46%}
+audio{width:100%;margin-top:10px}
+.src{font-size:15px;color:var(--muted);line-height:1.8}
+.tx{font-size:19px;line-height:2}
+.tjrow{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#f9fdfe}
+.tjrow .w{font-family:"KFGQPC Hafs","Amiri",serif;font-size:24px;color:#0a5b73}
+.tjrow .r{font-weight:800;color:#0a5b73}
+.simrow{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#f9fdfe;text-decoration:none;color:#123}
+.simrow b{color:var(--brand-d)}
+.simrow .st{font-family:"KFGQPC Hafs","Amiri",serif;font-size:21px;line-height:2;display:block;margin-top:4px}
+.loading{color:var(--muted);font-size:17px}
+.err{color:#8f2020;font-size:17px}
+html.bm body{font-size:22px;line-height:1.95}
+html.bm .wrap{padding:0 10px 34px}
+html.bm .ayah{font-size:34px}
+@media(min-width:520px){.card{padding:16px 22px}}
+</style>
+</head>
+<body><div class="wrap"><main>
+<section class="card" id="c-head">
+  <div class="crumb"><a href="https://jannat-alquran.github.io/">جنة القرءان</a> › <a href="https://jannat-alquran.github.io/quran/">المصحف</a> › الآية كاملة</div>
+  <h1 id="ref">…</h1>
+  <div class="ayah" id="atext">جارٍ التحميل…</div>
+  <div class="btns">
+    <button class="b primary" id="bcopy" type="button">انسخ الآية</button>
+    <button class="b" id="bshare" type="button">شارك</button>
+    <button class="b" id="bimg" type="button">صورة للمشاركة</button>
+  </div>
+  <div id="amsg" class="src" aria-live="polite"></div>
+  <audio id="aud" controls preload="none"></audio>
+  <div class="src" id="asrc">الصوت: تلاوة مشاري راشد العفاسي من cdn.islamic.network، والموقع ما بيستضيفش أي ملف صوت.</div>
+  <div class="nav">
+    <button class="b" id="bprev" type="button">الآية السابقة</button>
+    <select id="ssel" aria-label="السورة"></select>
+    <select id="asel" aria-label="الآية"></select>
+    <button class="b" id="bnext" type="button">الآية التالية</button>
+  </div>
+</section>
+
+<section class="card" id="c-tafsir">
+  <h2>التفسير</h2>
+  <h3>التفسير الميسر</h3>
+  <div class="tx" id="t-muyassar"><span class="loading">جارٍ التحميل…</span></div>
+  <p class="src">المصدر: التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف، وملفاته عندنا في الموقع نفسه.</p>
+  <h3>تفسير الجلالين (تفسير قديم)</h3>
+  <div class="tx" id="t-jalalayn"><span class="loading">جارٍ التحميل…</span></div>
+  <p class="src">المصدر: تفسير الجلالين للمحلّي والسيوطي، من واجهة AlQuran Cloud.</p>
+  <h3>تفسير السعدي</h3>
+  <div class="tx" id="t-saadi"><span class="loading">جارٍ التحميل…</span></div>
+  <p class="src">المصدر: تيسير الكريم الرحمن للسعدي — ملفات الموقع نفسه.</p>
+</section>
+
+<section class="card" id="c-tajweed">
+  <h2>حكم تجويدي في الآية</h2>
+  <div id="tjout"><span class="loading">جارٍ الحساب…</span></div>
+  <p class="src">الأحكام دي محسوبة من رسم الآية بقواعد باب <a href="https://jannat-alquran.github.io/tajweed/">أحكام النون الساكنة والتنوين وأحكام الميم</a>، والقاعدة نفسها من متن الجزرية وشروحه المعتمدة. الحكم بيتحدد من الحرف اللي بعد النون أو الميم، فتأكد منه بالسماع من شيخك.</p>
+</section>
+
+<section class="card" id="c-similar">
+  <h2>آيات قريبة منها في المعنى</h2>
+  <div id="simout"><span class="loading">جارٍ التحميل…</span></div>
+  <p class="src">الآيات القريبة مختارة بالكلمات المشتركة بينها وبين الآية دي من نص المصحف نفسه، مش برأي حد.</p>
+</section>
+
+<section class="card" id="c-more">
+  <h2>روابط تخص الآية</h2>
+  <div class="btns">
+    <a class="b" id="ltadabbur" href="https://jannat-alquran.github.io/tadabbur/">اكتب تدبرك في الآية</a>
+    <a class="b" id="ltafsir" href="https://jannat-alquran.github.io/tafsir/">صفحة التفسير</a>
+    <a class="b" id="lm3jam" href="https://jannat-alquran.github.io/m3jam/">معجم كلمات القرآن</a>
+  </div>
+</section>
+</main>
+<footer class="jfoot" style="text-align:center;font-size:15px;color:var(--muted);padding:8px 6px 0">
+<div>صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>
+<div style="margin-top:6px"><a href="https://jannat-alquran.github.io/">الرئيسية</a> · <a href="https://jannat-alquran.github.io/privacy.html">سياسة الخصوصية</a> · <a href="https://jannat-alquran.github.io/terms.html">الشروط والأحكام</a> · <a href="https://jannat-alquran.github.io/copyright.html">حقوق الملكية</a></div>
+</footer>
+</div>
+<script src="/sami-header.js" data-site="jannat" data-apk="https://jannat-alquran.github.io/apps.html" data-globe="1" defer></script>
+<script src="/sami-a11y.js?v=2.2" defer></script>
+<script src="/bigmode.js" defer></script>
+<script src="/api-retry.js" defer></script>
+<script>
+(function(){
+var META=null, S=1, A=1, CUR='';
+var $=function(id){return document.getElementById(id)};
+var AR='٠١٢٣٤٥٦٧٨٩';
+function num(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function getJSON(u,ms){
+  return new Promise(function(res,rej){
+    var c=new AbortController(), t=setTimeout(function(){c.abort()},ms||9000);
+    fetch(u,{signal:c.signal,headers:{'Accept':'application/json'}}).then(function(r){
+      clearTimeout(t); if(!r.ok) throw new Error(r.status); return r.json();
+    }).then(res).catch(function(e){clearTimeout(t);rej(e)});
+  });
+}
+function surahName(n){return META&&META.surahs[n-1]?META.surahs[n-1].name:'سورة '+n}
+
+/* ====== أحكام التجويد: حساب من الرسم بقواعد الباب ====== */
+var IZHAR='ءأإآهعحغخ', IDGHAM_G='ينمو', IDGHAM_NG='لر', IQLAB='ب', IKHFA='تثجدذزسشصضطظفقك';
+var VOWELS=['\u064E','\u064F','\u0650','\u0651','\u064B','\u064C','\u064D','\u0670'];
+var TANWEEN=['\u064B','\u064C','\u064D'];
+function isLetter(c){ return /[\u0621-\u064A\u0671]/.test(c); }
+function nextLetter(t,i){ for(var k=i+1;k<t.length;k++){ if(isLetter(t[k])) return {c:t[k],i:k}; } return null; }
+function isSakin(gap){ for(var k=0;k<gap.length;k++){ if(VOWELS.indexOf(gap[k])>=0) return false; } return true; }
+function ruleFor(c){
+  if(IZHAR.indexOf(c)>=0) return {n:'إظهار',why:'بعدها حرف من حروف الحلق'};
+  if(IQLAB.indexOf(c)>=0) return {n:'إقلاب',why:'بعدها باء فبتنقلب ميمًا'};
+  if(IDGHAM_G.indexOf(c)>=0) return {n:'إدغام بغنة',why:'بعدها حرف من «ينمو»'};
+  if(IDGHAM_NG.indexOf(c)>=0) return {n:'إدغام بغير غنة',why:'بعدها لام أو راء'};
+  if(IKHFA.indexOf(c)>=0) return {n:'إخفاء',why:'بعدها حرف من بقية حروف الإخفاء'};
+  return null;
+}
+function pairAt(t,i,j){ var a=wordAt(t,i), b=wordAt(t,j); return a===b?a:a+' '+b; }
+function wordAt(t,i){
+  var a=i, b=i;
+  while(a>0 && !/\s/.test(t[a-1])) a--;
+  while(b<t.length-1 && !/\s/.test(t[b+1])) b++;
+  return t.slice(a,b+1);
+}
+function tajweed(t){
+  var out=[], i, n;
+  for(i=0;i<t.length;i++){
+    var c=t[i];
+    if(c==='\u0646' || c==='\u0645'){
+      n=nextLetter(t,i); if(!n) continue;
+      if(!isSakin(t.slice(i+1,n.i))) continue;
+      if(c==='\u0645'){
+        if(n.c==='\u0628') out.push({w:pairAt(t,i,n.i), r:'إخفاء شفوي', kind:'ميم ساكنة', why:'بعدها باء فبتتخفى بغنة'});
+        continue;
+      }
+      var r=ruleFor(n.c);
+      if(r) out.push({w:pairAt(t,i,n.i), r:r.n, kind:'نون ساكنة', why:r.why});
+    } else if(TANWEEN.indexOf(c)>=0){
+      n=nextLetter(t,i); if(!n) continue;
+      if(!/\s/.test(t.slice(i+1,n.i))) continue;
+      var r2=ruleFor(n.c);
+      if(r2) out.push({w:pairAt(t,i,n.i), r:r2.n, kind:'تنوين', why:r2.why});
+    }
+  }
+  return out;
+}
+function renderTajweed(text){
+  var box=$('tjout'); var rs=tajweed(text);
+  if(!rs.length){ box.innerHTML='<p>مفيش في الآية دي نون ساكنة أو تنوين أو ميم ساكنة بحكم واضح من الحرف اللي بعدها.</p>'; return; }
+  var seen={}, list=[];
+  for(var i=0;i<rs.length;i++){ var key=rs[i].r+'|'+rs[i].w; if(seen[key]) continue; seen[key]=1; if(list.length<4) list.push(rs[i]); }
+  var h='<p class="src">عدد المواضع اللي فيها حكم: '+num(rs.length)+'</p>';
+  for(var j=0;j<list.length;j++){
+    h+='<div class="tjrow"><div class="w">'+esc(list[j].w)+'</div><div><span class="r">'+list[j].r+'</span>، '+list[j].kind+' و'+list[j].why+'</div></div>';
+  }
+  box.innerHTML=h;
+}
+/* ====== تحميل ====== */
+function cleanSaadi(t){
+  if(!t) return '';
+  var s=String(t);
+  s=s.replace(/^\s*\{[^}]*\}\.?\s*/,'');
+  s=s.replace(/^\{[0-9]+\}\s*/,'');
+  s=s.replace(/¬[^¥]*¥/g,'');
+  return s.trim();
+}
+function setRef(){
+  $('ref').textContent='سورة '+surahName(S)+' — الآية '+num(A);
+  document.title='سورة '+surahName(S)+' — الآية '+num(A)+' | نص وتفسير وصوت';
+  var u=new URL(location.href); u.searchParams.set('s',S); u.searchParams.set('a',A);
+  history.replaceState(null,'',u.pathname+'?'+u.searchParams.toString());
+}
+function loadAyah(){
+  setRef();
+  var s3=('00'+S).slice(-3);
+  $('atext').textContent='جارٍ التحميل…';
+  ['t-muyassar','t-jalalayn','t-saadi'].forEach(function(id){$(id).innerHTML='<span class="loading">جارٍ التحميل…</span>'});
+  $('simout').innerHTML='<span class="loading">جارٍ التحميل…</span>';
+  getJSON('/ayah/t/'+s3+'.json').then(function(d){
+    var txt=d[String(A)]||'';
+    CUR=txt;
+    $('atext').textContent=txt;
+    renderTajweed(txt);
+    var off=META.surahs[S-1].offset;
+    $('aud').src='https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+(off+A)+'.mp3';
+  }).catch(function(){ $('atext').innerHTML='<span class="err">النص مش راضي يتحمّل. جرّب تحديث الصفحة.</span>'; });
+
+  getJSON('/tafsir/s/'+s3+'.json').then(function(d){
+    var t=cleanSaadi(d[String(A)]);
+    $('t-saadi').textContent=t||'مفيش نص لهذه الآية في الملف.';
+  }).catch(function(){ $('t-saadi').innerHTML='<span class="err">التفسير مش راضي يتحمّل.</span>' });
+
+  getJSON('/tafsir/m/'+s3+'.json').then(function(d){
+    var t=d[String(A)]||'';
+    $('t-muyassar').textContent=t||'مفيش نص لهذه الآية في الملف.';
+  }).catch(function(){ $('t-muyassar').innerHTML='<span class="err">التفسير مش راضي يتحمّل.</span>' });
+
+  var api='https://api.alquran.cloud/v1/ayah/'+S+':'+A+'/';
+  getJSON(api+'ar.jalalayn').then(function(d){ $('t-jalalayn').textContent=d.data.text; })
+    .catch(function(){ $('t-jalalayn').innerHTML='<span class="err">محتاج نت. جرّب تاني لما النت يرجع.</span>' });
+
+  getJSON('/ayah/sim/'+s3+'.json').then(function(d){
+    var refs=(d[String(A)]||[]);
+    if(!refs.length){ $('simout').innerHTML='<p>مفيش آية قريبة منها في المعنى بشكل واضح.</p>'; return; }
+    var box=$('simout'); box.innerHTML='';
+    refs.forEach(function(r){
+      var p=r.split(':'), ss=+p[0], aa=+p[1];
+      var a=document.createElement('a'); a.className='simrow'; a.href='/ayah/?s='+ss+'&a='+aa;
+      a.innerHTML='<b>سورة '+surahName(ss)+' — الآية '+num(aa)+'</b><span class="st" id="sim-'+ss+'-'+aa+'">…</span>';
+      box.appendChild(a);
+      getJSON('/ayah/t/'+('00'+ss).slice(-3)+'.json').then(function(dd){
+        var el=document.getElementById('sim-'+ss+'-'+aa);
+        if(el) el.textContent=dd[String(aa)]||'';
+      }).catch(function(){});
+    });
+  }).catch(function(){ $('simout').innerHTML='<p class="src">الآيات القريبة مش راضية تتحمّل.</p>' });
+  var sel=$('asel'); sel.value=String(A);
+}
+function fillSelects(){
+  var ss=$('ssel'), as=$('asel'), i;
+  for(i=1;i<=114;i++){ var o=document.createElement('option'); o.value=i; o.textContent=num(i)+' — '+surahName(i); ss.appendChild(o); }
+  ss.value=String(S);
+  fillAyahs();
+}
+function fillAyahs(){
+  var as=$('asel'); as.innerHTML='';
+  var n=META.surahs[S-1].ayat;
+  for(var i=1;i<=n;i++){ var o=document.createElement('option'); o.value=i; o.textContent='آية '+num(i); as.appendChild(o); }
+  as.value=String(Math.min(A,n));
+}
+function go(ns,na){
+  if(ns<1||ns>114) return;
+  if(na<1){ ns--; if(ns<1){ns=1;na=1} else na=META.surahs[ns-1].ayat; }
+  if(na>META.surahs[ns-1].ayat){ ns++; if(ns>114){ns=114;na=META.surahs[113].ayat} else na=1; }
+  S=ns; A=na;
+  if(+$('ssel').value!==S){ $('ssel').value=String(S); fillAyahs(); }
+  $('asel').value=String(A);
+  loadAyah();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+/* ====== أزرار ====== */
+function copyText(){
+  var line='﴿'+CUR+'﴾ — سورة '+surahName(S)+'، الآية '+num(A)+'\n'+location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(line).then(function(){ $('amsg').textContent='اتنسخت. الصقها في أي مكان تحب.'; },
+      function(){ $('amsg').textContent='المتصفح رفض النسخ. اختار النص بصباعك وانسخه.'; });
+  } else { $('amsg').textContent='المتصفح مش بيدعم النسخ التلقائي. اختار النص بصباعك وانسخه.'; }
+}
+function shareIt(){
+  var line='﴿'+CUR+'﴾ — سورة '+surahName(S)+'، الآية '+num(A);
+  if(navigator.share){ navigator.share({title:'آية من القرآن',text:line,url:location.href}).catch(function(){}); }
+  else copyText();
+}
+function makeImage(){
+  var c=document.createElement('canvas'); c.width=1080; c.height=1080;
+  var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,0,1080); g.addColorStop(0,'#fffdf8'); g.addColorStop(1,'#e8f4fa');
+  x.fillStyle=g; x.fillRect(0,0,1080,1080);
+  x.strokeStyle='#0e7490'; x.lineWidth=6; x.strokeRect(36,36,1008,1008);
+  x.fillStyle='#0a5b73'; x.textAlign='center'; x.direction='rtl';
+  x.font='bold 40px "Noto Naskh Arabic",serif';
+  x.fillText('سورة '+surahName(S)+' — الآية '+num(A),540,140);
+  x.font='38px "KFGQPC Hafs","Noto Naskh Arabic",serif'; x.fillStyle='#123';
+  var words=CUR.split(' '), lines=[], line='';
+  for(var i=0;i<words.length;i++){
+    var test=line?line+' '+words[i]:words[i];
+    if(x.measureText(test).width>900&&line){ lines.push(line); line=words[i]; } else line=test;
+  }
+  if(line) lines.push(line);
+  var y=540-(lines.length-1)*40;
+  for(var j=0;j<lines.length;j++){ x.fillText(lines[j],540,y+j*80); }
+  x.font='26px "Noto Naskh Arabic",serif'; x.fillStyle='#0e7490';
+  x.fillText('jannat-alquran.github.io',540,1010);
+  c.toBlob(function(bl){
+    if(!bl){ $('amsg').textContent='مش قادر أعمل الصورة على المتصفح ده.'; return; }
+    var url=URL.createObjectURL(bl), a=document.createElement('a');
+    a.href=url; a.download='ayah-'+S+'-'+A+'.png'; a.click();
+    $('amsg').textContent='الصورة اتنزّلت على جهازك.';
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+  },'image/png');
+}
+$('bcopy').onclick=copyText;
+$('bshare').onclick=shareIt;
+$('bimg').onclick=makeImage;
+$('bprev').onclick=function(){ go(S,A-1) };
+$('bnext').onclick=function(){ go(S,A+1) };
+$('ssel').onchange=function(){ S=+this.value; A=1; fillAyahs(); loadAyah(); };
+$('asel').onchange=function(){ A=+this.value; loadAyah(); };
+window.addEventListener('popstate',function(){ readUrl(); loadAyah(); });
+function readUrl(){
+  var p=new URLSearchParams(location.search);
+  S=Math.max(1,Math.min(114,+p.get('s')||1));
+  A=Math.max(1,+p.get('a')||1);
+}
+readUrl();
+getJSON('/ayah/meta.json').then(function(m){
+  META=m; fillSelects(); loadAyah();
+}).catch(function(){
+  $('atext').innerHTML='<span class="err">ملفات الآيات مش راضية تتحمّل. جرّب تحديث الصفحة.</span>';
+});
+})();
+</script>
+</body></html>
