@@ -10,6 +10,7 @@
     var target=null;
     if(/\/$/.test(p) && p.length>1){ target=p.replace(/\/+$/,''); }
     if(target && target!==p){ location.replace(target+q+h); }
+    else{ document.title='الصفحة مش موجودة | جنة القرءان'; }
   }catch(e){}
 })();
 </script>
