@@ -173,7 +173,7 @@ function q(i,notes){
   if(s){bl("mb");bl("ms")}
   if(e.f>0){bl("fb");bl("fs");bl("pb");bl("ps")}
   if(e.gf>0){bl("mb");bl("ms")}
-  if(e.fb>0){bl("pb");bl("ps")}
+  if(e.fb>0){bl("pb");bl("ps")}/* الأخت الشقيقة اللي عصبت مع الفرع الوارث (بنت أو بنت ابن) بتبقى كالأخ الشقيق فبتحجب الأخ لأب. الزحيلي، الفقه الإسلامي وأدلته ج١٠ ص٧٨٠١ — https://hakikidinislam.com/Kulliyat/Fkh/4Hanbeli/pg_081_0198.htm */if(e.fs>0&&(e.d>0||e.gd>0)){bl("pb");bl("ps")}
   var gfBro=(e.gf>0&&e.f===0)?e.fb+e.fs+e.pb+e.ps:0;
   var C=e.fb+e.fs+e.pb+e.ps+e.mb+e.ms, d={};
   function r(L,P){d[L]=d[L]?h(d[L],P):P}
