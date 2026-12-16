@@ -388,7 +388,8 @@ function en(){try{var g=(typeof LG!=='undefined'&&LG)?LG:(window.jqLang||documen
  function load(){
   if(loadState!=='loading')return;
   loadState='loading';
-  fetch(SRC,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var _P=window.__qaP||(window.__qaP=fetch(SRC).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(e){window.__qaP=null;throw e}));
+  _P.then(function(j){
    DATA=Array.isArray(j)?j:(j.items||[]);
    loadState='ready'; render();
   }).catch(function(){loadState='error';render()});

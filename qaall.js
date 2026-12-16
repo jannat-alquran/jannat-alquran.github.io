@@ -54,7 +54,7 @@
   }
 
   function init() {
-    fetch('/qa.json?v=1').then(function (r) { return r.json(); }).then(function (d) {
+    (window.__qaP || (window.__qaP = fetch('/qa.json?v=20261208a').then(function (r) { return r.json(); }).catch(function (e) { window.__qaP = null; throw e; }))).then(function (d) {
       DATA = d;
       renderChips();
       render();
