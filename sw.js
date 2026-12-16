@@ -1,7 +1,10 @@
 /* جنة القرءان — service worker
    القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
    والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v387';
+const V = 'jannat-v388';
+/* كل أسماء الكاشات المستخدمة في الموقع. أي كاش مش في القايمة دي بيتشال عند التحديث.
+   قايمة صريحة بالمسموح، مش استثناءات — عشان محدش ينسى اسم ويتمسح تنزيل الزوار. */
+const KEEP = [V, V + '-api', 'jq-audio-v1', 'jq-audio'];
 const CORE = [
   './manifest.webmanifest', 'icon.svg', 'share.js', 'nav.js', 'i18n.js',
   'sami-a11y.js', 'app_vayah.js', 'adhkar.js', 'tasmi3.json'
@@ -18,7 +21,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== V && k !== V + '-api' && k !== 'jq-audio').map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => KEEP.indexOf(k) < 0).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
