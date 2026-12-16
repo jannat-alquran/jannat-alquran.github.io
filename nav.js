@@ -1897,8 +1897,25 @@ window.__secDefV331 = 1;
   var CNT = {"1": 7, "114": 6, "113": 5, "112": 4, "111": 5, "110": 3, "109": 6, "108": 3, "107": 7, "106": 4, "105": 5, "104": 9, "103": 3, "102": 8, "101": 11, "100": 11, "99": 8, "98": 8, "97": 5, "96": 19, "95": 8, "94": 8, "93": 11, "92": 21, "91": 15, "90": 20, "89": 30, "88": 26, "87": 19, "86": 17, "85": 22, "84": 25, "83": 36, "82": 19, "81": 29, "80": 42, "79": 46, "78": 40};
   function en() { try { var g = (typeof LG !== 'undefined' && LG) ? LG : (window.jqLang || document.documentElement.lang || ''); return /^en/i.test(String(g)); } catch (e) { return false; } }
   function T(a, b) { return en() ? b : a; }
-  var REC = 'https://cdn.islamic.network/quran/audio/128/ar.minshawi/';
-  var REC2 = 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/';
+  /* صوت الآيات بقى من API مؤسسة القرآن (Quran Foundation) — ترخيص مكتوب بيسمح بعرض المحتوى جوه التطبيق.
+     مفيش تحميل ولا إعادة توزيع للملفات: بنجيب روابط الـAPI ونشغّلها زي ما هي. */
+  var QREC = { min: 8, alafasy: 7 };
+  var KURL = {};
+  function kidUrls(sura, cb) {
+    var key = rec + ':' + sura;
+    if (KURL[key]) { cb(KURL[key]); return; }
+    var lk = 'jq_ku_' + key;
+    try { var c = localStorage.getItem(lk); if (c) { KURL[key] = JSON.parse(c); cb(KURL[key]); return; } } catch (e) {}
+    fetch('https://api.quran.com/api/v4/recitations/' + (QREC[rec] || 8) + '/by_chapter/' + sura + '?per_page=300')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var u = (j.audio_files || []).map(function (f) { return 'https://verses.quran.com/' + f.url; });
+        KURL[key] = u;
+        try { localStorage.setItem(lk, JSON.stringify(u)); } catch (e) {}
+        cb(u);
+      })
+      .catch(function () { cb(null); });
+  }
   var rec = 'min', rep = 1, left = 0;
   var KEY = 'jq_kids2';
   var st = { s: 114, i: 0, done: {} };
@@ -2017,6 +2034,7 @@ window.__secDefV331 = 1;
     fetch('/kids.json?v=1', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       for (var k in j) { if (j.hasOwnProperty(k) && (!D[k] || !D[k].ayahs)) D[k] = j[k]; }
       loading = false; clearMsg(); paint();
+      try { kidUrls(st.s, function () {}); } catch (e) {}
     }).catch(function () {
       loading = false;
       showMsg(T('تعذّر تحميل السورة. تأكد من الاتصال وحاول تاني.', 'Could not load the surah. Check your connection and try again.'));
@@ -2035,14 +2053,17 @@ window.__secDefV331 = 1;
     var list = D[st.s] && D[st.s].ayahs;
     if (!list) { ensureData(st.s); return; }
     st.i = i; save(); paint();
-    var a = ensureAu();
     if (!keepLeft) left = rep - 1;
-    try {
-      a.src = (rec === 'alafasy' ? REC2 : REC) + list[i].n + '.mp3';
-      var p = a.play();
-      playing = true; paintBtn();
-      if (p && p.catch) p.catch(function () { playing = false; paintBtn(); showMsg(T('تعذّر تشغيل الصوت. اضغط «استمع» مرة أخرى.', 'Could not play the audio. Tap Listen again.')); });
-    } catch (e) { playing = false; paintBtn(); }
+    kidUrls(st.s, function (urls) {
+      if (!urls || !urls[i]) { playing = false; paintBtn(); showMsg(T('تعذّر تحميل صوت السورة. اتأكد من الاتصال وجرّب تاني.', 'Could not load the surah audio. Check your connection and try again.')); return; }
+      var a = ensureAu();
+      try {
+        a.src = urls[i];
+        var p = a.play();
+        playing = true; paintBtn();
+        if (p && p.catch) p.catch(function () { playing = false; paintBtn(); showMsg(T('تعذّر تشغيل الصوت. اضغط «استمع» مرة أخرى.', 'Could not play the audio. Tap Listen again.')); });
+      } catch (e) { playing = false; paintBtn(); }
+    });
   }
   function doneCount() { var n = 0; ORDER.forEach(function (k) { if (st.done[k]) n++; }); return n; }
   function finish() {

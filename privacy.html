@@ -14,7 +14,7 @@
 <h2>عدّاد الزيارات</h2>
 <p>العدّاد شغّال على Cloudflare Workers، وبيسجّل عدد الزيارات وتحميلات تطبيق الأندرويد. عشان يفرّق بين الزائر والزيارة المتكررة، السيرفر بيحوّل بيانات الطلب لرقم مشفّر: بصمة SHA-256 من عنوان IP + نوع المتصفح + اسم الموقع + تاريخ اليوم.</p><p>اللي بيتخزن هو البصمة المشفّرة بس، ومفتاحها اليوم: كل يوم البصمة بتتغيّر، وصفوف الأيام اللي فاتت بتتمسح أول ما يجي طلب في يوم جديد. <b>عنوان IP نفسه مش بيتخزن في أي مكان</b>، وبيتستخدم في لحظة حساب البصمة بس.</p><p>اللي بيفضل محفوظ بعد كده أعداد إجمالية بس: عدد الطلبات، وعدد الزوار، وعدد تحميلات التطبيق، وعدد الزيارات لكل بلد (بحرفين). مفيش أسماء ولا بريد ولا محتوى الصفحات، والعدّاد ما بيحطش كوكيز. وزيارات صاحب الموقع نفسه بتتستثنى لما يعلّم جهازه.</p>
 <h2>الفيديو والصوتيات الخارجية</h2>
-<p>فيديوهات التلاوات بتتحمّل من YouTube، والبث الصوتي من mp3quran.net وradiojar وqurango.net، والتلاوات آية بآية من everyayah.com. مفيش حاجة من دي بتتحمّل قبل ما تدوس تشغيل. أول ما تشغّل، الطلب بيروح للخدمة نفسها، وهي بتستلم عنوان IP بتاعك وبتطبّق سياستها هي في الخصوصية والكوكيز (يوتيوب مثلًا ممكن يحط كوكيز على نطاقه)، وإحنا مابنقدرش نتحكم في ده.</p>
+<p>فيديوهات التلاوات بتتحمّل من YouTube، والبث الصوتي من mp3quran.net (وقنوات البث التابعة له على qurango.net وradiojar)، وتلاوة الآيات من واجهة Quran Foundation (api.quran.com) وملفاتها من verses.quran.com. كلها روابط مباشرة، مفيش أي حساب ولا تتبّع.</p>
 <h2>الملاحظات والرسائل</h2>
 <p>إذا كتبت في «شاركنا رأيك» أو راسلتنا بالبريد، فنص رسالتك وعنوان بريدك إن كتبته يصلان إلى إدارة الموقع لغرض الرد أو التصحيح فقط. لا تطلب منك الإدارة بيانات حساسة، ولا نحتفظ بشيء لأي غرض آخر.</p>
 <h2>الكوكيز والتتبّع</h2>
@@ -38,7 +38,7 @@
 <h2>Visit counter</h2>
 <p>The counter runs on Cloudflare Workers and records visit counts and Android app downloads. To tell a visitor apart from a repeat request, the server turns the request into a number: a SHA-256 digest of the IP address + browser string + site name + the day.</p><p>Only that digest is stored, and it is keyed to the day: it changes every day, and rows from earlier days are deleted as soon as a request arrives on a new day. <b>The raw IP address is never stored</b>; it is used only at the moment the digest is computed.</p><p>What stays stored afterwards is aggregate numbers only: request count, visitor count, app download count, and visit count per country (two-letter code). No names, no email, no page content, and the counter sets no cookies. The site owner's own visits are excluded once their device is marked.</p>
 <h2>External video and audio</h2>
-<p>Recitation videos load from YouTube, audio streams from mp3quran.net, radiojar and qurango.net, and verse-by-verse recitations from everyayah.com. None of it loads until you press play. Once you do, the request goes to that service, which receives your IP address and applies its own privacy and cookie policy (YouTube, for example, may set cookies on its own domain), and we cannot control that.</p>
+<p>Recitation videos load from YouTube, audio streams from mp3quran.net (with its qurango.net and radiojar stream hosts), and verse audio via the Quran Foundation API (api.quran.com) with files on verses.quran.com. All direct links, no accounts and no tracking.</p>
 <h2>Notes and messages</h2>
 <p>If you use the feedback card or email us, your message and any address you include reach the site team only to reply or to correct an error. We never ask for sensitive data and keep nothing for any other purpose.</p>
 <h2>Cookies and tracking</h2>

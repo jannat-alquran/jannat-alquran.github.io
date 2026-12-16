@@ -21,3 +21,21 @@
 - إذاعات `backup.qurango.net` و`stream.radiojar.com` → تتحوّل لإذاعات mp3quran.
 - يتبقى YouTube زي ما هو (embed رسمي).
 النتيجة: كل الصوت من مصدر واحد ترخيصه مكتوب.
+
+## نطاقات الـCSP — سبب مكتوب لكل نطاق
+كل نطاق مضاف في `Content-Security-Policy` لازم يكون له سبب وترخيص. القايمة دي هي المرجع.
+
+| النطاق | النوع | السبب | الترخيص/الأساس |
+|---|---|---|---|
+| `api.quran.com` + `verses.quran.com` | connect + media | صوت الآيات آية بآية (القارئ المنشاوي/العفاسي) | Quran Foundation Developer Terms — عرض المحتوى جوه التطبيق مسموح، بدون تحميل أو إعادة توزيع |
+| `cdn.mp3quran.net` + `www.mp3quran.net` | media + connect | تلاوات كاملة وقائمة القراء | mp3quran — سماح صريح مكتوب |
+| `backup.qurango.net` | media | إذاعات mp3quran (هوست البث الرسمي بتاعهم) | نفس ترخيص mp3quran — الرابط جاي من `api.mp3quran.net/v4/radios` |
+| `stream.radiojar.com` | media | إذاعة «القرآن الكريم - السعودية» — **مدرجة في كتالوج mp3quran نفسه** | تأتي من نفس الـAPI؛ مفيش أي بث radiojar تاني على الموقع |
+| `api.alquran.cloud` | connect | نص التفسير (احتياطي) | واجهة عامة مجانية |
+| `api.aladhan.com` | connect | **احتياطي** مواقيت الصلاة لو الحساب المحلي فشل | شروط API عامة؛ مذكور في صفحة الخصوصية |
+| `geocoding-api.open-meteo.com` | connect | تحويل اسم المدينة لإحداثيات | Open-Meteo — مجاني بشرط الإسناد (مذكور) |
+| `cdn.jsdelivr.net` | connect | احتياطي ملفات التفسير | CDN عام |
+| `quranenc.com` | connect | الترجمة | تصريح نشر صريح على موقعهم |
+| `sami-stats…workers.dev` + `jannat-counter…workers.dev` | connect | عدّاد زيارات مجمّع بدون تعريف شخصي | ملك الموقع |
+
+**اتشالوا:** `everyayah.com` (صوتها استُبدل بـQuran Foundation)، ونطاق `*.radiojar.com` الواسع اتضيّق لـ`stream.radiojar.com` بس.
