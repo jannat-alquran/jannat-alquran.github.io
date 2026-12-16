@@ -39,10 +39,40 @@ function digest(surahs) {
 const surahs = parse(TXT);
 const now = digest(surahs);
 
+const SEAL = path.join(dir, 'quran-text.seal');
+const LOG = path.join(dir, 'quran-text.updates.log');
+const sealOf = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+
 if (process.argv.includes('--update')) {
+  const ri = process.argv.indexOf('--reason');
+  const reason = ri > -1 ? String(process.argv[ri + 1] || '').trim() : '';
+  if (!reason || reason.length < 10) {
+    console.error('مرفوض: تحديث الأساس ممنوع من غير سبب موثّق.');
+    console.error('اكتب: node tests/quran-text.test.mjs --update --reason "سبب التحديث ومصدر التحقق (١٠ أحرف على الأقل)"');
+    process.exit(4);
+  }
   fs.writeFileSync(BASE, JSON.stringify(now, null, 1));
+  fs.writeFileSync(SEAL, sealOf(BASE));
+  fs.appendFileSync(LOG, `${new Date().toISOString()}\t${now.total} آية\t${reason}\n`);
   console.log(`تم تحديث الأساس: ${now.total} آية في ${Object.keys(now.per).length} سورة`);
+  console.log(`السبب المسجّل: ${reason}`);
   process.exit(0);
+}
+
+/* حماية الأساس: الاختبار يرفض يشتغل لو ملف الأساس اتغيّر من غير تحديث موثّق */
+if (!fs.existsSync(SEAL)) {
+  console.error('مفيش ختم للأساس (tests/quran-text.seal). الأساس مش موثّق — رفض التشغيل.');
+  console.error('لو الأساس جديد ومقصود: node tests/quran-text.test.mjs --update --reason "…"');
+  process.exit(2);
+}
+const sealNow = sealOf(BASE);
+const sealSaved = fs.readFileSync(SEAL, 'utf8').trim();
+if (sealNow !== sealSaved) {
+  console.error('رفض التشغيل: ملف الأساس اتغيّر من غير تحديث موثّق.');
+  console.error(`  الختم المحفوظ: ${sealSaved.slice(0, 16)}…`);
+  console.error(`  الختم الحالي : ${sealNow.slice(0, 16)}…`);
+  console.error('لو التغيير مقصود: node tests/quran-text.test.mjs --update --reason "…"');
+  process.exit(3);
 }
 
 if (!fs.existsSync(BASE)) {
