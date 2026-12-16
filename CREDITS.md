@@ -1,0 +1,23 @@
+# المصادر والتراخيص — جنة القرءان
+
+كل مصدر بنستخدمه، وترخيصه، وإسناده. آخر تحديث: ١٦ ديسمبر ٢٠٢٦.
+القاعدة: أي مصدر ترخيصه مش مكتوب صريح بيتسجل هنا كخطر، ومش بيتقال عنه «مسموح».
+
+| المصدر | إيه بنستخدم منه | الترخيص / الشروط (بالنص) | إسناد مطلوب | الحالة |
+|---|---|---|---|---|
+| **mp3quran.net** | تلاوات صوتية + API التلاوات | «All rights are available to everyone, and we allow copying any material on the site or using any URL on the website» — <https://www.mp3quran.net/eng/contact-us> | مش شرط (بينصحوا بمشاركة رابط الإثبات) | ✅ واضح |
+| **مشروع تنزيل — tanzil.net** | نص القرآن بالرسم العثماني + `quran-data.xml` (الصفحات والأجزاء وأسماء السور) | **Creative Commons Attribution 3.0** — النص المنشور عندهم: «Tanzil Quran Text — Copyright (C) 2007-2021 Tanzil Project — License: Creative Commons Attribution 3.0»، وإشعار الحقوق لازم يتضمن في كل نسخة — <https://tanzil.net/docs/text_license> | **آه** — مذكور في صفحة حقوق الملكية | ✅ واضح |
+| **خط KFGQPC Hafs V30** | خط المصحف | ترخيص مجمع الملك فهد لطباعة المصحف الشريف — يمنع التعديل أو التحويل؛ الملف وترخيصه في `fonts/` | ذكر المصدر | ✅ واضح |
+| **Quran Foundation / quran.com** — `cdn.islamic.network` | تلاوات آية بآية (العفاسي، المنشاوي) | شروط مطوّري Quran Foundation (آخر تحديث ٢٠٢٦-١١-٢٠): ترخيص لعرض المحتوى جوه التطبيق، ومن غير بيع أو إعادة ترخيص أو إعادة توزيع، ونص القرآن ما يتغيّرش — <https://api-docs.quran.com/legal/developer-terms/> | مش مذكور صريح في الشروط | ⚠️ **محتاج تأكيد**: الشروط بتنظّم الـAPI، وإحنا بنستخدم ملفات الـCDN مباشرة |
+| **YouTube** | فيديوهات تلاوات مضمّنة | الـembed الرسمي عبر `youtube-nocookie.com`، بدون تنزيل أو إعادة نشر — شروط يوتيوب | لا | ✅ مقبول بالشكل الحالي |
+| **everyayah.com** | تلاوة المنشاوي مرتّل ١٢٨ | **مفيش بيان ترخيص** على الصفحة الرئيسية ولا صفحة التلاوات — <https://everyayah.com/> | غير محدد | ❌ **خطر: ترخيص غير واضح** |
+| **qurango.net** (`backup.qurango.net`) | بث إذاعات (الحصري، الشاطري) | **مفيش بيان ترخيص** لقيته | غير محدد | ❌ **خطر: ترخيص غير واضح** |
+| **radiojar** (`stream.radiojar.com`) | بث إذاعات | موقعهم مش متاح للقراءة الآلية، ومفيش بيان ترخيص لقيته | غير محدد | ❌ **خطر: ترخيص غير واضح** |
+| **everyayah — ملفات التوقيتات** | مش مستخدمة | «(C) VerseByVerseQuran.com — You must link back to our site… Full License at versebyversequran.com/site/license» — <https://www.everyayah.com/data/timings_files/000_disclaimer.txt> | **إسناد إلزامي** لو استُخدمت | ✅ مش مستخدمة |
+
+## البديل الجاهز للمصادر غير الواضحة (محتاج موافقة قبل التنفيذ)
+**mp3quran.net** ترخيصه صريح، وعنده نفس التلاوات (العفاسي، المنشاوي، الحصري، الشاطري) وإذاعات. لو اتوافق:
+- تلاوات `cdn.islamic.network` و`everyayah.com` → تتوحّد على `cdn.mp3quran.net`.
+- إذاعات `backup.qurango.net` و`stream.radiojar.com` → تتحوّل لإذاعات mp3quran.
+- يتبقى YouTube زي ما هو (embed رسمي).
+النتيجة: كل الصوت من مصدر واحد ترخيصه مكتوب.
