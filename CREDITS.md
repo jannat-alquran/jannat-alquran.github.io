@@ -15,6 +15,17 @@
 | **radiojar** (`stream.radiojar.com`) | بث إذاعات | موقعهم مش متاح للقراءة الآلية، ومفيش بيان ترخيص لقيته | غير محدد | ❌ **خطر: ترخيص غير واضح** |
 | **everyayah — ملفات التوقيتات** | مش مستخدمة | «(C) VerseByVerseQuran.com — You must link back to our site… Full License at versebyversequran.com/site/license» — <https://www.everyayah.com/data/timings_files/000_disclaimer.txt> | **إسناد إلزامي** لو استُخدمت | ✅ مش مستخدمة |
 
+## نص القرآن — إثبات المصدر (بالبصمة)
+
+| البند | التفاصيل |
+|---|---|
+| الملف | `quran-uthmani.txt` — ٦٢٣٦ آية، صيغة `سورة|آية|النص`، حجم ١٫٤ ميجا |
+| SHA-256 | `61eb79a902cf38cd8ceb773212052e0242805093d59e7f0eaf72e93c4b113a49` |
+| مطابق لـ | `api.alquran.cloud/v1/quran/quran-uthmani` — الطبعة `quran-uthmani` (نص تنزيل): **٦٢٣٦/٦٢٣٦ مطابق حرفيًا** (فحص ١٦ ديسمبر ٢٠٢٦) |
+| بيختلف عن | تصدير تنزيل الحالي (`tanzil.net/pub/download`) في علامات الوقف والعلامات الصغيرة، وفي حرف واحد بآيتين (١٢:٣٩، ١٢:٤١) — فروق رسم، مفيش فروق كلمات |
+| الترخيص | Creative Commons Attribution 3.0 — <https://tanzil.net/docs/text_license> (السطر فوق في الجدول) |
+| اللي بيحرسه | `tests/quran-text.test.mjs` — بصمات لكل سورة. **بيثبت الثبات مش الصحة** (شوف `DEFERRED.md`) |
+
 ## البديل الجاهز للمصادر غير الواضحة (محتاج موافقة قبل التنفيذ)
 **mp3quran.net** ترخيصه صريح، وعنده نفس التلاوات (العفاسي، المنشاوي، الحصري، الشاطري) وإذاعات. لو اتوافق:
 - تلاوات `cdn.islamic.network` و`everyayah.com` → تتوحّد على `cdn.mp3quran.net`.
