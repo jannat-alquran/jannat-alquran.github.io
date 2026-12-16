@@ -1,87 +1,40 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حاسبة الزكاة: النصاب والمقدار | جنة القرءان</title>
-<meta name="description" content="موقع واحد يجمع المصحف والتفسير والتلاوات والأذكار ومواقيت الصلاة والمكتبة الإسلامية، مجانًا، بلا إعلانات وبلا تسجيل.">
-<meta name="robots" content="index,follow"><link rel="canonical" href="https://jannat-alquran.github.io/zakat/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="جنة القرءان"><meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="حاسبة الزكاة: النصاب والمقدار | جنة القرءان"><meta property="og:description" content="احسب زكاة مالك: النصاب ٨٥ جرامًا من الذهب أو ٥٩٥ من الفضة، والمقدار ٢٫٥٪ إذا بلغ المال النصاب وحال عليه الحول. مجانًا وبدون إعلانات."><meta property="og:url" content="https://jannat-alquran.github.io/zakat/">
-<meta property="og:image" content="https://github.com/jannat-alquran/jannat-alquran.github.io/releases/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="حاسبة الزكاة: النصاب والمقدار | جنة القرءان"><meta name="twitter:description" content="احسب زكاة مالك: النصاب ٨٥ جرامًا من الذهب أو ٥٩٥ من الفضة، والمقدار ٢٫٥٪ إذا بلغ المال النصاب وحال عليه الحول. مجانًا وبدون إعلانات.">
-<link rel="icon" href="https://jannat-alquran.github.io/icon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://jannat-alquran.github.io/zakat/#page", "name": "حاسبة الزكاة: النصاب والمقدار", "description": "احسب زكاة مالك: النصاب ٨٥ جرامًا من الذهب أو ٥٩٥ من الفضة، والمقدار ٢٫٥٪ إذا بلغ المال النصاب وحال عليه الحول. مجانًا وبدون إعلانات.", "url": "https://jannat-alquran.github.io/zakat/", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "name": "جنة القرءان", "url": "https://jannat-alquran.github.io/"}, "breadcrumb": {"@id": "https://jannat-alquran.github.io/zakat/#bc"}}, {"@type": "BreadcrumbList", "@id": "https://jannat-alquran.github.io/zakat/#bc", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "جنة القرءان", "item": "https://jannat-alquran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "حاسبة الزكاة", "item": "https://jannat-alquran.github.io/zakat/"}]}]}</script>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الزكاة: النصاب والحول والمقدار الواجب | جنة القرءان</title>
+<meta name="description" content="شرح مبسّط لزكاة المال: شروط الوجوب، ونصاب الذهب والفضة، ومقدار الزكاة ٢٫٥٪، مع حاسبة تحسب زكاتك على جهازك بلا إرسال بيانات.">
+<link rel="canonical" href="https://jannat-alquran.github.io/zakat/">
 <style>
-:root{--paper:#f6f2e8;--card:#fffdf8;--ink:#1d2a24;--muted:#5f6f67;--line:#e2dccb;--green:#0f5c4a;--green-d:#0a4335;--gold:#a9824c}
-html{background:var(--paper)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Segoe UI",Tahoma,sans-serif;font-size:19px;line-height:1.95;-webkit-font-smoothing:antialiased}
-a{color:var(--green)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0}
-.brand{font-weight:800;font-size:19px;color:var(--green);text-decoration:none}
-.nav{display:flex;flex-wrap:wrap;gap:8px}
-.nav a{font-size:14.5px;color:#33423b;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--card)}
-.nav a:hover{background:#fff}
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 0 6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0}
-h1{font-size:27px;line-height:1.6;margin:0 0 10px;color:#16302a;font-weight:800}
-@media(min-width:900px){h1{font-size:33px}}
-.lead{font-size:18px;color:#33423b;margin:0}
-h2{font-size:14px;letter-spacing:2px;color:var(--gold);margin:0 0 8px;display:flex;align-items:center;gap:12px;font-weight:800}
-h2:after{content:"";flex:1;height:1px;background:var(--line)}
-ul.feat{list-style:none;margin:0;padding:0}
-ul.feat li{padding:13px 0;border-bottom:1px solid var(--line);font-size:17.5px;line-height:1.85;display:flex;gap:10px}
-ul.feat li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;margin-top:11px}
-ul.feat li:last-child{border-bottom:0}
-.bprimary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:15px 26px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 2px 0 var(--green-d)}
-.ctawrap{text-align:center}
-.note{color:var(--muted);font-size:14.5px;line-height:1.8;margin:12px 0 0;text-align:center}
-.ded{text-align:center;color:var(--muted);font-size:14.5px;margin:16px 0 0}
-footer{border-top:1px solid var(--line);margin-top:18px;padding:18px 0 34px;color:var(--muted);font-size:14px;text-align:center;line-height:2}
-footer a{color:var(--green)}
-.fgrid{display:grid;gap:16px}
-@media(min-width:900px){.fgrid{grid-template-columns:1.4fr 1fr;align-items:start}}
-footer.jfoot .flinks a#si_links .si_cap_lbl{display:none!important}</style>
-<!-- seo-patch -->
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://jannat-alquran.github.io/og.png">
-<meta name="google-site-verification" content="frUmbP6bc0FECl_uMYOinpgCl_LzohXf8MRw045uj6A">
-<style id="jfoot-css">footer.jfoot{display:flex!important;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:24px 14px 32px;margin:26px 0 0;font-size:17px;line-height:1.9;width:100%;box-sizing:border-box}footer.jfoot>*{order:9}footer.jfoot>div{order:3.5}footer.jfoot .fapp{order:1;margin:0}footer.jfoot #sami-counter{order:2;margin:0}footer.jfoot .flinks{order:3}footer.jfoot .ded,footer.jfoot .only-ar{order:3.5}footer.jfoot .fcopy{order:4}footer.jfoot .fdl{display:inline-block;background:#0e7490;color:#fff!important;text-decoration:none;font-weight:800;border-radius:14px;padding:12px 20px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}footer.jfoot .flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 0;font-weight:700;font-size:17px}footer.jfoot .flinks a{color:#0e7490;text-decoration:none;padding:7px 9px;white-space:nowrap}footer.jfoot .flinks a:not(:last-child)::after{content:"·";color:#8fb3bd;margin-inline-start:14px;font-weight:400}footer.jfoot .fcopy{font-size:16px;opacity:.85}html[data-theme="dark"] footer.jfoot .flinks a{color:#7fd3e3}html[data-theme="dark"] footer.jfoot .fdl{background:#12586a;color:#eaf6f9!important}@media(max-width:400px){footer.jfoot .flinks{font-size:16px}footer.jfoot .flinks a{padding:7px 6px}footer.jfoot .flinks a:not(:last-child)::after{margin-inline-start:9px}footer.jfoot .fdl{font-size:17px;padding:11px 16px}}</style><script>try{if(localStorage.getItem('sami.bigmode')==='1')document.documentElement.classList.add('bm')}catch(e){}</script></head>
-<body><div class="wrap">
-<header><a class="brand" href="https://jannat-alquran.github.io/">جنة القرءان</a><div class="nav"><a href="https://jannat-alquran.github.io/quran.html">القرآن الكريم كامل بالرسم العثماني</a><a href="https://jannat-alquran.github.io/tafsir.html">تفسير القرآن الكريم</a><a href="https://jannat-alquran.github.io/adhkar.html">أذكار الصباح والمساء</a><a href="https://jannat-alquran.github.io/hadith.html">الحديث الشريف</a><a href="https://jannat-alquran.github.io/radio.html">إذاعة القرآن الكريم مباشر</a><a href="https://jannat-alquran.github.io/prayer.html">مواقيت الصلاة واتجاه القبلة</a></div></header>
-<main>
-  <section class="card">
-    <h1>حاسبة الزكاة</h1>
-    <p class="lead">قسم الزكاة في «جنة القرءان» حاسبة تعينك على معرفة زكاة مالك: تدخل النقود والذهب والفضة والاستثمارات والديون، وتعرف المقدار الواجب. ولا تجب الزكاة إلا إذا بلغ المال النصاب وحال عليه الحول.</p>
-  </section>
-  <div class="fgrid">
-    <section class="card">
-      <h2>ما تحسبه الحاسبة</h2>
-      <ul class="feat">
-        <li>النقود والأرصدة</li>
-        <li>الذهب والفضة بقيمة الجرام اليوم</li>
-        <li>الاستثمارات والديون المرجوة</li>
-        <li>خصم الديون المستحقة عليك</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>النصاب</h2>
-      <ul class="feat">
-        <li>نصاب الذهب: ٨٥ جرامًا</li>
-        <li>نصاب الفضة: ٥٩٥ جرامًا</li>
-        <li>المقدار الواجب: ٢٫٥٪ من المال إذا بلغ النصاب وحال عليه الحول</li>
-        <li>الحاسبة تعمل بعملتك وبسعر الجرام اللي تدخله</li>
-        <li>وفي الحاسبة تختار النصاب على أساس الذهب أو الفضة</li>
-      </ul>
-      <p style="font-size:16px;line-height:1.9;margin:10px 0 0">إيه الفرق؟ نصاب الفضة أقل، فلو مالك نقدي (فلوس في البنك أو كاش)، الأحوط للفقراء إنك تحسب على أساس الفضة، لأنها بتدخّل مبالغ أكتر في الزكاة. والنصاب بيتحدد بسعر الجرام يوم ما يحول الحول.</p>
-      <div class="ctawrap" style="margin-top:16px"><a class="bprimary" href="https://jannat-alquran.github.io/#zakat">افتح حاسبة الزكاة ←</a></div>
-    </section>
-  </div>
-</main>
-<footer class="jfoot" id="foot"><div class="fapp"><a class="fdl" href="https://github.com/jannat-alquran/jannat-alquran.github.io/releases/download/v1.5/Jannat-Alquran-1.5.apk" rel="noopener">⬇ تحميل تطبيق جنة القرءان (APK)</a><div style="margin-top:8px;font-size:15px;line-height:1.8;text-align:right"><div>تطبيق جنة القرءان هو نفس الموسوعة في جيبك، على أندرويد.</div><div>بخط كبير يناسب العين، ويفتح دائمًا على أحدث نسخة من الموقع.</div><div>حمّله مرة واحدة، واقرأ واستمع في أي وقت.</div></div></div><nav class="flinks" aria-label="روابط الموقع"><a href="/">الرئيسية</a><a href="/about/">حول المشروع</a><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/contact.html">اتصل بنا</a><a id="si_links" href="https://rawabti.pages.dev/" target="_blank" rel="noopener" aria-label="روابطي" title="روابطي">روابطي</a></nav><div class="fcopy"><span class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</span><br>© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div></footer>
-</div><script src="https://jannat-alquran.github.io/share.js" defer></script><script defer src="/sami-a11y.js?v=2.2"></script>
-<script defer src="/qfont.js"></script>
-<script defer src="https://sami-stats.samisaleh875.workers.dev/c.js?site=jannat"></script>
-
-<script src="/sami-header.js" data-site="jannat" data-apk="https://jannat-alquran.github.io/apps.html" data-globe="1" data-langclick="#lang" defer></script>
-<script src="/bigmode.js" defer></script><script src="/api-retry.js" defer></script>
-</body></html>
+@font-face{font-family:"KFGQPC Hafs";src:url("/fonts/KFGQPC-Hafs-V30.woff2") format("woff2");font-display:swap}
+:root{--brand:#0e7490;--brand-d:#0a5b73;--line:#cfe3ec;--muted:#4a6570}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#dff0f8;color:#123;font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",Tahoma,sans-serif;font-size:20px;line-height:1.95;text-align:right}
+.wrap{max-width:820px;margin:0 auto;padding:14px 12px 34px}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:14px 12px;margin:0 0 14px}
+h1{font-size:26px;margin:6px 0 8px;color:var(--brand-d);text-align:center;line-height:1.5}
+h2{font-size:22px;margin:4px 0 10px;color:var(--brand-d);text-align:center}
+h3{font-size:21px;margin:0 0 8px;color:var(--brand-d)}
+.crumb{font-size:16px;color:var(--muted);margin:0 0 8px}
+.crumb a{color:var(--brand);text-decoration:none}
+p{margin:8px 0}
+ul.b{margin:6px 0 6px;padding-inline-start:20px}
+ul.b li{margin:4px 0}
+.ex{font-family:"KFGQPC Hafs","Amiri",serif;font-size:23px;line-height:2.2;background:#f9fdfe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.src{font-size:15px;color:var(--muted);line-height:1.8}
+.src a{color:var(--brand)}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-size:16px;padding:8px 12px;border:1px solid var(--brand);border-radius:11px;color:var(--brand);text-decoration:none;background:#fff}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.links a{font-size:17px;font-weight:700;padding:10px 14px;border-radius:13px;border:2px solid var(--brand);background:#fff;color:var(--brand);text-decoration:none}
+html.bm body{font-size:22px;line-height:1.95}
+html.bm .ex{font-size:27px}
+@media(min-width:520px){.card{padding:16px 22px}}
+</style>
+</head>
+<body><div class="wrap"><main><section class="card"><div class="crumb"><a href="https://jannat-alquran.github.io/">جنة القرءان</a> › الزكاة</div><h1>الزكاة: النصاب والحول وكيف تحسبها</h1><p>الزكاة ركن من أركان الإسلام، وهي حق معلوم في المال. الصفحة دي بتشرح الشروط والنصاب باختصار، وفي آخرها حاسبة تحسب زكاتك على جهازك من غير ما تدخل أي بيانات في أي مكان.</p><div class="toc"><a href="#shart">شروط الوجوب</a><a href="#nisab">النصاب</a><a href="#qadr">المقدار</a><a href="#hisab">احسبها</a></div></section><section class="card" id="shart"><h2>شروط وجوب الزكاة</h2><ul class="b"><li>أن يكون المال مملوكًا لك ملكًا تامًّا.</li><li>أن يبلغ <b>النصاب</b>.</li><li>أن يحول عليه <b>الحول</b>، أي سنة هجرية كاملة، في المال الذي تجب فيه الزكاة بمرور الحول.</li><li>أن يكون المال ناميًا أو قابلًا للنماء، والمال الزكوي في زماننا: النقود والمدخرات، وعروض التجارة، والذهب والفضة، والأسهم.</li></ul><p class="src">قال تعالى: ﴿وَآتُوا الزَّكَاةَ﴾ [البقرة: ٤٣]، وقال في مصارفها: ﴿إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ﴾ [التوبة: ٦٠].</p></section><section class="card" id="nisab"><h2>النصاب</h2><p>النصاب هو الحد الأدنى اللي لو قلّ عنه المال ما تجبش فيه الزكاة. والحاسبة على الموقع بتستخدم:</p><ul class="b"><li><b>الذهب: ٨٥ جرامًا.</b></li><li><b>الفضة: ٥٩٥ جرامًا.</b></li></ul><p>النصاب بيتحسب بسعر الجرام يوم ما يحول الحول. ونصاب الفضة أقل من نصاب الذهب، فلو مالك نقدي، الأحوط للفقراء إنك تحسب على أساس الفضة، لأنها بتدخّل فلوس أكتر في الزكاة.</p><p class="src">النصاب متعلق بحديث: «ليس فيما دون خمس أوراق من الورق صدقة» و«ليس فيما دون خمسة أوسق صدقة» في الزروع، وتقدير النصاب بالذهب والفضة مذكور في كتب الفقه. الحاسبة استرشادية وليست فتوى.</p></section><section class="card" id="qadr"><h2>المقدار الواجب</h2><p>مقدار الزكاة في النقود والذهب والفضة وعروض التجارة: <b>ربع العشر</b>، أي <b>٢٫٥٪</b> من المال الذي بلغ النصاب وحال عليه الحول.</p><p>يعني لو عندك ١٠٠٬٠٠٠ جنيه وحال عليها الحول، الزكاة ٢٬٥٠٠ جنيه.</p><p class="src">وديونك المستحقة عليك تُخصم قبل الحساب، وكذلك المال اللي لك عند الناس إذا كان مرجوًّا.</p></section><section class="card" id="hisab"><h2>احسب زكاتك</h2><p>الحاسبة على الموقع بتدخل فيها: النقد والمدخرات، وقيمة الذهب والفضة، والأسهم، والأموال اللي لك عند الناس، وتخصم الديون المستحقة. وكل الحساب بيجري في جهازك، ومفيش أي بيانات بتتبعت لأي مكان.</p><div class="links"><a href="https://jannat-alquran.github.io/#zakat">افتح حاسبة الزكاة</a><a href="https://jannat-alquran.github.io/">الرئيسية</a></div></section><section class="card"><p class="src">الصفحة دي شرح مبسّط، والحاسبة تقدير حسابي وليست فتوى. لحالتك الخاصة، خصوصًا في الزروع والأنعام والديون، استشر عالمًا موثوقًا أو دار الإفتاء.</p></section></main></div>
+<script src="/bigmode.js" defer></script>
+</body>
+</html>
