@@ -5,6 +5,15 @@
 <p>ويحفظ الموقع نسخة من صفحاته على جهازك (service worker) ليعمل أسرع وبلا إنترنت. هذه النسخة على جهازك وحده.</p>
 <h2>ما يُرسل عبر الشبكة</h2>
 <p>لبعض المحتوى نرسل طلبًا إلى خدمة خارجية: نص القرآن (alquran.cloud)، ومواقيت الصلاة (aladhan.com)، والطقس (open-meteo.com)، والتفسير (quranenc.com)، والتلاوات (mp3quran.net وradiojar)، وفيديوهات التلاوات (YouTube)، وعدّاد زيارات بسيط على Cloudflare Workers. بحكم الاتصال ترى هذه الخدمات عنوان IP الخاص بك؛ ولا نرسل إليها اسمك ولا بريدك، ولا نستخدمها لتعريفك شخصيًا.</p>
+<h2>المايك والتسميع</h2>
+<p>قسم التسميع بيستخدم المايك، ومش بيشتغل غير بعد ما تدوس الزرار وتوافق على تنبيه بيظهر لك أول مرة، وبنقول فيه إيه اللي بيحصل في كل وضع.</p>
+<p><b>التسميع على الجهاز:</b> الصوت بيتحلل جوه متصفحك بنموذج بينزل على جهازك مرة واحدة، والصوت نفسه مش بيتبعت لأي جهة.</p>
+<p><b>التسميع السريع:</b> بيستخدم خدمة التعرّف على الكلام اللي جوّه متصفحك، والمتصفح بيبعت الصوت للخدمة دي عشان يحوّله نص. الخدمة دي تابعة لمصنّع المتصفح (في كروم هي جوجل)، وسياستها في الخصوصية هي اللي بتنطبق على الصوت، وإحنا مابنقدرش نتحكم فيها ولا نشوف اللي بيحصل جوّاها.</p>
+<p>في الحالتين إحنا مش بنسجّل صوتك عندنا ولا بنحفظه على الموقع. الموافقة محفوظة على جهازك بس، وتقدر تسحبها في أي وقت من قسم التسميع نفسه.</p>
+<h2>عدّاد الزيارات</h2>
+<p>العدّاد شغّال على Cloudflare Workers، وبيبعت طلب واحد في كل جلسة فيه اسم الموقع فقط، وطلب تاني لما تحمّل تطبيق الأندرويد فيه اسم الملف بس. مفيش فيه أي بيانات عنك: لا اسم ولا بريد ولا الصفحة اللي بتقراها، وما بيحطش كوكيز. وزي أي طلب على الإنترنت، سيرفر العدّاد بيشوف عنوان IP وقت الطلب، وإحنا مش بنستخدمه عشان نعرف مين إنت.</p>
+<h2>الفيديو والصوتيات الخارجية</h2>
+<p>فيديوهات التلاوات بتتحمّل من YouTube، والبث الصوتي من mp3quran.net وradiojar وqurango.net، والتلاوات آية بآية من everyayah.com. مفيش حاجة من دي بتتحمّل قبل ما تدوس تشغيل. أول ما تشغّل، الطلب بيروح للخدمة نفسها، وهي بتستلم عنوان IP بتاعك وبتطبّق سياستها هي في الخصوصية والكوكيز (يوتيوب مثلًا ممكن يحط كوكيز على نطاقه)، وإحنا مابنقدرش نتحكم في ده.</p>
 <h2>الملاحظات والرسائل</h2>
 <p>إذا كتبت في «شاركنا رأيك» أو راسلتنا بالبريد، فنص رسالتك وعنوان بريدك إن كتبته يصلان إلى إدارة الموقع لغرض الرد أو التصحيح فقط. لا تطلب منك الإدارة بيانات حساسة، ولا نحتفظ بشيء لأي غرض آخر.</p>
 <h2>الكوكيز والتتبّع</h2>
@@ -20,6 +29,15 @@
 <p>The site also keeps a copy of its pages on your device (service worker) so it opens faster and works offline. That copy stays on your device.</p>
 <h2>What is sent over the network</h2>
 <p>Some content is fetched from outside services: Quran text (alquran.cloud), prayer times (aladhan.com), weather (open-meteo.com), tafsir (quranenc.com), recitations (mp3quran.net and radiojar), recitation videos (YouTube), and a simple visit counter on Cloudflare Workers. Because of the connection these services see your IP address; we do not send them your name or email and we do not use them to identify you.</p>
+<h2>The microphone and practice</h2>
+<p>The practice section uses your microphone, and it does not start until you press the button and agree to a notice shown the first time, which says what happens in each mode.</p>
+<p><b>Practice on your device:</b> the audio is analysed inside your browser by a model downloaded to your device once, and the audio itself is not sent anywhere.</p>
+<p><b>Fast practice:</b> it uses the speech-recognition service built into your browser, and the browser sends the audio to that service to turn it into text. That service belongs to the browser maker (Google in Chrome), its privacy policy applies to the audio, and we can neither control it nor see what happens inside it.</p>
+<p>In both cases we do not record your voice on our side or store it on the site. Your consent stays on your device only, and you can withdraw it at any time from the practice section.</p>
+<h2>Visit counter</h2>
+<p>The counter runs on Cloudflare Workers and sends one request per session containing only the site name, and another when you download the Android app containing only the file name. It carries no data about you: no name, no email, no page content, and it sets no cookies. As with any web request, the counter's server sees your IP address at the time of the request, and we do not use it to identify you.</p>
+<h2>External video and audio</h2>
+<p>Recitation videos load from YouTube, audio streams from mp3quran.net, radiojar and qurango.net, and verse-by-verse recitations from everyayah.com. None of it loads until you press play. Once you do, the request goes to that service, which receives your IP address and applies its own privacy and cookie policy (YouTube, for example, may set cookies on its own domain), and we cannot control that.</p>
 <h2>Notes and messages</h2>
 <p>If you use the feedback card or email us, your message and any address you include reach the site team only to reply or to correct an error. We never ask for sensitive data and keep nothing for any other purpose.</p>
 <h2>Cookies and tracking</h2>
