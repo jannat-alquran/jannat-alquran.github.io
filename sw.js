@@ -1,7 +1,7 @@
 /* جنة القرءان — service worker
    القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
    والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v386';
+const V = 'jannat-v387';
 const CORE = [
   './manifest.webmanifest', 'icon.svg', 'share.js', 'nav.js', 'i18n.js',
   'sami-a11y.js', 'app_vayah.js', 'adhkar.js', 'tasmi3.json'
@@ -67,7 +67,17 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  if (/alquran\.cloud|jsdelivr|aladhan|open-meteo|mp3quran|quranenc|github/.test(u.hostname)) {
+  /* مواقيت الصلاة: شبكة أولًا. الرقم الغلط في ميعاد الصلاة أخطر من أي تأخير،
+     فالكاش هنا للطوارئ بس (وبيكون لنفس اليوم لأن التاريخ جزء من العنوان). */
+  if (/aladhan/.test(u.hostname)) {
+    e.respondWith(caches.open(V + '-api').then(c =>
+      fetch(r).then(x => { if (x && x.ok) c.put(r, x.clone()); return x; })
+        .catch(() => c.match(r).then(m => m || Response.error()))
+    ));
+    return;
+  }
+
+  if (/alquran\.cloud|jsdelivr|open-meteo|mp3quran|quranenc|github/.test(u.hostname)) {
     e.respondWith(caches.open(V + '-api').then(c => c.match(r).then(m => {
       const n = fetch(r).then(x => { if (x.ok) c.put(r, x.clone()); return x; }).catch(() => m);
       return m || n;
