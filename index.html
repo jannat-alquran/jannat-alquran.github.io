@@ -241,7 +241,7 @@ function q(i,notes){
     else if(e.ps>0&&hasGirl) p="psisters";
   }
   if(p==="children"){var S=2*e.s+e.d; if(e.s) r("s",n(a.n*2*e.s,a.d*S)); if(e.d) r("d",n(a.n*e.d,a.d*S));}
-  else if(p==="grandchildren"){var G2=2*e.gs+e.gd; if(e.gs) r("gs",n(a.n*2*e.gs,a.d*G2)); if(e.gd) r("gd",n(a.n*e.gd,a.d*G2));}
+  else if(p==="grandchildren"){var G2=2*e.gs+e.gd;if(e.gs&&e.gd){/* بنت الابن مع ابن الابن: تُعصَّب به إلا إذا كان فرضها أكبر من نصيبها بالتعصيب فتأخذ فرضها ويأخذ هو الباقي. الزحيلي، الفقه الإسلامي وأدلته ج١٠ ص٧٧٩٣ مثال ٥ — https://shamela.ws/new.php/book/384/7538 */var FD=y(); if(e.d===0) FD=e.gd===1?n(1,2):n(2,3); else if(e.d===1) FD=n(1,6);var AB=n(a.n*e.gd,a.d*G2);if(FD.n>0&&M(FD,AB).n>0){var TK=(M(FD,a).n>0)?a:FD; r("gd",TK); var RM=M(a,TK); if(RM.n>0) r("gs",RM);}else{if(e.gs) r("gs",n(a.n*2*e.gs,a.d*G2)); if(e.gd) r("gd",AB);}} else {if(e.gs) r("gs",n(a.n*2*e.gs,a.d*G2)); if(e.gd) r("gd",n(a.n*e.gd,a.d*G2));}}
   else if(p==="f"||p==="gf") r(p,a);
   else if(p==="fullbro"){var D2=2*e.fb+e.fs; if(e.fb) r("fb",n(a.n*2*e.fb,a.d*D2)); if(e.fs) r("fs",n(a.n*e.fs,a.d*D2));}
   else if(p==="patbro"){var G3=2*e.pb+e.ps; if(e.pb) r("pb",n(a.n*2*e.pb,a.d*G3)); if(e.ps) r("ps",n(a.n*e.ps,a.d*G3));}
