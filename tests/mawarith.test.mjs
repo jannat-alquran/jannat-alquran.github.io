@@ -61,6 +61,30 @@ const CASES = [
     ref: 'الثلث فرضًا والباقي ردًّا (الجمهور)' },
   { name: 'أب + أم + بنت', heirs: { f: 1, m: 1, d: 1 }, expect: { d: '1/2', m: '1/6', f: '1/3' },
     ref: 'النساء ١١: للبنت النصف وللأم السدس، والباقي للأب تعصيبًا' },
+  { name: 'زوج فقط', heirs: { h: 1 }, expect: { h: '1/2' }, note: /بيت المال|ذوي الأرحام/,
+    ref: 'النساء ١٢: للزوج النصف، والباقي لا وارث له — الحاسبة لازم تنبّه مش تسيبه صامت' },
+  { name: 'زوجة فقط', heirs: { w: 1 }, expect: { w: '1/4' }, note: /بيت المال|ذوي الأرحام/,
+    ref: 'النساء ١٢: للزوجة الربع، والباقي لا وارث له' },
+  { name: 'أب + أم + ابن', heirs: { f: 1, m: 1, s: 1 }, expect: { m: '1/6', f: '1/6', s: '2/3' },
+    ref: 'النساء ١١: الأم السدس لوجود الفرع، والأب السدس، والباقي للابن تعصيبًا' },
+  { name: 'بنتان بدون أبناء', heirs: { d: 2 }, expect: { d: '1/1' },
+    ref: 'النساء ١١: للبنتين الثلثان، والباقي ردًّا عليهما' },
+  { name: 'أخ شقيق + أخت شقيقة', heirs: { fb: 1, fs: 1 }, expect: { fb: '2/3', fs: '1/3' },
+    ref: 'النساء ١٧٦: «وَلِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ»' },
+  { name: 'ابن + أخ شقيق (حجب)', heirs: { s: 1, fb: 1 }, expect: { s: '1/1' },
+    ref: 'الحجب: الابن يحجب الإخوة (قانون ٧٧/١٩٤٣ م.٢٣: المحجوب لا يرث)' },
+  { name: 'أب + جد (حجب)', heirs: { f: 1, gf: 1 }, expect: { f: '1/1' },
+    ref: 'الحجب: الأب يحجب الجد' },
+  { name: 'أخ شقيق + أخ لأب (حجب)', heirs: { fb: 1, pb: 1 }, expect: { fb: '1/1' },
+    ref: 'الحجب: الأخ الشقيق يحجب الأخ لأب' },
+  { name: 'بنت + بنت ابن', heirs: { d: 1, gd: 1 }, expect: { d: '3/4', gd: '1/4' },
+    ref: 'حديث «للابنة النصف ولابنة الابن السدس تكملة الثلثين»، والباقي ردًّا بنسبة الفروض' },
+  { name: 'زوج + بنت + ابن', heirs: { h: 1, d: 1, s: 1 }, expect: { h: '1/4', d: '1/4', s: '1/2' },
+    ref: 'النساء ١٢ (الزوج الربع مع الفرع) + النساء ١١ (للذكر مثل حظ الأنثيين)' },
+  { name: 'أم + أخ شقيق واحد', heirs: { m: 1, fb: 1 }, expect: { m: '1/3', fb: '2/3' },
+    ref: 'النساء ١١: الأم الثلث لعدم الفرع وعدم جمع الإخوة، والباقي للأخ تعصيبًا' },
+  { name: 'أم + أخوين', heirs: { m: 1, fb: 2 }, expect: { m: '1/6', fb: '5/6' },
+    ref: 'النساء ١١: الأم السدس مع جمع الإخوة' },
   { name: 'جد + أخت شقيقة', heirs: { gf: 1, fs: 1 }, expect: { gf: '1/1' },
     ref: 'قانون ٧٧/١٩٤٣ م.٢٢ الحالة الثانية: الباقي بعد الفروض تعصيبًا مع أخوات لم يعصبن بالذكور' },
   { name: 'جد + بنت + أخت شقيقة', heirs: { gf: 1, d: 1, fs: 1 }, expect: { d: '1/2', gf: '1/3', fs: '1/6' },
@@ -77,11 +101,13 @@ let pass = 0;
 const fails = [], gaps = [];
 for (const c of CASES) {
   let r;
-  try { r = solve(c.heirs); } catch (e) { fails.push({ ...c, got: 'استثناء: ' + e.message }); continue; }
+  const notes = [];
+  try { r = solve(c.heirs, notes); } catch (e) { fails.push({ ...c, got: 'استثناء: ' + e.message }); continue; }
   if (r.unsupported) { (c.knownGap ? gaps : fails).push({ ...c, got: 'غير مدعومة: ' + r.unsupported }); continue; }
   const got = {};
   for (const [k, v] of Object.entries(r.shares || {})) got[k] = frac(v);
-  const ok = Object.keys(c.expect).length === Object.keys(got).length &&
+  const noteOk = c.note ? notes.some(n => c.note.test(n)) : true;
+  const ok = noteOk && Object.keys(c.expect).length === Object.keys(got).length &&
     Object.entries(c.expect).every(([k, v]) => got[k] === v);
   if (ok) pass++;
   else fails.push({ ...c, got: Object.entries(got).map(([k, v]) => `${k}=${v}`).join(' ') || '(فاضي)' });
