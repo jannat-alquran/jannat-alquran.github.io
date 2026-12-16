@@ -92,38 +92,72 @@
     });
   }
 
+  function failedNames(list) {
+    var names = list.map(function (s) { return surName(s).replace(/^سُورَةُ\s*/, '').replace(/^سورة\s*/, ''); });
+    if (names.length <= 8) return names.join('، ');
+    return names.slice(0, 8).join('، ') + ' وكمان ' + (names.length - 8) + ' سورة';
+  }
+
+  var retryList = null, retryKey = '', retryLabel = '';
+
+  function clearRetry() { retryList = null; retryKey = ''; var b = el('off_retry'); if (b) b.style.display = 'none'; }
+
+  function offerRetry(k, list, label) {
+    retryList = list.slice(); retryKey = k; retryLabel = label;
+    var b = el('off_retry');
+    if (b) { b.textContent = 'إعادة محاولة اللي ناقص (' + list.length + ' سورة)'; b.style.display = 'block'; }
+  }
+
   function run(k, list, label) {
     if (busy) { say('فيه تنزيل شغال دلوقتي. استنى أو اضغط «إيقاف التنزيل».'); return; }
     if (!sz(k)) { say('مفيش مقاسات للقارئ ده.'); return; }
-    var bytes = 0, done = 0;
+    if (!list.length) { say('مفيش سور ناقصة.'); clearRetry(); return; }
+    var bytes = 0;
     list.forEach(function (s) { bytes += (sz(k).sizes[s] || 0); });
     busy = true; stopFlag = false; total = list.length;
+    clearRetry();
     var btnStop = el('off_stop'); if (btnStop) btnStop.style.display = 'inline-block';
     say('بيبدأ التنزيل: ' + label + ' — ' + mb(bytes) + ' ميجا، ' + list.length + ' سورة.');
     caches.open(CACHE).then(function (c) {
-      var i = 0;
-      function step() {
-        if (stopFlag) { busy = false; if (btnStop) btnStop.style.display = 'none'; say('اتوقف التنزيل. اللي اتنزّل اتحفظ: ' + done + ' من ' + list.length + ' سورة (' + mb(doneBytes) + ' ميجا).'); return; }
-        if (i >= list.length) {
-          busy = false; if (btnStop) btnStop.style.display = 'none';
-          say('خلص التنزيل: ' + list.length + ' سورة (' + mb(bytes) + ' ميجا). تشتغل بدون نت من نفس الجهاز.');
+      var i = 0, done = 0, doneBytes = 0, failed = [];
+      function finish(kind) {
+        busy = false; if (btnStop) btnStop.style.display = 'none';
+        var okCount = Object.keys(doneSet).length;
+        var missing = list.filter(function (s) { return !doneSet[s]; });
+        if (kind === 'done' && !failed.length) {
+          say('خلص التنزيل: كل السور الـ' + list.length + ' نزلت (' + mb(doneBytes) + ' ميجا). تشتغل بدون نت من نفس الجهاز.');
+          clearRetry();
           return;
         }
+        if (kind === 'done') {
+          say('التنزيل خلص ناقص: نزل ' + okCount + ' من ' + list.length + ' سورة (' + mb(doneBytes) + ' ميجا). ' +
+              'اللي ما نزلش (' + failed.length + '): ' + failedNames(failed) + '. دوس «إعادة محاولة اللي ناقص».');
+          offerRetry(k, failed, label);
+          return;
+        }
+        say('اتوقف التنزيل بطلبك: نزل ' + okCount + ' من ' + list.length + ' سورة (' + mb(doneBytes) + ' ميجا). ' +
+            (missing.length ? 'الباقي ' + missing.length + ' سورة، وتقدر تكمّلها بـ«إعادة محاولة اللي ناقص».' : ''));
+        if (missing.length) offerRetry(k, missing, label); else clearRetry();
+      }
+      var doneSet = {};
+      function step() {
+        if (stopFlag) { finish('stop'); return; }
+        if (i >= list.length) { finish('done'); return; }
         var s = list[i++], u = urlOf(k, s);
         c.match(u).then(function (m) {
-          if (m) { doneBytes += (sz(k).sizes[s] || 0); done++; return; }
+          if (m) { doneSet[s] = 1; doneBytes += (sz(k).sizes[s] || 0); done++; return; }
           return fetch(u, { mode: 'cors', cache: 'no-store' }).then(function (r) {
             if (!r.ok) throw 0;
             return c.put(u, r.clone()).then(function () {
-              done++; doneBytes += (sz(k).sizes[s] || 0);
+              doneSet[s] = 1; done++; doneBytes += (sz(k).sizes[s] || 0);
             });
           });
-        }).catch(function () {}).then(function () {
-          say('اتنزّل ' + done + ' من ' + list.length + ' سورة — ' + mb(doneBytes) + ' ميجا من ' + mb(bytes) + ' ميجا. (' + surName(s) + ')');
+        }).catch(function () { failed.push(s); }).then(function () {
+          say('اتنزّل ' + done + ' من ' + list.length + ' سورة — ' + mb(doneBytes) + ' ميجا من ' + mb(bytes) + ' ميجا.' +
+              (failed.length ? ' (فشل ' + failed.length + ')' : '') + ' (' + surName(s) + ')');
           setTimeout(step, 60);
         });
       }
-      var doneBytes = 0;
       step();
     });
   }
@@ -150,7 +184,7 @@
       '<div class="row2"><label class="src" style="font-size:16px">سورة واحدة</label><select id="off_sur"></select>' +
       '<button type="button" class="b" id="off_one">نزّل السورة</button></div>' +
       '</div>' +
-      '<button type="button" class="b" id="off_stop" style="display:none;background:#9a3412!important">إيقاف التنزيل</button>' +
+      '<button type="button" class="b" id="off_stop" style="display:none;background:#9a3412!important">إيقاف التنزيل</button><button type="button" class="b" id="off_retry" style="display:none">إعادة محاولة اللي ناقص</button>' +
       '<p class="src" id="off_p" style="text-align:right;font-size:16px;line-height:1.7;min-height:24px"></p>' +
       '<p class="src" id="off_space" style="text-align:right;font-size:15px;line-height:1.7"></p>' +
       '<div class="src" style="font-size:15px;line-height:1.8">الملفات بتتحفظ في متصفح جهازك أنت، ومش بتترفع لأي مكان. المصدر: mp3quran.net.</div>';
@@ -169,6 +203,7 @@
       run(k, [s], surName(s) + ' — ' + (NAME[k] || ''));
     });
     el('off_stop').addEventListener('click', function () { stopFlag = true; });
+    el('off_retry').addEventListener('click', function () { if (retryList && retryList.length) run(retryKey, retryList, retryLabel); });
     space();
     fetch('sizes.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       sizes = d; fillSizes();
