@@ -3,14 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الموقع اتنقل لعنوان جديد — جنة القرءان</title>
+<title>جنة القرءان — انتقل الموقع إلى عنوان جديد</title>
+<meta name="description" content="موقع جنة القرءان انتقل إلى عنوان جديد: مصحف وتفسير وأذكار ومواقيت الصلاة وإذاعة القرآن الكريم من القاهرة.">
 <link rel="canonical" href="https://samisaleh875-ai.github.io/">
 <meta http-equiv="refresh" content="1; url=https://samisaleh875-ai.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="جنة القرءان">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="جنة القرءان">
+<meta property="og:description" content="مصحف وتفسير وأذكار ومواقيت الصلاة وإذاعة القرآن الكريم من القاهرة — على العنوان الجديد.">
+<meta property="og:url" content="https://samisaleh875-ai.github.io/">
+<meta property="og:image" content="https://samisaleh875-ai.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="جنة القرءان">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جنة القرءان">
+<meta name="twitter:description" content="مصحف وتفسير وأذكار ومواقيت الصلاة وإذاعة القرآن الكريم من القاهرة — على العنوان الجديد.">
+<meta name="twitter:image" content="https://samisaleh875-ai.github.io/og.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
 background:linear-gradient(180deg,#eaf6f8 0%,#ffffff 60%);color:#14343a;
-font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.9;padding:24px}
+font-family:Tahoma,"Segoe UI","Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.9;padding:24px}
 main{background:#fff;border:1px solid #cfe6ea;border-radius:22px;box-shadow:0 10px 30px rgba(15,125,140,.10);
 max-width:640px;width:100%;padding:36px 28px;text-align:center}
 h1{font-size:30px;margin:0 0 14px;color:#0f7d8c}
@@ -24,20 +39,20 @@ footer{margin-top:22px;font-size:16px;color:#6b8b92}
 </head>
 <body>
 <main>
-  <h1>الموقع اتنقل لعنوان جديد</h1>
-  <p>موقع <b>جنة القرءان</b> بقى على عنوان جديد. هتتحوّل لوحدك بعد ثانية واحدة.</p>
+  <h1>انتقل الموقع إلى عنوان جديد</h1>
+  <p>موقع <b>جنة القرءان</b> أصبح على عنوان جديد. سيتم تحويلك تلقائيًا بعد ثانية واحدة.</p>
   <a class="btn" href="https://samisaleh875-ai.github.io/">افتح الموقع الجديد</a>
   <p class="addr">أو انسخ العنوان: <span dir="ltr">https://samisaleh875-ai.github.io/</span></p>
 </main>
 <footer>© سامي صالح</footer>
 <script>
-/* إيقاف كاش الموقع القديم ثم التحويل للعنوان الجديد.
+/* إيقاف كاش الموقع القديم ثم التحويل إلى العنوان الجديد.
    يمسح كاش الموقع فقط — لا يمس بيانات المستخدم (لا localStorage ولا IndexedDB). */
 (function(){
   function go(){ try{ location.replace("https://samisaleh875-ai.github.io" + location.pathname + location.search + location.hash); }catch(e){} }
   var done=false;
   function finish(){ if(done) return; done=true; go(); }
-  setTimeout(finish, 2500);
+  setTimeout(finish, 2000);
   (async function(){
     try{
       if('serviceWorker' in navigator){
