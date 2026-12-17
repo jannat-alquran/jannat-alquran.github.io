@@ -1,97 +1,22 @@
-/* جنة القرءان — service worker
-   القاعدة: صفحات HTML دائمًا من الشبكة (network-first) عشان أي تحديث يوصل فورًا،
-   والكاش للملفات الثابتة بس (css/js/صور/خطوط)، والفشل بيرجع للكاش. */
-const V = 'jannat-v389';
-/* كل أسماء الكاشات المستخدمة في الموقع. أي كاش مش في القايمة دي بيتشال عند التحديث.
-   قايمة صريحة بالمسموح، مش استثناءات — عشان محدش ينسى اسم ويتمسح تنزيل الزوار. */
-const KEEP = [V, V + '-api', 'jq-audio-v1', 'jq-audio'];
-const CORE = [
-  './manifest.webmanifest', 'icon.svg', 'share.js', 'nav.js?v=2', 'i18n.js',
-  'sami-a11y.js?v=2.2', 'app_vayah.js', 'adhkar.js?v=ak1', 'tasmi3.json'
-];
-
-self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(V)
-      .then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null))))
-      .then(() => self.skipWaiting())
-  );
+/* جنة القرءان — service worker إيقاف نهائي (kill switch)
+   الموقع انتقل إلى https://samisaleh875-ai.github.io/
+   هذا الملف: يمسح كاش الموقع فقط، ويلغي تسجيل نفسه، ويحوّل النوافذ المفتوحة للعنوان الجديد.
+   لا يمس أي بيانات مستخدم (لا localStorage ولا IndexedDB ولا أي تخزين شخصي). */
+self.addEventListener('install', function () {
+  self.skipWaiting();
 });
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => KEEP.indexOf(k) < 0).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-function isHtml(req, url) {
-  if (req.mode === 'navigate') return true;
-  if (/\.html?$/i.test(url.pathname)) return true;
-  if (url.pathname.endsWith('/')) return true;
-  return false;
-}
-
-self.addEventListener('fetch', e => {
-  const r = e.request;
-  if (r.method !== 'GET') return;
-  const u = new URL(r.url);
-
-  /* الصوت: كاش أولًا */
-  if (/\.mp3$/i.test(u.pathname)) {
-    e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r)));
-    return;
-  }
-  if (/\.pdf$/i.test(u.pathname)) return;
-  if (/stream|radio/i.test(u.pathname + u.hostname)) return;
-
-  if (u.origin === location.origin) {
-    if (isHtml(r, u)) {
-      /* شبكة أولًا — الكاش للطوارئ بس */
-      e.respondWith(
-        fetch(r, { cache: 'no-store' })
-          .then(x => x)
-          .catch(() => caches.match(r, { ignoreSearch: true })
-            .then(m => m || caches.match('index.html')))
-      );
-      return;
-    }
-    /* ملفات ثابتة: كاش أولًا مع تحديث في الخلفية */
-    e.respondWith(
-      caches.match(r, { ignoreSearch: true }).then(m => {
-        const net = fetch(r).then(x => {
-          if (x && x.ok) caches.open(V).then(c => c.put(r, x.clone()));
-          return x;
-        }).catch(() => m);
-        return m || net;
-      })
-    );
-    return;
-  }
-
-  /* مواقيت الصلاة: شبكة أولًا. الرقم الغلط في ميعاد الصلاة أخطر من أي تأخير،
-     فالكاش هنا للطوارئ بس (وبيكون لنفس اليوم لأن التاريخ جزء من العنوان). */
-  if (/aladhan/.test(u.hostname)) {
-    e.respondWith(caches.open(V + '-api').then(c =>
-      fetch(r).then(x => { if (x && x.ok) c.put(r, x.clone()); return x; })
-        .catch(() => c.match(r).then(m => m || Response.error()))
-    ));
-    return;
-  }
-
-  if (/alquran\.cloud|jsdelivr|open-meteo|mp3quran|quranenc|github/.test(u.hostname)) {
-    e.respondWith(caches.open(V + '-api').then(c => c.match(r).then(m => {
-      const n = fetch(r).then(x => { if (x.ok) c.put(r, x.clone()); return x; }).catch(() => m);
-      return m || n;
-    })));
-  }
-});
-
-self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
-    for (const c of l) { if ('focus' in c) { c.navigate && c.navigate('./#adhkar').catch(() => {}); return c.focus(); } }
-    return self.clients.openWindow('./#adhkar');
-  }));
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    try {
+      var keys = await caches.keys();
+      await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    } catch (err) {}
+    try { await self.registration.unregister(); } catch (err) {}
+    try {
+      var cs = await self.clients.matchAll({ type: 'window' });
+      cs.forEach(function (c) {
+        try { c.navigate('https://samisaleh875-ai.github.io/'); } catch (err) {}
+      });
+    } catch (err) {}
+  })());
 });
