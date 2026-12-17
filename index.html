@@ -31,9 +31,23 @@ footer{margin-top:22px;font-size:16px;color:#6b8b92}
 </main>
 <footer>© سامي صالح</footer>
 <script>
+/* إيقاف كاش الموقع القديم ثم التحويل للعنوان الجديد.
+   يمسح كاش الموقع فقط — لا يمس بيانات المستخدم (لا localStorage ولا IndexedDB). */
 (function(){
-  var u = "https://samisaleh875-ai.github.io" + location.pathname + location.search + location.hash;
-  location.replace(u);
+  function go(){ try{ location.replace("https://samisaleh875-ai.github.io" + location.pathname + location.search + location.hash); }catch(e){} }
+  var done=false;
+  function finish(){ if(done) return; done=true; go(); }
+  setTimeout(finish, 2500);
+  (async function(){
+    try{
+      if('serviceWorker' in navigator){
+        var rs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(rs.map(function(r){ return r.unregister().catch(function(){}); }));
+      }
+    }catch(e){}
+    try{ if(window.caches){ var ks = await caches.keys(); await Promise.all(ks.map(function(k){ return caches.delete(k); })); } }catch(e){}
+    finish();
+  })();
 })();
 </script>
 </body>
