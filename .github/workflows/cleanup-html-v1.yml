@@ -1,0 +1,27 @@
+name: cleanup-html
+# One-shot: remove every HTML page from this retired site (no redirects, no old links).
+# The repository itself stays as a backup; git history keeps the pages.
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-html.yml'
+permissions:
+  contents: write
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: delete html
+        run: |
+          set -eu
+          git ls-files '*.html' '*.htm' > /tmp/list.txt
+          echo "html files: $(wc -l < /tmp/list.txt)"
+          while IFS= read -r f; do git rm -q -- "$f"; done < /tmp/list.txt
+          git config user.name 'instinct-cleanup'
+          git config user.email 'agent@instinct.com'
+          git commit -m 'cleanup: remove every HTML page from the retired site (repo kept as a backup)'
+          git push origin HEAD:refs/heads/main
